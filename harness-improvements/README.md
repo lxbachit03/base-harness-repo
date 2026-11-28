@@ -126,3 +126,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Add the asset-design-systems-uiux-promax skill: 80 UI UX Pro Max styles as Hallmark-style references](1128-asset-design-systems-uiux-promax.md) — `#109_IMPROVE_HARNESS_1128`, `PRIORITY: [NORMAL]`
 - [Start the Code Mode search worker with --dangerously-skip-permissions](1128-code-mode-worker-skip-permissions.md) — `#110_IMPROVE_HARNESS_1128`, `PRIORITY: [NORMAL]`
 - [Move harness-improvements/ from docs-harness/ to the repository root](1128-move-harness-improvements-to-root.md) — `#111_IMPROVE_HARNESS_1128`, `PRIORITY: [NORMAL]`
+- [Add the lesson-path skill: a systems-thinking learning path for beginners, built from one source](1128-lesson-path-skill.md) — `#112_IMPROVE_HARNESS_1128`, `PRIORITY: [NORMAL]`

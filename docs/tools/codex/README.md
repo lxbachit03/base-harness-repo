@@ -272,6 +272,8 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
   UI UX Pro Max.
 - **`rnd`**: nghiên cứu sâu một repository, skill hoặc plugin bên ngoài và kết
   luận nó có hợp harness không; output trong `R&D/<slug>-research/`.
+- **`lesson-path`**: dựng lộ trình học theo tư duy hệ thống cho người mới từ một
+  nguồn (repo, codebase, tài liệu); output trong `Lessons/<slug>/`.
 - **`imagegen`**, **`openai-docs`**, **`plugin-creator`**,
   **`skill-creator`**, **`skill-installer`**: các workflow hệ thống tương ứng.
 
