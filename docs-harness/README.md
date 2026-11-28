@@ -48,8 +48,9 @@ because its subject overlaps:
 - `harness-constraints/`: rules that constrain files, folders, or a specific task.
 - `project-constraints/`: project rules read at the start of every session.
 - `domain/`: confirmed or uncertain project/domain knowledge.
-- `harness-improvements/`: the routing category for improvements to agent
-  guidance, tools, runbooks, or validation.
+- [`../harness-improvements/`](../harness-improvements/README.md) (at the repository
+  root): the routing category for improvements to agent guidance, tools, runbooks, or
+  validation.
 - `agy-instructions/`: instructions for working on Antigravity (AGY), read at
   session start by Antigravity host sessions.
 - `claude-instructions/`: instructions for working with Claude, read at session

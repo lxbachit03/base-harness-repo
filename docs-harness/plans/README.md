@@ -28,8 +28,8 @@ recorded, move the plan from active/ to completed/ within the authorized task,
 replace its INDEX entry with an entry in completed/README.md, and update
 current links. Preserve ID, creation date, and evidence.
 
-New Harness improvement records live in docs-harness/harness-improvements/ and serve as their
-working memory under docs-harness/harness-improvements/README.md, rather than
+New Harness improvement records live in harness-improvements/ and serve as their
+working memory under harness-improvements/README.md, rather than
 duplicating the same experiment as a plan. Legacy experiments already in plans/
 retain the lifecycle above. For either location,
 implementation can be finished while an explicitly recorded behavioral rerun

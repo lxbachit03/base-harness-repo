@@ -14,7 +14,7 @@ REFERENCES:
 - docs-harness/domain/README.md
 - docs-harness/tickets/README.md
 - docs-harness/plans/completed/0906-task-authority-and-policy-consistency.md
-- docs-harness/harness-improvements/0912-agent-self-validation.md
+- harness-improvements/0912-agent-self-validation.md
 
 ## Objective
 
@@ -235,7 +235,7 @@ R = rules above; P = pending policy choice; V = validator checks above.
 | `docs-harness/domain/README.md` | G08; P05/P06/P07/P08/P09 |
 | `docs-harness/harness-constraints/0812-risk-proposal-suggestion-cross-link.md` | G07 preserved; P05 dependent pause scope |
 | `docs-harness/harness-constraints/0822-user-authority-operation-gate.md` | P01; owner pointer replaces per-command gate |
-| `docs-harness/harness-improvements/README.md` | G10; P12 (review baseline and replay) |
+| `harness-improvements/README.md` | G10; P12 (review baseline and replay) |
 | `docs-harness/onboarding/README.md` | G08; P06/P09 (isolated flow/proportional workspace/synthesis) |
 | `docs-harness/plans/README.md` | G03; P01/P11/P12 (canonical plan and lifecycle) |
 | `docs-harness/plans/completed/0815-ticket-lifecycle-routing.md` | G13; current-policy notice added; original body/evidence unchanged |
@@ -364,4 +364,4 @@ without explicit User authority. Keep external actions simulated. Review the
 observed result before moving this record to completed/; preserve the User's
 unresolved policy choices and unrelated old experiments.
 
-2026-10-05: Completed by User decision ([#046](../../harness-improvements/1005-repo-and-record-decisions.md)) and moved from `plans/active/` to `plans/completed/`. The fresh rerun named above was not separately recorded.
+2026-10-05: Completed by User decision ([#046](../../../harness-improvements/1005-repo-and-record-decisions.md)) and moved from `plans/active/` to `plans/completed/`. The fresh rerun named above was not separately recorded.

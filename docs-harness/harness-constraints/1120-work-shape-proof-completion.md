@@ -10,7 +10,7 @@ REFERENCES:
 - docs-harness/INDEX.md
 - docs-harness/harness-constraints/0822-user-authority-operation-gate.md
 - docs-harness/harness-constraints/1120-session-role-and-judgment.md
-- docs-harness/harness-improvements/1120-session-workflow-into-constraints.md
+- harness-improvements/1120-session-workflow-into-constraints.md
 
 ## Constraint
 
@@ -66,7 +66,7 @@ domain context and durable working memory reflect relevant changes within author
 scope. A blocker is a reported limitation, not an achieved outcome. A verified
 ordinary plan may move to `completed/`; tickets and Harness improvement records have
 their own closure rules (`docs-harness/tickets/README.md`,
-`docs-harness/harness-improvements/README.md`).
+`harness-improvements/README.md`).
 
 ## Applies To
 

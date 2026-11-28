@@ -13,7 +13,7 @@ REFERENCES:
 - docs-harness/domain/README.md
 - docs-harness/tickets/README.md
 - .agents/skills/improve-harness/SKILL.md
-- docs-harness/harness-improvements/0912-agent-self-validation.md
+- harness-improvements/0912-agent-self-validation.md
 
 ## Objective
 

@@ -20,13 +20,13 @@ rules review accepted by the User supplies a baseline and change authority.
 Do not invent runtime measurements or diagnose model limitations from one run.
 
 Every new authorized improvement, including a small single-session change,
-gets one Markdown record directly under docs-harness/harness-improvements/.
+gets one Markdown record directly under harness-improvements/ at the repository root.
 Create it before intervention edits from docs-harness/templates/harness-improvement.md.
 Name it MMDD-lowercase-kebab-case-description.md, using the creation date in
 Asia/Bangkok with zero-padded month/day, for example 0906-update-index-routing.md.
 Follow docs-harness/templates/README.md for the global ID, metadata and collision
 checks; use TAG: [IMPROVE_HARNESS] and list the record in
-docs-harness/harness-improvements/README.md, the route INDEX keeps for that
+harness-improvements/README.md, the route INDEX keeps for that
 classification.
 
 Every new or continued improvement record must include a `## Purposes` section

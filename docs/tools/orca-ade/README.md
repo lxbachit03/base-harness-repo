@@ -119,7 +119,7 @@ Orca ADE tích hợp sâu với kiến trúc mở rộng hiện đại:
 ## 4. Lịch Sử Tích Hợp Herdr Và Orca
 
 Phần này mô tả workflow trước khi gỡ hai skill điều phối, không phải hướng dẫn
-điều phối hiện hành. Xem [hồ sơ gỡ skill](../../../docs-harness/harness-improvements/1031-remove-coordination-skills.md).
+điều phối hiện hành. Xem [hồ sơ gỡ skill](../../../harness-improvements/1031-remove-coordination-skills.md).
 Trong workflow cũ, Herdr điều phối các worker của Bale qua terminal và worktree
 của Orca:
 

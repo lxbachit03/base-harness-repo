@@ -119,4 +119,4 @@ normalization in the ticket, and report the active-to-completed move.
 
 Decision: pending fresh rerun.
 
-2026-10-05: Completed by User decision ([#046](../../harness-improvements/1005-repo-and-record-decisions.md)) and moved from `plans/active/` to `plans/completed/`. The fresh rerun named above was not separately recorded.
+2026-10-05: Completed by User decision ([#046](../../../harness-improvements/1005-repo-and-record-decisions.md)) and moved from `plans/active/` to `plans/completed/`. The fresh rerun named above was not separately recorded.

@@ -176,7 +176,7 @@ The fit is poor as an always-on, user-scoped mod. The Harness and the User make 
 
 ### Cited Findings
 - #009 "Dependency installation and operations on shared services, real data, global settings, credentials or unrelated paths need specific authority". — `docs-harness/harness-constraints/0822-user-authority-operation-gate.md` L26-30 (local file)
-- #094 records "Keep the Harness in charge of agent instructions: no third-party installer writes `AGENTS.md`, rules or hooks." The mod's code writes only the log file and uses mod hooks inside its own plugin folder (REG L68). — `docs-harness/harness-improvements/1123-code-graph-skill.md` L28-29 (local file)
+- #094 records "Keep the Harness in charge of agent instructions: no third-party installer writes `AGENTS.md`, rules or hooks." The mod's code writes only the log file and uses mod hooks inside its own plugin folder (REG L68). — `harness-improvements/1123-code-graph-skill.md` L28-29 (local file)
 - The Harness assigns effort explicitly:
   - `claude-instructions/coding-sub-session.md` has an effort checklist (marked `[x]` Sonnet 5.5 high) and step 1 "Ask the User before starting a session… offers the efforts", passing `effort` to the new session (L8-15, L32-40);
   - `prd-research-sub-session.md` fixes Opus 5.5 at `high` (L7-11);

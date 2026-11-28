@@ -81,7 +81,7 @@
 2. **Raw requirements.** Check `docs/raw-requirements/` (skills, layers, hooks): toggles must be
    checklists (layers.json Yêu cầu 4; init-harness-repo Yêu cầu 2.3.1), unclear intent -> ask
    (improve-harness Yêu cầu 1/4). Agents propose changes there; never edit (INDEX `:119-130`).
-3. **Record.** One `docs-harness/harness-improvements/MMDD-...md` from the template, with
+3. **Record.** One `harness-improvements/MMDD-...md` from the template, with
    Objective, `- [ ]` Purposes checklist, baseline (revision, gap evidence), scope, risks with
    proposals (#001), listed in `harness-improvements/README.md` (improve-harness steps 1-2).
 4. **Owner placement.** Put each rule at its existing owner; reconcile with #058, #075, #001,

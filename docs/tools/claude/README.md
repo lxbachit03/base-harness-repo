@@ -608,7 +608,7 @@ khởi chạy từ shell của phiên Desktop thì bật được (xem gạch đ
   `( for v in $(compgen -e | grep CLAUDE); do unset "$v"; done; claude -p ... )`;
   PowerShell: [HERDR-APP.md mục 2](../../../docs-harness/HERDR-APP.md#2-gate).
 - Số đo token khi giao việc cho worker `claude -p`:
-  [#103](../../../docs-harness/harness-improvements/1124-code-mode-claude-p-worker.md).
+  [#103](../../../harness-improvements/1124-code-mode-claude-p-worker.md).
 
 ### 9.5 Slash commands
 

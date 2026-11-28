@@ -9,7 +9,7 @@ STATUS: active
 REFERENCES:
 - docs-harness/harness-constraints/1120-work-shape-proof-completion.md
 - docs-harness/plans/completed/0906-task-authority-and-policy-consistency.md
-- docs-harness/harness-improvements/1120-session-workflow-into-constraints.md
+- harness-improvements/1120-session-workflow-into-constraints.md
 
 ## Constraint
 

@@ -149,8 +149,8 @@ There is no conflict or duplication: the repo has no project `.claude/settings.j
 ### Cited Findings
 - The repo has no `.claude/settings.json`. `.claude/settings.local.json` holds only `skillOverrides` (four `utilizing-tools-*` skills turned off), so there is no `statusLine`, `hooks` or `enabledPlugins` in the project. — local files `E:\personal\base-harness-repo\.claude\` (directory listing and JSON keys checked 2026-11-23)
 - `#009` task authority: "Dependency installation and operations on shared services, real data, global settings, credentials or unrelated paths need specific authority". Deployment, publishing and permission changes also need "explicit authority for that action and target". — `docs-harness/harness-constraints/0822-user-authority-operation-gate.md` (Constraint section)
-- `#094` code-graph pilot purpose: "Keep the Harness in charge of agent instructions: no third-party installer writes `AGENTS.md`, rules or hooks." It rejected Graphify partly because "its installer writes `AGENTS.md`/rules and hooks". — `docs-harness/harness-improvements/1123-code-graph-skill.md` L28-L29, L38-L41
-- `#064`: "The files every session must read at start total at most 33,400 normalized bytes". — `docs-harness/harness-improvements/1115-session-start-context-cut.md` L27
+- `#094` code-graph pilot purpose: "Keep the Harness in charge of agent instructions: no third-party installer writes `AGENTS.md`, rules or hooks." It rejected Graphify partly because "its installer writes `AGENTS.md`/rules and hooks". — `harness-improvements/1123-code-graph-skill.md` L28-L29, L38-L41
+- `#064`: "The files every session must read at start total at most 33,400 normalized bytes". — `harness-improvements/1115-session-start-context-cut.md` L27
 - The harness already has its own Markdown "hooks" mechanism (`docs-harness/layers/layer-2/hooks/`, e.g. `jev-hook.md`), separate from Claude Code hooks. — `docs-harness/INDEX.md` (layers section) and directory listing
 
 ### Inferences

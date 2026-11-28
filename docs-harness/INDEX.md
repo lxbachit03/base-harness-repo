@@ -66,7 +66,6 @@ docs-harness/
 ├── claude-instructions/
 │   └── mods/
 ├── domain/
-├── harness-improvements/
 ├── layers/
 │   ├── layer-1/
 │   │   └── agents/
@@ -168,7 +167,7 @@ Resources:
 
 ## TAG: [IMPROVE_HARNESS]
 
-Folder: [harness-improvements/](harness-improvements/)
+Folder: [harness-improvements/](../harness-improvements/)
 
 Purpose: resources that improve the Harness repo or agent workflow.
 
@@ -179,7 +178,7 @@ Skip when: the intent concerns only product behavior or unrelated domain work.
 
 Resources:
 
-- [Harness improvement guide and record list](harness-improvements/README.md):
+- [Harness improvement guide and record list](../harness-improvements/README.md):
   every improvement record (`#015` onward) with its ID and priority. Legacy
   improvement plans (`#002`–`#014`) are listed in
   [plans/completed/README.md](plans/completed/README.md).
@@ -464,7 +463,7 @@ Templates do not receive resource IDs or date-prefixed filenames.
 Resource metadata and IDs are owned by [the template catalog](templates/README.md).
 List each canonical resource once per applicable classification and lifecycle
 section. Improvement records are listed in
-[harness-improvements/README.md](harness-improvements/README.md) and completed
+[harness-improvements/README.md](../harness-improvements/README.md) and completed
 plans, legacy improvement plans included, in
 [plans/completed/README.md](plans/completed/README.md); INDEX routes those two
 lists and lists every other canonical resource itself. A link in two different

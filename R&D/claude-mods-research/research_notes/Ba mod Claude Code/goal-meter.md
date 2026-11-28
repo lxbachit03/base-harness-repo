@@ -206,13 +206,13 @@ It adds no session-start reads and so does not touch the #064 budget. It is Clau
 
 ### Cited Findings
 - **#009 task authority.** "Dependency installation and operations on shared services, real data, global settings, credentials or unrelated paths need specific authority". It also says "a draft goal does not start autonomous goal state". — [0822-user-authority-operation-gate.md](file:///E:/personal/base-harness-repo/docs-harness/harness-constraints/0822-user-authority-operation-gate.md)
-- **#064 budget.** "The files every session must read at start total at most 33,400 normalized bytes". The measured total was 32,531, and a later record measured 32,799. — [1115-session-start-context-cut.md L27, L140-L148](file:///E:/personal/base-harness-repo/docs-harness/harness-improvements/1115-session-start-context-cut.md); [1115-folder-readmes.md L104](file:///E:/personal/base-harness-repo/docs-harness/harness-improvements/1115-folder-readmes.md)
+- **#064 budget.** "The files every session must read at start total at most 33,400 normalized bytes". The measured total was 32,531, and a later record measured 32,799. — [1115-session-start-context-cut.md L27, L140-L148](file:///E:/personal/base-harness-repo/harness-improvements/1115-session-start-context-cut.md); [1115-folder-readmes.md L104](file:///E:/personal/base-harness-repo/harness-improvements/1115-folder-readmes.md)
 - **#094 code-graph precedent.**
   - The record keeps "the Harness in charge of agent instructions: no third-party installer writes `AGENTS.md`, rules or hooks".
   - It requires the User's authority for third-party installs.
   - It writes the capability into the Harness first and pilots later "khi có user authority" (Vietnamese for "when there is user authority").
 
-  — [1123-code-graph-skill.md](file:///E:/personal/base-harness-repo/docs-harness/harness-improvements/1123-code-graph-skill.md)
+  — [1123-code-graph-skill.md](file:///E:/personal/base-harness-repo/harness-improvements/1123-code-graph-skill.md)
 - **Claude settings in the repo.** The repo has no project `.claude/settings.json`. Only `.claude/settings.local.json` exists, holding `skillOverrides` and no hooks or statusLine. The user-level `~/.claude/settings.json` holds hooks (SessionStart, Stop, PreToolUse, all through an Orca agent hook) and a `statusLine` entry. — local files `E:\personal\base-harness-repo\.claude\settings.local.json`, `~/.claude/settings.json` (checked with grep only)
 - **Ticket DoD.** Every ticket gets a `ticket-DoD.md` file: "the single list of questions the User must answer and actions the User must take before the ticket can be resolved". Each item is triaged as required or optional. — [tickets/README.md L57-L75](file:///E:/personal/base-harness-repo/docs-harness/tickets/README.md); [templates/ticket-DoD.md](file:///E:/personal/base-harness-repo/docs-harness/templates/ticket-DoD.md)
 - **goal-griller.**

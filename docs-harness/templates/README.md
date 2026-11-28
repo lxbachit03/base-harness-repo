@@ -9,7 +9,7 @@ before creating a resource. Templates contain placeholders and are not domain tr
 - [plan.md](plan.md): canonical durable plan with metadata and result.
 - [exec-plan.md](exec-plan.md): compatibility pointer; no separate plan contract.
 - [harness-improvement.md](harness-improvement.md): experiment-specific sections
-  for each improvement record; follow ../harness-improvements/README.md for its lifecycle.
+  for each improvement record; follow ../../harness-improvements/README.md for its lifecycle.
 - [constraint.md](constraint.md): file/folder/task boundaries.
 - [decision.md](decision.md): one dated, ticket-local solution decision.
 - [domain.md](domain.md): canonical date-prefixed domain README.
@@ -47,7 +47,7 @@ a new TAG solely to file a plan.
 
 A canonical file is stored once and linked from every applicable classification
 and lifecycle route. Improvement records are listed in
-../harness-improvements/README.md and completed plans, legacy improvement plans
+../../harness-improvements/README.md and completed plans, legacy improvement plans
 included, in ../plans/completed/README.md; INDEX routes both lists. Templates, ordinary tickets, and child evidence artifacts
 do not receive independent resource IDs. Ticket-local decision filenames follow
 ../tickets/README.md rather than the canonical resource naming rule below. A

@@ -3,7 +3,7 @@
 > **Tài liệu tham khảo kỹ thuật cho nhóm phát triển (Team-Facing Documentation)**  
 > *Vị trí lưu trữ*: `docs/tools/antigravity/README.md`  
 > *Cập nhật*: 2026-11-21, theo Antigravity CLI `agy` **1.5.14** (mục changelog mới nhất: 1.5.13, phát hành 2026-11-20).  
-> *Nguồn*: năm worker `agy` chạy qua ứng dụng Herdr (`gemini-4-hydrogen-high`, `gemini-4-neon-high`, `gemini-4-argon-high`, `gemini-pro-orchestrator-neon`, `gemini-pro-orchestrator-g1-pro`) cùng nhận một brief chỉ đọc, đối chiếu chéo với tài liệu chính thức `https://antigravity.google/docs/` và `agy changelog`. Menu `/` và `/help` được đọc thêm trực tiếp từ một worker. Mục nào chỉ một nguồn xác nhận được ghi rõ là *có điều kiện*. Bằng chứng nằm ở `docs-harness/harness-improvements/1121-agy-tools-skill-refresh.md`.  
+> *Nguồn*: năm worker `agy` chạy qua ứng dụng Herdr (`gemini-4-hydrogen-high`, `gemini-4-neon-high`, `gemini-4-argon-high`, `gemini-pro-orchestrator-neon`, `gemini-pro-orchestrator-g1-pro`) cùng nhận một brief chỉ đọc, đối chiếu chéo với tài liệu chính thức `https://antigravity.google/docs/` và `agy changelog`. Menu `/` và `/help` được đọc thêm trực tiếp từ một worker. Mục nào chỉ một nguồn xác nhận được ghi rõ là *có điều kiện*. Bằng chứng nằm ở `harness-improvements/1121-agy-tools-skill-refresh.md`.  
 > *Mục đích*: tổng hợp công cụ tích hợp sẵn (built-in tools), MCP, Plugins, Skills, Slash Commands và chế độ quyền của nền tảng AI Agent **Google Antigravity (AGY)**.
 
 Danh sách thực tế phụ thuộc phiên bản, bề mặt (CLI, IDE, App) và chế độ chạy. Khi lệch với tài liệu này, schema tool của phiên đang chạy là nguồn quyết định.

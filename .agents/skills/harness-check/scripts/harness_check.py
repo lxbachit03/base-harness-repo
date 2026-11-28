@@ -18,6 +18,7 @@ judges structure only, never business facts or what a requirement means.
 """
 
 import argparse
+import itertools
 import json
 import os
 import re
@@ -173,6 +174,8 @@ class Checker:
         self.root = root
         self.harness = os.path.join(root, "docs-harness")
         self.index = os.path.join(self.harness, "INDEX.md")
+        # Improvement records live at the repository root, outside docs-harness/.
+        self.records = os.path.join(root, "harness-improvements")
         self._text, self._anchors, self._names = {}, {}, {}
 
     # File access -------------------------------------------------------
@@ -264,9 +267,11 @@ class Checker:
     # Resources -----------------------------------------------------------
 
     def resources(self):
-        """(path, fields) for every docs-harness/ Markdown file with an ID line."""
+        """(path, fields) for every Markdown file with an ID line in docs-harness/
+        and harness-improvements/."""
         found = []
-        for dirpath, dirnames, filenames in os.walk(self.harness):
+        walks = itertools.chain(os.walk(self.harness), os.walk(self.records))
+        for dirpath, dirnames, filenames in walks:
             dirnames.sort()
             if key(dirpath) == key(self.harness):
                 dirnames[:] = [d for d in dirnames if d != "templates"]
@@ -281,7 +286,7 @@ class Checker:
     def index_readmes(self):
         """docs-harness README.md files that INDEX links: the lists it routes."""
         readmes, seen = [], set()
-        inside = key(self.harness) + os.sep
+        inside = (key(self.harness) + os.sep, key(self.records) + os.sep)
         for target in self.links(self.index):
             resolved = self.resolve(self.index, target)
             if resolved is None:

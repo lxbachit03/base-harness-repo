@@ -31,7 +31,7 @@ behavior. A term the User defines in a prompt wins over this file for that task.
 | Harness, Harness repo | This repository and its context workspace `docs-harness/` | [README.md](README.md) |
 | INDEX | `docs-harness/INDEX.md`, the routing hub read at every session start | [INDEX.md](INDEX.md) |
 | ID `#NNN_TAG_MMDD` | A resource's global number, its tag and the creation month and day | [templates/README.md](templates/README.md) |
-| record | One improvement file under `harness-improvements/` (baseline, progress, validation, decision) | [harness-improvements/README.md](harness-improvements/README.md) |
+| record | One improvement file under `harness-improvements/` (baseline, progress, validation, decision) | [harness-improvements/README.md](../harness-improvements/README.md) |
 | constraint, project constraint | A rule that binds work; project constraints are the User's rules for the project, read at every start | [harness-constraints/README.md](harness-constraints/README.md), [project-constraints/README.md](project-constraints/README.md) |
 | plan, ticket, domain | Durable execution memory, a unit of requested work, confirmed project knowledge | [README.md](README.md) |
 | layer | A model-specific add-on prompt loaded at session start | [layers/README.md](layers/README.md) |
