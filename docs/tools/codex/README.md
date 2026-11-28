@@ -267,6 +267,9 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
 - **`ticket-solving`**: tổ chức và xử lý ticket trong `docs-harness/tickets/`.
 - **`xia`**: nghiên cứu implementation chưa rõ, version-sensitive hoặc risky
   trước khi code.
+- **`asset-design-systems-uiux-promax`**: 80 style của UI UX Pro Max (51 active,
+  29 supplemental) với token, recipe và kiểm tra contrast; chỉ dùng khi User nhắc
+  UI UX Pro Max.
 - **`rnd`**: nghiên cứu sâu một repository, skill hoặc plugin bên ngoài và kết
   luận nó có hợp harness không; output trong `R&D/<slug>-research/`.
 - **`imagegen`**, **`openai-docs`**, **`plugin-creator`**,

@@ -123,3 +123,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Run the Code Mode search worker in the Claude Desktop Terminal panel, as a User option](1125-code-mode-worker-terminal-panel.md) — `#106_IMPROVE_HARNESS_1125`, `PRIORITY: [NORMAL]`
 - [Add per-mod instructions under claude-instructions/mods/ that ask the User before installing a mod](1125-claude-mods-install-instructions.md) — `#107_IMPROVE_HARNESS_1125`, `PRIORITY: [NORMAL]`
 - [Add the rnd skill: deep-dive research of a repository, skill or plugin and its fit for this Harness](1128-rnd-research-skill.md) — `#108_IMPROVE_HARNESS_1128`, `PRIORITY: [NORMAL]`
+- [Add the asset-design-systems-uiux-promax skill: 80 UI UX Pro Max styles as Hallmark-style references](1128-asset-design-systems-uiux-promax.md) — `#109_IMPROVE_HARNESS_1128`, `PRIORITY: [NORMAL]`
