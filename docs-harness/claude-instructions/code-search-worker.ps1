@@ -33,7 +33,7 @@ if ($Tui) {
     # The prompt goes first: --disallowedTools takes every word after it.
     $a = @($prompt)
     if ($Resume) { $a += @('--resume', $Resume) } else { $a += @('--session-id', $SessionId) }
-    $a += @('--model', 'haiku', '--effort', $Effort, '--permission-mode', 'default') + $deny
+    $a += @('--model', 'haiku', '--effort', $Effort, '--dangerously-skip-permissions') + $deny
     & claude @a
     return
 }
@@ -43,7 +43,7 @@ if (-not $Out) { throw '-p mode needs -Out.' }
 $settings = Join-Path $env:TEMP 'code-search-worker-settings.json'
 Set-Content -Path $settings -Value '{"env":{"CLAUDE_CODE_EXPERIMENTAL_CODE_MODE":"1"}}' -Encoding ASCII
 $a = @('-p', ($brief + ' Question: ' + $Q), '--model', 'haiku', '--effort', $Effort,
-       '--settings', $settings) + $deny + @('--output-format', 'stream-json', '--verbose')
+       '--settings', $settings, '--dangerously-skip-permissions') + $deny + @('--output-format', 'stream-json', '--verbose')
 if ($Resume) { $a += @('--resume', $Resume) }
 
 function Format-Short([string]$s) {

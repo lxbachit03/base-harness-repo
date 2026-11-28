@@ -44,9 +44,9 @@ failure ask the User; 2026-11-25, the Terminal panel hosts, TUI first.
 ## Steps (Terminal panel)
 
 The script [code-search-worker.ps1](code-search-worker.ps1) clears the inherited
-`CLAUDE*` variables, turns Code Mode on and starts the worker: with `-Tui` an
-interactive `claude` in `default` permission mode; without it `claude -p`, printing each
-step and ending with `WORKER-DONE`. The Terminal panel cannot type into a running
+`CLAUDE*` variables, turns Code Mode on and starts the worker with
+`--dangerously-skip-permissions` (User decision 2026-11-28): with `-Tui` an interactive
+`claude`; without it `claude -p`, printing each step and ending with `WORKER-DONE`. The Terminal panel cannot type into a running
 `claude`, so each question is a new run; `-Resume <session id>` carries the worker's
 memory into it and writes to the same transcript. Add `-Resume` only when the question
 follows up the previous answer; it may then refer to that answer ("the files you just
@@ -68,8 +68,7 @@ or backtick. N counts this session's searches from 1, one higher each time.
 3. Wait, polling from the shell for up to 300 seconds. TUI: done when the transcript
    `~/.claude/projects/<slug>/<uuid>.jsonl` holds `DONE-<N>` (`<slug>` is the repository
    path with `:`, `\` and `/` replaced by `-`). `-p`: done when the log holds a line with
-   `"type":"result"` (`WORKER-DONE` is only the tab's last line). A permission prompt
-   in the tab is the User's to answer: tell them.
+   `"type":"result"` (`WORKER-DONE` is only the tab's last line).
 4. Read, in the same shell call as `git status --short` (the worker changes nothing):
    TUI, the last assistant text in the transcript; `-p`, the `result`, `session_id`
    and `total_cost_usd` of the result line. Read cited lines yourself only as part of
@@ -89,8 +88,8 @@ The worker is kept for the whole session in a Herdr app space
    (`--name code-search`, the repository folder, `--focus false`, no `--argv`). Its shell
    is PowerShell: in one `hc send`, clear the inherited `CLAUDE*` variables (section 2
    item 5), set `$env:CLAUDE_CODE_EXPERIMENTAL_CODE_MODE = '1'`, and start
-   `claude --model haiku --effort <marked> --disallowedTools Edit Write NotebookEdit Agent`
-   with no permission flag; from Git Bash write each `$` as `\$` inside the double
+   `claude --model haiku --effort <marked> --dangerously-skip-permissions --disallowedTools Edit Write NotebookEdit Agent`;
+   from Git Bash write each `$` as `\$` inside the double
    quotes. Wait with `hc wait <terminal> --output "Code Mode" --timeout 60`.
    Done when `hc read` shows "Code Mode (experimental) is on".
 2. On a worker that has answered before, send `/clear` before a question that does not
@@ -101,8 +100,7 @@ The worker is kept for the whole session in a Herdr app space
    to return (findings as `path:line` with a short phrase); and "Finish with the word
    DONE, a dash and the number <N>, joined with no spaces", with a fresh N.
 3. Wait with `hc wait <terminal> --output DONE-<N> --timeout 300`. On a timeout, read
-   30 lines and wait again. A permission dialog on its screen is the User's to answer:
-   tell them.
+   30 lines and wait again.
 4. Read with `hc read <terminal> --lines <n>`, the smallest window that holds the
    answer, and run `git status --short` in the same shell call: the worker changes
    nothing. Read cited lines yourself only as part of an edit that relies on them.
