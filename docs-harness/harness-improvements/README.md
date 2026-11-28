@@ -122,3 +122,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Route Claude Desktop searches through a persistent Code Mode worker in Herdr](1124-code-mode-search-worker.md) — `#105_IMPROVE_HARNESS_1124`, `PRIORITY: [MEDIUM]`
 - [Run the Code Mode search worker in the Claude Desktop Terminal panel, as a User option](1125-code-mode-worker-terminal-panel.md) — `#106_IMPROVE_HARNESS_1125`, `PRIORITY: [NORMAL]`
 - [Add per-mod instructions under claude-instructions/mods/ that ask the User before installing a mod](1125-claude-mods-install-instructions.md) — `#107_IMPROVE_HARNESS_1125`, `PRIORITY: [NORMAL]`
+- [Add the rnd skill: deep-dive research of a repository, skill or plugin and its fit for this Harness](1128-rnd-research-skill.md) — `#108_IMPROVE_HARNESS_1128`, `PRIORITY: [NORMAL]`

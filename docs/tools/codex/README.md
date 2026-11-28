@@ -267,6 +267,8 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
 - **`ticket-solving`**: tổ chức và xử lý ticket trong `docs-harness/tickets/`.
 - **`xia`**: nghiên cứu implementation chưa rõ, version-sensitive hoặc risky
   trước khi code.
+- **`rnd`**: nghiên cứu sâu một repository, skill hoặc plugin bên ngoài và kết
+  luận nó có hợp harness không; output trong `R&D/<slug>-research/`.
 - **`imagegen`**, **`openai-docs`**, **`plugin-creator`**,
   **`skill-creator`**, **`skill-installer`**: các workflow hệ thống tương ứng.
 
