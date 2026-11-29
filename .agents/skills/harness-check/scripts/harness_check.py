@@ -29,7 +29,7 @@ from collections import Counter
 INDEX_RULE = "docs-harness/INDEX.md > Session retrieval"
 IDENTITY_RULE = "docs-harness/templates/README.md > Immutable identity"
 METADATA_RULE = "docs-harness/templates/README.md > Common metadata"
-ENTRY_RULE = "docs-harness/INDEX.md > Resource Routing Rules"
+ENTRY_RULE = "docs-harness/templates/README.md > Routing and proof"
 LINK_RULE = "docs-harness/templates/README.md > Routing and proof"
 MIRROR_RULE = "docs/tools/claude/README.md > 7.1"
 README_RULE = "docs/raw-requirements/skills/init-harness-repo.json > Yêu cầu 1.6"

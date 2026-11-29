@@ -127,3 +127,6 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Start the Code Mode search worker with --dangerously-skip-permissions](1128-code-mode-worker-skip-permissions.md) — `#110_IMPROVE_HARNESS_1128`, `PRIORITY: [NORMAL]`
 - [Move harness-improvements/ from docs-harness/ to the repository root](1128-move-harness-improvements-to-root.md) — `#111_IMPROVE_HARNESS_1128`, `PRIORITY: [NORMAL]`
 - [Add the lesson-path skill: a systems-thinking learning path for beginners, built from one source](1128-lesson-path-skill.md) — `#112_IMPROVE_HARNESS_1128`, `PRIORITY: [NORMAL]`
+- [Cut session-start tokens in INDEX.md and research-subagents.md](1129-session-start-token-cut.md) — `#113_IMPROVE_HARNESS_1129`, `PRIORITY: [MEDIUM]`
+- [Run the full Session retrieval for short and read-only requests](1129-retrieval-for-short-requests.md) — `#114_IMPROVE_HARNESS_1129`, `PRIORITY: [MEDIUM]`
+- [Enforce the search-worker switch with a PreToolUse hook](1129-search-worker-gate-hook.md) — `#115_IMPROVE_HARNESS_1129`, `PRIORITY: [MEDIUM]`

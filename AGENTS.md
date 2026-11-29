@@ -2,8 +2,9 @@
 
 <!-- HARNESS:BEGIN -->
 At every session start, including worker sessions, read
-[docs-harness/INDEX.md](docs-harness/INDEX.md) before task work or other
-repository documentation. Complete its mandatory session retrieval.
+[docs-harness/INDEX.md](docs-harness/INDEX.md) and run every step of its
+Session retrieval before the first tool call or answer for the task, whatever
+the request's size: a one-line question or a read-only lookup runs them too.
 If INDEX cannot be read, report the gap and pause task work.
 <!-- HARNESS:END -->
 

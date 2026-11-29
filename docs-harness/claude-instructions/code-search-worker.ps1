@@ -16,6 +16,8 @@ param(
 # Inherited CLAUDE* variables make claude a child session: no Code Mode, no transcript.
 Get-ChildItem Env: | Where-Object Name -like '*CLAUDE*' | ForEach-Object { Remove-Item ('Env:' + $_.Name) }
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+# The PreToolUse gate (.claude/hooks/search_worker_gate.py) lets the worker search.
+$env:HARNESS_SEARCH_WORKER = '1'
 
 $brief = 'You are a read-only search worker for a coordinator. Start no agent and write ' +
     'nothing. The User overrides the INDEX-first rule for this search. Return findings ' +

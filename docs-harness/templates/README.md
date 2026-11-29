@@ -78,11 +78,21 @@ the User. This is collision detection, not a concurrent allocation lock.
 
 ## Routing and proof
 
-After creating a resource, update the INDEX tree and its classification and
-lifecycle routes in the same task; an improvement record or completed plan
-goes in its folder list instead of an INDEX entry. Content-only changes need no INDEX rewrite unless
-routing metadata changed. Resolve relative links and duplicate IDs before
-completion. Static checks do not confirm business facts.
+INDEX links policy owners instead of repeating their contracts. After creating,
+moving or reclassifying a resource, update the INDEX Folder Tree and its
+classification and lifecycle routes in the same task; an improvement record or
+completed plan goes in its folder list instead of an INDEX entry. Content-only
+changes need no INDEX rewrite unless routing metadata changed.
+
+Write each ID entry as ``- [title](path) — `#ID`, `PRIORITY: [X]` `` with the file's
+current ID and priority. List a resource once per route; the same link in two
+different routes is intentional. Ordinary tickets and supporting artifacts are
+reached through their owner README.
+
+Resolve relative links and duplicate IDs before completion. Before claiming
+routing consistency, inspect the affected folder tree, route metadata, links, IDs,
+domain state and final diff, and report the evidence and any unattempted proof.
+Static checks do not confirm business facts.
 
 Risk and proposed-response notes follow the canonical constraint and stay
 together inline in the authorized ticket or plan. Keep accepted decisions
