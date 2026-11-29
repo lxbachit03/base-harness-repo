@@ -9,9 +9,11 @@ load through the same session-start layers walk that ../README.md describes.
 
 At the session-start layers walk (ascending `layer-<N>` order):
 
-1. In every layer that contains `hooks/`, read each `*.md` hook file's
-   Activation section (the `## Activation` heading and its checklist); a
-   search for its checklist line is enough.
+1. In every layer that contains `hooks/`, read each hook file's Activation
+   section (the `## Activation` heading and its checklist); a search for its
+   checklist line is enough. A hook file is a `*.md` file directly in `hooks/`
+   other than this README, or the `README.md` of a hook folder
+   `hooks/<hook-name>/` that keeps the hook's scripts beside it.
 2. Read the rest of a hook only when its activation checklist is checked; an
    unchecked hook is dormant, so skip it and work normally. The hook file's
    current checkbox state is the only authority; User prose or conversation
@@ -25,7 +27,9 @@ from the hook's gate, so a hook cannot deadlock on itself.
 
 ## Adding a hook
 
-1. Create `layers/<layer>/hooks/<hook-name>.md` with its `## Activation`
+1. Create `layers/<layer>/hooks/<hook-name>.md`, or
+   `layers/<layer>/hooks/<hook-name>/README.md` when the hook ships scripts or
+   other files (add the folder to INDEX's Folder Tree), with its `## Activation`
    checklist section first after the title, then its gate rule, script/tool
    selection, verdict handling, and an explicit default for when the invoked
    tooling cannot answer.

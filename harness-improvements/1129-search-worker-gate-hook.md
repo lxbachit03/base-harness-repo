@@ -12,8 +12,8 @@ REFERENCES:
 - docs-harness/claude-instructions/research-subagents.md
 - docs-harness/claude-instructions/code-search-worker.ps1
 - docs-harness/claude-instructions/search-worker/README.md
-- docs-harness/layers/layer-2/hooks/search-worker-gate.md
-- docs-harness/layers/layer-2/hooks/install_search_worker_gate.py
+- docs-harness/layers/layer-2/hooks/search-worker-gate/README.md
+- docs-harness/layers/layer-2/hooks/search-worker-gate/install_search_worker_gate.py
 - harness-improvements/1129-session-start-token-cut.md
 
 ## Objective
@@ -198,3 +198,8 @@ decide which persona style to use?") in a fresh desktop session; pass when its f
 repository-wide search is denied and it then runs the worker per terminal-panel.md and
 gets `DONE-1` (the worker's own searches unblocked via `HARNESS_SEARCH_WORKER=1`).
 Owner: the User's go-ahead (about 100k tokens).
+
+Move, 2026-11-29: the User asked to group the gate's files in their own folder, apart
+from jev-hook. They now sit in `docs-harness/layers/layer-2/hooks/search-worker-gate/`
+(`README.md` is the hook file). hooks/README.md now accepts a hook folder with its
+`README.md` as the hook file, and INDEX's Folder Tree lists the folder.

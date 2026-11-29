@@ -3,14 +3,14 @@
 Applies to Claude Code sessions (a Claude model on the Claude Code CLI or desktop app)
 when the activation checklist below is checked. Other hosts skip this file and keep the
 written rule in
-[research-subagents.md](../../../claude-instructions/research-subagents.md).
+[research-subagents.md](../../../../claude-instructions/research-subagents.md).
 
 ## Activation (User-controlled)
 
 - [x] Enable search-worker-gate: check at session start that the PreToolUse gate is
   installed, and offer to install it when it is not
 
-Toggle rules live in [hooks/README.md](README.md) (Loading).
+Toggle rules live in [hooks/README.md](../README.md) (Loading).
 
 ## What it installs
 
@@ -22,17 +22,17 @@ Toggle rules live in [hooks/README.md](README.md) (Loading).
   command `python -I "$CLAUDE_PROJECT_DIR/.claude/hooks/search_worker_gate.py"`.
 
 The gate lets these through: the worker (the
-[worker script](../../../claude-instructions/code-search-worker.ps1) sets
+[worker script](../../../../claude-instructions/code-search-worker.ps1) sets
 `HARNESS_SEARCH_WORKER=1`), subagents, searches of named files, listings under
 `docs-harness/`, and paths outside the repository. Record
-[#115](../../../../harness-improvements/1129-search-worker-gate-hook.md) holds the
+[#115](../../../../../harness-improvements/1129-search-worker-gate-hook.md) holds the
 design and replay proof.
 
 ## Install check
 
 At the layers walk, from the repository root:
 
-1. Run `python -I docs-harness/layers/layer-2/hooks/install_search_worker_gate.py --check`.
+1. Run `python -I docs-harness/layers/layer-2/hooks/search-worker-gate/install_search_worker_gate.py --check`.
    It is read-only.
 2. `STATUS: current`: nothing to do.
 3. `STATUS: needs-install`: report the printed lines to the User and ask once whether

@@ -56,6 +56,7 @@ docs-harness/
 │   │   └── agents/
 │   └── layer-2/
 │       └── hooks/
+│           └── search-worker-gate/
 ├── onboarding/
 ├── plans/
 │   ├── active/

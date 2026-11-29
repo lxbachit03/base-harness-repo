@@ -1,7 +1,7 @@
-"""Check or install the Claude Code search-worker gate (search-worker-gate.md).
+"""Check or install the Claude Code search-worker gate (README.md in this folder).
 
-    python -I docs-harness/layers/layer-2/hooks/install_search_worker_gate.py --check
-    python -I docs-harness/layers/layer-2/hooks/install_search_worker_gate.py --install
+    python -I docs-harness/layers/layer-2/hooks/search-worker-gate/install_search_worker_gate.py --check
+    python -I docs-harness/layers/layer-2/hooks/search-worker-gate/install_search_worker_gate.py --install
 
 Run from the repository root. --check is read-only: it prints one line per part and
 `STATUS: current` (exit 0) or `STATUS: needs-install` (exit 1). --install writes

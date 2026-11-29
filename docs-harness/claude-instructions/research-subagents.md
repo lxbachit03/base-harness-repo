@@ -20,7 +20,7 @@ offers both efforts with the marked one first and states how many subagents; rea
 results before relying on them. In Claude Code, while this box is marked, the
 PreToolUse gate [search_worker_gate.py](../../.claude/hooks/search_worker_gate.py)
 denies a main-session repository search; its reason names the way on. The
-[search-worker-gate hook](../layers/layer-2/hooks/search-worker-gate.md) holds its
+[search-worker-gate hook](../layers/layer-2/hooks/search-worker-gate/README.md) holds its
 source and installs it with the User's yes.
 
 ## Effort (select exactly one by marking `[x]`)
