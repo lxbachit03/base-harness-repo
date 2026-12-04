@@ -22,9 +22,15 @@ import itertools
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.parse
 from collections import Counter
+
+# Paths that exist only in the base Harness repository; a consumer repository receives
+# docs-harness/, AGENTS.md and the skills, so links into these are expected to miss there.
+BASE_ONLY_ROOTS = ("harness-improvements", "docs/raw-requirements", "docs/tools", "Lessons", "R&D")
+BASE_ONLY_SHOWN = 3  # examples listed in a base-only info row
 
 INDEX_RULE = "docs-harness/INDEX.md > Session retrieval"
 IDENTITY_RULE = "docs-harness/templates/README.md > Immutable identity"
@@ -177,6 +183,41 @@ class Checker:
         # Improvement records live at the repository root, outside docs-harness/.
         self.records = os.path.join(root, "harness-improvements")
         self._text, self._anchors, self._names = {}, {}, {}
+        self._consumer = None  # cached by consumer()
+
+    def consumer(self):
+        """True in a consumer repository: git runs here and does not track
+        docs-harness/INDEX.md. False in the base repository or without git."""
+        if self._consumer is None:
+            self._consumer = False
+            try:
+                inside = subprocess.run(
+                    ["git", "-C", self.root, "rev-parse", "--is-inside-work-tree"],
+                    capture_output=True, timeout=20)
+                tracked = subprocess.run(
+                    ["git", "-C", self.root, "ls-files", "--error-unmatch", "--",
+                     "docs-harness/INDEX.md"], capture_output=True, timeout=20)
+                self._consumer = inside.returncode == 0 and tracked.returncode != 0
+            except (OSError, subprocess.SubprocessError):
+                pass
+        return self._consumer
+
+    def base_only_miss(self, source, target, problem):
+        """A missing link target under a base-only path, in a consumer repository."""
+        if problem != "missing target" or not self.consumer():
+            return False
+        rel = self.rel(self.resolve(source, target)[0])
+        return any(rel == r or rel.startswith(r + "/") for r in BASE_ONLY_ROOTS)
+
+    def report_base_only(self, report, check, owner, misses):
+        if misses:
+            shown = misses[:BASE_ONLY_SHOWN] + (
+                ["... and %d more" % (len(misses) - BASE_ONLY_SHOWN)]
+                if len(misses) > BASE_ONLY_SHOWN else [])
+            report.add("info", check, owner,
+                       "%d link(s) into base-Harness-only paths (%s), which a consumer "
+                       "repository does not receive; not drift here"
+                       % (len(misses), ", ".join(BASE_ONLY_ROOTS)), shown)
 
     # File access -------------------------------------------------------
 
@@ -335,11 +376,13 @@ class Checker:
                        % len(readme_only))
 
     def check_index_links(self, report):
-        checked, problems = 0, []
+        checked, problems, base_only = 0, [], []
         for target in self.links(self.index):
             is_local, problem = self.local_link(self.index, target)
             checked += is_local
-            if problem:
+            if self.base_only_miss(self.index, target, problem):
+                base_only.append(target)
+            elif problem:
                 problems.append("%s (%s)" % (target, problem))
         if problems:
             report.add("drift", "index-links", INDEX_RULE,
@@ -347,7 +390,8 @@ class Checker:
                        problems)
         else:
             report.add("ok", "index-links", INDEX_RULE,
-                       "%d local INDEX links resolve" % checked)
+                       "%d local INDEX links resolve" % (checked - len(base_only)))
+        self.report_base_only(report, "index-links", INDEX_RULE, base_only)
 
     def check_folder_tree(self, report):
         tree = folder_tree(self.text(self.index))
@@ -481,7 +525,7 @@ class Checker:
 
     def check_links(self, report):
         skipped = set(key(os.path.join(self.root, p)) for p in SKIPPED_DIRS)
-        files, checked, problems = 0, 0, []
+        files, checked, problems, base_only = 0, 0, [], []
         for dirpath, dirnames, filenames in os.walk(self.root):
             dirnames[:] = sorted(
                 d for d in dirnames
@@ -495,12 +539,15 @@ class Checker:
                 for target in self.links(path):
                     is_local, problem = self.local_link(path, target)
                     checked += is_local
-                    if problem:
+                    if self.base_only_miss(path, target, problem):
+                        base_only.append("%s: %s" % (self.rel(path), target))
+                    elif problem:
                         problems.append("%s: %s (%s)" % (self.rel(path), target, problem))
         summary = "%d of %d local links in %d Markdown files fail" % (len(problems), checked, files) \
-            if problems else "%d local links in %d Markdown files resolve" % (checked, files)
+            if problems else "%d local links in %d Markdown files resolve" % (checked - len(base_only), files)
         summary += "; skipped %s" % ", ".join(SKIPPED_DIRS)
         report.add("drift" if problems else "ok", "links", LINK_RULE, summary, problems)
+        self.report_base_only(report, "links", LINK_RULE, base_only)
 
     def check_mirror(self, report):
         source = os.path.join(self.root, ".agents", "skills")

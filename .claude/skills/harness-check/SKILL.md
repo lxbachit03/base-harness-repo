@@ -58,12 +58,12 @@ Done when every finding carries a proposal and every gap in proof is named.
 | Check | Verifies | Rule owner |
 | :--- | :--- | :--- |
 | `routing` | Every `docs-harness/` file with an `ID:` line is linked from INDEX, directly or through a folder README.md that INDEX links (templates excluded) | INDEX.md > Session retrieval |
-| `index-links` | Every local INDEX link and anchor resolves | INDEX.md > Session retrieval |
+| `index-links` | Every local INDEX link and anchor resolves; in a consumer repository (git does not track `docs-harness/`) a missing target under a base-only path (`harness-improvements`, `docs/raw-requirements`, `docs/tools`, `Lessons`, `R&D`) is `info` | INDEX.md > Session retrieval |
 | `folder-tree` | Folders on disk and in INDEX's Folder Tree match both ways | INDEX.md > Session retrieval |
 | `ids` | IDs are unique, sequence numbers unreused, and the name prefix and CREATED match the ID date | templates/README.md > Immutable identity |
 | `metadata` | Required fields exist, PRIORITY is valid, and STATUS fits the plans/ lifecycle folder | templates/README.md > Common metadata |
 | `index-entries` | Each ID entry in INDEX and in the folder READMEs it links matches its file's ID and PRIORITY, once per route | templates/README.md > Routing and proof |
-| `links` | Local links and anchors in Markdown resolve, with exact letter case (`.claude/skills` and `docs-harness/templates` skipped) | templates/README.md > Routing and proof |
+| `links` | Local links and anchors in Markdown resolve, with exact letter case (`.claude/skills` and `docs-harness/templates` skipped); base-only targets in a consumer as in `index-links` | templates/README.md > Routing and proof |
 | `skill-mirror` | `.agents/skills` and `.claude/skills` are byte-identical | docs/tools/claude/README.md > 7.1 |
 | `folder-readmes` | Every `docs-harness/` folder outside template scaffolds has README.md | docs/raw-requirements/skills/init-harness-repo.json > Yêu cầu 1.6 |
 | `requirements` | With `--requirements`, every `docs/raw-requirements/` JSON file parses; its text is printed for step 2 | docs/raw-requirements/README.md > JSON format |
