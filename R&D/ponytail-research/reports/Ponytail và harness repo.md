@@ -7,6 +7,8 @@
   - [upstream-verification.md](../research_notes/upstream-verification.md): kiểm chứng số liệu, benchmark, đánh giá độc lập, bảo mật
   - [upstream-rules.md](../research_notes/upstream-rules.md): nguyên văn `SKILL.md` và `AGENTS.md` của ponytail
   - [harness-fit.md](../research_notes/harness-fit.md): đối chiếu từng thành phần với file của harness
+  - [ygz-static-test.md](../research_notes/ygz-static-test.md) (thêm 2026-12-05): kiểm tra lại upstream, so sánh khả năng chặn over-engineering với harness, thử nghiệm tĩnh trên YGZ
+- Cập nhật 2026-12-05: thêm mục "Thử nghiệm tĩnh trên YGZ-Microservices-Multitenancy". Các mục cũ giữ nguyên. **Kết luận không đổi.**
 
 ## Kết luận
 
@@ -114,6 +116,45 @@ nhận thêm khoảng 700 token.
 4. **Phương án rẻ nhất để thử:** chép 2–3 dòng cốt lõi (không trừu tượng để dành,
    ưu tiên dùng lại code có sẵn, không thêm dependency khi chưa hỏi) vào project
    constraint của một project, giống cách DocSpring làm, rồi so sánh.
+
+## Thử nghiệm tĩnh trên YGZ-Microservices-Multitenancy
+
+Mục này thêm vào ngày 2026-12-05. Chi tiết và nguồn: [ygz-static-test.md](../research_notes/ygz-static-test.md).
+
+### Upstream không đổi từ lần nghiên cứu trước
+
+- `main` của ponytail vẫn là `ebd8654` (2026-11-22). API compare `ebd8654...main` trả về `identical`, 0 commit mới. Release mới nhất vẫn là v5.3.3 ([GitHub API](https://api.github.com/repos/DietrichGebert/ponytail), đọc 2026-12-05).
+- Vì vậy nguyên văn rule, hook và các phát hiện bảo mật ở trên vẫn đúng.
+- Chỉ số đếm thay đổi: **204.954 sao**, 11.786 fork, 482 người theo dõi (2026-12-05). Ngày 2026-11-23 là 197.081 sao. Con số "khoảng 200k sao" của worker web-research khớp với nguồn gốc.
+
+### Ponytail chặn over-engineering cụ thể hơn harness, nhưng đoán khi thiếu ý định
+
+- **Ponytail** liệt kê từng kiểu làm thừa và cấm từng kiểu: "No abstraction, wrapper, type conversion, option, config, boilerplate or 'for later' code nobody asked for". Nó có thang dùng lại code và quy tắc sửa lỗi "grep every caller ... fix the root cause once in the shared code" ([SKILL.md tại `ebd8654`](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail/SKILL.md)).
+- **Harness** chỉ nói chung: #075 bước 3 "Make the smallest coherent change; do not choose an undocumented default that expands product policy". Thang của `xia` chỉ chạy cho việc rủi ro hoặc mơ hồ. `docs/AI_PROBLEMS.md` mục 4 mô tả scope creep nhưng không nằm trong phần đọc đầu phiên. `simplify` và `code-review` chỉ rà diff sau khi viết.
+- **Harness mạnh hơn ở một điểm**: #074 và #075 yêu cầu hỏi khi thiếu ý định sản phẩm. Ponytail mức full thì "A vague request ... gets the smallest version", tức là tự đoán.
+
+### Ba yêu cầu thay đổi điển hình trên YGZ
+
+YGZ (commit `b144931`) là hệ thống thương mại điện tử .NET 8 microservice có front end Next.js. Repo có 2.005 file, trong đó 943 file `.cs`, chia thành sáu service dùng CQRS và MediatR. **Rule riêng của YGZ (`.cursor/rules`, `.agent/`) không có quy tắc chống over-engineering nào**, ngoài "Minimal Controllers" của gateway. Link file dưới đây trỏ vào [YGZ tại `b144931`](https://github.com/lxbachit03/YGZ-Microservices-Multitenancy/tree/b144931bfda55938676845ccfbb282b18b298a9c).
+
+| Yêu cầu | Bằng chứng trong YGZ | Agent dễ làm thừa thế nào | Rule ponytail áp dụng | Đánh giá |
+| :--- | :--- | :--- | :--- | :--- |
+| A. Cho phép cấu hình tỷ giá USD→VND | Hằng số `25000` chỉ ở `CheckoutBasketHandler.cs:364` và `:391`. Pattern Settings có sẵn ở `Basket.Infrastructure/DependencyInjection.cs:28-30` | `IExchangeRateService`, gọi API tỷ giá trực tiếp kèm cache, tỷ giá theo tenant | Bậc 1 "Skip features, options and flexibility nobody asked for"; bậc 2 dùng pattern có sẵn; cấm abstraction | **Chặn được** (cả 3 mức). Ponytail không quyết định chuyện đặt setting ở tầng Application hay Infrastructure |
+| B. Coupon PERCENTAGE 100% lưu là `1` chỉ giảm 1% | Phép đổi `discountValue > 0 && discountValue < 1` bị chép **7 lần trong 4 handler** (ví dụ `CheckoutBasketHandler.cs:454`, `GetBasketHandler.cs:202`). Hàm dùng chung `CalculatePrice.cs:67` đã có. Luồng event `GetCheckoutBasketHandler.cs:194-201` không đổi giá trị | `IDiscountCalculator` kèm strategy cho từng loại; hoặc chỉ vá 1 trong 7 bản | "grep every caller ... fix the root cause once in the shared code", "Deletion beats addition" | **Chặn một phần.** Chặn được strategy pattern và việc vá một bản. Không làm agent hỏi `1` nghĩa là 100% hay 1%: mức full tự đoán |
+| C. Mỗi khách chỉ dùng một coupon một lần | `UseCoupon()` không bao giờ giảm `AvailableQuantity`, vì trường này `init`-only (`Coupon.cs:25`, `:92-98`). `UseCouponGrpc` không có nơi nào gọi (`discount.proto:38`). Checkout publish đơn trước khi thanh toán xong (`CheckoutBasketHandler.cs:353`) | Rule engine cho coupon, policy cấu hình được, outbox hoặc saga, khóa Redis | Bậc 1 giới hạn đúng một rule được yêu cầu; cấm abstraction và config | **Chặn một phần.** Chặn được rule engine. Còn bỏ ngỏ: tính lượt dùng lúc checkout hay sau thanh toán, hủy đơn có trả lượt không, và hai checkout cùng lúc. Ponytail full tự đoán các điểm này |
+
+Thêm vài điểm:
+
+- **Mức lite và ultra không lấp được chỗ hổng ở B và C.** Lite "Build what was asked". Ultra chỉ phản biện quy mô yêu cầu, không phản biện edge case hay ý nghĩa dữ liệu. KuldeepB19 đo được rằng mức càng cao thì độ bền với edge case không nêu càng kém ([#236](https://github.com/DietrichGebert/ponytail/issues/236)).
+- **Cả 3 yêu cầu đều đụng tiền**, nên rule test của ponytail ("money or security") luôn kích hoạt. Theo #058, agent phải hỏi User trước khi viết test, ở cả 3 trường hợp.
+- "Keep the structure the codebase already has" giữ nguyên quy trình endpoint của YGZ: DTO, Command, Handler, Validator, Controller (`.agent/workflows/create-new-endpoint.md`). Ponytail không làm phần nghi thức này gọn hơn.
+
+### Kết luận của thử nghiệm: verdict không đổi
+
+- Bằng chứng mới **củng cố** đề xuất cũ, không đổi nó. Không cài. Nên lấy danh sách cấm và quy tắc sửa lỗi ở code dùng chung, viết lại theo kiểu harness, rồi pilot trước khi giữ.
+- Hai điều kiện chuyển thể đã có trong đề xuất nay có bằng chứng trên code thật. Điều kiện 1: thay câu "smallest version" bằng "hỏi" (cần ở 2/3 trường hợp). Điều kiện 2: đổi rule test thành "đề xuất test" theo #058 (cần ở 3/3 trường hợp).
+- **Bước tiếp theo đề xuất:** dùng ba yêu cầu A, B, C làm kịch bản cho pilot ở mục Đề xuất, bước 3. Mỗi kịch bản đã có sẵn kiểu làm thừa cần chặn và điểm kiểm tra ẩn: A có 2 chỗ gọi; B có 7 bản chép cộng luồng event; C có `UseCoupon()` không làm gì. Chạy pilot là một yêu cầu riêng của User, có chi phí agent thật.
+- Giới hạn: đây chỉ là đọc tĩnh, không chạy agent nào. Yêu cầu B là giả định rút ra từ code, chưa phải lỗi đã xác nhận. Chưa lần theo cách Ordering xử lý sự kiện checkout.
 
 ## Giới hạn của báo cáo này
 
