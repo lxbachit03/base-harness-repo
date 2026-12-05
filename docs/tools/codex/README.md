@@ -274,6 +274,8 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
   luận nó có hợp harness không; output trong `R&D/<slug>-research/`.
 - **`lesson-path`**: dựng lộ trình học theo tư duy hệ thống cho người mới từ một
   nguồn (repo, codebase, tài liệu); output trong `Lessons/<slug>/`.
+- **`blast-radius`**: tìm những gì một thay đổi có thể làm hỏng ngoài diff và chứng
+  minh sự thật mà độ an toàn của nó dựa vào bằng một script chạy code thật.
 - **`imagegen`**, **`openai-docs`**, **`plugin-creator`**,
   **`skill-creator`**, **`skill-installer`**: các workflow hệ thống tương ứng.
 
