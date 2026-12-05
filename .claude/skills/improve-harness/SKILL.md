@@ -19,6 +19,23 @@ observed gap, relevant tool/authority conditions, and existing proof. A concrete
 rules review accepted by the User supplies a baseline and change authority.
 Do not invent runtime measurements or diagnose model limitations from one run.
 
+When the request points at a session rather than a named gap, read that session's
+evidence and check it at each place below. Record a finding only where the evidence
+shows friction, each with its source:
+
+- **Navigation**: time spent finding a file or rule; a missing or weak pointer.
+- **Checks**: a mistake a script could have caught. Look at existing scripts such as
+  `harness-check` first: an unwired or broken check is the finding.
+- **Rules**: a rule to add, remove or make clearer.
+- **Always-loaded text**: `AGENTS.md`, INDEX Session retrieval or a file loaded at
+  session start holding text that belongs in an on-demand file or a check.
+- **Tool economy**: a tool call or read that cost many tokens and could be smaller.
+- **No-ops**: an instruction that does not change behaviour from the default.
+- **Information access**: information the agent needed and could not reach.
+
+A mechanical mistake (a fixed pattern, a naming or file-location rule) gets a check in
+an existing script as its proposal, ahead of a new written rule.
+
 Every new authorized improvement, including a small single-session change,
 gets one Markdown record directly under harness-improvements/ at the repository root.
 Create it before intervention edits from docs-harness/templates/harness-improvement.md.
