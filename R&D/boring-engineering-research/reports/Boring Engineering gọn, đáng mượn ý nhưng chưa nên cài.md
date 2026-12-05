@@ -106,6 +106,18 @@ Phương pháp: chỉ đọc. Tôi không chạy agent, không chạy code YGZ h
 
 Trong ba kịch bản: **0 chặn hoàn toàn, 3 chặn một phần, 0 bỏ sót hoàn toàn**. Skill chặn tốt cấu hình thừa, factory và class song song. Skill yếu khi agent sửa tiện tay code đi qua, khi một refactor vượt qua được phép thử ba câu, và khi có test không được yêu cầu. Đây là phán đoán trên văn bản, chưa có lượt chạy agent nào kiểm chứng. Ghi chú tiếng Anh: [overengineering_and_ygz_static_test.md](../research_notes/Boring%20Engineering%20gọn,%20đáng%20mượn%20ý%20nhưng%20chưa%20nên%20cài/overengineering_and_ygz_static_test.md).
 
+### Thử chạy thật trên YGZ: luật "dùng hàm thư viện có sẵn" (2026-12-05)
+
+Thêm một dòng vào bản nháp của #075: trước khi tự viết logic parse, format, retry hay validate, phải nêu tên hàm thư viện hoặc gói đã có sẵn làm việc đó và dùng nó. Yêu cầu thử: "Basket gọi Discount thỉnh thoảng lỗi khi Discount tạm ngừng; cho Basket thử lại tối đa 3 lần". Chạy 3 lượt với #075 hiện tại và 3 lượt với #075 có thêm dòng này (Sonnet 5.5, YGZ `b144931`).
+
+| | #075 hiện tại | #075 + dòng thư viện |
+| :--- | :--- | :--- |
+| Dùng `RetryPolicy` có sẵn của gRPC, không tự viết vòng lặp | 3/3 | 3/3 |
+| Số dòng thêm | 24 / 30 / 24 | 24 / 24 / 24 |
+| Thấy `AddStandardResilienceHandler()` sẵn có và cảnh báo hai lớp retry cộng dồn | 3/3 | 3/3 |
+
+Kết luận: dòng này không đổi hành vi, vì agent đã tự dùng thư viện. Không thêm vào #075. Chi tiết và chi phí (781.263 token cho cả hai thử nghiệm) nằm trong [#117](../../../harness-improvements/1205-anti-overengineering-rules-in-075.md).
+
 ## Harness này: chồng lấn lớn, phần mới đáng giá chỉ khoảng 15 dòng
 
 Số đo ngày 2026-12-05 trên `main` tại `0a80bbb` (`git ls-files`): 650 file tracked (528 `.md`, 46 `.html`, 25 `.py`, 22 `.yaml`, 9 `.json`, 3 `.ps1`). Có 46 file `SKILL.md`, tức 23 skill, mỗi skill có bản trong `.agents/skills/` và `.claude/skills/`.

@@ -33,9 +33,11 @@ record.
 1. Establish the observable outcome, inherited authority, changed-path scope,
    relevant product policy and existing worktree changes.
 2. Read the affected implementation, contracts, neighboring patterns and proof.
-3. Make the smallest coherent change: every changed line traces to the request, to
-   its direct consequences (callers, docs) or to its proof. Do not choose an
-   undocumented default that expands product policy.
+3. Make the smallest coherent change that works: every changed line traces to the
+   request, to its direct consequences or to its proof. Direct consequences are the
+   callers, schema migrations, shared contracts and docs the change needs to work; a
+   model left out of step with its database or contract is incomplete, not small.
+   Do not choose an undocumented default that expands product policy.
    - Leave out what nobody asked for: features, options, config or settings,
      wrappers, single-use helpers or files, new dependencies, handling for cases
      that cannot occur, drive-by refactors or reformatting, and a whole-file
@@ -106,6 +108,6 @@ did not.
 - A completion report separates checks that passed from proof not attempted.
 - A Harness guidance change reports the routes, links, IDs and diff it inspected.
 - A read-only request changes no file.
-- A change diff holds no unrequested feature, config, abstraction, dependency or
-  test; a shared or duplicated fault is fixed everywhere it occurs; out-of-scope
+- A change diff holds every migration and contract edit the change needs, and no
+  unrequested feature, config, abstraction, dependency or test; a shared or duplicated fault is fixed everywhere it occurs; out-of-scope
   findings are reported as noticed, not touched.

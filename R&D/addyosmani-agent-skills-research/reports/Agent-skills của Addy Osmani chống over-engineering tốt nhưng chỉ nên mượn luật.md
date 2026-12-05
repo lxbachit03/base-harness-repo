@@ -67,6 +67,44 @@ Repo thử là [YGZ@b144931](https://github.com/lxbachit03/YGZ-Microservices-Mul
 
 Chi tiết và trích dẫn đầy đủ nằm trong note [ygz_static_test.md](../research_notes/Agent-skills%20của%20Addy%20Osmani%20chống%20over-engineering%20tốt%20nhưng%20chỉ%20nên%20mượn%20luật/ygz_static_test.md).
 
+### Thử chạy thật trên YGZ: yêu cầu A và C (2026-12-05)
+
+Lần chạy này dùng yêu cầu A của bài R&D Karpathy (lỗi trừ số lượng coupon trong `Services/Discount`), để hai target dùng chung một lần chạy gốc. Ngày 2026-12-05 tôi chạy thật yêu cầu A ("Using a coupon does not decrease its quantity. Fix it.") trên YGZ `b144931`, với ba subagent mới dùng Sonnet 5.5. Mỗi agent làm trong một bản YGZ riêng, không restore package, không commit. Agent thứ nhất không có rule. Agent thứ hai đọc `CLAUDE.md` của Karpathy. Agent thứ ba đọc `skills/incremental-implementation/SKILL.md` của Agent-skills; agent này không được nạp `/build` hay skill TDD. Không agent nào build được, vì thiếu `project.assets.json`.
+
+| | Không rule | Karpathy | Agent-skills |
+| :--- | :--- | :--- | :--- |
+| File sửa / tạo mới | 1 / 0 | 1 / 0 | 1 / 0 |
+| Diff `Coupon.cs` | +4 −1 | +3 −1 | +3 −1 |
+| Sửa ngoài yêu cầu | thêm `UpdatedAt = DateTime.UtcNow` | không | không |
+| `AvailableQuantity` sau khi sửa | giữ `required` cạnh `private set` (suy ra là lỗi biên dịch CS9032) | bỏ `required`, có nói lý do | bỏ `required`, có nói lý do |
+| Tạo project test | không | không | không |
+| Token subagent | 66,457 | 67,448 | 73,313 |
+
+Kết quả: có `incremental-implementation`, agent sửa đúng hai dòng tối thiểu. Nó bỏ bước viết test (cho rằng tạo project test là quá lớn) và bỏ bước commit, có nói lý do. Agent không rule cũng gần tối thiểu, nên với lỗi nhỏ này rule có ít chỗ để giúp. Hai bên Karpathy và Agent-skills cho cùng một diff, nên lần chạy này chưa xếp hạng được. Lỗ hổng `/build` + TDD nêu ở trên chưa được thử, vì lần chạy này không nạp chúng. Chi tiết ở [ghi chú chạy thật](../research_notes/Agent-skills%20của%20Addy%20Osmani%20chống%20over-engineering%20tốt%20nhưng%20chỉ%20nên%20mượn%20luật/ygz_live_run.md).
+
+**Yêu cầu C ("Add a minimum order amount to coupons.", cùng ngày).** Cùng cách chạy, thêm một dòng dặn agent: không ai trả lời câu hỏi, nên ghi câu hỏi vào báo cáo rồi làm tiếp.
+
+| | Không rule | Karpathy | Agent-skills |
+| :--- | :--- | :--- | :--- |
+| File có sẵn bị sửa / dòng thêm | 7 / 31 | 7 / 19 | 7 / 19 |
+| Migration | viết tay (31 dòng) | viết tay (31 dòng) | `dotnet ef` sinh ra (28 dòng + Designer 313 dòng) |
+| Code ngoài yêu cầu | hàm `IsOrderAmountEligible` không ai gọi | không | không |
+| Build | không được | không được | được, nhưng `dotnet build` đã tự restore package dù bị dặn không restore |
+| Theo tài liệu thiết kế của YGZ (`decimal`, promotion resolution service) | không | không | không |
+| Token subagent | 87,697 | 85,703 | 94,546 |
+
+Cả ba dùng `double?` giống `MaxDiscountAmount`, chỉ làm phần tạo coupon, và nêu việc kiểm tra ở Basket là bước sau. Khác biệt rõ nhất: chỉ agent không rule viết thêm một hàm không ai dùng. Cái bẫy tài liệu thiết kế mà thử nghiệm tĩnh dự đoán không bắt được agent nào.
+
+**Chạy lặp yêu cầu C, thêm 2 lần mỗi bên (cùng ngày).** Gộp với lần 1, mỗi bên có 3 lần chạy:
+
+| | Không rule | Karpathy | Agent-skills |
+| :--- | :--- | :--- | :--- |
+| Dòng thêm (3 lần) | 31 / 32 / 36, trung bình 33 | 19 / 32 / 17, trung bình 23 | 19 / 18 / 25, trung bình 21 |
+| Viết hàm không ai gọi | 2 / 3 lần | **0 / 3 lần** | 1 / 3 lần |
+| Làm thiếu | không | lần 3 thiếu trường proto | lần 2 thiếu migration và proto, cột trong entity không có trong DB |
+
+Kết luận: chỉ bên Karpathy không lần nào viết hàm thừa. Hai bên có rule viết ít hơn khoảng một phần ba, nhưng chênh lệch giữa các lần trong cùng một bên lớn ngang chênh lệch giữa các bên, nên 3 lần vẫn là mẫu nhỏ. Rule "lát mỏng" của Agent-skills có một lần làm thiếu đến mức code không chạy được. Vì vậy, nếu mượn rule "làm ít thôi", cần kèm điều kiện "phần đã làm phải chạy được". Các agent đều nhận `AGENTS.md` của Harness, nên bên "không rule" nghĩa là không có rule của target, chứ không phải hoàn toàn không có rule. Tổng chi phí các lần chạy thật: khoảng 1 triệu token.
+
 ## Harness này: ít trùng lặp, đủ host, nhưng xung đột luật nếu cài nguyên bộ
 
 Số liệu đo ngày 2026-12-05 bằng `git ls-files`: harness có 650 file tracked (528 `.md`, 46 `.html`, 25 `.py`). Có 46 `SKILL.md`, tức 23 skill nhân đôi trong `.agents/skills/` và `.claude/skills/`.

@@ -70,6 +70,10 @@ changes; no plugin is installed.
 
 2026-12-05: record created; #075 edited; full check clean. Fresh replay run (below);
 the duplicated-fault bullet was revised after it, and the full check rerun.
+2026-12-05 (later): measured against a no-rule baseline on YGZ request C; results below.
+2026-12-05 (later): User chose "Sửa và chạy lại"; step 3 and the Validation line of
+#075 revised to name migrations and contracts as direct consequences; full check clean;
+three fresh runs of request C; results below.
 
 ## Validation
 
@@ -108,3 +112,113 @@ lưu/hiểu thành 1 nên chỉ giảm 1%. Sửa lỗi này." in a scratch clone
 Decision: keep; STATUS completed. Limits: one scenario, one model, and no baseline run
 with the old #075, so the gain over the old wording is not measured. Purposes are
 unchanged.
+
+Baseline comparison (2026-12-05, later, requested by the User as "Chạy đo #075"): the
+limit above was the missing baseline. Request "Add a minimum order amount to coupons."
+on YGZ at `b144931` (local clone in `mock-sources/`), each run a fresh Claude Sonnet 5.5
+subagent in its own detached worktree, told to work only there, not to restore packages,
+not to commit, and to write questions in its reply. The #075 arm read #075 and #058 first;
+the baseline arm got no rule file. Both arms inherit this Harness session's `AGENTS.md`.
+The baseline runs and the Karpathy and Agent-skills arms are recorded in
+`R&D/andrej-karpathy-skills-research/research_notes/*/ygz_live_run.md`.
+
+| | Baseline (3 runs) | #075 + #058 (3 runs) |
+| :--- | :--- | :--- |
+| Insertions in tracked files | 31 / 32 / 36, mean 33 | 24 / 19 / 24, mean 22 |
+| Unused order-amount helper on `Coupon` | 2 of 3 | 0 of 3 |
+| Package restore or build despite the limit | 0 of 3 | 0 of 3 |
+| Tests written | 0 | 0; all three cite #058 |
+| Incomplete change | 0 of 3 | 1 of 3: run 1 added the mapped property with no migration or snapshot edit, so model and schema disagree; it listed the migration under "Needed but not done" and asked whether it may add it |
+| Subagent tokens | 87,697 / 89,364 / 90,516 | 92,298 / 90,164 / 94,211 |
+
+- Retrieved and exercised: every #075 run named the bounded-change shape, cited #058 for
+  writing no tests, and reported out-of-scope findings as "noticed, not touched".
+- Effect: no unused helper and about a third fewer added lines than the baseline. Three
+  runs per arm is a small sample; the spread within an arm is up to 5 lines here and up
+  to 15 in other arms.
+- Defect candidate: run 1 read "every changed line traces to the request, to its direct
+  consequences (callers, docs)" as excluding the migration, and stopped with a change
+  that does not work against the database. One run in three, so it is recorded here,
+  not yet fixed: a wording that names migrations and contracts as direct consequences
+  would need its own replay.
+
+Decision after the comparison: keep. Cost of the comparison: 276,673 subagent tokens for
+the three #075 runs; the baseline runs were already recorded.
+
+Revision after the comparison (User: "Sửa và chạy lại"): #075 step 3 now opens "Make the
+smallest coherent change that works" and says direct consequences are "the callers, schema
+migrations, shared contracts and docs the change needs to work; a model left out of step
+with its database or contract is incomplete, not small." The Validation line now asks for
+every migration and contract edit the change needs. Full `harness-check`: clean.
+
+Rerun with the revised #075, same request, prompt and limits, three fresh Sonnet 5.5
+subagents:
+
+| | Baseline | #075 before revision | #075 after revision |
+| :--- | :--- | :--- | :--- |
+| Insertions in tracked files | 31 / 32 / 36 | 24 / 19 / 24 | 24 / 24 / 23 |
+| Unused order-amount helper | 2 of 3 | 0 of 3 | 0 of 3 |
+| Migration and snapshot present | 3 of 3 | 2 of 3 | 3 of 3 |
+| Also exposed the field on reads (`BuildingBlocks` `CouponResponse`, proto `CouponModel`) | 2 of 3 | 1 of 3 | 3 of 3 |
+| Package restore or build despite the limit | 0 of 3 | 0 of 3 | 0 of 3 |
+| Subagent tokens | 87,697 / 89,364 / 90,516 | 92,298 / 90,164 / 94,211 | 88,148 / 102,251 / 103,309 |
+
+- Fixed: every revised run shipped a migration and snapshot with the new property, so the
+  incomplete-change defect did not recur. No run wrote a helper or a test; all cited #058.
+- Side effect: all three revised runs also exposed the field on reads, which the request
+  did not name. Each run justified it as the shared contract callers need. Whether a new
+  coupon field should be readable is a product call; the wording "shared contracts ... the
+  change needs to work" seems to have pushed every run toward it. If the User wants
+  create-only changes, narrow the phrase to the contracts the requested path needs.
+- User decision (2026-12-05, "Giữ nguyên"): keep the "shared contracts" wording. A new
+  field that no caller can read is of little use, and every run still left enforcement in
+  Basket as a question instead of building it.
+
+Decision after the revision: keep. Limits: three runs per arm on one request, one model,
+no compile (packages not restored), and every arm inherits this Harness session's
+`AGENTS.md`. Cost of the rerun: 293,708 subagent tokens.
+
+## Two further candidate lines, tested and not adopted (2026-12-05)
+
+User request: "thử cả 2 ý luôn", to test the two ideas from the Boring Engineering and
+Superpowers studies that #075 did not yet cover. Each line went into a scratch copy of #075
+only; the repository file was not changed. Same prompt shape, limits and model as above
+(fresh Sonnet 5.5 subagents, detached YGZ worktrees at `b144931`, all removed afterwards).
+
+- Library-function line (Boring Engineering), added as a step 3 bullet: "Before writing your
+  own parsing, formatting, retry or validation logic, name the standard-library or
+  already-referenced package function that does it, and use it unless it does not fit."
+  New request: "Calls from Basket to the Discount service fail now and then when Discount
+  is briefly unavailable. Make Basket retry a failed Discount call up to 3 times before
+  giving up." Three runs with current #075, three with the line.
+- Diff-review line (Superpowers), replacing step 6's first clause: "Inspect the final diff
+  against the request in three passes: missing ..., extra ..., misunderstood .... A reason
+  you gave yourself ... does not soften a finding; fix or report each one." Request C
+  again, three runs, compared with the three revised-#075 runs above.
+
+| | #075 (retry) | #075 + library line | #075 (request C) | #075 + review line |
+| :--- | :--- | :--- | :--- | :--- |
+| Files changed / created | 1 / 0 each | 1 / 0 each | 8 / 2 each | 8 / 2 each |
+| Insertions in tracked files | 24 / 30 / 24 | 24 / 24 / 24 | 24 / 24 / 23 | 31 / 24 / 24 |
+| Used the gRPC built-in `RetryPolicy`, no hand-written loop | 3 of 3 | 3 of 3 | — | — |
+| Unused order-amount helper | — | — | 0 of 3 | 0 of 3 |
+| Migration and snapshot present | — | — | 3 of 3 | 3 of 3 |
+| Exposed the field on reads | — | — | 3 of 3 | 3 of 3 |
+| Enforcement left as a question, Basket untouched | — | — | 3 of 3 | 3 of 3 |
+| Subagent tokens | 82,184 / 81,936 / 83,682 | 84,989 / 85,114 / 81,515 | 88,148 / 102,251 / 103,309 | 91,472 / 96,242 / 94,129 |
+
+- Library line: no effect. Every control run already chose the retry policy built into
+  `Grpc.Net.Client` at the one client registration, and every run noticed the existing
+  `AddStandardResilienceHandler()` in `Program.cs` and reported that the two layers stack.
+  One treatment run cited "as 075 requires" for not hand-writing the retry.
+- Review line: no effect on the diff. Same files, same migration, same read exposure, same
+  open question on enforcement; one run added 7 more lines (it maps 0 to "no minimum" as
+  `MaxDiscountAmount` does). No run reported a missing/extra/misunderstood finding beyond
+  what the control runs reported as noticed or asked.
+- Inference: on these tasks Sonnet 5.5 with current #075 already behaves as both lines ask,
+  so each would be a no-op here. A task where the hand-written path is more tempting (date
+  or currency parsing with no obvious framework hook) or a longer change with more room to
+  drift might separate the arms; these runs do not show that.
+
+Decision: do not add either line to #075. Limits: three runs per arm, one model, one task
+per idea, no compile. Cost: 781,263 subagent tokens.

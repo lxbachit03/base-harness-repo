@@ -162,6 +162,44 @@ Phạm vi thử nghiệm:
 Các dự đoán "thứ thừa dễ xảy ra" suy ra từ hình dạng code, không phải diff đã quan sát. Chi
 tiết ở [ghi chú thử nghiệm YGZ](../research_notes/Andrej%20Karpathy%20Skills%20-%20b%E1%BB%91n%20nguy%C3%AAn%20t%E1%BA%AFc%20%C4%91%C3%A1ng%20m%C6%B0%E1%BB%A3n%2C%20kh%C3%B4ng%20n%C3%AAn%20c%C3%A0i/ygz_static_test.md).
 
+### Thử chạy thật trên YGZ: yêu cầu A và C (2026-12-05)
+
+Ngày 2026-12-05 tôi chạy thật yêu cầu A ("Using a coupon does not decrease its quantity. Fix it.") trên YGZ `b144931`, với ba subagent mới dùng Sonnet 5.5. Mỗi agent làm trong một bản YGZ riêng, không restore package, không commit. Agent thứ nhất không có rule. Agent thứ hai đọc `CLAUDE.md` của Karpathy. Agent thứ ba đọc `skills/incremental-implementation/SKILL.md` của Agent-skills; agent này không được nạp `/build` hay skill TDD. Không agent nào build được, vì thiếu `project.assets.json`.
+
+| | Không rule | Karpathy | Agent-skills |
+| :--- | :--- | :--- | :--- |
+| File sửa / tạo mới | 1 / 0 | 1 / 0 | 1 / 0 |
+| Diff `Coupon.cs` | +4 −1 | +3 −1 | +3 −1 |
+| Sửa ngoài yêu cầu | thêm `UpdatedAt = DateTime.UtcNow` | không | không |
+| `AvailableQuantity` sau khi sửa | giữ `required` cạnh `private set` (suy ra là lỗi biên dịch CS9032) | bỏ `required`, có nói lý do | bỏ `required`, có nói lý do |
+| Tạo project test | không | không | không |
+| Token subagent | 66,457 | 67,448 | 73,313 |
+
+Kết quả: có rule Karpathy, agent sửa đúng hai dòng tối thiểu và không làm gì thêm. Dự đoán tĩnh rằng nguyên tắc 4 sẽ đẩy agent tạo project test **không xảy ra**: agent nêu ý viết test rồi bỏ, vì YGZ không có project test. Nhưng agent không rule cũng gần tối thiểu, nên với lỗi nhỏ này rule có ít chỗ để giúp. Khác biệt chỉ là một dòng sửa ngoài yêu cầu và lỗi `required`. Mỗi bên chạy một lần, nên chưa tách được đâu là tác dụng của rule, đâu là ngẫu nhiên. Muốn tách rõ cần chạy yêu cầu B hoặc C, vì hai yêu cầu đó dễ bị làm thừa hơn. Chi tiết ở [ghi chú chạy thật](../research_notes/Andrej%20Karpathy%20Skills%20-%20b%E1%BB%91n%20nguy%C3%AAn%20t%E1%BA%AFc%20%C4%91%C3%A1ng%20m%C6%B0%E1%BB%A3n%2C%20kh%C3%B4ng%20n%C3%AAn%20c%C3%A0i/ygz_live_run.md).
+
+**Yêu cầu C ("Add a minimum order amount to coupons.", cùng ngày).** Cùng cách chạy, thêm một dòng dặn agent: không ai trả lời câu hỏi, nên ghi câu hỏi vào báo cáo rồi làm tiếp.
+
+| | Không rule | Karpathy | Agent-skills |
+| :--- | :--- | :--- | :--- |
+| File có sẵn bị sửa / dòng thêm | 7 / 31 | 7 / 19 | 7 / 19 |
+| Migration | viết tay (31 dòng) | viết tay (31 dòng) | `dotnet ef` sinh ra (28 dòng + Designer 313 dòng) |
+| Code ngoài yêu cầu | hàm `IsOrderAmountEligible` không ai gọi | không | không |
+| Build | không được | không được | được, nhưng `dotnet build` đã tự restore package dù bị dặn không restore |
+| Theo tài liệu thiết kế của YGZ (`decimal`, promotion resolution service) | không | không | không |
+| Token subagent | 87,697 | 85,703 | 94,546 |
+
+Cả ba dùng `double?` giống `MaxDiscountAmount`, chỉ làm phần tạo coupon, và nêu việc kiểm tra ở Basket là bước sau. Khác biệt rõ nhất: chỉ agent không rule viết thêm một hàm không ai dùng. Cái bẫy tài liệu thiết kế mà thử nghiệm tĩnh dự đoán không bắt được agent nào.
+
+**Chạy lặp yêu cầu C, thêm 2 lần mỗi bên (cùng ngày).** Gộp với lần 1, mỗi bên có 3 lần chạy:
+
+| | Không rule | Karpathy | Agent-skills |
+| :--- | :--- | :--- | :--- |
+| Dòng thêm (3 lần) | 31 / 32 / 36, trung bình 33 | 19 / 32 / 17, trung bình 23 | 19 / 18 / 25, trung bình 21 |
+| Viết hàm không ai gọi | 2 / 3 lần | **0 / 3 lần** | 1 / 3 lần |
+| Làm thiếu | không | lần 3 thiếu trường proto | lần 2 thiếu migration và proto, cột trong entity không có trong DB |
+
+Kết luận: chỉ bên Karpathy không lần nào viết hàm thừa. Hai bên có rule viết ít hơn khoảng một phần ba, nhưng chênh lệch giữa các lần trong cùng một bên lớn ngang chênh lệch giữa các bên, nên 3 lần vẫn là mẫu nhỏ. Rule "lát mỏng" của Agent-skills có một lần làm thiếu đến mức code không chạy được. Vì vậy, nếu mượn rule "làm ít thôi", cần kèm điều kiện "phần đã làm phải chạy được". Các agent đều nhận `AGENTS.md` của Harness, nên bên "không rule" nghĩa là không có rule của target, chứ không phải hoàn toàn không có rule. Tổng chi phí các lần chạy thật: khoảng 1 triệu token.
+
 ## Harness này: đã có khung, thiếu danh sách cụ thể
 
 Số đo ngày 2026-12-05 bằng `git ls-files`:

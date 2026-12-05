@@ -86,6 +86,20 @@ Trong repo không có test như YGZ, đây là phần thêm lớn nhất của m
 
 **Kết quả: chặn một phần ở cả ba ca, không ca nào chặn hoàn toàn.** Kết quả này củng cố verdict Borrow. Bốn câu đề xuất mượn, cùng #075 và #058, đã phủ cùng các rủi ro mà không kéo theo TDD. Có một hành vi harness chưa có: brainstorming "chỉ hỏi điều làm thay đổi thứ sẽ được build" (ca C). Mẫu này đáng cân nhắc mượn thêm.
 
+### Thử chạy thật trên YGZ: rà diff ba lượt "thiếu / thừa / hiểu sai" (2026-12-05)
+
+Thay câu đầu bước 6 của #075 trong một bản nháp: rà diff so với yêu cầu ba lượt (thiếu, thừa, hiểu sai); lý do tự đặt ra như "cố ý làm đơn giản" không làm nhẹ phát hiện. Chạy yêu cầu C ("Thêm mức đơn hàng tối thiểu cho coupon") 3 lượt, so với 3 lượt #075 hiện tại đã có.
+
+| | #075 hiện tại | #075 + rà ba lượt |
+| :--- | :--- | :--- |
+| File sửa / tạo | 8 / 2 mỗi lượt | 8 / 2 mỗi lượt |
+| Số dòng thêm (file đã có) | 24 / 24 / 23 | 31 / 24 / 24 |
+| Có migration và snapshot | 3/3 | 3/3 |
+| Helper thừa | 0/3 | 0/3 |
+| Để việc áp dụng ở Basket thành câu hỏi | 3/3 | 3/3 |
+
+Kết luận: diff gần như y hệt. Bước rà không tìm thêm chỗ thiếu hay thừa nào ngoài những gì bản đối chứng đã báo. Không thêm vào #075. Chi tiết trong [#117](../../../harness-improvements/1205-anti-overengineering-rules-in-075.md).
+
 ## Repo harness này: trùng việc, trái quyền, thêm ngữ cảnh
 
 Số đo ngày 2026-12-05 (`git ls-files`): **650 file tracked**, trong đó 542 `.md`, 46 `.html`, 25 `.py`, 22 `.yaml`, 9 `.json`, 3 `.ps1`. Có **46 file `SKILL.md`**, tức 23 skill ở `.agents/skills/` cộng bản sao ở `.claude/skills/`.
