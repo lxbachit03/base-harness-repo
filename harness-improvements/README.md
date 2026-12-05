@@ -131,3 +131,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Run the full Session retrieval for short and read-only requests](1129-retrieval-for-short-requests.md) — `#114_IMPROVE_HARNESS_1129`, `PRIORITY: [MEDIUM]`
 - [Enforce the search-worker switch with a PreToolUse hook](1129-search-worker-gate-hook.md) — `#115_IMPROVE_HARNESS_1129`, `PRIORITY: [MEDIUM]`
 - [Report links to base-only files as info in a consumer repository, so a fresh Harness copy passes its checks](1204-consumer-base-only-links.md) — `#116_IMPROVE_HARNESS_1204`, `PRIORITY: [NORMAL]`
+- [Add concrete anti-over-engineering rules to the change steps of #075](1205-anti-overengineering-rules-in-075.md) — `#117_IMPROVE_HARNESS_1205`, `PRIORITY: [MEDIUM]`

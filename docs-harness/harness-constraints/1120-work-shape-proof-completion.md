@@ -11,6 +11,7 @@ REFERENCES:
 - docs-harness/harness-constraints/0822-user-authority-operation-gate.md
 - docs-harness/harness-constraints/1120-session-role-and-judgment.md
 - harness-improvements/1120-session-workflow-into-constraints.md
+- harness-improvements/1205-anti-overengineering-rules-in-075.md
 
 ## Constraint
 
@@ -32,8 +33,21 @@ record.
 1. Establish the observable outcome, inherited authority, changed-path scope,
    relevant product policy and existing worktree changes.
 2. Read the affected implementation, contracts, neighboring patterns and proof.
-3. Make the smallest coherent change; do not choose an undocumented default that
-   expands product policy.
+3. Make the smallest coherent change: every changed line traces to the request, to
+   its direct consequences (callers, docs) or to its proof. Do not choose an
+   undocumented default that expands product policy.
+   - Leave out what nobody asked for: features, options, config or settings,
+     wrappers, single-use helpers or files, new dependencies, handling for cases
+     that cannot occur, drive-by refactors or reformatting, and a whole-file
+     rewrite for a small change. Tests follow [#058](../project-constraints/1115-unit-test-authority.md);
+     a missing detail of the request is asked, not guessed.
+   - Extend the pattern the code already has. Add an abstraction only when all
+     three hold: the logic already sits in more than one real place, every place
+     needs the same change, and one name says what it does without "and" or "or".
+   - When the fault sits in shared or duplicated code, find every caller and copy:
+     fix shared code once at its source, and fix every copy of duplicated code.
+   - Report problems seen outside the scope as "noticed, not touched", with their
+     location, instead of fixing them.
 4. Run focused local verification under
    [#009](0822-user-authority-operation-gate.md) and the project constraints loaded at
    session start. Inspect unfamiliar commands first and honor narrower User limits.
@@ -77,6 +91,9 @@ Every request that creates or changes something, and every completion report.
 These rules used to fill `docs-harness/WORKFLOW.md` and the Completion section of
 `docs-harness/SESSION.md`. On 2026-11-20 the User asked to optimize both files and
 keep their rules as constraints. The retired SQLite lifecycle sentence is dropped.
+On 2026-12-05 step 3 gained the anti-over-engineering rules that six R&D studies
+recommended borrowing
+([#117](../../harness-improvements/1205-anti-overengineering-rules-in-075.md)).
 
 ## Enforcement
 
@@ -89,3 +106,6 @@ did not.
 - A completion report separates checks that passed from proof not attempted.
 - A Harness guidance change reports the routes, links, IDs and diff it inspected.
 - A read-only request changes no file.
+- A change diff holds no unrequested feature, config, abstraction, dependency or
+  test; a shared or duplicated fault is fixed everywhere it occurs; out-of-scope
+  findings are reported as noticed, not touched.
