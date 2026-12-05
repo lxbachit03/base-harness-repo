@@ -150,10 +150,16 @@ to run, or ask whether to start this worker with Ask instead.
      approval for them.
 5. Collect with `hc read <name> --lines 100`. Review before reporting: inspect the changes
    (`git status`, `git diff`) and the checks the report names; a worker's report is
-   evidence, not proof. Send follow-up work to the same name; it keeps its context.
+   evidence, not proof. Then check the report against what done looks like in the brief:
+   a worker can end its turn on a report while items are still open. When open items
+   remain and the report names no blocker for them, send those items by name to the same
+   terminal, at most twice; it keeps its context. Items with a named blocker, and items
+   still open after the second follow-up, go to the User in your report. Send other
+   follow-up work to the same name too.
 
-Done when the User has the worker's result, the changes you inspected, the checks that ran
-and the proof not attempted, plus each terminal name and address you created.
+Done when the User has the worker's result, the changes you inspected, the checks that ran,
+the proof not attempted and any items still open, plus each terminal name and address you
+created.
 
 Several workers: one name each, disjoint written paths, and sequential runs for any
 overlap. A replay started two workers in parallel (`agy` and Claude Haiku) and collected

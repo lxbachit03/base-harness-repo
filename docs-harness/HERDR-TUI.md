@@ -157,11 +157,16 @@ earlier Harness replays that did it used about 100k tokens each.
    worker's reply. When the reply is cut off, ask the worker to write it as Markdown in a
    temporary directory and answer with the path, then read that file (fallback only).
 7. Review before reporting: inspect the changes (`git status`, `git diff`) and the checks
-   the report names; a worker's report is evidence, not proof. Send follow-up work to the
-   same name; it keeps its context.
+   the report names; a worker's report is evidence, not proof. Then check the report
+   against what done looks like in the brief: a worker can end its turn on a report while
+   items are still open. When open items remain and the report names no blocker for
+   them, send those items by name to the same agent, at most twice; it keeps its context.
+   Items with a named blocker, and items still open after the second follow-up, go to the
+   User in your report. Send other follow-up work to the same name too.
 
-Done when the User has the worker's result, the changes you inspected, the checks that ran
-and the proof not attempted, plus each pane ID and agent name you created.
+Done when the User has the worker's result, the changes you inspected, the checks that ran,
+the proof not attempted and any items still open, plus each pane ID and agent name you
+created.
 
 Several workers: one pane and one name each, disjoint written paths, and sequential runs
 for any overlap. Leave worker panes open for the User to inspect; close only panes you
