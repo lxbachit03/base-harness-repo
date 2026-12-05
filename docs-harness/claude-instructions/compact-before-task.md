@@ -2,7 +2,8 @@
 
 Applies when this session is about to start a task, such as a new User request that needs
 work or the next task of a plan, and its context is above 50% of the window. A question
-that needs no work is not a task.
+that needs no work is not a task. When the User asks for `/compact` or a compact prompt
+themselves, at any context level, go straight to step 3.
 
 ## Steps
 
