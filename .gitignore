@@ -2,3 +2,7 @@
 # The global excludes file on this machine targets other repositories; this
 # rule re-includes everything it would hide here.
 !*
+
+# Local clones used as test sources; only the README is tracked.
+/mock-sources/*
+!/mock-sources/README.md
