@@ -276,6 +276,10 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
   nguồn (repo, codebase, tài liệu); output trong `Lessons/<slug>/`.
 - **`blast-radius`**: tìm những gì một thay đổi có thể làm hỏng ngoài diff và chứng
   minh sự thật mà độ an toàn của nó dựa vào bằng một script chạy code thật.
+- **`matt-diagnosing-bugs`**, **`matt-codebase-design`**,
+  **`matt-improve-codebase-architecture`**, **`matt-prototype`**, **`matt-wizard`**: cho repo có code sản phẩm: debug lỗi khó bằng vòng
+  tái hiện, thiết kế module sâu, rà kiến trúc ra báo cáo HTML, làm prototype vứt đi,
+  và script bash dẫn người làm các bước chỉ người làm được (từ `mattpocock/skills`, MIT).
 - **`imagegen`**, **`openai-docs`**, **`plugin-creator`**,
   **`skill-creator`**, **`skill-installer`**: các workflow hệ thống tương ứng.
 

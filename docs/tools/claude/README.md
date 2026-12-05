@@ -418,15 +418,15 @@ frontmatter rồi đến `skillOverrides` và deny rule `Skill(...)`.
 
 ### 7.3 Skill có sẵn theo nhóm (phiên tham chiếu)
 
-**Skill của repo Harness** (24; `.claude/skills/` + `.agents/skills/`),
+**Skill của repo Harness** (29; `.claude/skills/` + `.agents/skills/`),
 model-invoked: `asset-design-systems`, `asset-design-systems-hallmark`,
-`blast-radius`,
+`blast-radius`, `matt-codebase-design`, `matt-diagnosing-bugs`, `matt-prototype`, `matt-wizard`,
 `asset-design-systems-uiux-promax`, `goal-griller`, `improve-harness`, `lesson-path`, `onboarding`, `prd-research`,
 `prompt-leverage`, `rnd`, `sequence-execution-plan`, `typesafe-ai`,
 `utilizing-tools-agy`, `utilizing-tools-claude`, `utilizing-tools-codex`,
 `utilizing-tools-opencode`, `utilizing-tools-orca-ade`, `writing-for-agents`,
-`xia`; user-invoked: `domain-audit`, `harness-check`, `init-harness-repo`,
-`ticket-solving`. Bốn skill `utilizing-tools-*` khác Claude bị `skillOverrides`
+`xia`; user-invoked: `domain-audit`, `harness-check`, `matt-improve-codebase-architecture`,
+`init-harness-repo`, `ticket-solving`. Bốn skill `utilizing-tools-*` khác Claude bị `skillOverrides`
 tắt trong phiên của repo này (mục 7.2).
 
 **Skill cấp user** (`~/.claude/skills/`, 2026-11-23): `computer-use`,

@@ -138,3 +138,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Date the /compact prompt, warn that its claims may be stale, point instead of copying, and redact secrets](1205-compact-prompt-handoff-rules.md) — `#121_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
 - [Give improve-harness a checklist of seven places to look for friction in a session](1205-improve-harness-friction-checklist.md) — `#122_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
 - [Let a User's own request for /compact go straight to writing the prompt](1205-compact-on-user-request.md) — `#123_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
+- [Add five code-product skills from mattpocock/skills, adapted to Harness rules](1205-add-five-code-product-skills.md) — `#124_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
