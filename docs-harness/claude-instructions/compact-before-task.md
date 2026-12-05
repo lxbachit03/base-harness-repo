@@ -13,13 +13,18 @@ that needs no work is not a task.
    whether to run `/compact` first. A "no" closes the question for that task; start the
    task. A delegated worker reports the level to its coordinator instead of asking.
 3. After a yes, write one prompt for the User to send, in English whatever language the
-   User writes, as a code block that begins with `/compact`. After `/compact`, say what the
-   compacted session must keep, so it can do the next task without this conversation:
+   User writes, as a code block that begins with `/compact`. After `/compact`, open with the
+   date, time and time zone you wrote it, and one line saying every claim was true then and
+   may have moved on: recheck branches, files and PRs before acting on them. Then say what
+   the compacted session must keep, so it can do the next task without this conversation:
    - the next task, quoted in the User's own words and language;
    - the files and area, and the state of the work, with what is done and what is open;
    - the decisions so far and why, and what is ruled out;
    - the User's authority and limits for the task;
-   - exact paths, IDs, commands and results that the task relies on.
+   - exact paths, IDs, commands and results that the task relies on; point to plans,
+     records, reports and commits by path or ID instead of copying their contents.
+
+   Write `<REDACTED>` in place of every API key, password, token and piece of personal data.
 4. You cannot run `/compact`. Show the prompt, ask the User to send it, and start the task
    only after the User has, working from the compacted context. If the User declines
    after seeing the prompt, start the task here.

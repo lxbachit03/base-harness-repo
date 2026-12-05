@@ -135,3 +135,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Restore the blast-radius skill after the main rollback, retested on YGZ](1205-restore-blast-radius-skill.md) — `#118_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
 - [Herdr coordinators send a worker its open items, at most twice](1205-herdr-open-items-follow-up.md) — `#119_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
 - [Credit Matt Pocock's MIT license in the copied writing-for-agents skill](1205-writing-for-agents-mit-attribution.md) — `#120_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
+- [Date the /compact prompt, warn that its claims may be stale, point instead of copying, and redact secrets](1205-compact-prompt-handoff-rules.md) — `#121_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
