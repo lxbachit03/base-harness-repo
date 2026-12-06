@@ -95,6 +95,30 @@ skills, constraints, INDEX, plans, hooks or settings.
   ticket: the ticket folder and the session that worked it (the current one unless named,
   another from its Claude Code log), and asks when a session cannot be found. The
   handoff template gains a `Sessions:` line, and Evidence cites both sources.
+- 2026-12-06: committed as `1756136`. On the User's request ("Dựng luôn") the replay
+  moves to a real consumer repository instead of a subagent: `mock-sources/YGZ-harness-replay/`
+  is a local clone of YGZ at `b144931` (branch `harness-replay`) holding `AGENTS.md`,
+  `docs-harness/`, `.claude/` and `.agents/` from base `1756136`, the set
+  `harness_check.py` names for a consumer. In it, `harness-check` (consumer mode) is
+  `RESULT: clean (exit 0)` and the search-worker gate check is `STATUS: current`. The
+  User's global gitignore hides `AGENTS.md`, `docs-harness/` and some skill folders there.
+  Planned run: (1) the User works one small ticket in its own session there; (2) at its
+  end, `/matt-retro` on that ticket; (3) the handoff goes to `improve-harness` here, up to
+  the record step.
+- 2026-12-06: on the User's request ("làm giúp tôi luôn") this base session ran all
+  three steps itself. (1) A started session (`85eef11d-b295-4247-a32d-ae8d03f80b4a`,
+  `claude-sonnet-5-5`, auto mode) worked ticket `TBD-coupon-percentage-value-semantics`:
+  fix in 4 Basket handlers (7 sites), build 0 errors, nothing committed. On the way it
+  asked twice before reading code: whether the search worker counts as a forbidden
+  sub-session, then what to do when the auto-mode classifier denied the worker command;
+  it went on with the Haiku Explore fallback this session named. (2) `/matt-retro` sent
+  as a cross-session message reached that session as plain text, and the skill is
+  `disable-model-invocation: true`, so no Skill call ran; the session read
+  `.agents/skills/matt-retro/SKILL.md` itself and followed it. It called
+  `writing-for-agents`, found its own log path, and wrote `harness-handoff.md` in the
+  ticket folder with six candidates. (3) The handoff became
+  [#127](1206-ygz-coupon-retro-handoff.md), up to `improve-harness` step 1: three
+  Harness-wide candidates rechecked here, three YGZ-only ones left there.
 
 ## Validation
 
@@ -122,8 +146,25 @@ skills, constraints, INDEX, plans, hooks or settings.
 
 ## Decision and Result
 
-Decision: pending fresh rerun. Next case: the wayfinder replay under Validation, run
-only when the User asks (owner: Bale session). Effectiveness is unverified until then.
+Decision: keep `matt-retro`; `matt-wayfinder` pending fresh rerun. Next case: the
+wayfinder replay under Validation, run only when the User asks (owner: Bale session).
+
+`matt-retro` end-to-end replay, 2026-12-06, in `mock-sources/YGZ-harness-replay/`:
+- Retrieved and exercised: the skill file was read in the ticket session and its steps
+  1, 2, 4 and 5 ran; step 3's categories appear in the candidates.
+- Both sources read: Evidence quotes the session (hook and classifier denials, the two
+  hand-offs, the subagent's 98 tool calls) and the ticket (`decision/`, `ticket-DoD.md`
+  U1).
+- Handoff: at `docs-harness/tickets/active/TBD-coupon-percentage-value-semantics/harness-handoff.md`,
+  with the date and time zone, the staleness line, Repository, Tickets, Sessions, and all
+  six fields on each of six candidates, most severe first.
+- Nothing else changed: outside the ticket folder the clone's Harness equals base
+  (`diff -rq --strip-trailing-cr`); `git status` shows only the 4 handler files of the fix.
+- Not covered: no secret appeared in the session, so redaction was not exercised; the
+  run was a session started by another session in auto mode, not the User typing
+  `/matt-retro`; a second section in an existing handoff was not tested.
+- `improve-harness` step 1 read the handoff as evidence, copied each candidate's
+  evidence and source into #127, rechecked owners here, and left YGZ-only candidates.
 
 Changes from upstream (line counts ignore line endings):
 - `wayfinder/SKILL.md`, 11 upstream lines changed: `name:`; the description adds "or in a durable plan";

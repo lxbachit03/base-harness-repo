@@ -141,3 +141,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Add five code-product skills from mattpocock/skills, adapted to Harness rules](1205-add-five-code-product-skills.md) — `#124_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
 - [Name rnd report files and notes folders in English](1206-rnd-english-file-names.md) — `#125_IMPROVE_HARNESS_1206`, `PRIORITY: [NORMAL]`
 - [Add the wayfinder and retro skills from mattpocock/skills, adapted to Harness rules](1206-add-wayfinder-and-retro-skills.md) — `#126_IMPROVE_HARNESS_1206`, `PRIORITY: [NORMAL]`
+- [Act on the YGZ coupon retro handoff: search-worker fallback, worker role and session-start reads](1206-ygz-coupon-retro-handoff.md) — `#127_IMPROVE_HARNESS_1206`, `PRIORITY: [MEDIUM]`
