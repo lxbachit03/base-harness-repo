@@ -12,6 +12,7 @@ REFERENCES:
 - docs-harness/harness-constraints/0822-user-authority-operation-gate.md
 - docs/tools/antigravity/README.md
 - harness-improvements/1206-ygz-coupon-retro-handoff.md
+- mock-sources/YGZ-harness-replay/docs-harness/tickets/active/TBD-coupon-percentage-value-semantics/cross-review.md
 
 ## Objective
 
@@ -268,3 +269,55 @@ had every field, `agy` returned a review with no denied action, Claude reviewed 
 every finding got a verdict, and only the review file changed in the clone. The rebuttal
 round passed in smoke 5. Remaining proof, run only on the User's request (owner: Bale
 session): a fresh session where the User types `/cross-review`, with two ticked models.
+
+## Evidence: YGZ `cross-review.md`
+
+A copy of the merged review from the live cross-critique, taken on 2026-12-06 at 14:56
+Asia/Bangkok. The original is in the YGZ clone's ticket folder, which git ignores, so it
+cannot be committed from there. The severity ruling is still pending.
+
+````markdown
+# Cross review: Coupon PERCENTAGE value 1 must mean a 100% discount
+
+- 2026-12-06 14:56 Asia/Bangkok; revision b144931 (branch `harness-replay`) plus the working-tree fix; packet `C:/Users/BALE/AppData/Local/Temp/claude/s/795904268598/scratchpad/cross-review-ygz/packet.md`
+- Reviewers: Claude `claude-opus-5-5`; Gemini `gemini-4-neon-high` (`64d85024-7448-4943-843e-4d142f6e6250`: review 235 s and 149,805 tokens; cross-critique 45 s and 162,827 tokens)
+- Failed runs: none
+
+## For you to rule
+
+### 1. A FIXED_AMOUNT or UNKNOWN coupon of value 1 now becomes a 100% discount (`EDiscountType.cs:9-11`, all 7 changed guards): severity only
+
+Both reviewers agree that the defect is real and on the fix. They disagree on its severity, and each one moved to the other's first rating during the cross-critique.
+
+- **Claude (found it; medium in its review, now high):**
+  - A FIXED_AMOUNT coupon of value 1 can be created. `CreateCouponHandler.cs:33` rejects only `UNKNOWN`, and no rule bounds a FIXED_AMOUNT value.
+  - Such a coupon makes the whole cart free at checkout, which breaks acceptance criterion 3 ("Other coupon types and the event-item path are unchanged").
+- **Gemini (found it; high in its review, now medium, "well-calibrated"):**
+  - All seed coupons are PERCENTAGE (`SeedCouponData.cs:23,39,55,71,87`).
+  - FIXED_AMOUNT is already priced as a percent before this change (`CalculatePrice.cs:91`).
+  - New evidence: non-PERCENTAGE coupons reach Basket as `UNKNOWN`. `DiscountService.cs:500-508` maps only `"FIXED"` to `DiscountTypeFixed`, but Basket expects `"DiscountTypeFixedAmount"` (`DiscountGrpcEnumConstants.cs:14`, `ConvertGrpcEnumToNormalEnum.cs:10-15`). UNKNOWN has value 0 too, so the bug fires all the same. Claude read these lines, and they say what Gemini says.
+- Proposed fix (both agree): at each changed guard, `discountTypeName == EDiscountType.PERCENTAGE.Name`. This also excludes `UNKNOWN`. Give `EDiscountType` distinct values in a separate ticket.
+- Ruling: pending
+
+## Findings
+
+| # | Finding | Severity by reviewer | Found by | Status | Fix |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | FIXED_AMOUNT or UNKNOWN coupon of value 1 becomes a 100% discount `EDiscountType.cs:9-11` | Claude high (was medium); gemini-4-neon-high medium (was high) | Claude, gemini-4-neon-high | disputed (severity) | Compare by `.Name` at the 7 guards |
+
+## Details
+
+No finding is agreed. The fix for finding 1 is agreed; only its severity waits on your ruling.
+
+Both reviewers checked these and found them correct:
+- All 7 live copies and the commented copy changed.
+- No value is converted twice.
+- PERCENTAGE values convert as the ticket asks, and `MaxDiscountAmount` still caps the discount.
+- The event-item paths are untouched. The build has 0 errors.
+
+Seen in passing, outside this change: the gRPC type mapping above means FIXED_AMOUNT coupons never reach Basket as FIXED_AMOUNT. This may deserve its own ticket.
+
+## Recommendation
+
+Apply the `.Name` comparison at the changed guards. Both reviewers want it whatever the severity. Your severity ruling decides whether it must land before release (high) or may follow (medium).
+````
