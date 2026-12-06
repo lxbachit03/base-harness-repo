@@ -280,6 +280,11 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
   **`matt-improve-codebase-architecture`**, **`matt-prototype`**, **`matt-wizard`**: cho repo có code sản phẩm: debug lỗi khó bằng vòng
   tái hiện, thiết kế module sâu, rà kiến trúc ra báo cáo HTML, làm prototype vứt đi,
   và script bash dẫn người làm các bước chỉ người làm được (từ `mattpocock/skills`, MIT).
+- **`matt-wayfinder`**, **`matt-retro`**: chỉ chạy khi User gọi tên: lập map các ticket
+  quyết định cho việc lớn nhiều phiên (trên tracker, hoặc thành plan trong
+  `docs-harness/plans/active/`), và rà lại một hoặc nhiều ticket rồi ghi đề xuất cải
+  tiến Harness vào `harness-handoff.md` trong thư mục ticket, để mang về repo Harness
+  gốc (từ `mattpocock/skills`, MIT).
 - **`imagegen`**, **`openai-docs`**, **`plugin-creator`**,
   **`skill-creator`**, **`skill-installer`**: các workflow hệ thống tương ứng.
 

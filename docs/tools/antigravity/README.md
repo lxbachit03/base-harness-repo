@@ -157,7 +157,7 @@ Danh sách đầy đủ và mới nhất nằm trong thư mục `.agents/skills/
 
 | Nhóm | Skill |
 | :--- | :--- |
-| Quy trình Harness | `goal-griller`, `improve-harness`, `prompt-leverage`, `sequence-execution-plan`, `writing-for-agents`, `xia`, `onboarding`, `prd-research`, `rnd`, `lesson-path`, `blast-radius` |
+| Quy trình Harness | `goal-griller`, `improve-harness`, `prompt-leverage`, `sequence-execution-plan`, `writing-for-agents`, `xia`, `onboarding`, `prd-research`, `rnd`, `lesson-path`, `blast-radius`, `matt-wayfinder`, `matt-retro` |
 | Code sản phẩm | `matt-diagnosing-bugs`, `matt-codebase-design`, `matt-improve-codebase-architecture`, `matt-prototype`, `matt-wizard` |
 | Chọn công cụ theo nền tảng | `utilizing-tools-agy`, `utilizing-tools-claude`, `utilizing-tools-codex`, `utilizing-tools-opencode`, `utilizing-tools-orca-ade` |
 | Thiết kế và AI có kiểu | `asset-design-systems`, `asset-design-systems-hallmark`, `asset-design-systems-uiux-promax`, `typesafe-ai` |
