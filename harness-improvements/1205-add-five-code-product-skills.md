@@ -14,7 +14,7 @@ REFERENCES:
 - .agents/skills/matt-wizard/SKILL.md
 - docs-harness/project-constraints/1115-unit-test-authority.md
 - docs-harness/harness-constraints/0822-user-authority-operation-gate.md
-- R&D/mattpocock-skills-research/reports/Bộ skill của Matt Pocock không nên cài, chỉ mượn hai ý và ghi công bản đã chép.md
+- R&D/mattpocock-skills-research/reports/Matt Pocock skills should not be installed - borrow two ideas and credit the copied versions.md
 
 ## Objective
 

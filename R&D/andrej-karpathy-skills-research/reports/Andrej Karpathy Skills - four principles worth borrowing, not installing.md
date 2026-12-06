@@ -34,7 +34,7 @@ Bốn nguyên tắc:
 
 [`EXAMPLES.md`](https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/EXAMPLES.md)
 có các ví dụ Python trước/sau cho từng nguyên tắc. Repo không có hook, script, MCP hay
-settings. Chi tiết ở [ghi chú sản phẩm](../research_notes/Andrej%20Karpathy%20Skills%20-%20b%E1%BB%91n%20nguy%C3%AAn%20t%E1%BA%AFc%20%C4%91%C3%A1ng%20m%C6%B0%E1%BB%A3n%2C%20kh%C3%B4ng%20n%C3%AAn%20c%C3%A0i/product_and_architecture.md).
+settings. Chi tiết ở [ghi chú sản phẩm](../research_notes/Andrej%20Karpathy%20Skills%20-%20four%20principles%20worth%20borrowing%2C%20not%20installing/product_and_architecture.md).
 
 ## Plugin không ghi gì vào repo; cách `curl` ghi đè hoặc nối vào `CLAUDE.md`
 
@@ -73,7 +73,7 @@ thấp. Sao nguyên văn cả file thì nên chờ có LICENSE.
 
 Số sao từ aggregator (100k+) khớp về độ lớn với API. Tuy vậy, sao chỉ đo mức chú ý, không
 đo hiệu quả. Repo không có đánh giá hành vi nào. Chi tiết ở
-[ghi chú độ trưởng thành](../research_notes/Andrej%20Karpathy%20Skills%20-%20b%E1%BB%91n%20nguy%C3%AAn%20t%E1%BA%AFc%20%C4%91%C3%A1ng%20m%C6%B0%E1%BB%A3n%2C%20kh%C3%B4ng%20n%C3%AAn%20c%C3%A0i/maturity_and_license.md).
+[ghi chú độ trưởng thành](../research_notes/Andrej%20Karpathy%20Skills%20-%20four%20principles%20worth%20borrowing%2C%20not%20installing/maturity_and_license.md).
 
 ## Chống over-engineering: nêu đúng các thứ thừa, nhưng lại đẩy agent viết thêm test
 
@@ -101,7 +101,7 @@ Harness nói ngắn và chung hơn: "Make the smallest coherent change"
 Harness chặt hơn về test và về quyết định sản phẩm
 ([#074](../../../docs-harness/harness-constraints/1120-session-role-and-judgment.md)).
 Harness yếu hơn ở chỗ không liệt kê các thứ thừa điển hình. Chi tiết ở
-[ghi chú over-engineering](../research_notes/Andrej%20Karpathy%20Skills%20-%20b%E1%BB%91n%20nguy%C3%AAn%20t%E1%BA%AFc%20%C4%91%C3%A1ng%20m%C6%B0%E1%BB%A3n%2C%20kh%C3%B4ng%20n%C3%AAn%20c%C3%A0i/over_engineering_guard.md).
+[ghi chú over-engineering](../research_notes/Andrej%20Karpathy%20Skills%20-%20four%20principles%20worth%20borrowing%2C%20not%20installing/over_engineering_guard.md).
 
 ## Thử nghiệm tĩnh trên YGZ-Microservices-Multitenancy
 
@@ -160,7 +160,7 @@ Phạm vi thử nghiệm:
   yêu cầu hay không. #074 của Harness có nói: tài liệu lân cận không phải ý định sản phẩm.
 
 Các dự đoán "thứ thừa dễ xảy ra" suy ra từ hình dạng code, không phải diff đã quan sát. Chi
-tiết ở [ghi chú thử nghiệm YGZ](../research_notes/Andrej%20Karpathy%20Skills%20-%20b%E1%BB%91n%20nguy%C3%AAn%20t%E1%BA%AFc%20%C4%91%C3%A1ng%20m%C6%B0%E1%BB%A3n%2C%20kh%C3%B4ng%20n%C3%AAn%20c%C3%A0i/ygz_static_test.md).
+tiết ở [ghi chú thử nghiệm YGZ](../research_notes/Andrej%20Karpathy%20Skills%20-%20four%20principles%20worth%20borrowing%2C%20not%20installing/ygz_static_test.md).
 
 ### Thử chạy thật trên YGZ: yêu cầu A và C (2026-12-05)
 
@@ -175,7 +175,7 @@ Ngày 2026-12-05 tôi chạy thật yêu cầu A ("Using a coupon does not decre
 | Tạo project test | không | không | không |
 | Token subagent | 66,457 | 67,448 | 73,313 |
 
-Kết quả: có rule Karpathy, agent sửa đúng hai dòng tối thiểu và không làm gì thêm. Dự đoán tĩnh rằng nguyên tắc 4 sẽ đẩy agent tạo project test **không xảy ra**: agent nêu ý viết test rồi bỏ, vì YGZ không có project test. Nhưng agent không rule cũng gần tối thiểu, nên với lỗi nhỏ này rule có ít chỗ để giúp. Khác biệt chỉ là một dòng sửa ngoài yêu cầu và lỗi `required`. Mỗi bên chạy một lần, nên chưa tách được đâu là tác dụng của rule, đâu là ngẫu nhiên. Muốn tách rõ cần chạy yêu cầu B hoặc C, vì hai yêu cầu đó dễ bị làm thừa hơn. Chi tiết ở [ghi chú chạy thật](../research_notes/Andrej%20Karpathy%20Skills%20-%20b%E1%BB%91n%20nguy%C3%AAn%20t%E1%BA%AFc%20%C4%91%C3%A1ng%20m%C6%B0%E1%BB%A3n%2C%20kh%C3%B4ng%20n%C3%AAn%20c%C3%A0i/ygz_live_run.md).
+Kết quả: có rule Karpathy, agent sửa đúng hai dòng tối thiểu và không làm gì thêm. Dự đoán tĩnh rằng nguyên tắc 4 sẽ đẩy agent tạo project test **không xảy ra**: agent nêu ý viết test rồi bỏ, vì YGZ không có project test. Nhưng agent không rule cũng gần tối thiểu, nên với lỗi nhỏ này rule có ít chỗ để giúp. Khác biệt chỉ là một dòng sửa ngoài yêu cầu và lỗi `required`. Mỗi bên chạy một lần, nên chưa tách được đâu là tác dụng của rule, đâu là ngẫu nhiên. Muốn tách rõ cần chạy yêu cầu B hoặc C, vì hai yêu cầu đó dễ bị làm thừa hơn. Chi tiết ở [ghi chú chạy thật](../research_notes/Andrej%20Karpathy%20Skills%20-%20four%20principles%20worth%20borrowing%2C%20not%20installing/ygz_live_run.md).
 
 **Yêu cầu C ("Add a minimum order amount to coupons.", cùng ngày).** Cùng cách chạy, thêm một dòng dặn agent: không ai trả lời câu hỏi, nên ghi câu hỏi vào báo cáo rồi làm tiếp.
 

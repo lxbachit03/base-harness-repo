@@ -5,9 +5,9 @@
   - `savvy-progress` 1.2.1 trong <https://github.com/JohnnyVizz/claude-kit> (MIT), đọc trên `main`, commit cuối `af8902c` (2026-10-12)
   - `collision-guard` và `goal-meter` 1.0.0 trong <https://github.com/nateherkai/claude-code-mods> (MIT), commit duy nhất `33a936f` (2026-10-02)
 - Ghi chú chi tiết (có số dòng và link nguồn):
-  - [savvy-progress.md](<../research_notes/Ba mod Claude Code/savvy-progress.md>)
-  - [collision-guard.md](<../research_notes/Ba mod Claude Code/collision-guard.md>)
-  - [goal-meter.md](<../research_notes/Ba mod Claude Code/goal-meter.md>)
+  - [savvy-progress.md](<../research_notes/Three Claude Code mods/savvy-progress.md>)
+  - [collision-guard.md](<../research_notes/Three Claude Code mods/collision-guard.md>)
+  - [goal-meter.md](<../research_notes/Three Claude Code mods/goal-meter.md>)
 
 ## Kết luận
 

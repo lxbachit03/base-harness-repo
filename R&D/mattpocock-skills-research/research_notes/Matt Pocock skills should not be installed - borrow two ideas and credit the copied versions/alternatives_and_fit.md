@@ -32,7 +32,7 @@ already contains one skill copied from the target and one skill shaped by it.
   record [#099](../../../../harness-improvements/1124-goal-griller-question-rounds.md)
   (2026-11-24) adopted question rounds and "yes accepts the recommendation" from
   `grilling`.
-- **Prior study**: `R&D/aihero-skills-research/Wayfinder_va_grill_me.md` (2026-11-24)
+- **Prior study**: `R&D/aihero-skills-research/Wayfinder_and_grill_me.md` (2026-11-24)
   covers `grill-me`, `grilling` and `wayfinder`; it is not in the rnd format.
 - **Constraints**: #009 (installs, commits and `AGENTS.md` writes need explicit
   authority), #074 (role, evidence), #075 (smallest change, no unrequested features),

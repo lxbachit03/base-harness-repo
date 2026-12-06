@@ -8,7 +8,7 @@ CREATED: 2026-11-24
 STATUS: completed
 REFERENCES:
 - .agents/skills/goal-griller/SKILL.md
-- R&D/aihero-skills-research/Wayfinder_va_grill_me.md
+- R&D/aihero-skills-research/Wayfinder_and_grill_me.md
 
 ## Objective
 

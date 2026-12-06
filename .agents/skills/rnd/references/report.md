@@ -3,7 +3,7 @@
 The Vietnamese report of an `rnd` study, at
 `R&D/<slug>-research/reports/<Report title>.md`. The reader is the User, who decides
 from it; agents read the notes. The reference example is
-`R&D/graphify-research/reports/Đánh giá dự án Graphify.md`.
+`R&D/graphify-research/reports/Graphify project evaluation.md`.
 
 ## Skeleton
 

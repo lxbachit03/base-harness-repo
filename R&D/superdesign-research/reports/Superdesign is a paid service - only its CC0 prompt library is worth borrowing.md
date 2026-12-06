@@ -13,7 +13,7 @@ Với repo harness này:
 
 Khuyến nghị: **Borrow: không cài web app, skill hay extension. Chỉ mượn một số mẫu tổ chức và vài spec CC0 từ thư viện prompt, qua `improve-harness` khi skill design thiếu loại trang đó.**
 
-Mọi con số dưới đây được đọc ngày 2026-11-28, trừ khi ghi ngày khác. Ghi chú nghiên cứu nằm trong [research_notes/](../research_notes/Superdesign%20là%20dịch%20vụ%20trả%20phí,%20chỉ%20thư%20viện%20prompt%20CC0%20đáng%20mượn/).
+Mọi con số dưới đây được đọc ngày 2026-11-28, trừ khi ghi ngày khác. Ghi chú nghiên cứu nằm trong [research_notes/](../research_notes/Superdesign%20is%20a%20paid%20service%20-%20only%20its%20CC0%20prompt%20library%20is%20worth%20borrowing/).
 
 ## Sản phẩm đã chuyển từ extension cục bộ sang dịch vụ web có credit
 

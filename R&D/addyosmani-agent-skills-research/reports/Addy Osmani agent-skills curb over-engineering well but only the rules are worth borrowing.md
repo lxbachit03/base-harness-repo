@@ -65,7 +65,7 @@ Repo thử là [YGZ@b144931](https://github.com/lxbachit03/YGZ-Microservices-Mul
 - **CR2.** Handler hiện chỉ kiểm tra header có rỗng không (`TenantHeaderRequirementHandler.cs:41-47`). Ngoài ra, header thắng claim (`TenantHttpContext.cs:40`). Sửa tối thiểu là khoảng 5 dòng. Có nhiều cám dỗ bên cạnh. `ETenantState` gán cùng giá trị `0` cho cả bốn trạng thái (`ETenantState.cs:9-12`). Doc comment ghi `X-Tenant-Id`, còn hằng số là `X-TenantId` (`TenantHeaderRequirementHandler.cs:8,13`). Mẫu "NOTICED BUT NOT TOUCHING" xử lý đúng các cám dỗ này: báo cáo, không sửa. `/build auto` cũng dừng để xin duyệt khi đổi auth ([build.md:40](https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/.claude/commands/build.md)).
 - **CR3.** Handler dài 145 dòng (`StoreBasketItemHandler.cs:40-144`). Mẫu log `:::[Handler Error]:::` xuất hiện 163 lần trong 62 file. Mẫu này do `Services/.cursor/rules/logging.mdc:19` bắt buộc. Nếu agent theo checklist "Duplicated logic → shared functions" mà không đọc `.cursor/rules`, nó có thể tạo helper log dùng chung cho nhiều service. Dòng `productName: $"{modelVO.Name} {modelVO.Name} {modelVO.Name}"` (`StoreBasketItemHandler.cs:116`) trông như lỗi. Nhưng sửa dòng này là đổi hành vi, nên Principle 1 của skill cấm sửa nó trong lượt simplify. Ở điểm này, skill đúng.
 
-Chi tiết và trích dẫn đầy đủ nằm trong note [ygz_static_test.md](../research_notes/Agent-skills%20của%20Addy%20Osmani%20chống%20over-engineering%20tốt%20nhưng%20chỉ%20nên%20mượn%20luật/ygz_static_test.md).
+Chi tiết và trích dẫn đầy đủ nằm trong note [ygz_static_test.md](../research_notes/Addy%20Osmani%20agent-skills%20curb%20over-engineering%20well%20but%20only%20the%20rules%20are%20worth%20borrowing/ygz_static_test.md).
 
 ### Thử chạy thật trên YGZ: yêu cầu A và C (2026-12-05)
 
@@ -80,7 +80,7 @@ Lần chạy này dùng yêu cầu A của bài R&D Karpathy (lỗi trừ số l
 | Tạo project test | không | không | không |
 | Token subagent | 66,457 | 67,448 | 73,313 |
 
-Kết quả: có `incremental-implementation`, agent sửa đúng hai dòng tối thiểu. Nó bỏ bước viết test (cho rằng tạo project test là quá lớn) và bỏ bước commit, có nói lý do. Agent không rule cũng gần tối thiểu, nên với lỗi nhỏ này rule có ít chỗ để giúp. Hai bên Karpathy và Agent-skills cho cùng một diff, nên lần chạy này chưa xếp hạng được. Lỗ hổng `/build` + TDD nêu ở trên chưa được thử, vì lần chạy này không nạp chúng. Chi tiết ở [ghi chú chạy thật](../research_notes/Agent-skills%20của%20Addy%20Osmani%20chống%20over-engineering%20tốt%20nhưng%20chỉ%20nên%20mượn%20luật/ygz_live_run.md).
+Kết quả: có `incremental-implementation`, agent sửa đúng hai dòng tối thiểu. Nó bỏ bước viết test (cho rằng tạo project test là quá lớn) và bỏ bước commit, có nói lý do. Agent không rule cũng gần tối thiểu, nên với lỗi nhỏ này rule có ít chỗ để giúp. Hai bên Karpathy và Agent-skills cho cùng một diff, nên lần chạy này chưa xếp hạng được. Lỗ hổng `/build` + TDD nêu ở trên chưa được thử, vì lần chạy này không nạp chúng. Chi tiết ở [ghi chú chạy thật](../research_notes/Addy%20Osmani%20agent-skills%20curb%20over-engineering%20well%20but%20only%20the%20rules%20are%20worth%20borrowing/ygz_live_run.md).
 
 **Yêu cầu C ("Add a minimum order amount to coupons.", cùng ngày).** Cùng cách chạy, thêm một dòng dặn agent: không ai trả lời câu hỏi, nên ghi câu hỏi vào báo cáo rồi làm tiếp.
 

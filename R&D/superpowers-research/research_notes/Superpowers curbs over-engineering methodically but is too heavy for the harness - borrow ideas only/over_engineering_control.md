@@ -126,7 +126,7 @@ Harness's existing owners, without the workflow around them.
   radius. No TDD, brainstorming, design-approval or code-review skill exists.
 - `docs/AI_PROBLEMS.md:54` names "Silent Scope Creep & Over-Engineering" as a
   known problem (consumer doc, not loaded at session start).
-- `R&D/ponytail-research/reports/Ponytail và harness repo.md` (2026-11-23)
+- `R&D/ponytail-research/reports/Ponytail and the harness repo.md` (2026-11-23)
   already recommended rewriting ponytail's minimal-code rules in Harness form,
   for code projects only, after a pilot. No pilot record was found.
 - `docs-harness/project-constraints/1115-unit-test-authority.md:17-18`: a

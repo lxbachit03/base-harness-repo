@@ -9,7 +9,7 @@ STATUS: completed
 REFERENCES:
 - docs-harness/claude-instructions/compact-before-task.md
 - harness-improvements/1121-claude-compact-before-task.md
-- R&D/mattpocock-skills-research/reports/Bộ skill của Matt Pocock không nên cài, chỉ mượn hai ý và ghi công bản đã chép.md
+- R&D/mattpocock-skills-research/reports/Matt Pocock skills should not be installed - borrow two ideas and credit the copied versions.md
 
 ## Objective
 

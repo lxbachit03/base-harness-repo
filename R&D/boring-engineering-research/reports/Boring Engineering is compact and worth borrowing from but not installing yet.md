@@ -104,7 +104,7 @@ Phương pháp: chỉ đọc. Tôi không chạy agent, không chạy code YGZ h
 
 ### Kết quả
 
-Trong ba kịch bản: **0 chặn hoàn toàn, 3 chặn một phần, 0 bỏ sót hoàn toàn**. Skill chặn tốt cấu hình thừa, factory và class song song. Skill yếu khi agent sửa tiện tay code đi qua, khi một refactor vượt qua được phép thử ba câu, và khi có test không được yêu cầu. Đây là phán đoán trên văn bản, chưa có lượt chạy agent nào kiểm chứng. Ghi chú tiếng Anh: [overengineering_and_ygz_static_test.md](../research_notes/Boring%20Engineering%20gọn,%20đáng%20mượn%20ý%20nhưng%20chưa%20nên%20cài/overengineering_and_ygz_static_test.md).
+Trong ba kịch bản: **0 chặn hoàn toàn, 3 chặn một phần, 0 bỏ sót hoàn toàn**. Skill chặn tốt cấu hình thừa, factory và class song song. Skill yếu khi agent sửa tiện tay code đi qua, khi một refactor vượt qua được phép thử ba câu, và khi có test không được yêu cầu. Đây là phán đoán trên văn bản, chưa có lượt chạy agent nào kiểm chứng. Ghi chú tiếng Anh: [overengineering_and_ygz_static_test.md](../research_notes/Boring%20Engineering%20is%20compact%20and%20worth%20borrowing%20from%20but%20not%20installing%20yet/overengineering_and_ygz_static_test.md).
 
 ### Thử chạy thật trên YGZ: luật "dùng hàm thư viện có sẵn" (2026-12-05)
 

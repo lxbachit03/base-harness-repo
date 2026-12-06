@@ -22,7 +22,7 @@ Với repo harness này (416 file, 20 skill), bộ skill này sẽ:
 
 Khuyến nghị: **Borrow: không cài. Chỉ mượn một số cơ chế cụ thể vào skill design hiện có, qua `improve-harness`.** Ví dụ: nhãn mức hỗ trợ RTL, ba "nút vặn" variance/motion/density, và vài quy tắc UX không phụ thuộc framework.
 
-Nghiên cứu này được chạy bằng 3 worker `agy` (Gemini 4 Argon High) trong Herdr desktop app, mỗi worker một câu hỏi. Mọi con số được đọc ngày 2026-11-28, tại commit [`11ca2b3`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/11ca2b3), trừ khi ghi ngày khác. Ghi chú nghiên cứu nằm trong [research_notes/](../research_notes/UI%20UX%20Pro%20Max%20nổi%20tiếng%20nhưng%20quá%20nặng%20cho%20harness,%20chỉ%20nên%20mượn%20ý%20tưởng/).
+Nghiên cứu này được chạy bằng 3 worker `agy` (Gemini 4 Argon High) trong Herdr desktop app, mỗi worker một câu hỏi. Mọi con số được đọc ngày 2026-11-28, tại commit [`11ca2b3`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/11ca2b3), trừ khi ghi ngày khác. Ghi chú nghiên cứu nằm trong [research_notes/](../research_notes/UI%20UX%20Pro%20Max%20is%20popular%20but%20too%20heavy%20for%20the%20harness%20-%20borrow%20ideas%20only/).
 
 ## Một bộ tìm kiếm cục bộ trên CSV, không phải một skill đơn lẻ
 

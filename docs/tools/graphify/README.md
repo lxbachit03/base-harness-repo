@@ -5,7 +5,7 @@
 > *Phạm vi*: Graphify `0.9.115` (PyPI `graphifyy`), đọc từ repo và tài liệu ngày
 > 2026-11-23, và pilot cùng ngày trên một repo C#/TS khoảng 1.445 file code. Skill
 > `code-graph` dựa trên tài liệu này đã bị gỡ sau pilot (#094). Nghiên cứu nền:
-> [Đánh giá dự án Graphify](../../../R&D/graphify-research/reports/Đánh%20giá%20dự%20án%20Graphify.md).
+> [Đánh giá dự án Graphify](../../../R&D/graphify-research/reports/Graphify%20project%20evaluation.md).
 
 Graphify dựng knowledge graph cho một repo. Harness chỉ dùng **một phần** của nó: graph
 code dựng tại máy bằng tree-sitter (`--code-only`), phục vụ agent qua MCP server cục bộ,

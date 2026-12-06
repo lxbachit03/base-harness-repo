@@ -9,7 +9,7 @@ STATUS: completed
 REFERENCES:
 - docs-harness/tickets/completed/TBD-code-graph-pilot-ygz/ticket.md
 - docs/tools/graphify/README.md
-- R&D/graphify-research/reports/Đánh giá dự án Graphify.md
+- R&D/graphify-research/reports/Graphify project evaluation.md
 - docs-harness/harness-constraints/0822-user-authority-operation-gate.md
 
 ## Objective

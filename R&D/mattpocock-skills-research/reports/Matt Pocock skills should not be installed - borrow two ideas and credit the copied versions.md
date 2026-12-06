@@ -59,7 +59,7 @@ Hệ quả: nếu cài plugin tự cập nhật, hành vi agent trong Harness s�
 
 ## Phần lớn skill đã có người làm thay trong Harness; chỉ `retro` và `handoff` thêm được điều mới
 
-Bảng đầy đủ nằm ở note [alternatives_and_fit.md](../research_notes/Bộ%20skill%20của%20Matt%20Pocock%20không%20nên%20cài,%20chỉ%20mượn%20hai%20ý%20và%20ghi%20công%20bản%20đã%20chép/alternatives_and_fit.md). Tóm tắt:
+Bảng đầy đủ nằm ở note [alternatives_and_fit.md](../research_notes/Matt%20Pocock%20skills%20should%20not%20be%20installed%20-%20borrow%20two%20ideas%20and%20credit%20the%20copied%20versions/alternatives_and_fit.md). Tóm tắt:
 
 | Nhóm skill | Harness đã có | Verdict |
 | :--- | :--- | :--- |
@@ -133,4 +133,4 @@ Bước tiếp theo đề xuất, mỗi bước là một yêu cầu `improve-ha
 
 Mẫu nên cảnh giác: skill setup ghi vào `AGENTS.md`, và plugin tự cập nhật. Cả hai đều vượt cổng `improve-harness`. Mẫu nên học: mỗi skill nhỏ, có điều kiện "done" rõ, và bộ skill giữ danh sách `.out-of-scope/` ghi lại những gì đã từ chối và lý do.
 
-Folder nghiên cứu cũ [`R&D/aihero-skills-research/`](../../aihero-skills-research/Wayfinder_va_grill_me.md) (2026-11-24, về `grill-me` và `wayfinder`) được giữ nguyên. Nghiên cứu này nằm cạnh nó, dưới slug `mattpocock-skills`, theo đúng tên repo.
+Folder nghiên cứu cũ [`R&D/aihero-skills-research/`](../../aihero-skills-research/Wayfinder_and_grill_me.md) (2026-11-24, về `grill-me` và `wayfinder`) được giữ nguyên. Nghiên cứu này nằm cạnh nó, dưới slug `mattpocock-skills`, theo đúng tên repo.

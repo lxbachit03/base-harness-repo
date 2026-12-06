@@ -102,7 +102,7 @@ Harness's #075 rule. None of them has superpowers' Extra-class reviewer gate.
 - **ponytail** (`DietrichGebert/ponytail`, v5.3.3): a minimal-code rule set.
   This repo's study of 2026-11-23 found strong self-reported benchmarks, mixed
   independent results, and recommended a rewritten rule set for code projects
-  after a pilot. — `R&D/ponytail-research/reports/Ponytail và harness repo.md`
+  after a pilot. — `R&D/ponytail-research/reports/Ponytail and the harness repo.md`
 - **Claude Code host skills**: `simplify` ("Review the changed code for reuse,
   simplification, efficiency, and altitude cleanups") and `code-review`
   ("correctness bugs … broken CLAUDE.md rules"). They are host-provided, not

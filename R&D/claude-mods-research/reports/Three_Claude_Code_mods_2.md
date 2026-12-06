@@ -6,9 +6,9 @@
   - `cache-clock` 0.3.2 cùng repo, đọc ở commit `cd9448a7` (2026-11-10); `main` đã lên 0.3.4
   - `efficient-browser` 0.1.0 trong <https://github.com/Sagor31h2/claude-mods> (MIT), nhánh `dev` (nhánh duy nhất), commit `90df9ee2` (2026-11-15)
 - Ghi chú chi tiết (có số dòng và link nguồn):
-  - [effort-optimizer.md](<../research_notes/Ba mod Claude Code 2/effort-optimizer.md>)
-  - [cache-clock.md](<../research_notes/Ba mod Claude Code 2/cache-clock.md>)
-  - [efficient-browser.md](<../research_notes/Ba mod Claude Code 2/efficient-browser.md>)
+  - [effort-optimizer.md](<../research_notes/Three Claude Code mods 2/effort-optimizer.md>)
+  - [cache-clock.md](<../research_notes/Three Claude Code mods 2/cache-clock.md>)
+  - [efficient-browser.md](<../research_notes/Three Claude Code mods 2/efficient-browser.md>)
 
 ## Kết luận
 

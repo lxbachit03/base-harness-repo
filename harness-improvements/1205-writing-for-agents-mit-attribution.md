@@ -9,7 +9,7 @@ STATUS: completed
 REFERENCES:
 - .agents/skills/writing-for-agents/
 - .claude/skills/writing-for-agents/
-- R&D/mattpocock-skills-research/reports/Bộ skill của Matt Pocock không nên cài, chỉ mượn hai ý và ghi công bản đã chép.md
+- R&D/mattpocock-skills-research/reports/Matt Pocock skills should not be installed - borrow two ideas and credit the copied versions.md
 
 ## Objective
 

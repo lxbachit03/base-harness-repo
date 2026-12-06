@@ -8,7 +8,7 @@ CREATED: 2026-11-24
 STATUS: completed
 REFERENCES:
 - docs-harness/PERSONA.md
-- R&D/karpathy-llm-output-research/Dinh_dang_output_LLM.md
+- R&D/karpathy-llm-output-research/LLM_output_format.md
 
 ## Objective
 
