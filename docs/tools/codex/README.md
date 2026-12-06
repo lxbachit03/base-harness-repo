@@ -285,6 +285,10 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
   `docs-harness/plans/active/`), và rà lại một hoặc nhiều ticket rồi ghi đề xuất cải
   tiến Harness vào `harness-handoff.md` trong thư mục ticket, để mang về repo Harness
   gốc (từ `mattpocock/skills`, MIT).
+- **`cross-review`**: chỉ chạy khi User gọi tên: sau khi sửa code, gửi packet đủ ngữ
+  cảnh cho reviewer của nhà cung cấp khác (hiện là Gemini qua `agy`), review song song,
+  đối chiếu và phản biện một vòng rồi gộp thành một kết luận; danh sách model ở
+  `docs-harness/AGENTS-CODE-REVIEW.md`.
 - **`imagegen`**, **`openai-docs`**, **`plugin-creator`**,
   **`skill-creator`**, **`skill-installer`**: các workflow hệ thống tương ứng.
 

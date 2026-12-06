@@ -117,6 +117,9 @@ not by itself authorize changing code.
 - [Harness status check](../.agents/skills/harness-check/SKILL.md): follow it for
   every User request to check the Harness status or whether the repository meets
   the User's requirements.
+- [Outside code reviewers](AGENTS-CODE-REVIEW.md): the other AI providers' models
+  and commands that the user-invoked `cross-review` skill calls; read when running it
+  or choosing an outside reviewer model.
 - [Jev System One configuration manifest](JEV-AI.md): project context, semantic
   scripts catalog and dynamic criteria.
 - [Herdr TUI orchestration](HERDR-TUI.md): only when the User asks for the Herdr
