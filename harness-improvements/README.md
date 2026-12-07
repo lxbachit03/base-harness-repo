@@ -148,3 +148,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Add a user-invoked desktop-control skill that runs a UI task by DESKTOP-CONTROL.md](1207-desktop-control-skill.md) — `#131_IMPROVE_HARNESS_1207`, `PRIORITY: [NORMAL]`
 - [Add a Memory location check to the improve-harness session review](1207-memory-location-check.md) — `#132_IMPROVE_HARNESS_1207`, `PRIORITY: [NORMAL]`
 - [Give improve-harness review findings a path:line source, a quoted line and a count per place](1207-review-finding-format.md) — `#133_IMPROVE_HARNESS_1207`, `PRIORITY: [NORMAL]`
+- [Back up host files outside git with a SHA-256 and RESTORE.md before a Harness change edits them](1207-host-file-backup.md) — `#134_IMPROVE_HARNESS_1207`, `PRIORITY: [NORMAL]`
