@@ -72,6 +72,7 @@ and a bounded target.
 | A decision only the User can make | `ask_question` |
 | Hand a plan to the execution model | `exit_plan_mode`, present only in plan-mode (Orchestrator) sessions |
 | Browser automation or web debugging | `playwright-cli` through `run_command` (browser note below); `chrome-devtools-plugin` skills and `/browser` only where Google Chrome runs with remote debugging |
+| Drive a Windows app through its UI | the global `agent-desktop` MCP entry: `docs-harness/DESKTOP-CONTROL.md` |
 | Modern web platform guidance | `modern-web-guidance-plugin` skills (`modern-web-guidance`, `chrome-extensions`) |
 | AGY configuration or SDK work | `agy-customizations`, `antigravity-guide`, `google-antigravity-sdk` skills |
 | Semantic judgment, fast classification, Jev primitives | `typesafe-ai` (`.agents/skills/typesafe-ai/scripts/invoke-typesafe.ps1`) |

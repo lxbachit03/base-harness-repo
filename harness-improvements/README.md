@@ -144,3 +144,5 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Act on the YGZ coupon retro handoff: search-worker fallback, worker role and session-start reads](1206-ygz-coupon-retro-handoff.md) — `#127_IMPROVE_HARNESS_1206`, `PRIORITY: [MEDIUM]`
 - [Add a cross-provider code review skill and a list of outside reviewer models (Gemini first)](1206-cross-provider-code-review.md) — `#128_IMPROVE_HARNESS_1206`, `PRIORITY: [NORMAL]`
 - [Add a Plain / Controlled (STE-lite) + Send check persona with three rules borrowed from Caveman](1206-persona-send-check-addon.md) — `#129_IMPROVE_HARNESS_1206`, `PRIORITY: [NORMAL]`
+- [Route browser and Windows-app control per host in DESKTOP-CONTROL.md](1207-desktop-control-routing.md) — `#130_IMPROVE_HARNESS_1207`, `PRIORITY: [NORMAL]`
+- [Add a user-invoked desktop-control skill that runs a UI task by DESKTOP-CONTROL.md](1207-desktop-control-skill.md) — `#131_IMPROVE_HARNESS_1207`, `PRIORITY: [NORMAL]`

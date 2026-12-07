@@ -64,6 +64,7 @@ and a bounded target.
 | Recurring or scheduled work | `CronCreate` / `CronList` / `CronDelete` (deferred) |
 | Load a repository procedure | `Skill` |
 | Jev primitives, only when the User asks for Jev or the `jev-hook` applies (`docs-harness/JEV-AI.md`) | `typesafe-ai` (`.agents/skills/typesafe-ai/scripts/invoke-typesafe.ps1`) |
+| Drive a Windows app through its UI | `agent-desktop` CLI, only in terminal `claude` with Code Mode: `docs-harness/DESKTOP-CONTROL.md` |
 | Publish a page the User or team will use | `Artifact` |
 | External service data | `mcp__<server>__<tool>` from a connected, authenticated server |
 | Bounded independent investigation | `Agent`, only under the delegation rule below |

@@ -122,6 +122,8 @@ not by itself authorize changing code.
   or choosing an outside reviewer model.
 - [Jev System One configuration manifest](JEV-AI.md): project context, semantic
   scripts catalog and dynamic criteria.
+- [Desktop and browser control](DESKTOP-CONTROL.md): which tool drives a web page
+  or a Windows app on each host; read when a task drives either through its UI.
 - [Herdr TUI orchestration](HERDR-TUI.md): only when the User asks for the Herdr
   TUI, a Herdr pane or the `herdr` command. When the User names only "Herdr", ask
   whether they mean the TUI or the desktop app before reading either.
