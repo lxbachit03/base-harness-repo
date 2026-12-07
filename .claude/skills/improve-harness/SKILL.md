@@ -37,6 +37,10 @@ shows friction, each with its source:
 - **Tool economy**: a tool call or read that cost many tokens and could be smaller.
 - **No-ops**: an instruction that does not change behaviour from the default.
 - **Information access**: information the agent needed and could not reach.
+- **Memory location**: a project rule or decision held only in one host's memory
+  (Claude auto memory, a personal skill, app settings), so other hosts and machines
+  never load it. Read that memory; propose moving the rule to a project document
+  and leaving a pointer in memory.
 
 A mechanical mistake (a fixed pattern, a naming or file-location rule) gets a check in
 an existing script as its proposal, ahead of a new written rule.
