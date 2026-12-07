@@ -67,5 +67,7 @@ Done when every finding carries a proposal and every gap in proof is named.
 | `skill-mirror` | `.agents/skills` and `.claude/skills` are byte-identical | docs/tools/claude/README.md > 7.1 |
 | `folder-readmes` | Every `docs-harness/` folder outside template scaffolds has README.md | docs/raw-requirements/skills/init-harness-repo.json > Yêu cầu 1.6 |
 | `requirements` | With `--requirements`, every `docs/raw-requirements/` JSON file parses; its text is printed for step 2 | docs/raw-requirements/README.md > JSON format |
+| `findings` | With `--findings`, each `- ` line on stdin has the review finding shape, and its quote matches the cited file within 2 lines; a command source is taken as given | improve-harness SKILL.md > 1. Preserve the baseline |
 
-The `--quick` mode runs the first three rows.
+The `--quick` mode runs the first three rows. The `--findings` mode runs only its
+own row, for `improve-harness` review findings.

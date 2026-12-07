@@ -4,6 +4,11 @@
 Usage (from any directory):
     python -I .agents/skills/harness-check/scripts/harness_check.py
         [--quick] [--requirements] [--root PATH]
+    ... harness_check.py --findings < findings.txt
+
+--findings      check review finding lines read from stdin instead of the
+                repository: each "- " line must have the improve-harness shape
+                and its quote must match the cited file line
 
 --quick         run only INDEX's session-start alignment check
 --requirements  also print docs/raw-requirements/ as indented text for the
@@ -39,6 +44,7 @@ ENTRY_RULE = "docs-harness/templates/README.md > Routing and proof"
 LINK_RULE = "docs-harness/templates/README.md > Routing and proof"
 MIRROR_RULE = "docs/tools/claude/README.md > 7.1"
 README_RULE = "docs/raw-requirements/skills/init-harness-repo.json > Yêu cầu 1.6"
+FINDING_RULE = ".agents/skills/improve-harness/SKILL.md > 1. Preserve the baseline"
 REQUIREMENTS_RULE = "docs/raw-requirements/README.md > JSON format"
 
 PRIORITIES = ("[CRITIAL]", "[MEDIUM]", "[NORMAL]")
@@ -57,6 +63,11 @@ DATE_RE = re.compile(r"^\d{4}-(\d{2})-(\d{2})$")
 INDEX_ENTRY_RE = re.compile(
     "^- \\[[^\\]]*\\]\\(([^)\\s]+)\\)\\s*—\\s*`(#\\d{3,}_[A-Z][A-Z_]*_\\d{4})`,"
     "\\s*`PRIORITY:\\s*(\\[[A-Z]+\\])`")
+# A review finding: - `source` — "quote" — proposal (em dash, en dash or hyphen).
+FINDING_RE = re.compile(
+    r'^- `(?P<src>[^`]+)`\s+[—–-]+\s+"(?P<quote>.+?)"\s+[—–-]+\s+(?P<proposal>\S.*)$')
+SOURCE_LINE_RE = re.compile(r"^(?P<path>.+?):(?P<start>\d+)(?:-(?P<end>\d+))?$")
+ELLIPSIS_RE = re.compile(r"\s*(?:…|\.\.\.)\s*")
 TREE_LINE_RE = re.compile(
     "^((?:│   |    )*)(?:├── |└── )(.+?)\\s*$")
 
@@ -628,6 +639,74 @@ class Checker:
         return lines
 
 
+def squash(text):
+    """Compare quotes without Markdown backticks, quote styles or spacing."""
+    text = text.replace("`", "").replace("\\\"", '"')
+    for a, b in (("“", '"'), ("”", '"'), ("‘", "'"), ("’", "'")):
+        text = text.replace(a, b)
+    return " ".join(text.split())
+
+
+def check_findings(root, lines):
+    """Check review finding lines against the improve-harness shape and the files they cite."""
+    report, good, bad, commands = Report(), 0, [], []
+    for number, raw in enumerate(lines, 1):
+        line = raw.strip()
+        if not line.startswith("- "):
+            continue
+        label = "line %d" % number
+        match = FINDING_RE.match(line)
+        if not match:
+            bad.append('%s: not in the shape - `path:line` — "quote" — proposal: %s'
+                       % (label, line[:120]))
+            continue
+        src, quote = match.group("src").strip(), match.group("quote")
+        where = SOURCE_LINE_RE.match(src)
+        if not where:
+            if " " in src:  # a command: its output cannot be reread here
+                commands.append("%s: %s" % (label, src[:80]))
+                good += 1
+            else:
+                bad.append("%s: source has no line number: %s" % (label, src))
+            continue
+        path = os.path.expanduser(where.group("path"))
+        if not os.path.isabs(path):
+            path = os.path.join(root, path)
+        if not os.path.isfile(path):
+            bad.append("%s: cited file not found: %s" % (label, where.group("path")))
+            continue
+        with open(path, encoding="utf-8", errors="replace") as handle:
+            text = handle.read().splitlines()
+        start = int(where.group("start"))
+        end = int(where.group("end") or start)
+        if not 1 <= start <= len(text):
+            bad.append("%s: %s has %d lines, cited line %d" % (label, src, len(text), start))
+            continue
+        window = squash(" ".join(text[max(0, start - 3):min(len(text), end + 2)]))
+        parts = [squash(part) for part in ELLIPSIS_RE.split(quote) if squash(part)]
+        missing = [part for part in parts if part not in window]
+        if missing:
+            bad.append('%s: quote not found within 2 lines of %s: "%s"'
+                       % (label, src, missing[0][:80]))
+        else:
+            good += 1
+    total = good + len(bad)
+    if not total:
+        report.add("drift", "findings", FINDING_RULE,
+                   'no "- " finding lines on stdin; a review with 0 findings skips this check')
+    elif bad:
+        report.add("drift", "findings", FINDING_RULE,
+                   "%d of %d finding lines fail; fix the source and quote or drop the finding"
+                   % (len(bad), total), bad)
+    else:
+        report.add("ok", "findings", FINDING_RULE,
+                   "%d finding lines match their shape and cited lines" % total)
+    if commands:
+        report.add("info", "findings", FINDING_RULE,
+                   "%d command source(s): quote taken as given" % len(commands), commands)
+    return report
+
+
 def default_root():
     here = os.path.dirname(os.path.abspath(__file__))
     return os.path.abspath(os.path.join(here, os.pardir, os.pardir, os.pardir, os.pardir))
@@ -641,11 +720,23 @@ def main(argv=None):
     parser.add_argument("--requirements", action="store_true",
                         help="also print docs/raw-requirements/ for the agent's comparison")
     parser.add_argument("--root", help="repository root to check (default: this script's repository)")
+    parser.add_argument("--findings", action="store_true",
+                        help="check review finding lines read from stdin")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     root = os.path.abspath(args.root) if args.root else default_root()
+    if args.findings:
+        if hasattr(sys.stdin, "reconfigure"):
+            sys.stdin.reconfigure(encoding="utf-8", errors="replace")
+        report = check_findings(root, sys.stdin.read().splitlines())
+        print("harness-check findings | root: %s" % root.replace(os.sep, "/"))
+        report.emit()
+        drift = report.drift()
+        print("RESULT: %s" % ("clean (exit 0)" if not drift
+                              else "drift in %d check(s) (exit 1)" % drift))
+        return 1 if drift else 0
     checker = Checker(root)
     if not os.path.isfile(checker.index):
         print("[error] no docs-harness/INDEX.md under %s" % root)

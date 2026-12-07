@@ -26,7 +26,7 @@ Leave a candidate scoped to that project only for that repository.
 
 When the request points at a session rather than a named gap, read that session's
 evidence and check it at each place below. Record a finding only where the evidence
-shows friction, each with its source:
+shows friction:
 
 - **Navigation**: time spent finding a file or rule; a missing or weak pointer.
 - **Checks**: a mistake a script could have caught. Look at existing scripts such as
@@ -41,6 +41,20 @@ shows friction, each with its source:
   (Claude auto memory, a personal skill, app settings), so other hosts and machines
   never load it. Read that memory; propose moving the rule to a project document
   and leaving a pointer in memory.
+
+Report every place above with its finding count; 0 is a complete answer for a place
+the evidence clears. Write each finding in this shape:
+
+```text
+- `path:line` — "the line quoted from that place" — proposal
+```
+
+For command output, `path:line` is the command and the quote its output line; for
+something missing, it is the line that should hold it. A file outside the repository,
+such as host memory, is cited by its full path. Before reporting, pipe the finding
+lines to `python -I .agents/skills/harness-check/scripts/harness_check.py --findings`
+and run it until its RESULT is clean: fix each line it lists, or drop a finding that
+has no source line.
 
 A mechanical mistake (a fixed pattern, a naming or file-location rule) gets a check in
 an existing script as its proposal, ahead of a new written rule.
