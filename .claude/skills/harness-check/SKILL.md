@@ -63,7 +63,7 @@ Done when every finding carries a proposal and every gap in proof is named.
 | `ids` | IDs are unique, sequence numbers unreused, and the name prefix and CREATED match the ID date | templates/README.md > Immutable identity |
 | `metadata` | Required fields exist, PRIORITY is valid, and STATUS fits the plans/ lifecycle folder | templates/README.md > Common metadata |
 | `index-entries` | Each ID entry in INDEX and in the folder READMEs it links matches its file's ID and PRIORITY, once per route | templates/README.md > Routing and proof |
-| `links` | Local links and anchors in Markdown resolve, with exact letter case (`.claude/skills` and `docs-harness/templates` skipped); base-only targets in a consumer as in `index-links` | templates/README.md > Routing and proof |
+| `links` | Local links and anchors in Markdown resolve, with exact letter case (`.claude/skills`, `docs-harness/templates` and `mock-sources` skipped); base-only targets in a consumer as in `index-links` | templates/README.md > Routing and proof |
 | `skill-mirror` | `.agents/skills` and `.claude/skills` are byte-identical | docs/tools/claude/README.md > 7.1 |
 | `folder-readmes` | Every `docs-harness/` folder outside template scaffolds has README.md | docs/raw-requirements/skills/init-harness-repo.json > Yêu cầu 1.6 |
 | `requirements` | With `--requirements`, every `docs/raw-requirements/` JSON file parses; its text is printed for step 2 | docs/raw-requirements/README.md > JSON format |

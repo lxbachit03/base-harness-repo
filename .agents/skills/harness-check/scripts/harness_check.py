@@ -49,7 +49,8 @@ REQUIREMENTS_RULE = "docs/raw-requirements/README.md > JSON format"
 
 PRIORITIES = ("[CRITIAL]", "[MEDIUM]", "[NORMAL]")
 REQUIRED_FIELDS = ("ID", "PRIORITY", "TITLE", "CREATED", "STATUS", "REFERENCES")
-SKIPPED_DIRS = (".claude/skills", "docs-harness/templates")
+# mock-sources/ holds git-ignored clones of other projects for replays.
+SKIPPED_DIRS = (".claude/skills", "docs-harness/templates", "mock-sources")
 
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
 INLINE_CODE_RE = re.compile(r"(`+)(.+?)\1")
