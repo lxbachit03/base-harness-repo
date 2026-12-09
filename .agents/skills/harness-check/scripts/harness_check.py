@@ -282,7 +282,10 @@ class Checker:
         return self._text[k]
 
     def rel(self, path):
-        return os.path.relpath(path, self.root).replace(os.sep, "/")
+        try:
+            return os.path.relpath(path, self.root).replace(os.sep, "/")
+        except ValueError:  # another drive (Windows): no relative path exists
+            return path.replace(os.sep, "/")
 
     def hrel(self, path):
         return os.path.relpath(path, self.harness).replace(os.sep, "/")

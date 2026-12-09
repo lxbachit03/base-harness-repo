@@ -112,8 +112,10 @@ coherent intervention. Preserve consumer policy and unrelated work.
 A file outside this repository's git (host settings, host memory, MCP or agent
 config) has no history to return to. Before its first edit, copy it into
 `~/.harness-backup/<YYYYMMDD-HHMM>/`, record its SHA-256, and write a `RESTORE.md`
-there naming each original path, its backup copy and that hash. Name the backup
-folder in the record; a restore copies the backup back and checks the hash.
+there naming each original path, its backup copy and that hash:
+`python -I .agents/skills/improve-harness/scripts/backup_host_files.py <file>...`
+does all three and prints the folder; without Python, do them by hand. Name the
+backup folder in the record; a restore copies the backup back and checks the hash.
 
 Done when contradictory current guidance is reconciled, local checks pass, and each
 edited file outside git has its backup and `RESTORE.md`.
