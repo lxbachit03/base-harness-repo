@@ -65,7 +65,9 @@ Create it before intervention edits from docs-harness/templates/harness-improvem
 Name it MMDD-lowercase-kebab-case-description.md, using the creation date in
 Asia/Bangkok with zero-padded month/day, for example 0906-update-index-routing.md.
 Follow docs-harness/templates/README.md for the global ID, metadata and collision
-checks; use TAG: [IMPROVE_HARNESS] and list the record in
+checks: take the ID, CREATED and file name from
+`python -I .agents/skills/harness-check/scripts/harness_check.py --next-id IMPROVE_HARNESS --slug <description>`.
+Use TAG: [IMPROVE_HARNESS] and list the record in
 harness-improvements/README.md, the route INDEX keeps for that
 classification.
 

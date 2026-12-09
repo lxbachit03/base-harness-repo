@@ -56,9 +56,12 @@ an ID only when separately promoted.
 
 ## Immutable identity
 
-Before creating a resource, discover real ID metadata across docs-harness/,
-excluding templates. Select the next global sequence, max + 1, padded to at
-least three digits. Use #<sequence>_<creation-kind>_<MMDD>.
+Before creating a resource, discover real ID metadata across docs-harness/ and
+harness-improvements/, excluding templates. Select the next global sequence,
+max + 1, padded to at least three digits. Use #<sequence>_<creation-kind>_<MMDD>.
+`python -I .agents/skills/harness-check/scripts/harness_check.py --next-id <KIND> --slug <meaning>`
+applies this section: it prints the ID, CREATED and a free file name after
+rechecking IDs. Without Python, apply it by hand.
 Creation kind is the applicable classification (DOMAIN_UNCERTAIN or
 DOMAIN_CONFIRMED for a domain); an unclassified supporting plan may use PLAN.
 Creation kind records origin, not current classification.

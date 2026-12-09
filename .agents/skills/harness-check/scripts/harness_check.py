@@ -6,10 +6,15 @@ Usage (from any directory):
         [--quick] [--requirements] [--root PATH]
         [--session [--model ID] [--host claude|agy|other]]
     ... harness_check.py --findings < findings.txt
+    ... harness_check.py --next-id KIND [--slug SLUG]
 
 --findings      check review finding lines read from stdin instead of the
                 repository: each "- " line must have the improve-harness shape
                 and its quote must match the cited file line
+
+--next-id KIND  run only the ids check, then print the next ID, the
+                Asia/Bangkok CREATED date and, with --slug, a free file name
+                for a new resource of that creation kind
 
 --quick         run only INDEX's session-start alignment check
 --requirements  also print docs/raw-requirements/ as indented text for the
@@ -27,6 +32,7 @@ judges structure only, never business facts or what a requirement means.
 """
 
 import argparse
+import datetime
 import itertools
 import json
 import os
@@ -76,6 +82,17 @@ ELLIPSIS_RE = re.compile(r"\s*(?:…|\.\.\.)\s*")
 TREE_LINE_RE = re.compile(
     "^((?:│   |    )*)(?:├── |└── )(.+?)\\s*$")
 STEP_RE = re.compile(r"^(\d+)\.\s+(.*)$")
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+# Asia/Bangkok has no daylight saving time; a fixed offset needs no zone data.
+BANGKOK = datetime.timezone(datetime.timedelta(hours=7))
+# Creation kinds (templates/README.md > Immutable identity) and where each is created.
+NEXT_ID_FOLDERS = {
+    "IMPROVE_HARNESS": ("harness-improvements",),
+    "CONSTRAINTS": ("docs-harness/harness-constraints", "docs-harness/project-constraints"),
+    "DOMAIN_UNCERTAIN": ("docs-harness/domain",),
+    "DOMAIN_CONFIRMED": ("docs-harness/domain",),
+    "PLAN": ("docs-harness/plans/active",),
+}
 CHECKBOX_RE = re.compile(r"^\s*- \[([ xX])\]\s+(.*)$")
 
 
@@ -429,6 +446,48 @@ class Checker:
         else:
             report.add("ok", "folder-tree", INDEX_RULE,
                        "%d folders match the Folder Tree" % len(disk))
+
+    # Next identity (--next-id) -------------------------------------------
+
+    def next_identity(self, report, resources, kind, slug):
+        """Next ID, Asia/Bangkok CREATED and a free file name for a new resource."""
+        numbers = [int(m.group(1)) for m in (ID_RE.match(f["ID"]) for _, f in resources) if m]
+        today = datetime.datetime.now(BANGKOK).date()
+        mmdd = today.strftime("%m%d")
+        lines = ["## Next resource identity (%s)" % IDENTITY_RULE,
+                 "ID: #%03d_%s_%s" % (max(numbers, default=0) + 1, kind, mmdd),
+                 "CREATED: %s (Asia/Bangkok)" % today.isoformat()]
+        if not slug:
+            lines.append("file: pass --slug to name the file and check that it is free")
+            return lines
+        if not SLUG_RE.match(slug):
+            report.add("drift", "next-id", IDENTITY_RULE,
+                       "slug '%s' is not lowercase-kebab-case" % slug)
+            return lines
+        folders = NEXT_ID_FOLDERS[kind]
+
+        def targets(name):
+            return [os.path.join(self.root, folder, name if not kind.startswith("DOMAIN")
+                                 else os.path.join(name[:-3], "README.md"))
+                    for folder in folders]
+
+        def taken(path):  # a domain takes its whole <MMDD>-<name>/ folder
+            return os.path.exists(os.path.dirname(path) if kind.startswith("DOMAIN") else path)
+
+        name, suffix = "%s-%s.md" % (mmdd, slug), 1
+        while any(taken(p) for p in targets(name)):
+            suffix += 1
+            name = "%s-%s-%d.md" % (mmdd, slug, suffix)
+        wanted = targets("%s-%s.md" % (mmdd, slug))
+        shown = [self.rel(p) for p in targets(name)]
+        lines.append("file: %s" % " or ".join(shown))
+        if suffix > 1:
+            report.add("drift", "next-id", IDENTITY_RULE,
+                       "%s is taken; use a distinct slug or the free name above"
+                       % " / ".join(self.rel(p) for p in wanted))
+        else:
+            report.add("ok", "next-id", IDENTITY_RULE, "file name is free")
+        return lines
 
     # Full checks ---------------------------------------------------------
 
@@ -911,6 +970,10 @@ def main(argv=None):
     parser.add_argument("--root", help="repository root to check (default: this script's repository)")
     parser.add_argument("--findings", action="store_true",
                         help="check review finding lines read from stdin")
+    parser.add_argument("--next-id", choices=sorted(NEXT_ID_FOLDERS), metavar="KIND",
+                        help="print the next ID, CREATED and file name for a new resource"
+                             " of this creation kind: %s" % ", ".join(sorted(NEXT_ID_FOLDERS)))
+    parser.add_argument("--slug", help="lowercase-kebab-case meaning for --next-id's file name")
     parser.add_argument("--session", action="store_true",
                         help="also print the files INDEX's Session retrieval selects")
     parser.add_argument("--model", help="exact model+effort identifier for --session")
@@ -939,6 +1002,18 @@ def main(argv=None):
 
     report = Report()
     resources = checker.resources()
+    if args.next_id:
+        checker.check_ids(report, resources)
+        lines = checker.next_identity(report, resources, args.next_id, args.slug)
+        print("harness-check next-id | root: %s" % root.replace(os.sep, "/"))
+        report.emit()
+        print()
+        for line in lines:
+            print(line)
+        drift = report.drift()
+        print("RESULT: %s" % ("clean (exit 0)" if not drift
+                              else "drift in %d check(s) (exit 1)" % drift))
+        return 1 if drift else 0
     checker.check_routing(report, resources)
     checker.check_index_links(report)
     checker.check_folder_tree(report)
