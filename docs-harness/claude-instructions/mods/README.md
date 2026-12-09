@@ -1,6 +1,7 @@
 # Claude Code mods
 
-Mods are Claude Code plugins the User built to change Claude's own interface. Each mod
+Mods are Claude Code plugins that change Claude's own interface, built by the User or by
+a third party the User chose. Each mod
 below has its own file with its install, update and remove steps. This README loads at
 session start; a mod's own file loads only when this README sends you to it.
 
@@ -29,3 +30,5 @@ When the User asks about a mod, or to update or remove one, read its file.
 
 - [x] [cache-watch](cache-watch.md): a band above the prompt with the prompt cache state,
   the time left and the cost if it expires; warns 5 minutes before expiry.
+- [x] [filetree](filetree.md): a file tree pane with git status that lights the files
+  Claude reads, writes and commits (third-party).
