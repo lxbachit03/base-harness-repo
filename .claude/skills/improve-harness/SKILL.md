@@ -144,7 +144,10 @@ Pending replay keeps STATUS: active with the missing proof and next case.
 Legacy experiments already under plans/ retain that plan lifecycle. Preserve
 their history without retroactively claiming they passed earlier reruns. Before
 completion, confirm the `Purposes` checklist remains intact and distinct from
-the Objective, Scope, Validation and Result sections.
+the Objective, Scope, Validation and Result sections. Before reporting, run
+`python -I .agents/skills/harness-check/scripts/harness_check.py --record <record path>`
+and fix each drift row: it checks the record's metadata, template sections,
+README entry, STATUS against its decision and the backup hashes.
 
 Report the record path, baseline, changed owners, checks, fresh scenario results, decision, and
 limitations. If a replay exposes a defect, revise and rerun the affected case.

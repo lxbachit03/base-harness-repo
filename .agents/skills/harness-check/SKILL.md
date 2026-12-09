@@ -24,7 +24,8 @@ context and are not drift. `--quick` runs only INDEX's session-start
 alignment check. `--session --model <id> [--host claude|agy|other]` adds the
 Session reads list INDEX step 2 uses; it prints reads and never changes RESULT.
 `--next-id KIND [--slug SLUG]` runs only the `ids` row and its own row, for a
-writer creating a resource.
+writer creating a resource. `--record PATH` runs only the `record-*` rows, for
+one improvement record.
 
 Without Python 3, run the checks in the table below by hand and report the
 script run as unattempted.
@@ -71,6 +72,11 @@ Done when every finding carries a proposal and every gap in proof is named.
 | `folder-readmes` | Every `docs-harness/` folder outside template scaffolds has README.md | docs/raw-requirements/skills/init-harness-repo.json > Yêu cầu 1.6 |
 | `requirements` | With `--requirements`, every `docs/raw-requirements/` JSON file parses; its text is printed for step 2 | docs/raw-requirements/README.md > JSON format |
 | `next-id` | With `--next-id`, prints the next ID (max + 1), CREATED in Asia/Bangkok and, with `--slug`, the file name; a lowercase-kebab-case slug whose file is free passes | templates/README.md > Immutable identity |
+| `record-metadata` | With `--record`, the record sits directly in `harness-improvements/`, is named `MMDD-kebab-case.md`, has every metadata field, an `IMPROVE_HARNESS` ID, TAG and a valid PRIORITY | improve-harness SKILL.md > 1. Preserve the baseline |
+| `record-sections` | With `--record`, every `##` section of `templates/harness-improvement.md` in order, `Purposes` directly after `Objective` with a `- [ ]` or `- [x]` item | improve-harness SKILL.md > 1. Preserve the baseline |
+| `record-listed` | With `--record`, one entry in `harness-improvements/README.md` with the file's ID and PRIORITY | improve-harness SKILL.md > 1. Preserve the baseline |
+| `record-status` | With `--record`, `completed` has a Decision and Result that does not open with "pending"; `active` names a pending proof or choice | improve-harness SKILL.md > 4. Decide and report |
+| `record-backup` | With `--record`, each `~/.harness-backup/<stamp>/` the record names has `RESTORE.md` and holds each backup copy's SHA-256 there; `info` when it names none | improve-harness SKILL.md > 2. Change the owning contract |
 | `findings` | With `--findings`, each `- ` line on stdin has the review finding shape, and its quote matches the cited file within 2 lines; a command source is taken as given | improve-harness SKILL.md > 1. Preserve the baseline |
 
 The `--quick` mode runs the first three rows. The `--findings` mode runs only its

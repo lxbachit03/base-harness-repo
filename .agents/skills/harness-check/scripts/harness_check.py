@@ -7,6 +7,7 @@ Usage (from any directory):
         [--session [--model ID] [--host claude|agy|other]]
     ... harness_check.py --findings < findings.txt
     ... harness_check.py --next-id KIND [--slug SLUG]
+    ... harness_check.py --record harness-improvements/<record>.md
 
 --findings      check review finding lines read from stdin instead of the
                 repository: each "- " line must have the improve-harness shape
@@ -15,6 +16,10 @@ Usage (from any directory):
 --next-id KIND  run only the ids check, then print the next ID, the
                 Asia/Bangkok CREATED date and, with --slug, a free file name
                 for a new resource of that creation kind
+
+--record PATH   check one improvement record: metadata and name, template
+                sections, README entry, STATUS against its decision, and the
+                hashes of each ~/.harness-backup/<stamp>/ folder it names
 
 --quick         run only INDEX's session-start alignment check
 --requirements  also print docs/raw-requirements/ as indented text for the
@@ -33,6 +38,7 @@ judges structure only, never business facts or what a requirement means.
 
 import argparse
 import datetime
+import hashlib
 import itertools
 import json
 import os
@@ -83,6 +89,12 @@ TREE_LINE_RE = re.compile(
     "^((?:│   |    )*)(?:├── |└── )(.+?)\\s*$")
 STEP_RE = re.compile(r"^(\d+)\.\s+(.*)$")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+RECORD_NAME_RE = re.compile(r"^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
+SECTION_RE = re.compile(r"^## (.+?)\s*$", re.M)
+BACKUP_RE = re.compile(r"~/\.harness-backup/(\d{8}-\d{4})")
+RECORD_RULE_1 = ".agents/skills/improve-harness/SKILL.md > 1. Preserve the baseline"
+RECORD_RULE_2 = ".agents/skills/improve-harness/SKILL.md > 2. Change the owning contract"
+RECORD_RULE_4 = ".agents/skills/improve-harness/SKILL.md > 4. Decide and report"
 # Asia/Bangkok has no daylight saving time; a fixed offset needs no zone data.
 BANGKOK = datetime.timezone(datetime.timedelta(hours=7))
 # Creation kinds (templates/README.md > Immutable identity) and where each is created.
@@ -145,6 +157,12 @@ def metadata(text):
         if match and match.group(1) not in fields:
             fields[match.group(1)] = match.group(2).strip()
     return fields
+
+
+def section(text, title):
+    """Body of the level-two section with this title, or an empty string."""
+    match = re.search(r"^## %s\s*$(.*?)(?=^## |\Z)" % re.escape(title), text, re.M | re.S)
+    return match.group(1) if match else ""
 
 
 def folder_tree(index_text):
@@ -488,6 +506,114 @@ class Checker:
         else:
             report.add("ok", "next-id", IDENTITY_RULE, "file name is free")
         return lines
+
+    # One improvement record (--record) -----------------------------------
+
+    def check_record(self, report, path):
+        """Rows for one improvement record against improve-harness's measurable rules."""
+        text, name = self.text(path), self.rel(path)
+        fields = metadata(text)
+        problems = []
+        if key(os.path.dirname(path)) != key(self.records):
+            problems.append("not directly in harness-improvements/")
+        if not RECORD_NAME_RE.match(os.path.basename(path)):
+            problems.append("file name is not MMDD-lowercase-kebab-case.md")
+        missing = [f for f in REQUIRED_FIELDS if f not in fields]
+        if missing:
+            problems.append("missing field(s): " + ", ".join(missing))
+        match = ID_RE.match(fields.get("ID", ""))
+        if "ID" in fields and not (match and match.group(2) == "IMPROVE_HARNESS"):
+            problems.append("ID %s is not #<sequence>_IMPROVE_HARNESS_<MMDD>" % fields["ID"])
+        if fields.get("TAG") != "[IMPROVE_HARNESS]":
+            problems.append("TAG is %s, not [IMPROVE_HARNESS]" % fields.get("TAG", "missing"))
+        if "PRIORITY" in fields and fields["PRIORITY"] not in PRIORITIES:
+            problems.append("PRIORITY %s is not one of %s" % (fields["PRIORITY"], ", ".join(PRIORITIES)))
+        self.record_row(report, "record-metadata", RECORD_RULE_1, problems,
+                        "%s: ID %s, metadata and file name follow the rules"
+                        % (name, fields.get("ID")))
+
+        template = self.text(os.path.join(self.harness, "templates", "harness-improvement.md"))
+        want = SECTION_RE.findall(template)
+        have = SECTION_RE.findall(strip_code(text, inline=False))
+        problems = ["missing section: ## " + s for s in want if s not in have]
+        if not problems and [s for s in have if s in want] != want:
+            problems.append("sections out of template order: " + ", ".join(have))
+        if "Objective" in have and "Purposes" in have and \
+                have.index("Purposes") != have.index("Objective") + 1:
+            problems.append("## Purposes is not directly after ## Objective")
+        if "Purposes" in have and not any(
+                CHECKBOX_RE.match(line) for line in section(text, "Purposes").split("\n")):
+            problems.append("## Purposes has no - [ ] or - [x] item")
+        self.record_row(report, "record-sections", RECORD_RULE_1, problems,
+                        "%d template sections in order; Purposes follows Objective with a checklist"
+                        % len(want))
+
+        readme = os.path.join(self.records, "README.md")
+        entries = []
+        for line in self.text(readme).split("\n"):
+            entry = INDEX_ENTRY_RE.match(line.strip())
+            if entry and key(os.path.join(self.records, urllib.parse.unquote(entry.group(1)))) \
+                    == key(path):
+                entries.append(entry)
+        if len(entries) != 1:
+            problems = ["listed %d times in harness-improvements/README.md, expected once"
+                        % len(entries)]
+        else:
+            problems = ["README entry has %s %s, file has %s" % (label, got, fields.get(field))
+                        for label, field, got in (("ID", "ID", entries[0].group(2)),
+                                                  ("PRIORITY", "PRIORITY", entries[0].group(3)))
+                        if got != fields.get(field)]
+        self.record_row(report, "record-listed", RECORD_RULE_1, problems,
+                        "listed once in harness-improvements/README.md with its ID and PRIORITY")
+
+        status, decision = fields.get("STATUS", ""), section(text, "Decision and Result").strip()
+        pending = "pending" in decision.lower()
+        if status == "completed":  # earlier pending lines may stay as history below
+            problems = [] if decision and not re.match(r"(?i)\W*pending", decision) else \
+                ["STATUS completed but Decision and Result is empty or opens with pending"]
+        elif status == "active":
+            problems = [] if pending else \
+                ["STATUS active but Decision and Result names no pending proof or choice"]
+        else:
+            problems = ["STATUS %s is neither active nor completed" % (status or "missing")]
+        self.record_row(report, "record-status", RECORD_RULE_4, problems,
+                        "STATUS %s fits Decision and Result" % status)
+
+        stamps = sorted(set(BACKUP_RE.findall(text)))
+        if not stamps:
+            report.add("info", "record-backup", RECORD_RULE_2,
+                       "names no ~/.harness-backup/<stamp>/ folder (none needed when no file"
+                       " outside git was edited)")
+            return
+        problems, hashed = [], 0
+        for stamp in stamps:
+            folder = os.path.join(os.path.expanduser("~"), ".harness-backup", stamp)
+            restore = os.path.join(folder, "RESTORE.md")
+            if not os.path.isfile(restore):
+                problems.append("~/.harness-backup/%s/RESTORE.md not found" % stamp)
+                continue
+            restore_text = self.text(restore).lower()
+            copies = [p for r, p in tree_files(folder).items() if r != "RESTORE.md"]
+            if not copies:
+                problems.append("~/.harness-backup/%s holds no backup copy" % stamp)
+            for copy in copies:
+                digest = hashlib.sha256(read_bytes(copy)).hexdigest()
+                if digest in restore_text:
+                    hashed += 1
+                else:
+                    problems.append("%s: SHA-256 %s not in RESTORE.md"
+                                    % (os.path.relpath(copy, folder).replace(os.sep, "/"),
+                                       digest[:12]))
+        self.record_row(report, "record-backup", RECORD_RULE_2, problems,
+                        "%d backup copy(ies) in %d folder(s) match RESTORE.md hashes"
+                        % (hashed, len(stamps)))
+
+    @staticmethod
+    def record_row(report, check, rule, problems, ok_text):
+        if problems:
+            report.add("drift", check, rule, "%d problem(s)" % len(problems), problems)
+        else:
+            report.add("ok", check, rule, ok_text)
 
     # Full checks ---------------------------------------------------------
 
@@ -974,6 +1100,8 @@ def main(argv=None):
                         help="print the next ID, CREATED and file name for a new resource"
                              " of this creation kind: %s" % ", ".join(sorted(NEXT_ID_FOLDERS)))
     parser.add_argument("--slug", help="lowercase-kebab-case meaning for --next-id's file name")
+    parser.add_argument("--record", metavar="PATH",
+                        help="check one improvement record against improve-harness's rules")
     parser.add_argument("--session", action="store_true",
                         help="also print the files INDEX's Session retrieval selects")
     parser.add_argument("--model", help="exact model+effort identifier for --session")
@@ -1001,6 +1129,18 @@ def main(argv=None):
         return 2
 
     report = Report()
+    if args.record:
+        path = args.record if os.path.isabs(args.record) else os.path.join(root, args.record)
+        if not os.path.isfile(path):
+            print("[error] record not found: %s" % args.record)
+            return 2
+        checker.check_record(report, os.path.abspath(path))
+        print("harness-check record | root: %s" % root.replace(os.sep, "/"))
+        report.emit()
+        drift = report.drift()
+        print("RESULT: %s" % ("clean (exit 0)" if not drift
+                              else "drift in %d check(s) (exit 1)" % drift))
+        return 1 if drift else 0
     resources = checker.resources()
     if args.next_id:
         checker.check_ids(report, resources)

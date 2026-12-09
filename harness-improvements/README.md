@@ -153,3 +153,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Skip mock-sources in the harness_check link scan and repoint the stale SESSION.md line](1207-check-scope-and-stale-pointer.md) — `#135_IMPROVE_HARNESS_1207`, `PRIORITY: [NORMAL]`
 - [Print the session-start read list with harness_check --session, so an agent reads every file Session retrieval selects](1209-session-start-manifest.md) — `#136_IMPROVE_HARNESS_1209`, `PRIORITY: [MEDIUM]`
 - [Allocate the next resource ID, creation date and file name with harness_check --next-id](1210-next-id-allocation.md) — `#137_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
+- [Check an improvement record's shape, listing, status and backups with harness_check --record](1210-record-preflight-check.md) — `#138_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
