@@ -4,6 +4,7 @@
 Usage (from any directory):
     python -I .agents/skills/harness-check/scripts/harness_check.py
         [--quick] [--requirements] [--root PATH]
+        [--session [--model ID] [--host claude|agy|other]]
     ... harness_check.py --findings < findings.txt
 
 --findings      check review finding lines read from stdin instead of the
@@ -15,6 +16,9 @@ Usage (from any directory):
                 agent's requirement comparison
 --root PATH     check another checkout (default: the repository that holds
                 this script)
+--session       also print the files INDEX's Session retrieval selects for
+                --model (exact model+effort identifier) and --host; it lists
+                reads and does not change the result
 
 The script only reads files and writes only to stdout.
 Exit code: 0 clean, 1 drift found, 2 error.
@@ -71,6 +75,8 @@ SOURCE_LINE_RE = re.compile(r"^(?P<path>.+?):(?P<start>\d+)(?:-(?P<end>\d+))?$")
 ELLIPSIS_RE = re.compile(r"\s*(?:…|\.\.\.)\s*")
 TREE_LINE_RE = re.compile(
     "^((?:│   |    )*)(?:├── |└── )(.+?)\\s*$")
+STEP_RE = re.compile(r"^(\d+)\.\s+(.*)$")
+CHECKBOX_RE = re.compile(r"^\s*- \[([ xX])\]\s+(.*)$")
 
 
 def key(path):
@@ -708,6 +714,188 @@ def check_findings(root, lines):
     return report
 
 
+def retrieval_steps(index_text):
+    """Numbered steps of INDEX's Session retrieval as [number, joined text]."""
+    steps, inside = [], False
+    for line in index_text.split("\n"):
+        if line.strip() == "## Session retrieval":
+            inside = True
+            continue
+        if not inside:
+            continue
+        if line.startswith("## "):
+            break
+        match = STEP_RE.match(line)
+        if match:
+            steps.append([match.group(1), match.group(2)])
+        elif steps and line.startswith(" ") and line.strip():
+            steps[-1][1] += " " + line.strip()
+        elif steps and line.strip():
+            break
+    return steps
+
+
+def markdown_files(base, root):
+    """Every Markdown file under base, as sorted repository-relative paths."""
+    return sorted((os.path.relpath(path, root).replace(os.sep, "/")
+                   for rel, path in tree_files(base).items() if rel.endswith(".md")),
+                  key=lambda md: (not md.endswith("/README.md"), md))
+
+
+def activation(text):
+    """True or False from a hook's first Activation checkbox, None without one."""
+    inside = False
+    for line in text.split("\n"):
+        if line.startswith("## "):
+            if inside:
+                break
+            inside = line[3:].strip().startswith("Activation")
+            continue
+        match = CHECKBOX_RE.match(line) if inside else None
+        if match:
+            return match.group(1) != " "
+    return None
+
+
+def session_manifest(root, model, host):
+    """Files INDEX's Session retrieval selects for this model and host."""
+    docs = os.path.join(root, "docs-harness")
+
+    def rel(path):
+        return os.path.relpath(path, root).replace(os.sep, "/")
+
+    def read(path):
+        with open(path, encoding="utf-8", errors="replace") as handle:
+            return handle.read()
+
+    index_text = read(os.path.join(docs, "INDEX.md"))
+    lines = ["## Session reads (docs-harness/INDEX.md > Session retrieval)",
+             "model: %s | host: %s" % (model or "not given", host),
+             "Read every file marked 'read' in step order; each extra line names the owner of its rule."]
+    for number, text in retrieval_steps(index_text):
+        lines.append("step %s:" % number)
+        targets = []
+        for target in LINK_RE.findall(strip_code(text)):
+            target = urllib.parse.unquote(target.strip("<>").split("#")[0])
+            if target and not SCHEME_RE.match(target):
+                path = os.path.normpath(os.path.join(docs, target))
+                if path not in targets:
+                    targets.append(path)
+        if not targets and "--quick" in text:
+            lines.append("  this command")
+        for path in targets:
+            name = rel(path)
+            if host == "unknown" and name in (
+                    "docs-harness/claude-instructions/README.md",
+                    "docs-harness/agy-instructions/README.md"):
+                lines.append("  host unknown: rerun with --model or --host to select %s" % name)
+                continue
+            if name == "docs-harness/claude-instructions/README.md":
+                if host != "claude":
+                    lines.append("  skip Claude instructions (host %s)" % host)
+                    continue
+                owner = " (owner: %s)" % name
+                for md in markdown_files(os.path.dirname(path), root):
+                    sub = md[len("docs-harness/claude-instructions/"):]
+                    if "/" in sub and sub != "mods/README.md":
+                        continue
+                    lines.append("  read %s%s" % (md, owner if md != name else ""))
+                continue
+            if name == "docs-harness/agy-instructions/README.md":
+                if host != "agy":
+                    lines.append("  skip Antigravity instructions (host %s)" % host)
+                    continue
+                for md in markdown_files(os.path.dirname(path), root):
+                    lines.append("  read %s" % md)
+                continue
+            if name == "docs-harness/project-constraints/README.md":
+                for md in markdown_files(os.path.dirname(path), root):
+                    status = metadata(read(os.path.join(root, md))).get("STATUS")
+                    lines.append("  read %s%s" % (md, " (STATUS: %s)" % status if status else ""))
+                continue
+            lines.append("  read %s" % name)
+            if name == "docs-harness/PERSONA.md":
+                picked = [m.group(2) for m in map(CHECKBOX_RE.match, read(path).split("\n"))
+                          if m and m.group(1) != " "]
+                choice = (re.sub(r"\*\*(.+?)\*\*.*", r"\1", picked[0]) if len(picked) == 1
+                          else "Default (%d personas checked; PERSONA.md fallback rule)" % len(picked))
+                lines.append("  persona: %s" % choice)
+            elif name == "docs-harness/layers/README.md":
+                lines.extend(layer_lines(os.path.dirname(path), root, model, read))
+        if "plans/active/" in text:
+            lines.extend(work_lines(docs, root, read))
+    return lines
+
+
+def layer_lines(layers, root, model, read):
+    """Matching layer add-ons and checked hooks (layers/README.md, hooks/README.md)."""
+    lines = []
+    found = sorted((d for d in os.listdir(layers) if re.match(r"^layer-\d+$", d)),
+                   key=lambda d: int(d.split("-")[1]))
+    for layer in found:
+        agents = os.path.join(layers, layer, "agents")
+        if os.path.isdir(agents):
+            names = sorted(n[:-3] for n in os.listdir(agents)
+                           if n.endswith(".md") and n != "README.md")
+            if not model:
+                lines.append("  %s add-on: no --model given; compare your exact model+effort"
+                             " identifier with: %s" % (layer, ", ".join(names) or "none"))
+            elif model in names:
+                lines.append("  read %s/agents/%s.md (announce its path to the User first;"
+                             " owner: docs-harness/layers/README.md)"
+                             % (os.path.relpath(os.path.join(layers, layer), root).replace(os.sep, "/"),
+                                model))
+            else:
+                lines.append("  %s add-on: none matches %s" % (layer, model))
+        hooks = os.path.join(layers, layer, "hooks")
+        if not os.path.isdir(hooks):
+            continue
+        files = []
+        for name in sorted(os.listdir(hooks)):
+            path = os.path.join(hooks, name)
+            if name.endswith(".md") and name != "README.md":
+                files.append((name[:-3], path))
+            elif os.path.isfile(os.path.join(path, "README.md")):
+                files.append((name, os.path.join(path, "README.md")))
+        for name, path in files:
+            state = activation(read(path))
+            where = os.path.relpath(path, root).replace(os.sep, "/")
+            if state:
+                lines.append("  read %s (hook %s checked; owner: %s)"
+                             % (where, name, os.path.relpath(os.path.join(hooks, "README.md"),
+                                                             root).replace(os.sep, "/")))
+            elif state is None:
+                lines.append("  read %s (hook %s has no Activation checklist)" % (where, name))
+            else:
+                lines.append("  skip hook %s (unchecked)" % name)
+    return lines
+
+
+def work_lines(docs, root, read):
+    """Active plan and ticket metadata, never their bodies (INDEX step 7)."""
+    lines = ["  metadata only; read a body when the task needs that record"]
+    plans = [md for md in markdown_files(os.path.join(docs, "plans", "active"), root)
+             if not md.endswith("/README.md")]
+    for md in plans:
+        fields = metadata(read(os.path.join(root, md)))
+        lines.append("  plan %s | %s | %s | %s | %s" % (
+            md, fields.get("ID", "no ID"), fields.get("TITLE", "no TITLE"),
+            fields.get("STATUS", "no STATUS"), fields.get("PRIORITY", "no PRIORITY")))
+    if not plans:
+        lines.append("  plans/active: none")
+    tickets = [md for md in markdown_files(os.path.join(docs, "tickets", "active"), root)
+               if md.endswith("/ticket.md")]
+    for md in tickets:
+        head = read(os.path.join(root, md)).split("\n---", 1)[0]
+        fields = dict(re.findall(r"^(ticket_id|title|status):\s*(.*)$", head, re.M))
+        lines.append("  ticket %s | %s | %s | %s" % (
+            md, fields.get("ticket_id", "no ticket_id"), fields.get("title", "no title"),
+            fields.get("status", "no status")))
+    if not tickets:
+        lines.append("  tickets/active: no ticket.md")
+    return lines
+
+
 def default_root():
     here = os.path.dirname(os.path.abspath(__file__))
     return os.path.abspath(os.path.join(here, os.pardir, os.pardir, os.pardir, os.pardir))
@@ -723,6 +911,12 @@ def main(argv=None):
     parser.add_argument("--root", help="repository root to check (default: this script's repository)")
     parser.add_argument("--findings", action="store_true",
                         help="check review finding lines read from stdin")
+    parser.add_argument("--session", action="store_true",
+                        help="also print the files INDEX's Session retrieval selects")
+    parser.add_argument("--model", help="exact model+effort identifier for --session")
+    parser.add_argument("--host", choices=("claude", "agy", "other"),
+                        help="host for --session (default: claude when --model contains"
+                             " 'claude', other for another model, unknown without --model)")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -766,6 +960,12 @@ def main(argv=None):
         print()
         print("## docs/raw-requirements (User-owned: compare with the implementation, never edit)")
         for line in requirement_text:
+            print(line)
+    if args.session:
+        host = args.host or ("unknown" if not args.model
+                             else "claude" if "claude" in args.model.lower() else "other")
+        print()
+        for line in session_manifest(root, args.model, host):
             print(line)
     drift = report.drift()
     print("RESULT: %s" % ("clean (exit 0)" if not drift

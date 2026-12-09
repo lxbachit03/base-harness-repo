@@ -21,7 +21,8 @@ python -I .agents/skills/harness-check/scripts/harness_check.py
 Exit 0 is clean, 1 is drift, 2 is an error to report verbatim. Each row names
 its check, its result and the owner of the rule it enforces; `info` rows give
 context and are not drift. `--quick` runs only INDEX's session-start
-alignment check.
+alignment check. `--session --model <id> [--host claude|agy|other]` adds the
+Session reads list INDEX step 2 uses; it prints reads and never changes RESULT.
 
 Without Python 3, run the checks in the table below by hand and report the
 script run as unattempted.

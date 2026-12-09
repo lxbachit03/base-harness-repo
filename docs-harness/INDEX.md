@@ -16,11 +16,13 @@ change to a file they load; otherwise reuse the loaded INDEX.
 1. Read and apply [task authority](harness-constraints/0822-user-authority-operation-gate.md)
    and [session role and judgment](harness-constraints/1120-session-role-and-judgment.md).
 2. From the repository root, run the read-only alignment check
-   `python -I .agents/skills/harness-check/scripts/harness_check.py --quick`
-   Open the first answer to the User with its RESULT line, then any drift rows.
-   Without Python 3 or a shell,
+   `python -I .agents/skills/harness-check/scripts/harness_check.py --quick --session --model <id>`
+   with your exact model+effort identifier (step 4), adding `--host agy` on
+   Antigravity, or `--host claude` for a non-Claude model on a Claude platform. Open the first answer to the User with its RESULT line, then any
+   drift rows. Its Session reads list names every file steps 3–7 select: read each
+   `read` line. Without Python 3 or a shell,
    compare docs-harness/ folder and file names (templates/ excluded) with the
-   routes below by hand.
+   routes below by hand, and select the files by the rules below.
 3. Read [PERSONA.md](PERSONA.md) and use the single selected style, or Default
    when the selection is empty or ambiguous. Apply persona to conversation only.
 4. Follow [layers/README.md](layers/README.md): load any add-on layer matching

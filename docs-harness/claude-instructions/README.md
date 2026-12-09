@@ -1,10 +1,10 @@
 # Claude Instructions
 
 Instructions written for working with Claude. A session that runs a Claude model or
-a Claude platform reads this file and every Markdown file under this folder at
-session start, after the layers step and before task work. Under `mods/`, only
-`mods/README.md` loads then; it routes each mod's own file. Nothing under
-`search-worker/` loads then; research-subagents.md routes its step files.
+a Claude platform reads this file, every Markdown file directly in this folder and
+`mods/README.md` at session start, after the layers step and before task work.
+`mods/README.md` routes each mod's own file; research-subagents.md routes the step
+files in `search-worker/`. `harness_check.py --session` prints this list.
 
 A session counts as Claude when its resolved model ID contains `claude`, or its host
 is a Claude platform: Claude Code (CLI, desktop app, IDE extension), claude.ai, or the
@@ -18,7 +18,7 @@ or the session role ([#009](../harness-constraints/0822-user-authority-operation
 ## Adding an instruction
 
 One topic per file, a lowercase-kebab-case name, as short as the topic allows: every
-file loads in every Claude session. Instruction files are not canonical resources and
+file directly in this folder loads in every Claude session. Instruction files are not canonical resources and
 take no ID. An instruction for one exact model and effort belongs in
 [layers/layer-1/agents/](../layers/layer-1/agents/README.md) instead.
 
