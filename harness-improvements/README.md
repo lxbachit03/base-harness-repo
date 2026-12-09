@@ -155,3 +155,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Allocate the next resource ID, creation date and file name with harness_check --next-id](1210-next-id-allocation.md) — `#137_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
 - [Check an improvement record's shape, listing, status and backups with harness_check --record](1210-record-preflight-check.md) — `#138_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
 - [Back up host files outside git with one script that copies, hashes and writes RESTORE.md](1210-host-file-backup-script.md) — `#139_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
+- [Prepare and run before/after replay arms with one script](1210-replay-arms-kit.md) — `#140_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`

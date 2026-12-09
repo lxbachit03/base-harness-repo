@@ -126,6 +126,11 @@ Use a fresh agent session with equivalent task, tools, authority, and relevant
 conditions. Match the replay to the change: instruction routing/permission
 changes can use bounded scenarios, including a real isolated local edit/check
 where execution authority is being tested. Keep external actions simulated.
+For a before/after replay, `python -I .agents/skills/improve-harness/scripts/replay_arms.py prepare --out <scratch dir>`
+copies arm A (`HEAD`) and arm B (the working tree) outside the repository, and
+`replay_arms.py run --out <scratch dir> --prompt <file>` runs fresh `claude -p`
+sessions in both, Haiku with a cost cap by default, and prints turns and cost per
+run; `--help` lists the options. Without Python, build the arms by hand.
 
 Record whether the intervention was available, retrieved, and exercised; report
 observed outcome, repeated questions, mistakes, and remaining limits. Review
