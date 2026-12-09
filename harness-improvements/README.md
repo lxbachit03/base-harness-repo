@@ -156,3 +156,5 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Check an improvement record's shape, listing, status and backups with harness_check --record](1210-record-preflight-check.md) — `#138_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
 - [Back up host files outside git with one script that copies, hashes and writes RESTORE.md](1210-host-file-backup-script.md) — `#139_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
 - [Prepare and run before/after replay arms with one script](1210-replay-arms-kit.md) — `#140_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
+- [Make the search gate's refusal name exactly what it still allows](1210-search-gate-reason-text.md) — `#141_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
+- [Move the commit-on-main and cheap-replay rules and two User aliases from host memory into the Harness](1210-move-memory-rules-into-harness.md) — `#142_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`

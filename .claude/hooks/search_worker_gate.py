@@ -21,9 +21,11 @@ REASON = (
     "through the Code Mode worker; a session another session started is no exception. "
     "Next step: read docs-harness/claude-instructions/search-worker/terminal-panel.md "
     "(or the marked host's step file), start the worker and use its answer. Still "
-    "allowed here: Grep or grep on existing files the request names, Read, and "
-    "listings under docs-harness/. If the worker fails, ask the User per the failure "
-    "rule. Unmarking the switch turns this gate off."
+    "allowed here: Read; Grep, grep or rg on named existing files; Glob, ls or find "
+    "under docs-harness/ (a Grep of that folder is a search and is denied); git "
+    "ls-files; and paths outside this repository, written out in full (a $variable "
+    "path counts as inside). If the worker fails, ask the User per the failure rule. "
+    "Unmarking the switch turns this gate off."
 )
 SEARCH_CMD = re.compile(
     r"(?:^|[|;&(]\s*)(rg|git\s+grep|grep|egrep|find|findstr|Get-ChildItem|gci|ls|dir)\b",
@@ -133,8 +135,9 @@ def main():
         deny(root)
     if tool == "Glob":
         path = inp.get("path") or ""
-        target = path or inp.get("pattern", "")
-        if target and exempt_path(target.split("*")[0] or ".", root, cwd):
+        prefix = inp.get("pattern", "").split("*")[0]  # fixed part before a wildcard
+        target = os.path.join(path, prefix) if path else prefix
+        if target and exempt_path(target, root, cwd):
             allow()
         deny(root)
     if tool in ("Bash", "PowerShell"):

@@ -274,7 +274,10 @@ session): a fresh session where the User types `/cross-review`, with two ticked 
 
 A copy of the merged review from the live cross-critique, taken on 2026-12-06 at 14:56
 Asia/Bangkok. The original is in the YGZ clone's ticket folder, which git ignores, so it
-cannot be committed from there. The severity ruling is still pending.
+cannot be committed from there. The copy below is unchanged since then. Severity ruling:
+**high**, given by the User on 2026-12-10 and added to the clone's `cross-review.md`
+("Ruling: high"); the `.Name` fix must land before release. No fix was applied: the
+User ruled on severity only.
 
 ````markdown
 # Cross review: Coupon PERCENTAGE value 1 must mean a 100% discount

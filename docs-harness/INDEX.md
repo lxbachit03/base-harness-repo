@@ -64,6 +64,7 @@ docs-harness/
 │   ├── active/
 │   └── completed/
 ├── project-constraints/
+├── proposed-constraints/
 ├── tickets/
 │   ├── active/
 │   │   └── 01-sample-ticket/
@@ -144,6 +145,12 @@ retrieval steps 1 and 6 load the rest.
 - [Session role, evidence and judgment, and documentation ownership](harness-constraints/1120-session-role-and-judgment.md) — `#074_CONSTRAINTS_1120`, `PRIORITY: [MEDIUM]`
 - [Work shape, proof and completion](harness-constraints/1120-work-shape-proof-completion.md) — `#075_CONSTRAINTS_1120`, `PRIORITY: [MEDIUM]`
 - [User authority for writing unit tests](project-constraints/1115-unit-test-authority.md) — `#058_CONSTRAINTS_1115`, `PRIORITY: [MEDIUM]`
+
+Proposed, not applied: drafts waiting for the User's approval, read only when the User
+reviews them ([proposed-constraints/README.md](proposed-constraints/README.md)).
+
+- [Commit on main; branch or open a pull request only when the User asks](proposed-constraints/1210-commit-on-main.md) — `#143_CONSTRAINTS_1210`, `PRIORITY: [MEDIUM]`
+- [Keep fresh-session replays cheap and state their cost and gaps first](proposed-constraints/1210-cheap-replays.md) — `#144_CONSTRAINTS_1210`, `PRIORITY: [MEDIUM]`
 
 ## TAG: [DOMAIN]
 

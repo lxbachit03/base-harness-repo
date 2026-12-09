@@ -100,7 +100,8 @@ BANGKOK = datetime.timezone(datetime.timedelta(hours=7))
 # Creation kinds (templates/README.md > Immutable identity) and where each is created.
 NEXT_ID_FOLDERS = {
     "IMPROVE_HARNESS": ("harness-improvements",),
-    "CONSTRAINTS": ("docs-harness/harness-constraints", "docs-harness/project-constraints"),
+    "CONSTRAINTS": ("docs-harness/harness-constraints", "docs-harness/project-constraints",
+                    "docs-harness/proposed-constraints"),
     "DOMAIN_UNCERTAIN": ("docs-harness/domain",),
     "DOMAIN_CONFIRMED": ("docs-harness/domain",),
     "PLAN": ("docs-harness/plans/active",),
