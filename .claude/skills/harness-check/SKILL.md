@@ -18,10 +18,13 @@ From the repository root:
 python -I .agents/skills/harness-check/scripts/harness_check.py
 ```
 
-Exit 0 is clean, 1 is drift, 2 is an error to report verbatim. Each row names
-its check, its result and the owner of the rule it enforces; `info` rows give
-context and are not drift. `--quick` runs only INDEX's session-start
-alignment check. `--session --model <id> [--host claude|agy|other]` adds the
+Exit 0 is clean, 1 is drift, 2 is an error to report verbatim. The output opens
+with one line per row and the RESULT line, then each row's items under
+`[<status>] <check> items:`. A host may cut a long output and save no file for a
+failing run, so send a full run to a file (`... harness_check.py > <scratch file>`)
+and read that file. Each row names its check, its result and the owner of the
+rule it enforces; `info` rows give context and are not drift. `--quick` runs
+only INDEX's session-start alignment check. `--session --model <id> [--host claude|agy|other]` adds the
 Session reads list INDEX step 2 uses; it prints reads and never changes RESULT.
 `--next-id KIND [--slug SLUG]` runs only the `ids` row and its own row, for a
 writer creating a resource. `--record PATH` runs only the `record-*` rows, for
@@ -30,7 +33,7 @@ one improvement record.
 Without Python 3, run the checks in the table below by hand and report the
 script run as unattempted.
 
-Done when you hold the RESULT line and every row.
+Done when you hold the RESULT line, every row and every item list.
 
 ## 2. Compare the raw requirements when asked
 
@@ -47,8 +50,11 @@ its file, node title and quoted text.
 
 ## 3. Report
 
-Lead with the RESULT line. Then list each drift row, and each requirement
-mismatch when step 2 ran, with a concrete proposal, as the
+Lead with the RESULT line. Take every count and class from the rows and their
+items; a link problem comes from a `links` item, not from a scan or resolver of
+your own. Then list each drift row, the `links` info row for files outside
+`docs-harness/` (each file may sit on another branch or be gone), and each
+requirement mismatch when step 2 ran, with a concrete proposal, as the
 [risk and proposal constraint](../../../docs-harness/harness-constraints/0812-risk-proposal-suggestion-cross-link.md)
 requires; summarize the passing checks in one line; and name every
 unattempted check, including a requirement comparison step 2 skipped.
@@ -65,11 +71,11 @@ Done when every finding carries a proposal and every gap in proof is named.
 | `index-links` | Every local INDEX link and anchor resolves; in a consumer repository (git does not track `docs-harness/`) a missing target under a base-only path (`harness-improvements`, `docs/raw-requirements`, `docs/tools`, `Lessons`, `R&D`) is `info` | INDEX.md > Session retrieval |
 | `folder-tree` | Folders on disk and in INDEX's Folder Tree match both ways | INDEX.md > Session retrieval |
 | `ids` | IDs are unique, sequence numbers unreused, and the name prefix and CREATED match the ID date | templates/README.md > Immutable identity |
-| `metadata` | Required fields exist, PRIORITY is valid, and STATUS fits the plans/ lifecycle folder | templates/README.md > Common metadata |
+| `metadata` | Required fields exist, PRIORITY is valid, STATUS fits the plans/ lifecycle folder, and each `ticket.md` under `tickets/completed/` has front-matter `status: completed` | templates/README.md > Common metadata |
 | `index-entries` | Each ID entry in INDEX and in the folder READMEs it links matches its file's ID and PRIORITY, once per route | templates/README.md > Routing and proof |
-| `links` | Local links and anchors in Markdown resolve, with exact letter case (`.claude/skills`, `docs-harness/templates` and `mock-sources` skipped); base-only targets in a consumer as in `index-links` | templates/README.md > Routing and proof |
+| `links` | Local links and anchors in Markdown resolve, with exact letter case (`.claude/skills`, `docs-harness/templates` and `mock-sources` skipped); base-only targets in a consumer as in `index-links`; in a consumer, a missing file outside `docs-harness/` linked from inside it is one `info` row that lists every such link; each item names `file:line` | templates/README.md > Routing and proof |
 | `skill-mirror` | `.agents/skills` and `.claude/skills` are byte-identical | docs/tools/claude/README.md > 7.1 |
-| `folder-readmes` | Every `docs-harness/` folder outside template scaffolds has README.md | docs/raw-requirements/skills/init-harness-repo.json > Yêu cầu 1.6 |
+| `folder-readmes` | Every `docs-harness/` folder outside template scaffolds has README.md; a folder that a ticket `docs/README.md` manifest links, and every folder inside it, is exempt and listed in an `info` row | docs/raw-requirements/skills/init-harness-repo.json > Yêu cầu 1.6 |
 | `requirements` | With `--requirements`, every `docs/raw-requirements/` JSON file parses; its text is printed for step 2 | docs/raw-requirements/README.md > JSON format |
 | `next-id` | With `--next-id`, prints the next ID (max + 1), CREATED in Asia/Bangkok and, with `--slug`, the file name; a lowercase-kebab-case slug whose file is free passes | templates/README.md > Immutable identity |
 | `record-metadata` | With `--record`, the record sits directly in `harness-improvements/`, is named `MMDD-kebab-case.md`, has every metadata field, an `IMPROVE_HARNESS` ID, TAG and a valid PRIORITY | improve-harness SKILL.md > 1. Preserve the baseline |

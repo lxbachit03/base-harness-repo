@@ -30,7 +30,9 @@ Usage (from any directory):
                 --model (exact model+effort identifier) and --host; it lists
                 reads and does not change the result
 
-The script only reads files and writes only to stdout.
+The script only reads files and writes only to stdout. Every row line and the
+RESULT line come first, then each row's items; redirect a full run to a file
+when its items may be long.
 Exit code: 0 clean, 1 drift found, 2 error.
 Every check names the rule it enforces and that rule's owner. The script
 judges structure only, never business facts or what a requirement means.
@@ -75,6 +77,8 @@ HEADING_RE = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 ANCHOR_ATTR_RE = re.compile(r"""\b(?:id|name)\s*=\s*["']([^"']+)["']""")
 SCHEME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 FIELD_RE = re.compile(r"^([A-Z]+):\s*(.*)$")
+FRONT_MATTER_RE = re.compile(r"\A---\n(.*?)\n---", re.S)
+TICKET_STATUS_RE = re.compile(r"^status:\s*(.*?)\s*$", re.M)
 ID_RE = re.compile(r"^#(\d{3,})_([A-Z][A-Z_]*)_(\d{4})$")
 DATE_RE = re.compile(r"^\d{4}-(\d{2})-(\d{2})$")
 INDEX_ENTRY_RE = re.compile(
@@ -223,10 +227,19 @@ class Report:
         return sum(1 for row in self.rows if row[0] == "drift")
 
     def emit(self):
+        """Every row line and RESULT first, then the item lists, so a host that keeps
+        only the start of a long output still shows the outcome."""
         for status, check, owner, summary, items in self.rows:
             print("[%s] %s: %s (rule: %s)" % (status, check, summary, owner))
-            for item in items:
-                print("    - " + item)
+        drift = self.drift()
+        print("RESULT: %s" % ("clean (exit 0)" if not drift
+                              else "drift in %d check(s) (exit 1)" % drift))
+        for status, check, owner, summary, items in self.rows:
+            if items:
+                print()
+                print("[%s] %s items:" % (status, check))
+                for item in items:
+                    print("    - " + item)
 
 
 class Checker:
@@ -262,6 +275,15 @@ class Checker:
             return False
         rel = self.rel(self.resolve(source, target)[0])
         return any(rel == r or rel.startswith(r + "/") for r in BASE_ONLY_ROOTS)
+
+    def outside_miss(self, source, target, problem):
+        """In a consumer, a missing target outside docs-harness/ linked from inside it:
+        git does not track docs-harness/ there, so the file may sit on another branch."""
+        if problem != "missing target" or not self.consumer():
+            return False
+        inside = key(self.harness) + os.sep
+        return (key(source).startswith(inside)
+                and not key(self.resolve(source, target)[0]).startswith(inside))
 
     def report_base_only(self, report, check, owner, misses):
         if misses:
@@ -314,11 +336,17 @@ class Checker:
     # Links ---------------------------------------------------------------
 
     def links(self, path):
-        for match in LINK_RE.finditer(strip_code(self.text(path))):
-            target = match.group(1)
-            if target.startswith("<") and target.endswith(">"):
-                target = target[1:-1]
+        for _, target in self.link_lines(path):
             yield target
+
+    def link_lines(self, path):
+        """(line number, target) of each link; strip_code keeps the line count."""
+        for number, line in enumerate(strip_code(self.text(path)).split("\n"), 1):
+            for match in LINK_RE.finditer(line):
+                target = match.group(1)
+                if target.startswith("<") and target.endswith(">"):
+                    target = target[1:-1]
+                yield number, target
 
     def resolve(self, source, target):
         """(destination, fragment) of a local link; None for an external one."""
@@ -685,8 +713,21 @@ class Checker:
             if where.startswith("plans/active/") and status.lower() == "completed":
                 problems.append("%s: STATUS completed in plans/active/ (plans/README.md > Lifecycle)"
                                 % self.rel(path))
-        summary = "%d resources; STATUS %s" % (
-            len(resources), ", ".join("%s %d" % item for item in sorted(statuses.items())))
+        tickets = 0
+        for dirpath, dirnames, filenames in os.walk(os.path.join(self.harness, "tickets", "completed")):
+            dirnames.sort()
+            if "ticket.md" not in filenames:
+                continue
+            tickets += 1
+            path = os.path.join(dirpath, "ticket.md")
+            front = FRONT_MATTER_RE.match(self.text(path))
+            match = front and TICKET_STATUS_RE.search(front.group(1))
+            status = match.group(1) if match else ""
+            if status.lower() != "completed":
+                problems.append("%s: status %s in tickets/completed/ (tickets/README.md > Work and lifecycle)"
+                                % (self.rel(path), status or "(none)"))
+        summary = "%d resources; STATUS %s; %d ticket(s) in tickets/completed/" % (
+            len(resources), ", ".join("%s %d" % item for item in sorted(statuses.items())), tickets)
         if problems:
             report.add("drift", "metadata", METADATA_RULE, summary, problems)
         else:
@@ -732,7 +773,7 @@ class Checker:
 
     def check_links(self, report):
         skipped = set(key(os.path.join(self.root, p)) for p in SKIPPED_DIRS)
-        files, checked, problems, base_only = 0, 0, [], []
+        files, checked, problems, base_only, outside = 0, 0, [], [], []
         for dirpath, dirnames, filenames in os.walk(self.root):
             dirnames[:] = sorted(
                 d for d in dirnames
@@ -743,18 +784,27 @@ class Checker:
                     continue
                 path = os.path.join(dirpath, name)
                 files += 1
-                for target in self.links(path):
+                for number, target in self.link_lines(path):
                     is_local, problem = self.local_link(path, target)
                     checked += is_local
+                    where = "%s:%d" % (self.rel(path), number)
                     if self.base_only_miss(path, target, problem):
-                        base_only.append("%s: %s" % (self.rel(path), target))
+                        base_only.append("%s: %s" % (where, target))
+                    elif self.outside_miss(path, target, problem):
+                        outside.append("%s: %s" % (where, target))
                     elif problem:
-                        problems.append("%s: %s (%s)" % (self.rel(path), target, problem))
+                        problems.append("%s: %s (%s)" % (where, target, problem))
         summary = "%d of %d local links in %d Markdown files fail" % (len(problems), checked, files) \
-            if problems else "%d local links in %d Markdown files resolve" % (checked - len(base_only), files)
+            if problems else "%d local links in %d Markdown files resolve" % (
+                checked - len(base_only) - len(outside), files)
         summary += "; skipped %s" % ", ".join(SKIPPED_DIRS)
         report.add("drift" if problems else "ok", "links", LINK_RULE, summary, problems)
         self.report_base_only(report, "links", LINK_RULE, base_only)
+        if outside:
+            report.add("info", "links", LINK_RULE,
+                       "%d link(s) from docs-harness/ to files outside it miss on this branch;"
+                       " git does not track docs-harness/ here, so each file may sit on another"
+                       " branch or be gone: report each with a proposal" % len(outside), outside)
 
     def check_mirror(self, report):
         source = os.path.join(self.root, ".agents", "skills")
@@ -787,8 +837,26 @@ class Checker:
                        "%d file(s) differ only in line endings" % len(line_endings),
                        line_endings)
 
+    def manifest_listed(self, folder):
+        """True when a ticket docs/README.md manifest above the folder links the folder
+        or a folder between them (tickets/README.md > Ticket records)."""
+        tickets = key(os.path.join(self.harness, "tickets")) + os.sep
+        docs = os.path.dirname(folder)
+        while key(docs).startswith(tickets):
+            manifest = os.path.join(docs, "README.md")
+            if os.path.basename(docs) == "docs" and os.path.isfile(manifest):
+                listed = set(key(r[0]) for r in (self.resolve(manifest, t)
+                                                  for t in self.links(manifest)) if r)
+                current = folder
+                while key(current) != key(docs):
+                    if key(current) in listed:
+                        return True
+                    current = os.path.dirname(current)
+            docs = os.path.dirname(docs)
+        return False
+
     def check_readmes(self, report):
-        missing, folders = [], 0
+        missing, exempt, folders = [], [], 0
         for dirpath, dirnames, filenames in os.walk(self.harness):
             dirnames.sort()
             where = self.hrel(dirpath)
@@ -796,14 +864,21 @@ class Checker:
                 continue
             folders += 1
             if "README.md" not in filenames:
-                missing.append("docs-harness" if where == "." else "docs-harness/" + where)
+                name = "docs-harness" if where == "." else "docs-harness/" + where
+                (exempt if self.manifest_listed(dirpath) else missing).append(name)
         if missing:
             report.add("drift", "folder-readmes", README_RULE,
                        "%d of %d folders have no README.md (template scaffolds excluded)"
                        % (len(missing), folders), missing)
         else:
             report.add("ok", "folder-readmes", README_RULE,
-                       "all %d folders have README.md (template scaffolds excluded)" % folders)
+                       "all %d folders have README.md (template scaffolds excluded)"
+                       % (folders - len(exempt)))
+        if exempt:
+            report.add("info", "folder-readmes", README_RULE,
+                       "%d folder(s) without README.md exempt: a ticket docs/README.md manifest"
+                       " links them or a folder above them (tickets/README.md > Ticket records)"
+                       % len(exempt), exempt)
 
     def requirements(self, report):
         """Parse docs/raw-requirements/ and return its text lines for the agent."""
@@ -1123,10 +1198,7 @@ def main(argv=None):
         report = check_findings(root, sys.stdin.read().splitlines())
         print("harness-check findings | root: %s" % root.replace(os.sep, "/"))
         report.emit()
-        drift = report.drift()
-        print("RESULT: %s" % ("clean (exit 0)" if not drift
-                              else "drift in %d check(s) (exit 1)" % drift))
-        return 1 if drift else 0
+        return 1 if report.drift() else 0
     checker = Checker(root)
     if not os.path.isfile(checker.index):
         print("[error] no docs-harness/INDEX.md under %s" % root)
@@ -1141,10 +1213,7 @@ def main(argv=None):
         checker.check_record(report, os.path.abspath(path))
         print("harness-check record | root: %s" % root.replace(os.sep, "/"))
         report.emit()
-        drift = report.drift()
-        print("RESULT: %s" % ("clean (exit 0)" if not drift
-                              else "drift in %d check(s) (exit 1)" % drift))
-        return 1 if drift else 0
+        return 1 if report.drift() else 0
     resources = checker.resources()
     if args.next_id:
         checker.check_ids(report, resources)
@@ -1154,10 +1223,7 @@ def main(argv=None):
         print()
         for line in lines:
             print(line)
-        drift = report.drift()
-        print("RESULT: %s" % ("clean (exit 0)" if not drift
-                              else "drift in %d check(s) (exit 1)" % drift))
-        return 1 if drift else 0
+        return 1 if report.drift() else 0
     checker.check_routing(report, resources)
     checker.check_index_links(report)
     checker.check_folder_tree(report)
@@ -1186,10 +1252,7 @@ def main(argv=None):
         print()
         for line in session_manifest(root, args.model, host):
             print(line)
-    drift = report.drift()
-    print("RESULT: %s" % ("clean (exit 0)" if not drift
-                          else "drift in %d check(s) (exit 1)" % drift))
-    return 1 if drift else 0
+    return 1 if report.drift() else 0
 
 
 if __name__ == "__main__":

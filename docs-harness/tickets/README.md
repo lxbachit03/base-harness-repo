@@ -29,7 +29,9 @@ Each ticket folder, batch container and artifact folder under a ticket's
 folder's README points to its ticket.md, a batch container's to its child
 tickets, and an artifact folder's to the `docs/README.md` manifest. Create
 them during authorized intake or artifact creation; they repeat nothing the
-record or manifest already holds.
+record or manifest already holds. A raw-evidence or source-copy folder that the
+`docs/README.md` manifest links, and every folder inside it, needs no README:
+its manifest row describes it.
 
 Record the ticket source, owner when known, outcome, acceptance criteria,
 scope, validation, risks/proposals, and status in ticket.md. Link its decision
@@ -43,8 +45,10 @@ Asia/Bangkok. Start from templates/decision.md and record the full year in the
 file, context, chosen approach, rationale, alternatives when relevant,
 decision-maker or authority, status, consequences, and supporting evidence.
 Each evidence link must resolve to the source or section that actually supports
-the cited choice or rationale. When a source cannot be linked, identify it and
-the missing proof explicitly instead of linking an unrelated section.
+the cited choice or rationale; code outside `docs-harness/` in a consumer
+repository follows the exception in Proportional artifacts. When a source
+cannot be linked, identify it and the missing proof explicitly instead of
+linking an unrelated section.
 Distinguish a proposal from an accepted choice and an agent's technical judgment
 from User-approved policy. Update a decision's status when it is superseded;
 preserve its history. If the path already exists, reuse the same decision only
@@ -113,7 +117,11 @@ merely to satisfy a layout. Preserve existing inventories and manifests.
 Every artifact under docs/ has one owner, resolvable link, purpose, source or
 generator, and status in its manifest. Shared batch artifacts live in the
 batch docs/ with their own manifest. Implementation source stays in its normal
-repository location; link it rather than copying it into the ticket.
+repository location; link it rather than copying it into the ticket. In a
+consumer repository, where git does not track `docs-harness/`, a ticket stays the
+same on every branch while the code changes: write a path outside `docs-harness/`
+as backticked text with its branch (`TradingService/Foo.cs#L60` on
+`feature/x`) instead of a link, in ticket files and decision evidence alike.
 
 ## Work and lifecycle
 

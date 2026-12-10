@@ -161,3 +161,8 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Add the filetree mod to claude-instructions/mods/ with Follow work off](1210-add-filetree-mod.md) — `#145_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
 - [Test the fail-first and coverage-label proof rules from 100x in #075, and drop both](1210-proof-rules-from-100x-in-075.md) — `#146_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
 - [Give each replay run its own copy of its arm](1210-replay-runs-own-arm-copy.md) — `#147_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
+- [Print every harness_check row and RESULT before the item lists, and give each links item its line](1210-harness-check-summary-first-output.md) — `#148_IMPROVE_HARNESS_1210`, `PRIORITY: [MEDIUM]`
+- [Report docs-harness links to missing files outside docs-harness as info in a consumer, and write such code paths as text in tickets](1210-consumer-outside-docs-harness-links.md) — `#149_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
+- [Fix every referrer after deleting or renaming a docs-harness file, and choose repaired link targets from evidence](1210-link-repair-on-delete-and-rename.md) — `#150_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
+- [Report a ticket in tickets/completed/ whose status is not completed as metadata drift](1210-completed-ticket-status-check.md) — `#151_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
+- [Exempt raw-evidence and source-copy folders that a ticket docs manifest lists from the folder README check](1210-ticket-evidence-folder-readme-exemption.md) — `#152_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`

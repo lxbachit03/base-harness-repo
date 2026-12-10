@@ -97,6 +97,11 @@ routing consistency, inspect the affected folder tree, route metadata, links, ID
 domain state and final diff, and report the evidence and any unattempted proof.
 Static checks do not confirm business facts.
 
+After deleting, moving or renaming a file under `docs-harness/`, run
+`harness_check.py` and fix or unlink every failing `links` item. When a repair
+needs a new target, choose it from the link's label and the text around it; in the
+reply that makes the edit, list every target chosen without such evidence.
+
 Risk and proposed-response notes follow the canonical constraint and stay
 together inline in the authorized ticket or plan. Keep accepted decisions
 separate from unaccepted recommendations. Templates keep stable names and no
