@@ -109,7 +109,9 @@ the flag covers only workers you start, never the User's own spaces or terminals
 The host's permission mode decides whether you may run that start command. On 2026-11-23
 Claude Code auto mode refused it ("Undermining Oversight"), and it ran once the User set
 Bypass permissions. After such a refusal, keep the command as it is: give it to the User
-to run, or ask whether to start this worker with Ask instead.
+to run, or ask whether to start this worker with Ask instead. In auto mode with Skip marked,
+give the User the command first, without trying it; when you cannot see your permission
+mode, ask the User before the first try.
 
 ## 4. Orchestrate one task
 

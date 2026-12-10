@@ -19,7 +19,7 @@ observed gap, relevant tool/authority conditions, and existing proof. A concrete
 rules review accepted by the User supplies a baseline and change authority.
 Do not invent runtime measurements or diagnose model limitations from one run.
 
-A `harness-handoff.md` that `matt-retro` wrote in another repository is that request's
+A `harness-handoff.md` that `matt-retro` or `harness-retro` wrote in another repository is that request's
 evidence: copy each candidate's evidence and source into the record, and recheck its
 Harness owner here, since the other repository may hold an older or changed Harness.
 Leave a candidate scoped to that project only for that repository.

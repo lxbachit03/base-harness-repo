@@ -166,3 +166,7 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Fix every referrer after deleting or renaming a docs-harness file, and choose repaired link targets from evidence](1210-link-repair-on-delete-and-rename.md) — `#150_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
 - [Report a ticket in tickets/completed/ whose status is not completed as metadata drift](1210-completed-ticket-status-check.md) — `#151_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
 - [Exempt raw-evidence and source-copy folders that a ticket docs manifest lists from the folder README check](1210-ticket-evidence-folder-readme-exemption.md) — `#152_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
+- [Continue matt-retro in a consumer repository as a two-session loop with the base Harness repo](1210-matt-retro-two-session-loop.md) — `#153_IMPROVE_HARNESS_1210`, `PRIORITY: [MEDIUM]` — skill renamed to harness-retro on 2026-12-11 (#156)
+- [Hand the User a Skip-permission start command in auto mode instead of trying it first](1211-herdr-auto-mode-start-hand-over.md) — `#154_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
+- [Show in a consumer which base Harness revision its last sync came from](1211-consumer-base-revision-row.md) — `#155_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
+- [Keep the original matt-retro skill and move the loop-enhanced retro to a new harness-retro skill](1211-rename-enhanced-retro-to-harness-retro.md) — `#156_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`

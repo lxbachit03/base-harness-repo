@@ -70,6 +70,7 @@ Done when every finding carries a proposal and every gap in proof is named.
 | `routing` | Every `docs-harness/` file with an `ID:` line is linked from INDEX, directly or through a folder README.md that INDEX links (templates excluded) | INDEX.md > Session retrieval |
 | `index-links` | Every local INDEX link and anchor resolves; in a consumer repository (git does not track `docs-harness/`) a missing target under a base-only path (`harness-improvements`, `docs/raw-requirements`, `docs/tools`, `Lessons`, `R&D`) is `info` | INDEX.md > Session retrieval |
 | `folder-tree` | Folders on disk and in INDEX's Folder Tree match both ways | INDEX.md > Session retrieval |
+| `base-revision` | In a consumer only, an `info` row: the first line of `docs-harness/.base-revision` that the last sync wrote, or "base revision unknown" | harness-retro LOOP.md > 5. Sync to the consumer |
 | `ids` | IDs are unique, sequence numbers unreused, and the name prefix and CREATED match the ID date | templates/README.md > Immutable identity |
 | `metadata` | Required fields exist, PRIORITY is valid, STATUS fits the plans/ lifecycle folder, and each `ticket.md` under `tickets/completed/` has front-matter `status: completed` | templates/README.md > Common metadata |
 | `index-entries` | Each ID entry in INDEX and in the folder READMEs it links matches its file's ID and PRIORITY, once per route | templates/README.md > Routing and proof |
@@ -85,5 +86,5 @@ Done when every finding carries a proposal and every gap in proof is named.
 | `record-backup` | With `--record`, each `~/.harness-backup/<stamp>/` the record names has `RESTORE.md` and holds each backup copy's SHA-256 there; `info` when it names none | improve-harness SKILL.md > 2. Change the owning contract |
 | `findings` | With `--findings`, each `- ` line on stdin has the review finding shape, and its quote matches the cited file within 2 lines; a command source is taken as given | improve-harness SKILL.md > 1. Preserve the baseline |
 
-The `--quick` mode runs the first three rows. The `--findings` mode runs only its
+The `--quick` mode runs the first four rows. The `--findings` mode runs only its
 own row, for `improve-harness` review findings.

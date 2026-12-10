@@ -111,7 +111,10 @@ Tell the User:
   paths with the ignore rule that matched;
 - for each existing `AGENTS.md` or `CLAUDE.md` the User kept: its generated
   text to merge by hand, and a warning that until it is merged, sessions are
-  not routed into the harness repo.
+  not routed into the harness repo;
+- that `harness-check` reports "base revision unknown" until a sync from the
+  base Harness repository writes `<harness folder>/.base-revision`
+  (`harness-retro` LOOP.md phase 5).
 
 After a successful scaffold, add the next steps: layer instructions under
 `layers/layer-1/` and constraints under `harness-constraints/`, each with its

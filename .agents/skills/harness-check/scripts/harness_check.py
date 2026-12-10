@@ -62,6 +62,7 @@ ENTRY_RULE = "docs-harness/templates/README.md > Routing and proof"
 LINK_RULE = "docs-harness/templates/README.md > Routing and proof"
 MIRROR_RULE = "docs/tools/claude/README.md > 7.1"
 README_RULE = "docs/raw-requirements/skills/init-harness-repo.json > Yêu cầu 1.6"
+BASE_REVISION_RULE = ".agents/skills/harness-retro/LOOP.md > 5. Sync to the consumer"
 FINDING_RULE = ".agents/skills/improve-harness/SKILL.md > 1. Preserve the baseline"
 REQUIREMENTS_RULE = "docs/raw-requirements/README.md > JSON format"
 
@@ -284,6 +285,16 @@ class Checker:
         inside = key(self.harness) + os.sep
         return (key(source).startswith(inside)
                 and not key(self.resolve(source, target)[0]).startswith(inside))
+
+    def check_base_revision(self, report):
+        """In a consumer, the base Harness revision that the last sync recorded."""
+        if not self.consumer():
+            return
+        path = os.path.join(self.harness, ".base-revision")
+        line = self.text(path).strip().split("\n")[0].strip() if os.path.isfile(path) else ""
+        report.add("info", "base-revision", BASE_REVISION_RULE,
+                   "base Harness revision of the last sync: %s" % line if line
+                   else "base revision unknown: no docs-harness/.base-revision")
 
     def report_base_only(self, report, check, owner, misses):
         if misses:
@@ -1227,6 +1238,7 @@ def main(argv=None):
     checker.check_routing(report, resources)
     checker.check_index_links(report)
     checker.check_folder_tree(report)
+    checker.check_base_revision(report)
     requirement_text = []
     if not args.quick:
         checker.check_ids(report, resources)
