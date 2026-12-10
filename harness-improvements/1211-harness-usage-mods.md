@@ -14,7 +14,7 @@ REFERENCES:
 ## Objective
 
 The Claude mods route lists `read-router`, `subagent-router` and `effort-optimizer` from
-the local marketplace `harness-usage-mods`, with install, update and remove steps, so the
+the User's `claude-mods` marketplace, with install, update and remove steps, so the
 session-start mods check knows them.
 
 ## Purposes
@@ -45,17 +45,20 @@ session-start check itself.
 
 2026-12-11: mods built in `C:/Users/DEV/.claude/local-marketplaces/harness-usage-mods/`,
 validated with `claude plugin validate`, installed at user scope; route files written.
+2026-12-11: at the User's request, moved to the private repository `lxbachit03/claude-mods`
+(commit `ebec383` on `main`); reinstalled as `<mod>@claude-mods`; the local marketplace
+`harness-usage-mods` was removed from the settings (its folder stays on disk).
 
 ## Validation
 
-- `claude plugin list` shows all three `@harness-usage-mods` plugins enabled, version 0.2.0,
+- `claude plugin list` shows all three `@claude-mods` plugins enabled, version 0.2.0,
   so the session-start check counts them as installed and asks nothing.
 - `harness_check.py --quick` and `--record` clean.
 
 ## Risks
 
-The source lives only on this machine: another machine cannot install them, and the mod
-file says to report that. Runtime behaviour of the mods is unproven; the User turns off a
+The repository is private: a machine without a GitHub credential that reads it cannot
+install them, and the mod file says to stop and tell the User. Runtime behaviour of the mods is unproven; the User turns off a
 mod that does not suit.
 
 ## Decision and Result

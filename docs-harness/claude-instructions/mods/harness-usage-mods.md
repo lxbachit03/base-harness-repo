@@ -1,9 +1,9 @@
 # harness-usage-mods
 
-Three mods in one local marketplace, `harness-usage-mods`: Harness builds of Read Router,
+Three mods in the `claude-mods` marketplace: Harness builds of Read Router,
 Sub-agent Router and Effort Optimizer from `usage-mods` 0.1.0 by Nhật Anh AI. The study
 and the measurements behind them are in [R&D/usage-mods-research/](../../../R&D/usage-mods-research/);
-the changes from 0.1.0 are in the marketplace's `README.md`.
+the changes from 0.1.0 are in the repository's `README.md`.
 
 - `read-router@harness-usage-mods`: Haiku summarises a big MCP connector result and keeps
   the raw text on disk; guides and artifacts pass whole. File notes stay off until
@@ -14,12 +14,12 @@ the changes from 0.1.0 are in the marketplace's `README.md`.
   medium for one simple typed turn. It never raises effort, never runs `/effort`, never
   writes settings, and is idle in workers, `-p` runs and subagents.
 
-- Plugins: user scope, version 0.2.0. Logs: `~/.claude/usage-mods-harness/`.
-- Source: the local folder `C:/Users/DEV/.claude/local-marketplaces/harness-usage-mods/`
-  on the User's machine; it has no repository. Another machine has no source to install
-  from: report that and stop.
+- Plugins: `<mod>@claude-mods`, user scope, version 0.2.0. Logs: `~/.claude/usage-mods-harness/`.
+- Source: private GitHub repository `lxbachit03/claude-mods`, folders `read-router/`,
+  `subagent-router/` and `effort-optimizer/` (the same marketplace as
+  [cache-watch](cache-watch.md)).
 - The User installed them on 2026-12-11 to try them, and turns off any mod that does not
-  suit. Each mod's command with `off` stops it; `claude plugin disable <mod>@harness-usage-mods`
+  suit. Each mod's command with `off` stops it; `claude plugin disable <mod>@claude-mods`
   unloads it.
 
 Every step below needs the User's yes for these mods in this session (see
@@ -27,23 +27,24 @@ Every step below needs the User's yes for these mods in this session (see
 
 ## Install
 
-1. Check that the source folder above holds `.claude-plugin/marketplace.json`. If not,
-   tell the User and stop.
-2. `claude plugin marketplace add C:/Users/DEV/.claude/local-marketplaces/harness-usage-mods`
-   (skip when `claude plugin marketplace list` already shows `harness-usage-mods`).
-3. `claude plugin install <mod>@harness-usage-mods --scope user` for each mod the User chose.
+1. The repository is private: the machine needs a git credential for github.com that can
+   read it. Check with `git ls-remote https://github.com/lxbachit03/claude-mods.git`;
+   "Repository not found" means no access. Then stop and tell the User; the User signs in,
+   never you.
+2. `claude plugin marketplace add lxbachit03/claude-mods` (skip when
+   `claude plugin marketplace list` already shows `claude-mods`).
+3. `claude plugin install <mod>@claude-mods --scope user` for each mod the User chose.
 4. Done when `claude plugin list` shows each chosen mod enabled. The mods load in sessions
    started after the install, or after `/reload-plugins`.
 
 ## Update
 
-Edit the mod in the source folder, raise `version` in its `.claude-plugin/plugin.json` and
-in `marketplace.json`, run `claude plugin validate <mod folder>`, then
-`claude plugin marketplace update harness-usage-mods` and
-`claude plugin update <mod>@harness-usage-mods`.
+Change the mod in the repository, raise `version` in its `.claude-plugin/plugin.json`, run
+`claude plugin validate <mod folder>` and push. Then `claude plugin marketplace update
+claude-mods` and `claude plugin update <mod>@claude-mods`.
 
 ## Remove
 
-`claude plugin uninstall <mod>@harness-usage-mods`. Remove the marketplace with
-`claude plugin marketplace remove harness-usage-mods` only when the User asks. The data in
-`~/.claude/usage-mods-harness/` stays until the User deletes it.
+`claude plugin uninstall <mod>@claude-mods`. Remove the marketplace only when the User asks,
+since cache-watch comes from it too. The data in `~/.claude/usage-mods-harness/` stays until
+the User deletes it.
