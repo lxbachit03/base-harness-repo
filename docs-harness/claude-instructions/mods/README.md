@@ -32,3 +32,9 @@ When the User asks about a mod, or to update or remove one, read its file.
   the time left and the cost if it expires; warns 5 minutes before expiry.
 - [x] [filetree](filetree.md): a file tree pane with git status that lights the files
   Claude reads, writes and commits (third-party).
+- [x] [read-router](harness-usage-mods.md): Haiku summarises big connector results;
+  project files always pass word for word (harness build).
+- [x] [subagent-router](harness-usage-mods.md): Haiku picks the model of a subagent nobody
+  chose one for (harness build).
+- [x] [effort-optimizer](harness-usage-mods.md): Haiku may lower effort for one simple typed
+  turn; never raises or saves it (harness build).

@@ -170,3 +170,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Hand the User a Skip-permission start command in auto mode instead of trying it first](1211-herdr-auto-mode-start-hand-over.md) — `#154_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
 - [Show in a consumer which base Harness revision its last sync came from](1211-consumer-base-revision-row.md) — `#155_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
 - [Keep the original matt-retro skill and move the loop-enhanced retro to a new harness-retro skill](1211-rename-enhanced-retro-to-harness-retro.md) — `#156_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
+- [List the three harness-usage-mods in the Claude mods route](1211-harness-usage-mods.md) — `#157_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
