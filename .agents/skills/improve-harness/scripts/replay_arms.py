@@ -14,7 +14,8 @@ prepare  Arm A is revision --a (default HEAD). Arm B is revision --b, or without
          deleted ones. Both go to DIR/A and DIR/B, outside this repository.
          --overlay copies a folder of scenario files (a planted fault) into both.
 run      Starts --runs fresh `claude -p` sessions per arm in parallel, each in
-         its arm's copy, with the prompt on stdin, `--max-budget-usd` per run and
+         its own copy of its arm at DIR/run-<run> (DIR/A and DIR/B stay
+         untouched), with the prompt on stdin, `--max-budget-usd` per run and
          no saved session. With --seed, each run gets its own copy of that folder
          at DIR/seed-<run>, added with --add-dir. In the prompt, {seed}, {run}
          and {arm} are filled in. Writes DIR/<run>.json and DIR/summary.json and
@@ -176,6 +177,10 @@ def run(args):
         result_path = os.path.join(out, run_id + ".json")
         if os.path.exists(result_path) and not args.force:
             raise ReplayError("%s exists; pass --force to run again" % result_path)
+        workdir = os.path.join(out, "run-" + run_id)
+        fresh(long_path(workdir), args.force)
+        shutil.copytree(long_path(os.path.join(out, arm)), long_path(workdir),
+                        dirs_exist_ok=True)
         seed = ""
         cmd = [claude, "-p", "--model", args.model, "--max-turns", str(args.max_turns),
                "--max-budget-usd", "%.2f" % args.budget, "--output-format", "json",
@@ -191,22 +196,22 @@ def run(args):
         with open(os.path.join(out, run_id + ".prompt.txt"), "w", encoding="utf-8") as h:
             h.write(prompt)
         sink = open(result_path, "wb")
-        proc = subprocess.Popen(cmd, cwd=os.path.join(out, arm), stdin=subprocess.PIPE,
+        proc = subprocess.Popen(cmd, cwd=workdir, stdin=subprocess.PIPE,
                                 stdout=sink, stderr=subprocess.STDOUT)
         proc.stdin.write(prompt.encode("utf-8"))
         proc.stdin.close()
-        procs.append((run_id, arm, seed, proc, sink, result_path))
+        procs.append((run_id, arm, workdir, seed, proc, sink, result_path))
 
     pattern = re.compile(args.grep) if args.grep else None
     rows, failed, total = [], 0, 0.0
-    for run_id, arm, seed, proc, sink, result_path in procs:
+    for run_id, arm, workdir, seed, proc, sink, result_path in procs:
         try:
             proc.wait(timeout=args.timeout)
         except subprocess.TimeoutExpired:
             proc.kill()
             proc.wait()
         sink.close()
-        row = {"run": run_id, "arm": arm, "seed": seed, "json": result_path,
+        row = {"run": run_id, "arm": arm, "dir": workdir, "seed": seed, "json": result_path,
                "exit": proc.returncode}
         try:
             with open(result_path, encoding="utf-8", errors="replace") as handle:
@@ -248,7 +253,8 @@ def main(argv=None):
     prep.add_argument("--b", help="revision for arm B (default: the working tree)")
     prep.add_argument("--overlay", help="folder of scenario files copied into both arms")
     prep.add_argument("--force", action="store_true", help="replace existing arm copies")
-    go = sub.add_parser("run", help="run fresh claude -p sessions in each arm")
+    go = sub.add_parser("run", help="run fresh claude -p sessions, each in its own "
+                        "copy of its arm at OUT/run-<run>")
     go.add_argument("--out", required=True)
     go.add_argument("--prompt", required=True, help="UTF-8 file with the task prompt")
     go.add_argument("--arms", default="A,B")

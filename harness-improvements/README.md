@@ -159,3 +159,5 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Make the search gate's refusal name exactly what it still allows](1210-search-gate-reason-text.md) — `#141_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
 - [Move the commit-on-main and cheap-replay rules and two User aliases from host memory into the Harness](1210-move-memory-rules-into-harness.md) — `#142_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
 - [Add the filetree mod to claude-instructions/mods/ with Follow work off](1210-add-filetree-mod.md) — `#145_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
+- [Test the fail-first and coverage-label proof rules from 100x in #075, and drop both](1210-proof-rules-from-100x-in-075.md) — `#146_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
+- [Give each replay run its own copy of its arm](1210-replay-runs-own-arm-copy.md) — `#147_IMPROVE_HARNESS_1210`, `PRIORITY: [NORMAL]`
