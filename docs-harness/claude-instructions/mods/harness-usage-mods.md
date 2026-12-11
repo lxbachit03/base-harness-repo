@@ -5,11 +5,17 @@ Sub-agent Router and Effort Optimizer from `usage-mods` 0.1.0 by Nhật Anh AI. 
 and the measurements behind them are in [R&D/usage-mods-research/](../../../R&D/usage-mods-research/);
 the changes from 0.1.0 are in the repository's `README.md`, and the live test of the
 originals against these builds is in
-[live-tests/2026-12-11/](../../../R&D/usage-mods-research/live-tests/2026-12-11/README.md).
+[live-tests/2026-12-11/](../../../R&D/usage-mods-research/live-tests/2026-12-11/README.md); the read-router test on the
+FRD PDF is in [live-tests/2026-12-11-frd-pdf/](../../../R&D/usage-mods-research/live-tests/2026-12-11-frd-pdf/README.md).
 
 - `read-router@claude-mods`: Haiku summarises a big MCP connector result and keeps
   the raw text on disk; guides and artifacts pass whole. File notes stay off until
-  `/read-router files on` and never touch files under the project folder.
+  `/read-router files on` and never touch files under the project folder or `.claude/`.
+  When on, they start at 10,000 tokens (`/read-router min <tokens|default>`, kept for
+  every chat), and a Read the engine cut short passes whole. The User ranks accuracy above
+  token savings: file notes stay off until the User turns them on. The Helper hand-offs pane
+  opens on `/read-router pane`, or at each hand-off after `/read-router pane auto` (`pane on`);
+  `pane manual` (`pane off`) is the default.
 - `subagent-router@claude-mods`: Haiku picks the model of a built-in subagent that
   nobody chose a model for. A model the caller or a Harness rule sets is never changed.
 - `effort-optimizer@claude-mods` (new code): a judge model picks the effort (low to max,

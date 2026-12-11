@@ -172,3 +172,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Keep the original matt-retro skill and move the loop-enhanced retro to a new harness-retro skill](1211-rename-enhanced-retro-to-harness-retro.md) — `#156_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
 - [List the three harness-usage-mods in the Claude mods route](1211-harness-usage-mods.md) — `#157_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
 - [Describe effort-optimizer 0.4.0 and the nhatanhai originals in the harness-usage-mods route](1211-effort-optimizer-0-4-0.md) — `#158_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
+- [Describe read-router 0.3.0 and the FRD accuracy test in the harness-usage-mods route](1211-read-router-0-3-0.md) — `#159_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
