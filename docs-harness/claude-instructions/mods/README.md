@@ -36,5 +36,5 @@ When the User asks about a mod, or to update or remove one, read its file.
   project files always pass word for word (harness build).
 - [x] [subagent-router](harness-usage-mods.md): Haiku picks the model of a subagent nobody
   chose one for (harness build).
-- [x] [effort-optimizer](harness-usage-mods.md): Haiku may lower effort for one simple typed
-  turn; never raises or saves it (harness build).
+- [x] [effort-optimizer](harness-usage-mods.md): a judge model picks the effort (low to max)
+  of each typed turn; the session's level comes back after, never saved (harness build).
