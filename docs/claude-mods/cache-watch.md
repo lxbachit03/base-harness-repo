@@ -1,4 +1,4 @@
-# cache-watch 0.1.0
+# mod-cache-watch 0.2.0
 
 ## Tác dụng
 
@@ -16,4 +16,4 @@ Chi phí là ước tính phía máy theo bảng giá API (2026-11). Hóa đơn 
 
 | Lệnh | Tác dụng |
 | --- | --- |
-| `/cache-watch` | Hiện hoặc ẩn dải trạng thái. |
+| `/mod-cache-watch` | Hiện hoặc ẩn dải trạng thái. |

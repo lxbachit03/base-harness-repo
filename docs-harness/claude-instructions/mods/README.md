@@ -28,13 +28,13 @@ When the User asks about a mod, or to update or remove one, read its file.
 
 ## Mods (mark `[ ]` to stop offering a mod)
 
-- [x] [cache-watch](cache-watch.md): a band above the prompt with the prompt cache state,
+- [x] [mod-cache-watch](cache-watch.md): a band above the prompt with the prompt cache state,
   the time left and the cost if it expires; warns 5 minutes before expiry.
 - [x] [filetree](filetree.md): a file tree pane with git status that lights the files
   Claude reads, writes and commits (third-party).
-- [x] [read-router](harness-usage-mods.md): Haiku summarises big connector results;
+- [x] [mod-read-router](harness-usage-mods.md): Haiku summarises big connector results;
   project files always pass word for word (harness build).
-- [x] [subagent-router](harness-usage-mods.md): Haiku picks the model of a subagent nobody
+- [x] [mod-subagent-router](harness-usage-mods.md): Haiku picks the model of a subagent nobody
   chose one for (harness build).
-- [x] [effort-optimizer](harness-usage-mods.md): a judge model picks the effort (low to max)
+- [x] [mod-effort-optimizer](harness-usage-mods.md): a judge model picks the effort (low to max)
   of each typed turn; the session's level comes back after, never saved (harness build).

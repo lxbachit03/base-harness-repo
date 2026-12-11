@@ -1,4 +1,4 @@
-# effort-optimizer 0.4.0
+# mod-effort-optimizer 0.5.0
 
 ## Tác dụng
 
@@ -19,7 +19,7 @@ Nếu model giám khảo bạn chọn không trả lời, mod hỏi lại Haiku.
 
 | Lệnh | Tác dụng |
 | --- | --- |
-| `/effort-optimizer` | Xem trạng thái. |
-| `/effort-optimizer off` / `on` | Tắt hoặc bật mod. |
-| `/effort-optimizer judge <model>` | Chọn model giám khảo, ví dụ `judge claude-sonnet-5-5`. `judge default` trả về Haiku. |
-| `/effort-optimizer judge-effort <mức>` | Chọn effort của giám khảo (low đến max). `judge-effort default` trả về low. |
+| `/mod-effort-optimizer` | Xem trạng thái. |
+| `/mod-effort-optimizer off` / `on` | Tắt hoặc bật mod. |
+| `/mod-effort-optimizer judge <model>` | Chọn model giám khảo, ví dụ `judge claude-sonnet-5-5`. `judge default` trả về Haiku. |
+| `/mod-effort-optimizer judge-effort <mức>` | Chọn effort của giám khảo (low đến max). `judge-effort default` trả về low. |

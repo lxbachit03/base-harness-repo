@@ -174,3 +174,6 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Describe effort-optimizer 0.4.0 and the nhatanhai originals in the harness-usage-mods route](1211-effort-optimizer-0-4-0.md) — `#158_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
 - [Describe read-router 0.3.0 and the FRD accuracy test in the harness-usage-mods route](1211-read-router-0-3-0.md) — `#159_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
 - [Describe read-router project-file notes (0.5.0) and the 0.4.0 files on/off measurement](1211-read-router-project-files.md) — `#160_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
+- [Describe subagent-router 0.3.0 pane off in the harness-usage-mods route](1211-subagent-router-pane-off.md) — `#161_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
+- [Rename the claude-mods mods with the mod- prefix in guidance and usage guides](1211-mod-prefix-names.md) — `#162_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
+- [Describe mod-read-router 0.7.0 pane off in the mods route and usage guide](1211-read-router-pane-off.md) — `#163_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`

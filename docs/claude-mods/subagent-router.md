@@ -1,4 +1,4 @@
-# subagent-router 0.2.0
+# mod-subagent-router 0.4.0
 
 ## Tác dụng
 
@@ -14,14 +14,15 @@ Model mà người gọi đã chọn thì không bao giờ bị đổi. Nếu gi
 
 | Lệnh | Tác dụng |
 | --- | --- |
-| `/subagent-router` | Xem các lần đã chọn và số tiền tiết kiệm. |
-| `/subagent-router pane` | Mở pane hiện các lần chọn. |
-| `/subagent-router off` / `on` | Tắt hoặc bật mod. |
-| `/subagent-router haiku` / `sonnet` | Chọn model giám khảo. Sonnet đọc các việc khó phân loại tốt hơn. |
+| `/mod-subagent-router` | Xem các lần đã chọn và số tiền tiết kiệm. |
+| `/mod-subagent-router pane` | Mở pane hiện các lần chọn. |
+| `/mod-subagent-router pane off` | Đóng pane. Việc chọn model giữ nguyên bật hoặc tắt. |
+| `/mod-subagent-router off` / `on` | Tắt hoặc bật mod. |
+| `/mod-subagent-router haiku` / `sonnet` | Chọn model giám khảo. Sonnet đọc các việc khó phân loại tốt hơn. |
 
 ## Thiết lập khác
 
-Các thiết lập sau đổi trong mục cấu hình của plugin (`/plugin`, chọn `subagent-router`):
+Các thiết lập sau đổi trong mục cấu hình của plugin (`/plugin`, chọn `mod-subagent-router`):
 
 | Thiết lập | Mặc định | Ý nghĩa |
 | --- | --- | --- |
@@ -33,12 +34,12 @@ Các thiết lập sau đổi trong mục cấu hình của plugin (`/plugin`, c
 | `timeoutMs` | 8000 | Thời gian chờ giám khảo, tính bằng mili giây. |
 | `logDecisions` | false | In mỗi lần chọn thành một dòng mờ trong chat. |
 
-Trạng thái trên máy ngày 2026-12-11: `subagent-router@claude-mods` 0.2.0 đang bật, bản gốc `nhatanhai-subagent-router` 0.1.0 đang tắt. Không bật cả hai cùng lúc.
+Trạng thái trên máy ngày 2026-12-11: `mod-subagent-router@claude-mods` 0.4.0 đang bật, bản gốc `nhatanhai-subagent-router` 0.1.0 đang tắt. Không bật cả hai cùng lúc.
 
 ## Khác bản gốc 0.1.0
 
 - Chỉ đổi model của subagent chưa ai chọn model và thuộc loại có sẵn; bản gốc đổi cả model đã được chọn.
 - Giám khảo mặc định là Haiku; bản gốc là Sonnet.
-- Pane chỉ mở khi gõ `/subagent-router`; bản gốc tự mở mỗi khi có subagent.
+- Pane chỉ mở khi gõ `/mod-subagent-router`; bản gốc tự mở mỗi khi có subagent.
 - Ghi log bằng `$.fs`, chạy được trên Windows; bản gốc thử `/bin/sh` trước.
 - Dữ liệu ở `~/.claude/usage-mods-harness/`; bản gốc ở `~/.claude/usage-mods/`.
