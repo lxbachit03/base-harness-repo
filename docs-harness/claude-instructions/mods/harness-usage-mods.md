@@ -10,8 +10,12 @@ FRD PDF is in [live-tests/2026-12-11-frd-pdf/](../../../R&D/usage-mods-research/
 
 - `read-router@claude-mods`: Haiku summarises a big MCP connector result and keeps
   the raw text on disk; guides and artifacts pass whole. File notes stay off until
-  `/read-router files on` and never touch files under the project folder or `.claude/`.
-  When on, they start at 10,000 tokens (`/read-router min <tokens|default>`, kept for
+  `/read-router files on` and never touch `.claude/`. Files under the project folder stay
+  whole unless `/read-router files project on` (0.5.0, built; installed after the push and
+  update): then project files whose extension is in `/read-router ext` (default .md .txt .html
+  .csv .log; `ext add|remove|default`) get notes too. Instruction files (AGENTS.md, CLAUDE.md,
+  skills, memory, settings, `.agents/`, `docs-harness/` outside `tickets/`) always pass whole.
+  Notes start at 10,000 tokens (`/read-router min <tokens|default>`, kept for
   every chat), and a Read the engine cut short passes whole. The User ranks accuracy above
   token savings: file notes stay off until the User turns them on. The Helper hand-offs pane
   opens on `/read-router pane`, or at each hand-off after `/read-router pane auto` (`pane on`);
