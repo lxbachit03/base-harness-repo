@@ -6,8 +6,8 @@ Tác dụng và hướng dẫn sử dụng 4 mod của repo `lxbachit03/claude-m
 | --- | --- | --- | --- |
 | `mod-cache-watch` | 0.2.0 | Cho biết prompt cache còn hạn hay đã hết hạn và chi phí của lượt gửi tiếp theo. | [cache-watch.md](cache-watch.md) |
 | `mod-read-router` | 0.7.0 | Cho Haiku đọc kết quả lớn của connector và file lớn, rồi đưa ghi chú tóm tắt cho model chính thay cho nguyên văn. | [read-router.md](read-router.md) |
-| `mod-subagent-router` | 0.4.0 | Chọn model cho subagent khi không ai chọn: việc đơn giản chạy Haiku, việc thường chạy Sonnet, việc khó giữ model chính. | [subagent-router.md](subagent-router.md) |
-| `mod-effort-optimizer` | 0.5.0 | Chọn mức effort (low đến max) cho từng prompt, chỉ áp dụng trong lượt đó. | [effort-optimizer.md](effort-optimizer.md) |
+| `mod-subagent-router` | 0.6.0 | Chọn model cho subagent khi không ai chọn: việc đơn giản chạy Haiku, việc thường chạy Sonnet, việc khó giữ model chính. | [subagent-router.md](subagent-router.md) |
+| `mod-effort-optimizer` | 0.6.0 | Chọn mức effort (low đến max) cho từng prompt, chỉ áp dụng trong lượt đó. Chạy trong terminal và Claude Desktop. | [effort-optimizer.md](effort-optimizer.md) |
 
 `mod-read-router`, `mod-subagent-router` và `mod-effort-optimizer` là bản Harness dựa trên `usage-mods` 0.1.0 của Nhật Anh AI (https://nhatanh.ai/claude-usage/). Nhật ký của cả 3 mod nằm trong `~/.claude/usage-mods-harness/`.
 

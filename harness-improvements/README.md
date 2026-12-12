@@ -177,3 +177,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Describe subagent-router 0.3.0 pane off in the harness-usage-mods route](1211-subagent-router-pane-off.md) — `#161_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
 - [Rename the claude-mods mods with the mod- prefix in guidance and usage guides](1211-mod-prefix-names.md) — `#162_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
 - [Describe mod-read-router 0.7.0 pane off in the mods route and usage guide](1211-read-router-pane-off.md) — `#163_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
+- [Describe mod-effort-optimizer 0.6.0 and mod-subagent-router 0.5.0 and 0.6.0 in the mods route](1212-update-usage-mods-doc.md) — `#164_IMPROVE_HARNESS_1212`, `PRIORITY: [NORMAL]`

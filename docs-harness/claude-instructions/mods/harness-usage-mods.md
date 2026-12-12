@@ -23,11 +23,19 @@ FRD PDF is in [live-tests/2026-12-11-frd-pdf/](../../../R&D/usage-mods-research/
 - `mod-subagent-router@claude-mods`: Haiku picks the model of a built-in subagent that
   nobody chose a model for. A model the caller or a Harness rule sets is never changed. The pane
   closes on `/mod-subagent-router pane off` (0.3.0), which leaves the routing on or off as it was.
+  Since 0.5.0 the mod writes no detail file: a card's Details hold the run's facts (time, models,
+  tokens, prices), and since 0.6.0 also the subagent's own response, cut to 4,000 characters. A
+  card made before an update lacks these.
 - `mod-effort-optimizer@claude-mods` (new code): a judge model picks the effort (low to max,
   lower or higher than the session's) for each typed prompt of three words or more. That
   turn runs at the pick and the status line shows it; the next turn starts at the session's
   level again. It never runs `/effort`, never writes settings, and is idle in workers,
-  `-p` runs and subagents. The judge is Haiku at effort low until the User picks another:
+  `-p` runs and subagents. It runs in the terminal and in the desktop app (0.6.0): the desktop
+  app is an SDK host, so `isInteractive` is false there and its prompts have kind `sdk`, as in a
+  `-p` run; a prompt counts as typed by a person when its kind is `composer` or `bridge`, or
+  `sdk` with a client surface attached (a `-p` run has none). The first skipped prompt of a
+  session is logged with its kind and surfaces, and `/mod-effort-optimizer` prints them. Before
+  0.6.0 the mod stayed idle in the desktop app. The judge is Haiku at effort low until the User picks another:
   `/mod-effort-optimizer judge <model|default>` and `judge-effort <level|default>`, kept for
   every chat; a chosen judge that gives no answer falls back to Haiku. The judge call has no
   time limit.
