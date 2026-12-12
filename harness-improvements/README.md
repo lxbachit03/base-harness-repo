@@ -178,3 +178,5 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Rename the claude-mods mods with the mod- prefix in guidance and usage guides](1211-mod-prefix-names.md) — `#162_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
 - [Describe mod-read-router 0.7.0 pane off in the mods route and usage guide](1211-read-router-pane-off.md) — `#163_IMPROVE_HARNESS_1211`, `PRIORITY: [NORMAL]`
 - [Describe mod-effort-optimizer 0.6.0 and mod-subagent-router 0.5.0 and 0.6.0 in the mods route](1212-update-usage-mods-doc.md) — `#164_IMPROVE_HARNESS_1212`, `PRIORITY: [NORMAL]`
+- [Describe mod-read-router 0.8.0 and when a large file gets no notes in the mods route and guide](1212-read-router-0-8-0.md) — `#165_IMPROVE_HARNESS_1212`, `PRIORITY: [NORMAL]`
+- [Describe mod-read-router 0.9.0 to 0.12.2 (section notes, English notes, max, words) in the mods route and guide](1212-read-router-0-12-2.md) — `#166_IMPROVE_HARNESS_1212`, `PRIORITY: [NORMAL]`
