@@ -91,14 +91,67 @@ only when the User asks for it; the permission flag follows the choice below. It
 shows the User's account email and quota bars: leave the email out of briefs and records,
 and expect each worker to spend the quota.
 
+Codex model and effort for a `codex` worker (select exactly one of each by marking `[x]`).
+If none or several are marked, use the first. Ask the User for both before every Codex
+worker, the marked ones offered first (User decision 2026-12-13); with `auto` marked, ask
+for the model only. The IDs were copied from
+`codex debug models` (`slug`, `supported_reasoning_levels`) on 2026-12-13 with `codex-cli`
+0.177.4, leaving out `codex-auto-review`; the list depends on the account and the release:
+before starting, confirm the chosen ID and effort are in that output, and when they are not,
+tell the User and ask. `codex` 0.177.4 has no effort flag: pass
+`-c model_reasoning_effort=<effort>`.
+
+- [x] `gpt-6.3-astra`: GPT-6.3-Astra
+- [ ] `gpt-6.2-sol`: GPT-6.2-Sol
+- [ ] `gpt-6.2-astra`: GPT-6.2-Astra
+- [ ] `gpt-reserve`: GPT-Reserve (max effort `max`)
+- [ ] `gpt-6.1-terra`: GPT-6.1 Terra
+- [ ] `gpt-6.1-sol`: GPT-6.1-Sol
+- [ ] `gpt-6-astra`: GPT-6-Astra
+- [ ] `gpt-6-sol`: GPT-6-Sol
+- [ ] `gpt-6-luna`: GPT-6-Luna (max effort `max`)
+- [ ] `gpt-5.6-sol`: GPT-5.6-Sol
+- [ ] `gpt-5.6-terra`: GPT-5.6-Terra
+- [ ] `gpt-5.6-luna`: GPT-5.6-Luna (max effort `max`)
+
+Codex effort (every model above takes `low` to `max`; `ultra` all but the three marked
+"max effort `max`"; `persistent` only `gpt-6.3-astra`):
+
+- [ ] `low`
+- [ ] `medium`
+- [ ] `high`
+- [ ] `xhigh`
+- [ ] `max`
+- [ ] `ultra`
+- [ ] `persistent`
+- [x] `auto`: you pick the effort for each task from what the task needs, within the
+  chosen model's efforts, and state the pick with a one-line reason in the question that
+  asks for the model; ask the User for the model only (User answer 2026-12-13: "AI agent
+  tự chọn effort phù hợp"). Pick `low` or `medium` for a lookup or
+  a short read-only answer, `high` or `xhigh` for a multi-file change or a design question,
+  and `max` only for the hardest problem. Leave out `ultra`: it delegates tasks by itself,
+  and the brief says the worker starts no agent. Pick `persistent` only for a long-running
+  task the User described as such.
+
+Codex speed (select exactly one by marking `[x]`; if none or several are marked, use the
+first). `<speed>` in the Codex start lines stands for the marked choice.
+
+- [x] Standard: `<speed>` is empty; the footer ends with `Standard`.
+- [ ] Fast: `<speed>` is `-c service_tier=priority`; the footer then shows `<model> <effort>
+  fast` and ends with `Fast`. `codex debug models` lists it per model under `service_tiers`
+  as "Fast", 1.5x or 2x speed, most with "increased usage" of the User's quota.
+
 Permission flag for every worker you start (select exactly one by marking `[x]`). If none
 or several are marked, use the first. The User chose Skip on 2026-11-21 so that workers in
 the panes do not stop to ask. `<perm>` in the start lines below stands for the marked
 choice.
 
-- [x] Skip: `<perm>` is `--dangerously-skip-permissions` (`agy 1.5.14 --help`: "Auto-approve
-  all tool permission requests without prompting"; Claude Code names it the same, not run
-  in the app).
+- [x] Skip: `<perm>` is `--dangerously-skip-permissions` for Claude and `agy` (`agy 1.5.14
+  --help`: "Auto-approve all tool permission requests without prompting"; Claude Code names
+  it the same, not run in the app), and `--yolo` for Codex (User choice 2026-12-13). `--yolo`
+  is missing from `codex --help`; it bypasses approvals and the sandbox, and the Codex
+  screen then shows `permissions: YOLO mode`. On a new Codex version, check that
+  `codex --yolo --help` still exits like `codex --help`.
 - [ ] Ask: `<perm>` is empty, and a worker that reaches a dialog is `blocked` (section 4).
 
 With Skip a worker reads outside the workspace, runs network and unsandboxed commands and
@@ -124,6 +177,11 @@ mode, ask the User before the first try.
    - `agy`: `hc run --bg --name <name> --cwd "<Windows path>" -- agy --model <id> <perm>`, then
      `hc send <name> "<brief>"` once it is idle (the run paused 6 s). `agy` rejects a prompt
      as an argument (`unexpected argument`).
+   - Codex: `hc run --bg --name <name> --cwd "<Windows path>" -- codex --model <id> -c model_reasoning_effort=<effort> <speed> <perm>`,
+     then the brief once it is idle, as for `agy`; this `hc run` form was not run, the app
+     form of section 5 was. Codex leaves a sent brief pasted but unsubmitted (`hc send --wait`
+     returned `reason: not_started`): after each `hc send`, run `hc keys <name> enter`, then
+     `hc wait <name>`.
 3. Write the brief. The worker has not seen this conversation, so it carries what this
    session knows: the task in the User's words and language; the files or area to read
    first, or the Harness context line the choice selects; the decisions so far; the User's
@@ -138,7 +196,8 @@ mode, ask the User before the first try.
    `hc` terminal; from Claude Desktop read the result yourself.
 4. Wait:
    - `agy` reports its status (OSC 7501): `hc wait <name> --timeout <s>`, or
-     `hc send --wait <name> "<text>"`, returned `reason: status` in 3 s.
+     `hc send --wait <name> "<text>"`, returned `reason: status` in 3 s. Codex reports it
+     too: `hc wait` returned `reason: status` with `idle` at start and `done` after a turn.
    - Claude Code reports none: `hc wait` and `hc send --wait` ran to their timeout with
      `status: null`. End the brief with "finish with the word DONE, a dash and the number
      <N>, joined with no spaces", using a fresh N and never writing the joined string in
@@ -195,7 +254,10 @@ same terminal (section 4).
 3. Wait with `hc wait <terminal>` until the status is `idle` (`agy` reports it), then give
    the brief with `hc send --wait <terminal> "<brief>"`, as in section 4. For a Claude
    worker use `--argv '["claude","--model","<id>","<perm>"]'` and the marker of section 4; this
-   was not run in the app. The first `agy` start in a folder stops at a folder-trust
+   was not run in the app. For Codex, `--argv` from PowerShell 5.1 printed nothing and left
+   the terminal at a PowerShell prompt (cause not found): start it with
+   `hc send <terminal> "codex --model <id> -c model_reasoning_effort=<effort> <speed> <perm>"`, then
+   submit the brief as in section 4. The first `agy` start in a folder stops at a folder-trust
    question and `hc wait` returns `blocked`: ask the User to answer it in the new space,
    then wait for `idle` again. Later starts in that folder skip it.
 4. Collect with `hc read <terminal> --lines 100` and check that `herdr-app ls` lists the
@@ -214,6 +276,16 @@ Run on 2026-11-23 (`hc 0.1.22`, `agy` 1.5.14, `gemini-4-hydrogen-high`, read-onl
 `--mode plan` worker met the trust question, then answered after a second message; a
 Skip-permission worker whose brief stated the User's INDEX override answered in one turn.
 `git status` stayed clean.
+
+Run on 2026-12-13 (`hc 0.1.23`, `codex-cli 0.177.4`, `gpt-6.3-astra` effort high, `--yolo`,
+Load context, read-only task, Claude Desktop in auto mode, which ran the start without a
+refusal): `space.new --argv` left a PowerShell prompt; `hc send` started Codex with no
+folder-trust question; the brief needed `hc keys enter`; `hc wait` returned `done` after
+about 44 s of work with the right answer. `git status` stayed clean. A second run with
+effort `auto` picked `low` for the same kind of task: the footer showed `GPT-6.3-Astra low`,
+`hc send`, `hc keys enter` and `hc wait` returned `done` after 34 s with a correct summary,
+and the worker's harness check used the model ID the brief gave it. Record
+[#167](../harness-improvements/1213-codex-worker-in-herdr-app.md).
 
 ## 6. Safety
 
