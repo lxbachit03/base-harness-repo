@@ -131,3 +131,21 @@ model_reasoning_effort=low -c service_tier=priority --yolo` showed the footer
 `GPT-6.3-Astra low fast` ending in `Fast` (the earlier start ended in `Standard`); no prompt
 was sent. HERDR-APP.md gained a Codex speed checklist (Standard marked, Fast) and a
 `<speed>` slot in both Codex start lines. Not exercised: a worker turn at Fast speed.
+
+2026-12-13, after the User's "làm theo đề xuất đi" (commit `8458d70` holds the work above):
+
+- Fresh end-to-end run, with replays now outside Claude's temp folder (#168): a Haiku
+  `claude -p` coordinator in `<temp>/harness-replay/r168/run-B1`, told the task, the model
+  `gpt-6.3-astra`, that the User watches in the app and that it may run the start itself,
+  ran the Session retrieval, `codex debug models`, `space.new`, `hc send` start with effort
+  `low` (its `auto` pick, with a reason) and `--yolo`, the brief, `hc keys t3b enter`,
+  `hc wait`, `hc read`: `E2E=done`, 16 turns, $0.019, a correct summary of section 6. Its
+  space `codex-read-summary-safety` stays open for the User.
+- `hc run` form: `hc run --bg -- codex --model gpt-6.3-astra -c model_reasoning_effort=low
+  --yolo` started Codex, but the footer showed `GPT-6.3-Astra default` and lacked the branch
+  and quota items; `codex --yolo` alone and Codex started by `hc send` in a PowerShell that
+  `hc run` started showed the same. `USERPROFILE` was the User's. Cause not found; the file
+  now sends Codex through the app.
+- `--argv`: with each inner quote written `\"`, `space.new --argv` started Codex with the
+  footer `GPT-6.3-Astra low · ... · main`; the earlier failure was Windows PowerShell 5.1
+  dropping the quotes. The file now gives the escaped form.

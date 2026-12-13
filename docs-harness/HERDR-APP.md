@@ -177,11 +177,13 @@ mode, ask the User before the first try.
    - `agy`: `hc run --bg --name <name> --cwd "<Windows path>" -- agy --model <id> <perm>`, then
      `hc send <name> "<brief>"` once it is idle (the run paused 6 s). `agy` rejects a prompt
      as an argument (`unexpected argument`).
-   - Codex: `hc run --bg --name <name> --cwd "<Windows path>" -- codex --model <id> -c model_reasoning_effort=<effort> <speed> <perm>`,
-     then the brief once it is idle, as for `agy`; this `hc run` form was not run, the app
-     form of section 5 was. Codex leaves a sent brief pasted but unsubmitted (`hc send --wait`
-     returned `reason: not_started`): after each `hc send`, run `hc keys <name> enter`, then
-     `hc wait <name>`.
+   - Codex: start it through the app (section 5), also when the User does not watch. In a
+     terminal that `hc run` started (Codex directly, or a PowerShell that `hc send` started
+     it in), the footer showed effort `default` for `low`, without the branch and quota
+     items of the User's `status_line`: the settings and `-c` overrides did not apply
+     (2026-12-13, cause not found). Codex leaves a sent brief pasted but unsubmitted
+     (`hc send --wait` returned `reason: not_started`): after each `hc send`, run
+     `hc keys <name> enter`, then `hc wait <name>`.
 3. Write the brief. The worker has not seen this conversation, so it carries what this
    session knows: the task in the User's words and language; the files or area to read
    first, or the Harness context line the choice selects; the decisions so far; the User's
@@ -254,10 +256,14 @@ same terminal (section 4).
 3. Wait with `hc wait <terminal>` until the status is `idle` (`agy` reports it), then give
    the brief with `hc send --wait <terminal> "<brief>"`, as in section 4. For a Claude
    worker use `--argv '["claude","--model","<id>","<perm>"]'` and the marker of section 4; this
-   was not run in the app. For Codex, `--argv` from PowerShell 5.1 printed nothing and left
-   the terminal at a PowerShell prompt (cause not found): start it with
-   `hc send <terminal> "codex --model <id> -c model_reasoning_effort=<effort> <speed> <perm>"`, then
-   submit the brief as in section 4. The first `agy` start in a folder stops at a folder-trust
+   was not run in the app. Windows PowerShell 5.1 drops the inner double quotes of an
+   argument it passes to a program, so there write each one as `\"`:
+   `--argv '[\"codex\",\"--model\",\"<id>\",\"-c\",\"model_reasoning_effort=<effort>\",\"<perm>\"]'`
+   (add `\"-c\",\"service_tier=priority\"` for Fast). Unescaped, the call printed nothing
+   and left the terminal at a PowerShell prompt; escaped, Codex started with the footer
+   `<model> low`. At a PowerShell prompt, start it with
+   `hc send <terminal> "codex --model <id> -c model_reasoning_effort=<effort> <speed> <perm>"`.
+   Then submit the brief as in section 4. The first `agy` start in a folder stops at a folder-trust
    question and `hc wait` returns `blocked`: ask the User to answer it in the new space,
    then wait for `idle` again. Later starts in that folder skip it.
 4. Collect with `hc read <terminal> --lines 100` and check that `herdr-app ls` lists the
@@ -284,7 +290,10 @@ folder-trust question; the brief needed `hc keys enter`; `hc wait` returned `don
 about 44 s of work with the right answer. `git status` stayed clean. A second run with
 effort `auto` picked `low` for the same kind of task: the footer showed `GPT-6.3-Astra low`,
 `hc send`, `hc keys enter` and `hc wait` returned `done` after 34 s with a correct summary,
-and the worker's harness check used the model ID the brief gave it. Record
+and the worker's harness check used the model ID the brief gave it. A fresh Haiku `claude -p`
+coordinator, told only the task, the model and to run it, followed this file: `space.new`,
+`hc send` start with effort `low` picked by `auto` and `--yolo`, brief, `hc keys enter`,
+`hc wait`, a correct summary in 16 turns. Record
 [#167](../harness-improvements/1213-codex-worker-in-herdr-app.md).
 
 ## 6. Safety
