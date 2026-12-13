@@ -126,10 +126,12 @@ Use a fresh agent session with equivalent task, tools, authority, and relevant
 conditions. Match the replay to the change: instruction routing/permission
 changes can use bounded scenarios, including a real isolated local edit/check
 where execution authority is being tested. Keep external actions simulated.
-For a before/after replay, `python -I .agents/skills/improve-harness/scripts/replay_arms.py prepare --out <scratch dir>`
-copies arm A (`HEAD`) and arm B (the working tree) outside the repository, and
-`replay_arms.py run --out <scratch dir> --prompt <file>` runs fresh `claude -p`
-sessions in both, each in its own copy of its arm (`<scratch dir>/run-<run>`), Haiku
+For a before/after replay, `python -I .agents/skills/improve-harness/scripts/replay_arms.py prepare --out <dir>`
+copies arm A (`HEAD`) and arm B (the working tree) to `<dir>`, a folder such as
+`<temp>/harness-replay/<name>`: outside the repository and outside `<temp>/claude`, the
+session scratchpad included, where `claude -p` loads no `AGENTS.md`. Then
+`replay_arms.py run --out <dir> --prompt <file>` runs fresh `claude -p`
+sessions in both, each in its own copy of its arm (`<dir>/run-<run>`), Haiku
 with a cost cap by default, and prints turns and cost per run; `--help` lists the
 options. Without Python, build the arms by hand.
 

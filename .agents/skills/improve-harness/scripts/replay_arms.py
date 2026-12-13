@@ -11,7 +11,8 @@ Usage (from any directory):
 
 prepare  Arm A is revision --a (default HEAD). Arm B is revision --b, or without
          --b the working tree: HEAD plus every changed and untracked file, minus
-         deleted ones. Both go to DIR/A and DIR/B, outside this repository.
+         deleted ones. Both go to DIR/A and DIR/B. DIR sits outside this repository
+         and outside <temp>/claude, where claude -p loads no AGENTS.md.
          --overlay copies a folder of scenario files (a planted fault) into both.
 run      Starts --runs fresh `claude -p` sessions per arm in parallel, each in
          its own copy of its arm at DIR/run-<run> (DIR/A and DIR/B stay
@@ -35,6 +36,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     os.pardir, os.pardir, os.pardir, os.pardir))
@@ -85,10 +87,18 @@ def fresh(folder, force):
     os.makedirs(folder)
 
 
+CLAUDE_TEMP = os.path.join(tempfile.gettempdir(), "claude")
+SUGGESTED_OUT = os.path.join(tempfile.gettempdir(), "harness-replay", "<name>")
+
+
 def out_dir(value):
     out = os.path.abspath(value)
     if inside(out, REPO):
-        raise ReplayError("--out %s is inside this repository; use the scratchpad" % out)
+        raise ReplayError("--out %s is inside this repository; use %s" % (out, SUGGESTED_OUT))
+    if inside(out, CLAUDE_TEMP):
+        # Claude Code loads no AGENTS.md or CLAUDE.md under its own temp folder (2026-12-13, #168).
+        raise ReplayError("--out %s is inside %s, where a claude -p run loads no AGENTS.md; "
+                          "use %s" % (out, CLAUDE_TEMP, SUGGESTED_OUT))
     return out
 
 

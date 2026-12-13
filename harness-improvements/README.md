@@ -181,3 +181,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Describe mod-read-router 0.8.0 and when a large file gets no notes in the mods route and guide](1212-read-router-0-8-0.md) — `#165_IMPROVE_HARNESS_1212`, `PRIORITY: [NORMAL]`
 - [Describe mod-read-router 0.9.0 to 0.12.2 (section notes, English notes, max, words) in the mods route and guide](1212-read-router-0-12-2.md) — `#166_IMPROVE_HARNESS_1212`, `PRIORITY: [NORMAL]`
 - [Add Codex with --yolo as a worker kind in the Herdr desktop app route](1213-codex-worker-in-herdr-app.md) — `#167_IMPROVE_HARNESS_1213`, `PRIORITY: [NORMAL]`
+- [Keep replay arms out of Claude's temp folder so replays load AGENTS.md](1213-replay-arms-outside-claude-temp.md) — `#168_IMPROVE_HARNESS_1213`, `PRIORITY: [MEDIUM]`
