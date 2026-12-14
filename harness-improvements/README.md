@@ -196,3 +196,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Track formal models and detect stale verification evidence](1214-formal-verification-registry.md) — `#176_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
 - [Use registered evidence and formal verification during Harness improvements](1214-improve-harness-formal-verification.md) — `#177_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
 - [Check formal evidence in Harness status reports and ticket acceptance](1214-ticket-and-harness-formal-verification.md) — `#178_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
+- [Evaluate formal verification and registry reuse in a consumer repository](1214-consumer-formal-verification-pilot.md) — `#179_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
