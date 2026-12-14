@@ -181,6 +181,43 @@ Proof.
   apply H. constructor.
 Qed.
 
+Lemma pending_iff : forall a who o,
+  pending a who o = true <->
+  owner o = who /\ stamp o = epoch a /\ result o = None.
+Proof.
+  intros a who o. unfold pending. rewrite !andb_true_iff, !Nat.eqb_eq.
+  destruct (result o); intuition congruence.
+Qed.
+
+Theorem R09_issue_iff : forall a l k who,
+  fst (issue a l k who) = true <-> valid_issue a l k who.
+Proof.
+  intros a l k who. unfold issue, valid_issue.
+  assert (H : forall b : bool,
+    fst (if b then (true, Order k who (epoch a) (action a) (target a) None :: l)
+         else (false, l)) = b) by now destruct b.
+  rewrite H, !andb_true_iff, !negb_true_iff, <- !not_true_iff_false.
+  rewrite !existsb_exists.
+  setoid_rewrite pending_iff.
+  setoid_rewrite Nat.eqb_eq.
+  assert (K : (exists x, In x (map key l) /\ k = x) <-> In k (map key l)).
+  { split; [intros [x [Hin ->]]; exact Hin | intros Hin; now exists k]. }
+  rewrite K. unfold active. destruct (state a); intuition congruence.
+Qed.
+
+Theorem R10_reissue : forall a l k who act dst,
+  state a <> Closed -> (forall o, In o l -> stamp o <= epoch a) ->
+  ~In k (map key l) ->
+  fst (issue (grant a act dst) l k who) = true.
+Proof.
+  intros a l k who act dst Hopen Hbound Hkey.
+  apply R09_issue_iff. unfold valid_issue, grant.
+  destruct (state a); try contradiction; simpl; split; try reflexivity.
+  all: split; [|exact Hkey]; intros [o [Hin [_ [He _]]]];
+    specialize (Hbound o Hin); rewrite He in Hbound;
+    exact (Nat.nle_succ_diag_l _ Hbound).
+Qed.
+
 Print Assumptions allowed_iff.
 Print Assumptions lookup_member.
 Print Assumptions lookup_unique.
@@ -200,3 +237,6 @@ Print Assumptions issue_unique.
 Print Assumptions R08_unique.
 Print Assumptions accepted_iff.
 Print Assumptions unique_history.
+Print Assumptions pending_iff.
+Print Assumptions R09_issue_iff.
+Print Assumptions R10_reissue.

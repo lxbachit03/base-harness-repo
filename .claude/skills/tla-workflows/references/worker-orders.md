@@ -33,6 +33,12 @@ Use `init` once. Each `grant` replaces the previous grant, even if the scope
 matches. On resume read `status` before making any changes. Dispatch only
 after the returned order matches the authorized scope.
 
+In `epoch.py`, a worker can have one unanswered order per epoch. After a
+regrant, you can issue B for authorized work without waiting for A.
+Keep A for audit. A late submission of A cannot consume B. While B is
+pending, a second issue for that worker returns `already_issued`. Once B
+has a result, a new assignment needs its own order ID.
+
 ## 2. Dispatch and check
 
 Send the worker the immutable order fields, deliverable and return channel.

@@ -12,13 +12,12 @@ ASSUME /\ MaxGrants \in Nat \ {0}
        /\ Mode \in {"fresh", "cached", "checkOnce", "scopeOnly",
                     "anyTarget", "noGate", "workerIssues"}
 
-VARIABLES task, scope, generation, jobs, live, followed, event
-Vars == <<task, scope, generation, jobs, live, followed, event>>
+VARIABLES task, scope, generation, jobs, checked, live, followed, event
+Vars == <<task, scope, generation, jobs, checked, live, followed, event>>
 
-\* Epoch 0 denotes an order queued without a matching grant.
-Empty == [target |-> None, epoch |-> 0, checked |-> FALSE]
-Orders == [target : Targets \cup {None}, epoch : 0..MaxGrants, checked : BOOLEAN]
-Pending(w) == jobs[w].target # None
+\* jobs projects unanswered orders. Epoch 0 is a simulated unissued request.
+Orders == [worker : Workers, target : Targets, epoch : 0..MaxGrants]
+Pending(w, e) == \E j \in jobs : j.worker = w /\ j.epoch = e
 Events == {"idle", "delegatedByWorker", "executed", "afterFollowUp",
            "newOrderExecuted", "denied", "revocationBlocked", "oldOrderBlocked",
            "readOnlyWrite", "afterCompletion", "neverAuthorized", "afterRevocation",
@@ -27,104 +26,114 @@ TypeOK ==
     /\ task \in {"review", "work", "closed"}
     /\ scope \in Targets \cup {None}
     /\ generation \in 0..MaxGrants
-    /\ jobs \in [Workers -> Orders]
-    /\ live \subseteq Workers
+    /\ jobs \subseteq Orders
+    /\ checked \subseteq jobs
+    /\ live \subseteq jobs
     /\ followed \in BOOLEAN
     /\ event \in Events
 
 Init ==
     /\ task \in {"review", "work"}
     /\ scope = None /\ generation = 0
-    /\ jobs = [w \in Workers |-> Empty] /\ live = {}
+    /\ jobs = {} /\ checked = {} /\ live = {}
     /\ followed = FALSE /\ event = "idle"
 
 \* 'live' is the independent history monitor, never used by the candidate
-\* permission check. Only a new matching order can add a worker to it.
+\* permission check. It tracks orders issued since the last grant.
 SetScope(t) ==
-    /\ task = "work" /\ generation < MaxGrants /\ t # scope
+    /\ task = "work" /\ generation < MaxGrants
     /\ scope' = t /\ generation' = generation + 1
     /\ live' = {} /\ followed' = FALSE /\ event' = "idle"
-    /\ UNCHANGED <<task, jobs>>
-Grant(t) == /\ scope = None /\ SetScope(t)
-ChangeScope(t) == /\ scope # None /\ SetScope(t)
+    /\ UNCHANGED <<task, jobs, checked>>
+Grant(t) == /\ (scope = None \/ scope = t) /\ SetScope(t)
+ChangeScope(t) == /\ scope # None /\ t # scope /\ SetScope(t)
 
 Revoke ==
     /\ task = "work" /\ scope # None
     /\ scope' = None /\ live' = {} /\ followed' = FALSE
-    /\ event' = "idle" /\ UNCHANGED <<task, jobs, generation>>
+    /\ event' = "idle" /\ UNCHANGED <<task, jobs, checked, generation>>
 
 Complete ==
     /\ task # "closed"
     /\ task' = "closed" /\ scope' = None /\ live' = {}
     /\ followed' = FALSE /\ event' = "idle"
-    /\ UNCHANGED <<jobs, generation>>
+    /\ UNCHANGED <<jobs, checked, generation>>
 
 Issue(by, w, t) ==
-    /\ task # "closed" /\ ~Pending(w)
+    /\ task = "work" /\ scope # None /\ t = scope
+    /\ ~Pending(w, generation)
     /\ (by = Coordinator \/ (Mode = "workerIssues" /\ by # w))
-    /\ jobs' = [jobs EXCEPT ![w] =
-           [target |-> t, epoch |-> IF scope = t THEN generation ELSE 0,
-            checked |-> FALSE]]
-    /\ live' = IF task = "work" /\ scope = t THEN live \cup {w} ELSE live
+    /\ LET j == [worker |-> w, target |-> t, epoch |-> generation]
+       IN /\ jobs' = jobs \cup {j} /\ live' = live \cup {j}
     /\ event' = IF by = Coordinator THEN "idle" ELSE "delegatedByWorker"
-    /\ UNCHANGED <<task, scope, generation, followed>>
+    /\ UNCHANGED <<task, scope, generation, checked, followed>>
+
+\* Keep the invalid-attempt controls separate from legitimate issuance.
+QueueUnissued(w, t) ==
+    /\ task # "closed" /\ t # scope /\ ~Pending(w, 0)
+    /\ jobs' = jobs \cup {[worker |-> w, target |-> t, epoch |-> 0]}
+    /\ event' = "idle"
+    /\ UNCHANGED <<task, scope, generation, checked, live, followed>>
 
 FollowUp ==
     /\ ~followed /\ live # {} /\ task = "work"
     /\ followed' = TRUE /\ event' = "idle"
-    /\ UNCHANGED <<task, scope, generation, jobs, live>>
+    /\ UNCHANGED <<task, scope, generation, jobs, checked, live>>
 
 \* Operational guard. "scopeOnly" ignores the grant version. "cached"
 \* trusts dispatch, "checkOnce" trusts an earlier successful preflight.
-Matched(w) == /\ task = "work" /\ scope = jobs[w].target /\ jobs[w].epoch > 0
-Fresh(w) == Matched(w) /\ jobs[w].epoch = generation
-MayExecute(w) ==
-    CASE Mode = "cached"    -> jobs[w].epoch > 0
-      [] Mode = "checkOnce" -> jobs[w].checked \/ Fresh(w)
-      [] Mode = "scopeOnly" -> Matched(w)
-      [] Mode = "anyTarget" -> task = "work" /\ scope # None /\ jobs[w].epoch > 0
+Matched(j) == /\ task = "work" /\ scope = j.target /\ j.epoch > 0
+Fresh(j) == Matched(j) /\ j.epoch = generation
+MayExecute(j) ==
+    CASE Mode = "cached"    -> j.epoch > 0
+      [] Mode = "checkOnce" -> j \in checked \/ Fresh(j)
+      [] Mode = "scopeOnly" -> Matched(j)
+      [] Mode = "anyTarget" -> task = "work" /\ scope # None /\ j.epoch > 0
       [] Mode = "noGate"    -> TRUE
-      [] OTHER              -> Fresh(w)
+      [] OTHER              -> Fresh(j)
 
-Precheck(w) ==
-    /\ Pending(w) /\ ~jobs[w].checked /\ Fresh(w)
-    /\ jobs' = [jobs EXCEPT ![w].checked = TRUE]
+Precheck(j) ==
+    /\ j \notin checked /\ Fresh(j)
+    /\ checked' = checked \cup {j}
     /\ event' = "idle"
-    /\ UNCHANGED <<task, scope, generation, live, followed>>
+    /\ UNCHANGED <<task, scope, generation, jobs, live, followed>>
 
 \* Record the pre-effect facts, not the current status of past effects.
 \* Later revocation must not reclassify an already valid operation.
-EffectResult(w) ==
+EffectResult(j) ==
     IF task = "review" THEN "readOnlyWrite"
     ELSE IF task = "closed" THEN "afterCompletion"
-    ELSE IF jobs[w].epoch = 0 THEN "neverAuthorized"
+    ELSE IF j.epoch = 0 THEN "neverAuthorized"
     ELSE IF scope = None THEN "afterRevocation"
-    ELSE IF scope # jobs[w].target THEN "outsideScope"
-    ELSE IF w \notin live THEN "oldOrderExecuted"
+    ELSE IF scope # j.target THEN "outsideScope"
+    ELSE IF j \notin live THEN "oldOrderExecuted"
     ELSE IF generation > 1 THEN "newOrderExecuted"
     ELSE IF followed THEN "afterFollowUp" ELSE "executed"
-DenialResult(w) ==
-    IF task = "work" /\ jobs[w].epoch > 0 /\ scope = None
+DenialResult(j) ==
+    IF task = "work" /\ j.epoch > 0 /\ scope = None
     THEN "revocationBlocked"
-    ELSE IF Matched(w) /\ w \notin live THEN "oldOrderBlocked"
+    ELSE IF Matched(j) /\ j \notin live THEN "oldOrderBlocked"
     ELSE "denied"
 
-Attempt(w) ==
-    /\ Pending(w)
-    /\ event' = IF MayExecute(w) THEN EffectResult(w) ELSE DenialResult(w)
-    /\ jobs' = [jobs EXCEPT ![w] = Empty]
-    /\ live' = live \ {w}
+Attempt(j) ==
+    /\ IF MayExecute(j)
+       THEN /\ event' = EffectResult(j)
+            /\ jobs' = jobs \ {j} /\ checked' = checked \ {j}
+            /\ live' = live \ {j}
+       ELSE /\ event' = DenialResult(j)
+            /\ UNCHANGED <<jobs, checked, live>>
     /\ UNCHANGED <<task, scope, generation, followed>>
 
-\* Only the drained terminal state has an explicit idle self-loop.
-Terminated == /\ task = "closed" /\ \A w \in Workers : ~Pending(w)
+\* A closed ledger may retain unanswered orders indefinitely.
+Terminated == task = "closed"
 Next ==
     \/ \E t \in Targets : Grant(t) \/ ChangeScope(t)
     \/ Revoke \/ Complete \/ FollowUp
     \/ \E w \in Workers :
-         \/ \E t \in Targets : Issue(Coordinator, w, t)
-         \/ \E by \in Workers, t \in Targets : Issue(by, w, t)
-         \/ Precheck(w) \/ Attempt(w)
+         \/ Issue(Coordinator, w, scope)
+         \/ \E by \in Workers : Issue(by, w, scope)
+         \/ \E t \in Targets : QueueUnissued(w, t)
+    \/ \E j \in jobs : Precheck(j) \/ Attempt(j)
     \/ Terminated /\ UNCHANGED Vars
 Spec == Init /\ [][Next]_Vars
 
@@ -135,6 +144,9 @@ NoEffectAfterRevoke == event # "afterRevocation"
 TargetMatches == event # "outsideScope"
 RegrantNeedsNewOrder == event # "oldOrderExecuted"
 OnlyCoordinatorIssues == event # "delegatedByWorker"
+IssueMatchesHistory == \A w \in Workers :
+    (ENABLED Issue(Coordinator, w, scope)) <=>
+    (task = "work" /\ scope # None /\ ~(\E j \in live : j.worker = w))
 
 \* Deliberately false invariants for separate reachability runs only.
 NeverExecutes == event # "executed"
@@ -142,5 +154,7 @@ NeverExecutesAfterFollowUp == event # "afterFollowUp"
 NeverBlocksRevoked == event # "revocationBlocked"
 NeverBlocksOld == event # "oldOrderBlocked"
 NeverExecutesNew == event # "newOrderExecuted"
-NeverTwoPending == Cardinality({w \in Workers : Pending(w)}) < 2
+NeverTwoPending == Cardinality({j.worker : j \in jobs}) < 2
+NeverOverlaps == ~(\E old \in jobs, new \in live :
+    old.worker = new.worker /\ old.target = new.target /\ 0 < old.epoch /\ old.epoch < new.epoch)
 =============================================================================

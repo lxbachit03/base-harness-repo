@@ -11,6 +11,9 @@ import subprocess
 import sys
 import tempfile
 
+PAIRS = 50
+
+
 # Each tuple is one command for adapter.ml. Labels use dense positive codes.
 # The original Lean replay had four prechecks and thirteen submissions.
 def lean_history():
@@ -50,6 +53,23 @@ def history(seed):
         commands.extend([(1, a, t), (4, i, who), (5, *q), (6, *wrong, i),
                          (6, *q, i), (6, *q, i + 1)])
     return commands + [(3,), (1, 1, 1), (4, 10, 1), (6, *q, 11)]
+
+
+def regrant_history(with_revoke):
+    # Keep A unanswered until B has been issued to the same worker.
+    grant = (1, 1, 1)
+    late = (6, 1, 1, 1, 1, 1, 1, 1)
+    fresh = (6, 1, 2, 1, 2, 1, 1, 2)
+    return [grant, (4, 1, 1)] + ([(2,)] if with_revoke else []) + [
+        grant, (4, 2, 1), (4, 3, 1), late,
+        (6, 1, 1, 1, 2, 1, 1, 1),  # same old ID with a relabeled epoch
+        fresh, fresh, (4, 4, 1)
+    ]
+
+
+def histories():
+    traces = [lean_history()] + [history(seed) for seed in range(2 * PAIRS)]
+    return traces + [regrant_history(True), regrant_history(False)]
 
 
 def invoke(epoch, db, task, *fields):
@@ -114,7 +134,7 @@ def compare(epoch, program, traces, log):
                 actual = execute(epoch, db, ids, event)
                 if expected != actual:
                     raise ValueError((index, step, event, expected, actual))
-                if index and step == 5:
+                if 1 <= index <= 2 * PAIRS and step == 5:
                     if index % 2 == 0 and actual != previous:
                         raise ValueError(("submission order changed state", index))
                     previous = actual
@@ -138,6 +158,5 @@ if __name__ == "__main__":
     epoch = importlib.util.module_from_spec(spec)
     sys.dont_write_bytecode = True
     spec.loader.exec_module(epoch)
-    traces = [lean_history()] + [history(seed) for seed in range(100)]
     with args.log.open("x") if args.log else contextlib.nullcontext() as log:
-        compare(epoch, args.receiver.resolve(), traces, log)
+        compare(epoch, args.receiver.resolve(), histories(), log)

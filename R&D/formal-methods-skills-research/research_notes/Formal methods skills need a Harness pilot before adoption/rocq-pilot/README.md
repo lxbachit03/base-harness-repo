@@ -1,8 +1,9 @@
 # Thử nghiệm Rocq với Permission Epoch
 
 **Mục tiêu** là kiểm tra việc chọn và cập nhật đúng lệnh khi một task
-có nhiều worker. [Bản Lean](../PermissionEpoch.lean) bắt đầu sau khi tìm
-được một lệnh. Bản Rocq xét cả danh sách lệnh.
+có nhiều worker. Khi nộp kết quả, [bản Lean](../PermissionEpoch.lean) xét
+một lệnh sau khi tra cứu. Bản Rocq xét cả danh sách lệnh. Khi cấp lệnh,
+cả hai bản đều xét các lệnh đang chờ của worker.
 
 [Đặc tả](Specification.v) yêu cầu tồn tại một dòng thỏa mọi điều kiện.
 [Thuật toán](Implementation.v) tìm dòng đầu tiên theo ID rồi kiểm tra bằng
@@ -19,6 +20,8 @@ mọi chuỗi thao tác hữu hạn bắt đầu với danh sách rỗng.
 | R06 | Khi quyền giữ nguyên, hai lệnh khác ID cùng hợp lệ cho cùng kết quả cuối dù đổi thứ tự nộp. |
 | R07 | Sau khi thu hồi rồi cấp lại cùng phạm vi, lệnh cũ bị từ chối kể cả khi yêu cầu khai epoch mới. |
 | R08 | Mỗi bước giữ nguyên tính duy nhất của ID. |
+| R09 | Cấp lệnh thành công khi và chỉ khi quyền còn hiệu lực, ID mới và worker chưa có lệnh chờ trong epoch hiện tại. |
+| R10 | Nếu task chưa đóng và không có lệnh mang epoch tương lai, sau lần cấp quyền mới có thể giao lệnh với ID mới. |
 
 ## Chạy lại từ thư mục này trên Windows
 
@@ -49,10 +52,11 @@ python3 -I replay.py epoch.py ./replay --log matches.jsonl
 docker run --rm --pull=never --network none --cap-drop ALL --mount "type=bind,src=$($stage.FullName),dst=/work" -w /work $image sh -ec ($commands.Replace("`r",""))
 ```
 
-Kiểm tra 19 dòng `Closed under the global context` từ các định lý và bổ đề.
-Phần tổng kết `rocq check` phải ghi `Axioms: <none>`. Lần chạy gốc với
-Rocq 9.2.0 và OCaml 4.14.2 có 4.428 bước khớp nhau trên 101 chuỗi.
-Có 2.916 thao tác được chấp nhận và 1.512 thao tác bị từ chối.
+Kiểm tra 22 dòng `Closed under the global context` từ các định lý và bổ đề.
+Phần tổng kết `rocq check` phải ghi `Axioms: <none>`. Với Rocq 9.2.0
+và OCaml 4.14.2, có 4.449 bước khớp nhau trên 103 chuỗi.
+Có 2.929 thao tác được chấp nhận và 1.520 thao tác bị từ chối.
+Giữ `$stage` để [đối chiếu với ba mô hình còn lại](../epoch-alignment.md).
 
 ## Đọc kết quả
 
@@ -68,6 +72,11 @@ Chuỗi 0 dựng lại 17 lần kiểm tra hoặc nộp từ thử nghiệm Lean
 thao tác tạo lệnh và thay đổi quyền. Chuỗi 1–100 gồm 50 cặp đổi thứ tự
 nộp. Mỗi cặp dùng chung dữ liệu sau bước hoán đổi. Mã số dương thay cho
 nhãn, UUID và kết quả. Số 0 biểu diễn phạm vi hoặc kết quả còn trống.
+
+Chuỗi 101 và 102 cấp lại cùng quyền khi A còn chờ. Chuỗi 101 thu hồi
+trước khi cấp lại. Chuỗi 102 cấp lại trực tiếp. Cả hai giao B cho cùng
+worker, thử giao trùng, nộp A với hai epoch, nộp B hai lần và giao
+thêm một lệnh sau khi B đã có kết quả.
 
 Phạm vi gồm một task trên mỗi cơ sở dữ liệu, các bước tuần tự và nhãn
 hợp lệ. Hai lệnh độc lập có thể đổi thứ tự trong mô hình. Tính nguyên

@@ -9,3 +9,8 @@ Definition matches (a : authority) (o : order) (q : request) : Prop :=
 
 Definition valid_submission (a : authority) (l : ledger) (q : request) : Prop :=
   exists o, In o l /\ key o = ref q /\ matches a o q.
+
+Definition valid_issue (a : authority) (l : ledger) (k who : nat) : Prop :=
+  state a = Active /\
+  ~(exists o, In o l /\ owner o = who /\ stamp o = epoch a /\ result o = None) /\
+  ~In k (map key l).

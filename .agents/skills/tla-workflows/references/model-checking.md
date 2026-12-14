@@ -67,16 +67,29 @@ A model trace becomes an implementation finding only with matching observations.
 [WorkerAuthority.tla](../assets/WorkerAuthority.tla) models ordinary workers
 and a single effect. [WorkerAuthority.cfg](../assets/WorkerAuthority.cfg)
 bounds the search to two workers, two targets and two grants or scope changes.
-It checks safety only. The history variable `live` expires prior orders.
-The ledger can refuse an invalid order earlier than the modeled attempt.
+It checks safety and whether issuance is enabled. There is no fairness
+assumption or guarantee that a worker eventually submits.
+
+`jobs` retains unanswered orders across grants. `live` tracks the orders
+issued since the current grant began. `IssueMatchesHistory` checks that
+the coordinator can issue exactly when the grant is active and that worker
+has no live order. Each grant advances the epoch, even for the same scope.
+Only an accepted attempt removes an order from the pending set.
+
+Compare a single task and action using the original order fields. The
+model abstracts away result values, UUIDs, replay of a completed ID and
+forged fields. `QueueUnissued` injects an invalid request at epoch zero
+for the controls. It has no row in [the ledger](worker-orders.md).
 
 ```text
 python -I scripts/tlc.py --spec assets/WorkerAuthority.tla --cfg assets/WorkerAuthority.cfg
 python -I scripts/tlc.py --spec assets/WorkerAuthority.tla --cfg assets/scope-only.cfg
 ```
 
-The [negative control](../assets/scope-only.cfg) ignores the epoch. Look for
-`RegrantNeedsNewOrder` after grant, issue, revoke, regrant and attempt. For a
-positive witness add `NeverExecutesNew` to the invariant list in a disposable
-copy of the first configuration with one target. Confirm that a new order
-succeeds after revocation and regrant.
+The [negative control](../assets/scope-only.cfg) ignores the epoch. Expect
+`RegrantNeedsNewOrder` after a repeated grant, with or without a revoke.
+In separate disposable copies of the first configuration, add
+`NeverOverlaps` to witness two epochs for one worker and `NeverExecutesNew`
+to witness a successful later order. Read the traces. To require an
+intervening revoke with one target, restrict `Grant` to `scope = None`
+in a scratch copy. Restore the original model for the full run.

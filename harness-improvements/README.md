@@ -187,3 +187,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Check modeled Harness permissions and proposed rules with Z3](1214-z3-constraints.md) — `#171_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
 - [Prove worker order properties in Lean and guide proof checks](1214-lean-proofs.md) — `#172_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
 - [Prove ledger updates in Rocq and compare extracted OCaml with SQLite](1214-rocq-proofs.md) — `#173_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
+- [Align Permission Epoch issuance across TLA+, Z3, Lean, Rocq and SQLite](1214-permission-epoch-alignment.md) — `#174_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`

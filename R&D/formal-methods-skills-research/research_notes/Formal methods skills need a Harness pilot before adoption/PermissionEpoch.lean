@@ -1,5 +1,6 @@
-/- Permission Epoch at 5bf68bc, after the receiver has looked up one order.
-   Run with Lean 4.36.0 and -DwarningAsError=true. See improvement #172.
+/- Permission Epoch. Submission checks one selected row (#172).
+   Issuance checks the task's orders and assumes a fresh ID (#174).
+   Run with Lean 4.36.0 and -DwarningAsError=true.
    A single SQLite ledger belongs to one task. Identifiers are nonempty.
    Rejected commands leave the authority unchanged. Submission returns the
    updated order or none. Later authority events never clear its result. -/
@@ -49,6 +50,10 @@ def step (a : Authority) : Event → Authority
   | .close => close a
 
 def afterEvents (a : Authority) (events : List Event) := events.foldl step a
+
+def canIssue (a : Authority) (rows : List Order) (worker : String) : Bool :=
+  decide (a.phase = .active) && !(rows.any fun o =>
+    decide (o.worker = worker ∧ o.epoch = a.epoch ∧ o.submitted = false))
 
 -- The fields captured on successful issue. The receiver selects the row by id.
 def issue (a : Authority) (id worker : String) : Order :=
@@ -118,6 +123,24 @@ theorem L07_fresh (a : Authority) (id worker : String) (h : a.phase = .active) :
     submit a o o.toRequest = some { o with submitted := true } := by
   simp [submit, canSubmit, issue, h]
 
+-- A new grant starts above every stored epoch, including unanswered orders.
+theorem L08_reissue (a : Authority) (rows : List Order) (worker action target : String)
+    (h : a.phase ≠ .closed) (bound : ∀ o ∈ rows, o.epoch ≤ a.epoch) :
+    canIssue (grant a action target) rows worker = true := by
+  simp [canIssue, grant, h]
+  intro o ho _ he
+  exact False.elim ((Nat.ne_of_lt (Nat.lt_succ_of_le (bound o ho))) he)
+
+theorem L09_duplicate (a : Authority) (rows : List Order) (o : Order)
+    (mem : o ∈ rows) (current : o.epoch = a.epoch) (pending : o.submitted = false) :
+    canIssue a rows o.worker = false := by
+  simp [canIssue]
+  exact fun _ => ⟨o, mem, rfl, current, pending⟩
+
+theorem L10_completed (a : Authority) (rows : List Order) (o : Order) (worker : String) :
+    canIssue a ({o with submitted := true} :: rows) worker = canIssue a rows worker := by
+  simp [canIssue]
+
 #print axioms L01_grantGrows
 #print axioms L02_stale
 #print axioms L03_regrant
@@ -125,5 +148,8 @@ theorem L07_fresh (a : Authority) (id worker : String) (h : a.phase = .active) :
 #print axioms L05_worker
 #print axioms L06_closed
 #print axioms L07_fresh
+#print axioms L08_reissue
+#print axioms L09_duplicate
+#print axioms L10_completed
 
 end PermissionEpoch
