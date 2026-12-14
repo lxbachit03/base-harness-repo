@@ -25,7 +25,9 @@ and whether a late A can consume B. Examine the reachable sequence with
 TLA+, the two decisions with Z3, expiry across later grants with Lean,
 and ledger updates with Rocq. Check real behavior separately.
 
-For Permission Epoch in the base repository, use the
+For Permission Epoch, check the `worker-authority` registry entry.
+For the separate constraint model use `harness-permissions`.
+In the base repository, use the
 [phase 1 inputs and commands](<../../../../R&D/formal-methods-skills-research/research_notes/Formal%20methods%20skills%20need%20a%20Harness%20pilot%20before%20adoption/epoch-alignment.md>)
 when present. Use `epoch-guards.json` for order decisions. The default
 Z3 policy model covers different actions. If the pilot is absent, find
@@ -49,7 +51,8 @@ solver witness, audited theorem or matched observation count as applicable.
 - **INCONCLUSIVE** covers missing coverage, unavailable tools, failed proof
   attempts and unresolved disagreements. Name what would settle it.
 - **STALE** means the evidence no longer matches the source or inputs.
-  Reconcile the change and rerun the affected checks before relying on it.
+  Check prerequisites in the [registry](../../../../docs-harness/formal-verification/README.md).
+  Reconcile the change and rerun affected checks before relying on it.
 - **NOT_APPLICABLE** means the method cannot address this question.
   Explain any requested method omitted on these grounds.
 

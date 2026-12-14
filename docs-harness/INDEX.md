@@ -53,6 +53,7 @@ docs-harness/
 │   ├── mods/
 │   └── search-worker/
 ├── domain/
+├── formal-verification/
 ├── layers/
 │   ├── layer-1/
 │   │   └── agents/
@@ -167,6 +168,7 @@ Each folder's README owns its rules and lists its resources.
 | Folder | Read when |
 | :--- | :--- |
 | [harness-improvements/](../harness-improvements/README.md) `[IMPROVE_HARNESS]` | The intent changes Harness guidance, tooling, routing or agent workflow, or names an improvement record. Lists every record from `#015`; legacy plans `#002`–`#014` are in plans/completed/. |
+| [formal-verification/](formal-verification/README.md) | Locate formal models, check evidence freshness or register a verified result. |
 | [plans/](plans/README.md) | The task spans sessions, contributors or dependencies, or needs recovery. |
 | [plans/active/](plans/active/README.md) | Resuming or coordinating an unfinished durable task. No active plans are indexed. |
 | [plans/completed/](plans/completed/README.md) | Prior execution history is directly relevant. Lists every completed plan with its ID and priority. |

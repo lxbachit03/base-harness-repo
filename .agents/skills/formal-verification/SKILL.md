@@ -1,6 +1,6 @@
 ---
 name: formal-verification
-description: Choose a formal verification method for a claim or repository change, coordinate TLA+, Z3, Lean and Rocq checks, or reconcile models with observed behavior.
+description: Choose and combine TLA+, Z3, Lean and Rocq checks, find registered models, check whether evidence is stale, or reconcile models with observed behavior.
 ---
 
 # Formal Verification
@@ -36,6 +36,19 @@ suffice. With a complete request, skip the menu.
   from the source. Ask only if competing interpretations change the verdict.
   For a comparison, reuse supplied observations. If necessary, offer
   existing logs or an authorized trial on disposable data.
+
+## Check existing evidence
+
+For a registry or freshness request, changes to modeled behavior, or
+before relying on earlier results, consult the [registry](../../../docs-harness/formal-verification/README.md).
+Run `python -I scripts/registry.py` from this skill, optionally with
+`--model ID`. This checks the working tree. Match the requested revision
+and claim before using a result. Check unregistered changes separately.
+
+For a status request, report the affected checks, reasons and next steps
+and stop. For verification, rerun the affected procedures in dependency
+order. A matching fingerprint only applies to the recorded verdict.
+Do not refresh evidence as a side effect of checking it.
 
 ## Select by evidence
 

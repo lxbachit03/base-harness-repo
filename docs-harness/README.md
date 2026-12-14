@@ -48,6 +48,8 @@ because its subject overlaps:
 - `harness-constraints/`: rules that constrain files, folders, or a specific task.
 - `project-constraints/`: project rules read at the start of every session.
 - `domain/`: confirmed or uncertain project/domain knowledge.
+- [formal-verification/](formal-verification/README.md) tracks models and
+  the inputs covered by previous verification results.
 - [`../harness-improvements/`](../harness-improvements/README.md) (at the repository
   root): the routing category for improvements to agent guidance, tools, runbooks, or
   validation.

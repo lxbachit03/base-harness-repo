@@ -189,3 +189,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Prove ledger updates in Rocq and compare extracted OCaml with SQLite](1214-rocq-proofs.md) — `#173_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
 - [Align Permission Epoch issuance across TLA+, Z3, Lean, Rocq and SQLite](1214-permission-epoch-alignment.md) — `#174_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
 - [Choose and combine formal verification methods through guided questions](1214-formal-verification.md) — `#175_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
+- [Track formal models and detect stale verification evidence](1214-formal-verification-registry.md) — `#176_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`

@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "models": {
+    "worker-authority": {
+      "name": "Permission Epoch",
+      "sources": [
+        ".agents/skills/tla-workflows/scripts/epoch.py",
+        ".agents/skills/tla-workflows/references/worker-orders.md"
+      ],
+      "checks": {
+        "tla": {
+          "skill": "tla-workflows",
+          "claim": "Within two grants, permit a fresh order while the old one is pending, reject old results and prevent duplicate issuance.",
+          "inputs": [
+            "docs-harness/harness-constraints/0822-user-authority-operation-gate.md",
+            "docs-harness/harness-constraints/1120-session-role-and-judgment.md",
+            ".agents/skills/tla-workflows/assets/WorkerAuthority.tla",
+            ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg",
+            ".agents/skills/tla-workflows/assets/scope-only.cfg",
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/EpochRegrant.tla",
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/EpochRegrant.cfg",
+            ".agents/skills/tla-workflows/scripts/tlc.py"
+          ],
+          "record": "harness-improvements/1214-permission-epoch-alignment.md"
+        },
+        "z3": {
+          "skill": "z3-constraints",
+          "claim": "Issuance and submission each have a unique decision for the encoded order facts.",
+          "inputs": [
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/epoch-guards.json",
+            ".agents/skills/z3-constraints/scripts/check.py"
+          ],
+          "record": "harness-improvements/1214-permission-epoch-alignment.md"
+        },
+        "lean": {
+          "skill": "lean-proofs",
+          "claim": "Check epochBound and L01–L10 for selected orders, regrant histories and issuance under the stated premises.",
+          "inputs": [
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/PermissionEpoch.lean",
+            ".agents/skills/lean-proofs/scripts/audit.py"
+          ],
+          "record": "harness-improvements/1214-permission-epoch-alignment.md"
+        },
+        "rocq": {
+          "skill": "rocq-proofs",
+          "claim": "Prove R01–R10 for the ledger and its independent specification, including the unique-key premises.",
+          "inputs": [
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/Types.v",
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/Specification.v",
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/Implementation.v",
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/Proofs.v",
+            ".agents/skills/rocq-proofs/scripts/verify.py"
+          ],
+          "record": "harness-improvements/1214-permission-epoch-alignment.md"
+        },
+        "replay": {
+          "skill": "formal-verification",
+          "claim": "Compare extracted OCaml and SQLite across 103 histories, order decisions with Z3 and Lean, and both regrant histories with TLC within their projections.",
+          "inputs": [
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/Extraction.v",
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/adapter.ml",
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/replay.py",
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/README.md",
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/compare-epochs.py",
+            "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/epoch-alignment.md"
+          ],
+          "requires": [
+            "tla",
+            "z3",
+            "lean",
+            "rocq"
+          ],
+          "record": "harness-improvements/1214-formal-verification.md"
+        }
+      }
+    },
+    "harness-permissions": {
+      "name": "Harness permissions",
+      "sources": [
+        "docs-harness/harness-constraints/0822-user-authority-operation-gate.md",
+        "docs-harness/project-constraints/1115-unit-test-authority.md",
+        "docs-harness/harness-constraints/1120-session-role-and-judgment.md",
+        "docs-harness/harness-constraints/1120-work-shape-proof-completion.md"
+      ],
+      "checks": {
+        "z3": {
+          "skill": "z3-constraints",
+          "claim": "For #009, #058, #074 and #075, no modeled grant overlaps a refusal for write_tests, edit_code or spawn_worker. Coverage gaps remain.",
+          "inputs": [
+            ".agents/skills/z3-constraints/assets/permissions.json",
+            ".agents/skills/z3-constraints/scripts/check.py",
+            ".agents/skills/z3-constraints/references/checking.md"
+          ],
+          "record": "harness-improvements/1214-z3-constraints.md"
+        }
+      }
+    }
+  }
+}
