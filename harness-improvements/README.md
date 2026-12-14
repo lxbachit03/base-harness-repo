@@ -186,3 +186,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Ask guided questions when starting TLA+ workflows](1214-tla-workflows-guided-questions.md) — `#170_IMPROVE_HARNESS_1214`, `PRIORITY: [NORMAL]`
 - [Check modeled Harness permissions and proposed rules with Z3](1214-z3-constraints.md) — `#171_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
 - [Prove worker order properties in Lean and guide proof checks](1214-lean-proofs.md) — `#172_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
+- [Prove ledger updates in Rocq and compare extracted OCaml with SQLite](1214-rocq-proofs.md) — `#173_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
