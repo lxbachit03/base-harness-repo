@@ -1,0 +1,3 @@
+interface:
+  display_name: "Z3 Constraints"
+  short_description: "Find conflicting permissions and check proposed rules"

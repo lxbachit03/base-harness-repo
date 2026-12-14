@@ -184,3 +184,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Keep replay arms out of Claude's temp folder so replays load AGENTS.md](1213-replay-arms-outside-claude-temp.md) — `#168_IMPROVE_HARNESS_1213`, `PRIORITY: [MEDIUM]`
 - [Check workflows with TLA+ and coordinate worker orders by permission epoch](1214-tla-workflows-skill.md) — `#169_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
 - [Ask guided questions when starting TLA+ workflows](1214-tla-workflows-guided-questions.md) — `#170_IMPROVE_HARNESS_1214`, `PRIORITY: [NORMAL]`
+- [Check modeled Harness permissions and proposed rules with Z3](1214-z3-constraints.md) — `#171_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
