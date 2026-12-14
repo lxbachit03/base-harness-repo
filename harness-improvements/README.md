@@ -21,6 +21,10 @@ accepted by the User may authorize updates to the policy owner and consumers
 together. Read-only requests do not create records, and speculative cleanup is
 not automatic post-task work.
 
+For changes to modeled behavior or verification inputs, follow the
+[improvement workflow](../.agents/skills/improve-harness/SKILL.md) to compare
+registry evidence and include affected checks in the same record.
+
 Native checks establish structural correctness. A fresh bounded scenario can
 establish instruction routing or permission behavior; it does not measure
 production productivity. Record keep/revise/remove only with the relevant
@@ -190,3 +194,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Align Permission Epoch issuance across TLA+, Z3, Lean, Rocq and SQLite](1214-permission-epoch-alignment.md) — `#174_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
 - [Choose and combine formal verification methods through guided questions](1214-formal-verification.md) — `#175_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
 - [Track formal models and detect stale verification evidence](1214-formal-verification-registry.md) — `#176_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
+- [Use registered evidence and formal verification during Harness improvements](1214-improve-harness-formal-verification.md) — `#177_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`

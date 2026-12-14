@@ -95,6 +95,14 @@ A question about the skill or an explicitly read-only review does not start a
 new improvement and creates no record. If the requested change lacks evidence,
 record the gap and proposed investigation before pausing the intervention.
 
+**Formal scope.** Before editing a decision rule, transition, algorithm,
+model or registered input, identify the claim and save a
+[registry baseline](../../../docs-harness/formal-verification/README.md#compare-an-improvement).
+Include changes to a cited record or verifier. Note relevant check IDs,
+freshness and recorded verdicts under Current State. Preserve prior gaps.
+For editorial changes clearly outside the catalog with no formal claim,
+continue with ordinary checks and the fresh replay.
+
 Done when the record exists, is listed, and the accepted outcome and evidenced
 gap are concrete. If no gap is established, propose an investigation before
 intervention edits; keep the record's status and missing evidence explicit.
@@ -109,6 +117,12 @@ Apply the accepted scope at its existing owner and update direct consumers.
 A User-approved consistency review may span several files; it remains one
 coherent intervention. Preserve consumer policy and unrelated work.
 
+**Check impact.** For work in formal scope, run the registry after edits
+with `--baseline` against the original report. Match affected checks to the
+diff, including new or removed inputs. Separate unrelated drift. If scope
+expanded or the baseline is missing, inspect the original sources and
+report any attribution gap. Recheck impact after revisions.
+
 A file outside this repository's git (host settings, host memory, MCP or agent
 config) has no history to return to. Before its first edit, copy it into
 `~/.harness-backup/<YYYYMMDD-HHMM>/`, record its SHA-256, and write a `RESTORE.md`
@@ -121,6 +135,13 @@ Done when contradictory current guidance is reconciled, local checks pass, and e
 edited file outside git has its backup and `RESTORE.md`.
 
 ## 3. Exercise the changed behavior
+
+For affected formal claims, follow [$formal-verification](../formal-verification/SKILL.md)
+with the scoped diff, expected behavior, prior verdicts and registry impact.
+Pass a complete request without restarting the menu. Run relevant checks
+in prerequisite order. For unregistered behavior, select a suitable check
+or explain the coverage gap. Preserve the saved evidence unless recording
+new results is in scope. Keep native checks and the fresh replay below.
 
 Use a fresh agent session with equivalent task, tools, authority, and relevant
 conditions. Match the replay to the change: instruction routing/permission
@@ -147,9 +168,16 @@ may be reported finished; effectiveness remains unverified.
 
 ## 4. Decide and report
 
-Choose keep, revise, or remove from the evidence. After native checks and the
-relevant replay decision, record the result and set STATUS: completed in the
-same file under harness-improvements/; retain its path, ID and creation date.
+In Validation, when applicable, record each affected claim, before/after
+freshness, method, actual verdict, evidence and limits. A stale snapshot
+can coexist with a successful new run. A current snapshot can record a
+failure. Resolve a counterexample before keeping the change. If required
+proof is missing, keep STATUS: active and name the pending check and owner.
+
+Choose keep, revise, or remove from the evidence. After native checks,
+applicable verification and the relevant replay decision, record the result
+and set STATUS: completed in the same file under harness-improvements/.
+Retain its path, ID and creation date.
 Pending replay keeps STATUS: active with the missing proof and next case.
 Legacy experiments already under plans/ retain that plan lifecycle. Preserve
 their history without retroactively claiming they passed earlier reruns. Before

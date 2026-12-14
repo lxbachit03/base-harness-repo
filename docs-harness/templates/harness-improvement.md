@@ -19,7 +19,8 @@ REFERENCES:
 
 ## Current State
 
-<Describe the observed current state and evidence.>
+<Describe the observed current state and evidence. For modeled work,
+include the affected claims, check IDs, initial freshness and recorded verdicts.>
 
 ## Proposed Improvement
 
@@ -35,7 +36,9 @@ REFERENCES:
 
 ## Validation
 
-<Describe executable or observable proof.>
+<Describe native checks and the fresh replay. For affected formal claims,
+compare the registry baseline with the final inputs. Give the method,
+actual result, evidence, limits and any unregistered gap.>
 
 ## Risks
 
@@ -43,5 +46,5 @@ REFERENCES:
 
 ## Decision and Result
 
-<Keep, revise, remove, or pending fresh rerun; observed result, remaining proof,
-and the next case/owner when pending. Complete in place under harness-improvements/.>
+<Choose keep, revise, remove or pending. Give the observed result, remaining
+proof and next case and owner when pending. Complete in place under harness-improvements/.>

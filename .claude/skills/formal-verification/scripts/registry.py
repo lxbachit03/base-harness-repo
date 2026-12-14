@@ -162,19 +162,60 @@ def inspect(root, selected=None):
             "claim": check["claim"], "record": check["record"], "status": status,
             "revision": saved.get("revision"), "verdict": saved.get("verdict"),
             "reasons": reasons, "observed_sha256": observed,
+            "evidence_sha256": digest(saved) if saved else None,
         }
     overall = max((r["status"] for r in reports.values()), key=EXIT.get)
-    return {"status": overall, "checks": list(reports.values())}
+    rows = list(reports.values())
+    return {"status": overall, "checks": rows, "model_filter": selected,
+            "report_sha256": digest([selected, rows])}
+
+
+def compare(baseline, result):
+    # A baseline is disposable working-tree evidence, never the saved verdict.
+    prior = json.loads(baseline.read_bytes(), object_pairs_hook=unique)
+    require(isinstance(prior, dict) and "checks" in prior and prior["checks"]
+            and prior.get("model_filter") == result["model_filter"]
+            and prior.get("report_sha256") == digest([result["model_filter"], prior["checks"]]),
+            "expected an intact registry --json report with the same model filter")
+    previous = unique((r["id"], r) for r in prior["checks"])
+    impact = {}
+    # inspect() emits prerequisites first. A changed stale input must also
+    # reach replay even if the saved result and both freshness labels stayed put.
+    for row in result["checks"]:
+        label = row["id"]
+        old = previous.pop(label, None)
+        if old is None:
+            reasons = ["added check"]
+        else:
+            before, after = old["observed_sha256"], row["observed_sha256"]
+            reasons = [name for name in sorted(before.keys() | after.keys())
+                       if name not in before or name not in after or before[name] != after[name]]
+            if old["evidence_sha256"] != row["evidence_sha256"]:
+                reasons.append("recorded evidence changed")
+        for name in row["observed_sha256"]:
+            if name.startswith("@") and name[1:] in impact and name not in reasons:
+                reasons.append(name)
+        if old and old["status"] != row["status"] and not reasons:
+            reasons.append("freshness changed")
+        if reasons:
+            impact[label] = {"before": old["status"] if old else None,
+                             "after": row["status"], "reasons": reasons}
+    for label, old in previous.items():
+        impact[label] = {"before": old["status"], "after": None, "reasons": ["removed check"]}
+    return impact
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT, help="checkout root (defaults to this skill's repo)")
     parser.add_argument("--model", help="one model ID, e.g. worker-authority")
+    parser.add_argument("--baseline", type=Path, help="compare with a pre-edit --json report")
     parser.add_argument("--json", action="store_true", help="include observed SHA-256 values")
     args = parser.parse_args()
     try:
         result = inspect(args.root.resolve(), args.model)
+        if args.baseline:
+            result["impact"] = compare(args.baseline, result)
     except (OSError, ValueError, RuntimeError) as exc:
         result = {"status": "INCONCLUSIVE", "error": str(exc), "checks": []}
     if args.json:
@@ -189,6 +230,12 @@ def main():
                 print(f"  Recorded {row['verdict']} at {row['revision'][:12]} in {row['record']}")
             for reason in row["reasons"]:
                 print(f"  - {reason}")
+        if "impact" in result:
+            print(f"Changed since baseline: {len(result['impact'])}")
+            for label, diff in result["impact"].items():
+                print(f"  {label}  {diff['before'] or 'absent'} -> {diff['after'] or 'absent'}")
+                for reason in diff["reasons"]:
+                    print(f"    - {reason}")
         print(f"Freshness: {result['status']} | checks: {len(result['checks'])}")
     return EXIT[result["status"]]
 

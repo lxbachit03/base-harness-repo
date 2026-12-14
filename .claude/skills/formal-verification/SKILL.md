@@ -45,6 +45,11 @@ Run `python -I scripts/registry.py` from this skill, optionally with
 `--model ID`. This checks the working tree. Match the requested revision
 and claim before using a result. Check unregistered changes separately.
 
+For a Harness improvement, reuse its [before/after comparison](../../../docs-harness/formal-verification/README.md#compare-an-improvement)
+if it covers the current files. Start from the affected claims and
+prerequisites. Keep unrelated stale rows separate. Return scoped evidence
+to the existing improvement record.
+
 For a status request, report the affected checks, reasons and next steps
 and stop. For verification, rerun the affected procedures in dependency
 order. A matching fingerprint only applies to the recorded verdict.
