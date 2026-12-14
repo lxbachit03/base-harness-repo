@@ -1,14 +1,13 @@
 ---
 name: harness-check
-description: Read-only Harness status check that runs the drift script and reports each finding with a proposal; compares docs/raw-requirements when the User asks whether the repository meets them.
+description: Report Harness drift and proposed fixes. Include formal evidence status or a raw requirements comparison when requested.
 disable-model-invocation: true
 ---
 
 # Harness Check
 
-A report-only status check of the Harness. The script judges structure and you
-propose a response to every finding; the requirement comparison runs only
-when the User asks for it.
+Keep status checks read-only. Check structure by default. Include formal
+evidence status or a requirement comparison when the User asks for it.
 
 ## 1. Run the script
 
@@ -29,6 +28,22 @@ Session reads list INDEX step 2 uses; it prints reads and never changes RESULT.
 `--next-id KIND [--slug SLUG]` runs only the `ids` row and its own row, for a
 writer creating a resource. `--record PATH` runs only the `record-*` rows, for
 one improvement record.
+
+### Formal evidence on request
+
+When asked about registered models, stale evidence or formal status,
+add `--formal` to the normal command. Add `--full` for every check and
+`--baseline FILE` for impact since a supplied registry report. Both
+options can be used together. See
+[Harness status](../../../docs-harness/formal-verification/README.md#harness-status).
+Keep the quick session check unchanged.
+
+Follow the status path in [$formal-verification](../formal-verification/SKILL.md).
+Use the rows to separate freshness, recorded verdicts and changes since
+baseline. Name affected claims and propose the smallest rerun in dependency
+order. A current failure still needs attention. Report unavailable proof
+as inconclusive. Leave solvers, repairs and evidence updates out of status
+checks. Handle an explicit request for new proof separately.
 
 Without Python 3, run the checks in the table below by hand and report the
 script run as unattempted.
@@ -77,6 +92,8 @@ Done when every finding carries a proposal and every gap in proof is named.
 | `links` | Local links and anchors in Markdown resolve, with exact letter case (`.claude/skills`, `docs-harness/templates` and `mock-sources` skipped); base-only targets in a consumer as in `index-links`; in a consumer, a missing file outside `docs-harness/` linked from inside it is one `info` row that lists every such link; each item names `file:line` | templates/README.md > Routing and proof |
 | `skill-mirror` | `.agents/skills` and `.claude/skills` are byte-identical | docs/tools/claude/README.md > 7.1 |
 | `folder-readmes` | Every `docs-harness/` folder outside template scaffolds has README.md; a folder that a ticket `docs/README.md` manifest links, and every folder inside it, is exempt and listed in an `info` row | docs/raw-requirements/skills/init-harness-repo.json > Yêu cầu 1.6 |
+| `formal` | With `--formal`, check registered inputs and recorded verdicts. List exceptions, or all checks with `--full`. | docs-harness/formal-verification/README.md > Harness status |
+| `formal-impact` | With `--formal --baseline FILE`, show affected checks and dependents separately from existing drift. | docs-harness/formal-verification/README.md > Harness status |
 | `requirements` | With `--requirements`, every `docs/raw-requirements/` JSON file parses; its text is printed for step 2 | docs/raw-requirements/README.md > JSON format |
 | `next-id` | With `--next-id`, prints the next ID (max + 1), CREATED in Asia/Bangkok and, with `--slug`, the file name; a lowercase-kebab-case slug whose file is free passes | templates/README.md > Immutable identity |
 | `record-metadata` | With `--record`, the record sits directly in `harness-improvements/`, is named `MMDD-kebab-case.md`, has every metadata field, an `IMPROVE_HARNESS` ID, TAG and a valid PRIORITY | improve-harness SKILL.md > 1. Preserve the baseline |

@@ -36,9 +36,11 @@ this report. Check unaffected rows even when another input is unreadable.
 ## Compare an improvement
 
 For an [authorized improvement](../../.agents/skills/improve-harness/SKILL.md)
+or [ticket solution](../tickets/README.md#formal-evidence-when-solving)
 affecting formal claims or inputs, save the full pre-edit report outside
-the checkout. Include existing local edits. A baseline from HEAD alone
-can misattribute earlier work. In PowerShell, run from the repository root.
+the checkout. Use a separate baseline for each intervention or ticket.
+Include existing local edits. A baseline from HEAD alone can misattribute
+earlier work. In PowerShell, run from the repository root.
 
 ```powershell
 $checker = '.agents/skills/formal-verification/scripts/registry.py'
@@ -67,8 +69,37 @@ original diff to identify affected claims.
   check can disappear from the current selection and still need review.
 - **Verification** uses [formal-verification](../../.agents/skills/formal-verification/SKILL.md)
   for the affected claims. Empty impact says nothing about unregistered
-  changes. Keep the new results in the improvement record. This temporary
-  report is separate from `evidence.json`.
+  changes. Keep new results in the improvement record or ticket. This
+  temporary report is separate from `evidence.json`.
+
+## Harness status
+
+Use [harness-check](../../.agents/skills/harness-check/SKILL.md) for a
+read-only report alongside the usual structural checks. Run from the
+repository root. The third command uses the full pre-edit report above.
+
+```powershell
+$check = '.agents/skills/harness-check/scripts/harness_check.py'
+python -I $check --formal
+python -I $check --formal --full
+python -I $check --formal --full --baseline $before
+```
+
+`--formal` summarizes freshness and recorded verdicts. It lists stale,
+failed or inconclusive checks with their IDs and evidence. `--full` adds
+current successes and the claims. With either view, `--baseline` adds
+the `formal-impact` row, including changes to a recorded verdict.
+If comparison fails, inspect the separate current status row.
+The overall result still covers the full catalog, even when a ticket
+affects only one entry. Use the impact and ticket scope for acceptance.
+
+The status command evaluates the **recorded verdict** as well as
+freshness. Stale evidence or a current recorded failure gives exit 1.
+An inconclusive check, a current inconclusive verdict or an unavailable
+report gives exit 2. Errors take precedence over drift. A clean report
+means all registered results are current and recorded as passing and
+the structural checks passed. This command runs no solver and updates
+no evidence. Default and session-start checks omit the formal rows.
 
 ## Registered scope
 

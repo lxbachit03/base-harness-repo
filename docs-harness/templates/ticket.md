@@ -40,7 +40,9 @@ links when applicable; otherwise note why they are unnecessary.>
 
 ## Validation
 
-<Exact check and result; unattempted checks with reasons.>
+<Exact checks, results and reasons for unattempted checks. When solving
+with formal evidence, map each affected criterion to its claim, registry
+ID if any, before/after freshness, method, actual verdict, evidence and limits.>
 
 ## Risks and Open Questions
 

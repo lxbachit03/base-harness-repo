@@ -45,10 +45,16 @@ Run `python -I scripts/registry.py` from this skill, optionally with
 `--model ID`. This checks the working tree. Match the requested revision
 and claim before using a result. Check unregistered changes separately.
 
-For a Harness improvement, reuse its [before/after comparison](../../../docs-harness/formal-verification/README.md#compare-an-improvement)
-if it covers the current files. Start from the affected claims and
-prerequisites. Keep unrelated stale rows separate. Return scoped evidence
-to the existing improvement record.
+For a Harness improvement or authorized ticket solution, reuse its
+[before/after comparison](../../../docs-harness/formal-verification/README.md#compare-an-improvement)
+if it covers the current files. Check the affected claims and prerequisites
+against the requested outcome. Keep unrelated stale rows separate.
+Return evidence to the existing improvement record or the ticket's
+[Validation section](../../../docs-harness/tickets/README.md#formal-evidence-when-solving).
+
+For a [Harness status report](../../../docs-harness/formal-verification/README.md#harness-status),
+reuse the formal rows. Identify the check to rerun and its prerequisites.
+Leave verification and repairs for a request that includes them.
 
 For a status request, report the affected checks, reasons and next steps
 and stop. For verification, rerun the affected procedures in dependency

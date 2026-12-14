@@ -190,7 +190,10 @@ def compare(baseline, result):
             before, after = old["observed_sha256"], row["observed_sha256"]
             reasons = [name for name in sorted(before.keys() | after.keys())
                        if name not in before or name not in after or before[name] != after[name]]
-            if old["evidence_sha256"] != row["evidence_sha256"]:
+            if old["verdict"] != row["verdict"]:
+                reasons.append("recorded verdict: %s -> %s" %
+                               (old["verdict"] or "none", row["verdict"] or "none"))
+            elif old["evidence_sha256"] != row["evidence_sha256"]:
                 reasons.append("recorded evidence changed")
         for name in row["observed_sha256"]:
             if name.startswith("@") and name[1:] in impact and name not in reasons:

@@ -144,6 +144,26 @@ If a completed folder still declares active metadata, report the mismatch in a
 read-only task. Normalize it only during authorized ticket maintenance; preserve
 the history and report the correction. Location does not itself grant a write.
 
+## Formal evidence when solving
+
+Use the [registry](../formal-verification/README.md) and
+[formal-verification](../../.agents/skills/formal-verification/SKILL.md)
+only for relevant acceptance work during authorized solving. Intake
+records the source requirements and stops. A status review can inspect
+existing evidence without changing the workspace.
+
+For each affected criterion, record the claim, check ID if registered,
+initial and final freshness, method, actual result, evidence, bounds and
+gaps in `ticket.md` under Validation. Keep material choices in `decision/`.
+Use the existing manifest only for retained artifacts. A temporary
+registry report needs no new ticket folder. Keep prior evidence intact.
+
+Check the criterion against the implementation too. A matching fingerprint
+only describes the recorded result. A stale snapshot can coexist with a
+new successful run. If a required check is unavailable, record the missing
+proof and next step. Add a DoD item only for an action or answer the User
+must supply. Do not make optional checks or unrelated drift new criteria.
+
 ## Evidence and handoff
 
 Read the ticket and applicable inventories/manifest before solving. Record

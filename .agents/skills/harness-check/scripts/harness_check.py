@@ -4,6 +4,7 @@
 Usage (from any directory):
     python -I .agents/skills/harness-check/scripts/harness_check.py
         [--quick] [--requirements] [--root PATH]
+        [--formal [--full] [--baseline FILE]]
         [--session [--model ID] [--host claude|agy|other]]
     ... harness_check.py --findings < findings.txt
     ... harness_check.py --next-id KIND [--slug SLUG]
@@ -22,6 +23,9 @@ Usage (from any directory):
                 hashes of each ~/.harness-backup/<stamp>/ folder it names
 
 --quick         run only INDEX's session-start alignment check
+--formal        add registered evidence status, without running any prover
+--full          with --formal, list all checks including current successes
+--baseline FILE with --formal, also show impact since a registry --json report
 --requirements  also print docs/raw-requirements/ as indented text for the
                 agent's requirement comparison
 --root PATH     check another checkout (default: the repository that holds
@@ -33,9 +37,9 @@ Usage (from any directory):
 The script only reads files and writes only to stdout. Every row line and the
 RESULT line come first, then each row's items; redirect a full run to a file
 when its items may be long.
-Exit code: 0 clean, 1 drift found, 2 error.
-Every check names the rule it enforces and that rule's owner. The script
-judges structure only, never business facts or what a requirement means.
+Exit code: 0 clean, 1 drift found, 2 error or incomplete formal evidence.
+Every check names its rule and owner. Formal status reads existing evidence.
+No check establishes business facts or interprets requirements.
 """
 
 import argparse
@@ -61,6 +65,7 @@ METADATA_RULE = "docs-harness/templates/README.md > Common metadata"
 ENTRY_RULE = "docs-harness/templates/README.md > Routing and proof"
 LINK_RULE = "docs-harness/templates/README.md > Routing and proof"
 MIRROR_RULE = "docs/tools/claude/README.md > 7.1"
+FORMAL_RULE = "docs-harness/formal-verification/README.md > Harness status"
 README_RULE = "docs/raw-requirements/skills/init-harness-repo.json > Yêu cầu 1.6"
 BASE_REVISION_RULE = ".agents/skills/harness-retro/LOOP.md > 5. Sync to the consumer"
 FINDING_RULE = ".agents/skills/improve-harness/SKILL.md > 1. Preserve the baseline"
@@ -227,14 +232,23 @@ class Report:
     def drift(self):
         return sum(1 for row in self.rows if row[0] == "drift")
 
+    def exit_code(self):
+        if any(row[0] == "error" for row in self.rows):
+            return 2
+        return 1 if self.drift() else 0
+
     def emit(self):
         """Every row line and RESULT first, then the item lists, so a host that keeps
         only the start of a long output still shows the outcome."""
         for status, check, owner, summary, items in self.rows:
             print("[%s] %s: %s (rule: %s)" % (status, check, summary, owner))
         drift = self.drift()
-        print("RESULT: %s" % ("clean (exit 0)" if not drift
-                              else "drift in %d check(s) (exit 1)" % drift))
+        if self.exit_code() == 2:
+            detail = ", drift in %d check(s)" % drift if drift else ""
+            print("RESULT: incomplete%s (exit 2)" % detail)
+        else:
+            print("RESULT: %s" % ("clean (exit 0)" if not drift
+                                  else "drift in %d check(s) (exit 1)" % drift))
         for status, check, owner, summary, items in self.rows:
             if items:
                 print()
@@ -891,6 +905,75 @@ class Checker:
                        " links them or a folder above them (tickets/README.md > Ticket records)"
                        % len(exempt), exempt)
 
+    def formal_result(self, baseline):
+        """Use the sibling registry CLI. An alternate root supplies data only."""
+        here = os.path.dirname(os.path.abspath(__file__))
+        skills = os.path.dirname(os.path.dirname(here))
+        registry = os.path.join(skills, "formal-verification", "scripts", "registry.py")
+        command = [sys.executable, "-I", "-B", registry, "--root", self.root, "--json"]
+        if baseline:
+            command.extend(["--baseline", baseline])
+        proc = subprocess.run(command, capture_output=True, timeout=30)
+        if not proc.stdout:
+            raise ValueError(proc.stderr.decode("utf-8", "replace").strip() or "no registry output")
+        result = json.loads(proc.stdout)
+        if result.get("error"):
+            raise ValueError(result["error"])
+        expected = {"CURRENT": 0, "STALE": 1, "INCONCLUSIVE": 2}
+        if not result.get("checks") or proc.returncode != expected.get(result.get("status")):
+            raise ValueError("incomplete registry result")
+        if baseline and "impact" not in result:
+            raise ValueError("missing baseline comparison")
+        return result
+
+    def check_formal(self, report, full, baseline):
+        # An unusable baseline should not hide the current registry.
+        comparison_error = None
+        for path in ([baseline, None] if baseline else [None]):
+            try:
+                result = self.formal_result(path)
+                break
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                if not path:
+                    report.add("error", "formal", FORMAL_RULE, "INCONCLUSIVE: %s" % exc)
+                    return
+                comparison_error = str(exc)
+
+        rows = result["checks"]
+        counts = Counter(row["status"] for row in rows)
+        current = Counter(row["verdict"] for row in rows if row["status"] == "CURRENT")
+        items = []
+        for row in rows:
+            if not full and row["status"] == "CURRENT" and row["verdict"] == "PASS":
+                continue
+            item = "%s (%s): %s, recorded %s" % (
+                row["id"], row["skill"], row["status"], row["verdict"] or "none")
+            if row["revision"]:
+                item += " at %s in %s" % (row["revision"][:12], row["record"])
+            items.append(item)
+            if full:
+                items.append("  " + row["claim"])
+            items.extend("  " + reason for reason in row["reasons"])
+        summary = ("%d registered | freshness: %d CURRENT, %d STALE, %d INCONCLUSIVE | "
+                   "verdicts for current inputs: %d PASS, %d FAIL, %d INCONCLUSIVE | no reruns" %
+                   (len(rows), counts["CURRENT"], counts["STALE"], counts["INCONCLUSIVE"],
+                    current["PASS"], current["FAIL"], current["INCONCLUSIVE"]))
+        if counts["INCONCLUSIVE"] or current["INCONCLUSIVE"]:
+            status = "error"
+        elif counts["STALE"] or current["FAIL"]:
+            status = "drift"
+        else:
+            status = "ok"
+        report.add(status, "formal", FORMAL_RULE, summary, items)
+        if comparison_error is not None:
+            report.add("error", "formal-impact", FORMAL_RULE, "INCONCLUSIVE: %s" % comparison_error)
+        elif baseline:
+            changes = ["%s: %s -> %s (%s)" %
+                       (label, diff["before"] or "absent", diff["after"] or "absent",
+                        ", ".join(diff["reasons"])) for label, diff in result["impact"].items()]
+            report.add("info", "formal-impact", FORMAL_RULE,
+                       "%d changed since baseline" % len(changes), changes)
+
     def requirements(self, report):
         """Parse docs/raw-requirements/ and return its text lines for the agent."""
         base = os.path.join(self.root, "docs", "raw-requirements")
@@ -1181,6 +1264,12 @@ def main(argv=None):
         description="Read-only Harness drift check. Exit 0 clean, 1 drift, 2 error.")
     parser.add_argument("--quick", action="store_true",
                         help="only INDEX's session-start alignment check")
+    parser.add_argument("--formal", action="store_true",
+                        help="also report registered evidence and recorded verdicts, without rerunning proofs")
+    parser.add_argument("--full", action="store_true",
+                        help="with --formal, list every registered check")
+    parser.add_argument("--baseline", metavar="FILE",
+                        help="with --formal, compare against a pre-edit registry --json report")
     parser.add_argument("--requirements", action="store_true",
                         help="also print docs/raw-requirements/ for the agent's comparison")
     parser.add_argument("--root", help="repository root to check (default: this script's repository)")
@@ -1199,6 +1288,10 @@ def main(argv=None):
                         help="host for --session (default: claude when --model contains"
                              " 'claude', other for another model, unknown without --model)")
     args = parser.parse_args(argv)
+    if (args.full or args.baseline) and not args.formal:
+        parser.error("--full and --baseline require --formal")
+    if args.formal and (args.quick or args.session or args.record or args.findings or args.next_id):
+        parser.error("--formal cannot be combined with --quick, --session, --record, --findings or --next-id")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -1247,6 +1340,8 @@ def main(argv=None):
         checker.check_links(report)
         checker.check_mirror(report)
         checker.check_readmes(report)
+        if args.formal:
+            checker.check_formal(report, args.full, args.baseline)
         if args.requirements:
             requirement_text = checker.requirements(report)
 
@@ -1264,7 +1359,7 @@ def main(argv=None):
         print()
         for line in session_manifest(root, args.model, host):
             print(line)
-    return 1 if report.drift() else 0
+    return report.exit_code()
 
 
 if __name__ == "__main__":
