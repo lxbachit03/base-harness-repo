@@ -48,3 +48,8 @@ có thể thực hiện.
 Global Git excludes có thể chứa `docs-harness/` để giữ context cá nhân khỏi
 consumer repo. Quy tắc ignore không untrack các file đã được quản lý trong base
 repo này. Kiểm tra Git khi cần lưu resource mới; không tự force-add hoặc commit.
+
+Mỗi Consumer Repo lưu Registry, mô hình và bằng chứng trong
+`formal-verification/` ở thư mục gốc. Xem [cách khởi tạo hoặc chuyển dữ liệu cũ](docs-harness/formal-verification/README.md#consumer-setup).
+Khi đồng bộ Harness, giữ nguyên thư mục này. Chạy `harness-check --formal`
+để xem trạng thái bằng chứng và các tệp Git chưa quản lý.

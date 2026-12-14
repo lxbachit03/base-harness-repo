@@ -103,9 +103,32 @@ A writes the consumer repository; B gives its changed paths. The **baseline** is
 revision in the `Agreed scope` section, or the phase 1 copy in `baseline/` for a path that
 was uncommitted then. Base-only paths stay out: `harness-improvements/`,
 the others `harness-check` lists for `index-links`, and each skill's `evals/` folder.
-Before the first edit of a consumer file that git does not track (all of `docs-harness/`
-in a consumer), back it up with `improve-harness`'s `backup_host_files.py`. For each
-other path:
+
+**Protect project data first**, even on initial installation or a deletion.
+Use the [sync guard](scripts/sync_guard.py) from the updated base. Pass the
+consumer root and the proposed individual paths relative to the repository,
+with forward slashes. Save its JSON outside both repositories.
+
+```powershell
+$guard = Join-Path $base '.agents/skills/harness-retro/scripts/sync_guard.py'
+$before = Join-Path $loopFolder 'before-sync.json'
+$list = Join-Path $loopFolder 'proposed-paths.txt'
+$paths | Set-Content -LiteralPath $list -Encoding utf8
+python -I $guard $consumer --list $list | Set-Content -LiteralPath $before -Encoding utf8
+```
+
+Continue only on exit 0. Apply the comparison below only to `review` files
+within the agreed scope. Report `skip` paths as preserved. Never mirror a
+whole directory. Keep `formal-verification/` entirely project-owned. Under
+`docs-harness/formal-verification/`, only `README.md` syncs. Leave other
+files untouched and missing files absent. Initialization and
+[legacy migration](../../../docs-harness/formal-verification/README.md#consumer-setup)
+are separate project changes. If Python is unavailable, restrict review
+to AGENTS.md, Harness documents and installed skills with the same
+exclusions and compare protected files by path and bytes before and after.
+
+Before editing an existing untracked consumer file, back it up with the
+base copy of `improve-harness`'s `backup_host_files.py`. For each reviewed file:
 
 1. Compare the consumer file with its baseline: `git -C <base> show <baseline>:<path>
    2>/dev/null`, or the phase 1 copy. It counts as different only when the text still
@@ -115,18 +138,25 @@ other path:
    `git diff --no-index` from the phase 1 copy); when a hunk does not fit the consumer text,
    ask the User.
 
-Keep each skill folder byte-identical in every skill tree the consumer has. Then write the
+Keep each skill folder byte-identical in every skill tree the consumer has.
+Run `python -I $guard $consumer --before $before` before advancing the
+revision. Exit 1 lists changes to protected files. Exit 2 means the check
+could not run. On either result, preserve local edits, investigate and
+repeat the check before marking this sync complete. Then write the
 base revision to the consumer's `docs-harness/.base-revision`: `git -C <base> rev-parse
 HEAD`, followed by `plus uncommitted <record IDs>` when B's changes are not committed.
 
-Done when every path is listed as copied, patched or asked, the backup folder is named,
-`.base-revision` is written, and the consumer's `harness-check` `skill-mirror` row is `ok`.
+Done when every path is listed as copied, patched, skipped or asked, protected
+bytes match, the backup folder is named, `.base-revision` is written, and
+the consumer's `harness-check` `skill-mirror` row is `ok`.
 
 ### 6. Test in the consumer
 
 A runs `harness-check` as its SKILL.md step 1 says, and the proof each record's Validation
 names, then reports to B per record: the RESULT line, each row that changed, each proof with
 its result, and the proof not attempted, all with sources.
+For an installed project registry include `--formal`. Report Git coverage and
+any changed runner fingerprints. Keep existing results for project review.
 
 Done when B has added the consumer result to each record and both sessions state, per
 record, whether its objective holds in the consumer.

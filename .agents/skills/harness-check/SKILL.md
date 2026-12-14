@@ -45,6 +45,10 @@ order. A current failure still needs attention. Report unavailable proof
 as inconclusive. Leave solvers, repairs and evidence updates out of status
 checks. Handle an explicit request for new proof separately.
 
+For a consumer, report each `formal-git` issue separately from freshness.
+Use [consumer setup](../../../docs-harness/formal-verification/README.md#consumer-setup)
+to propose the smallest tracking or migration fix. Keep status read-only.
+
 Without Python 3, run the checks in the table below by hand and report the
 script run as unattempted.
 
@@ -93,6 +97,7 @@ Done when every finding carries a proposal and every gap in proof is named.
 | `skill-mirror` | `.agents/skills` and `.claude/skills` are byte-identical | docs/tools/claude/README.md > 7.1 |
 | `folder-readmes` | Every `docs-harness/` folder outside template scaffolds has README.md; a folder that a ticket `docs/README.md` manifest links, and every folder inside it, is exempt and listed in an `info` row | docs/raw-requirements/skills/init-harness-repo.json > Yêu cầu 1.6 |
 | `formal` | With `--formal`, check registered inputs and recorded verdicts. List exceptions, or all checks with `--full`. | docs-harness/formal-verification/README.md > Harness status |
+| `formal-git` | With a project registry, check that Git tracks the pair, models, sources and evidence outside Harness sync paths. | docs-harness/formal-verification/README.md > Consumer setup |
 | `formal-impact` | With `--formal --baseline FILE`, show affected checks and dependents separately from existing drift. | docs-harness/formal-verification/README.md > Harness status |
 | `requirements` | With `--requirements`, every `docs/raw-requirements/` JSON file parses; its text is printed for step 2 | docs/raw-requirements/README.md > JSON format |
 | `next-id` | With `--next-id`, prints the next ID (max + 1), CREATED in Asia/Bangkok and, with `--slug`, the file name; a lowercase-kebab-case slug whose file is free passes | templates/README.md > Immutable identity |

@@ -45,6 +45,12 @@ Run `python -I scripts/registry.py` from this skill, optionally with
 `--model ID`. This checks the working tree. Match the requested revision
 and claim before using a result. Check unregistered changes separately.
 
+Use the reported registry directory. A consumer owns its root
+`formal-verification/`. For authorized setup or migration follow
+[consumer setup](../../../docs-harness/formal-verification/README.md#consumer-setup).
+On missing or empty data report the coverage gap. Before relying on
+another checkout, check the `formal-git` row of `harness-check --formal`.
+
 For a Harness improvement or authorized ticket solution, reuse its
 [before/after comparison](../../../docs-harness/formal-verification/README.md#compare-an-improvement)
 if it covers the current files. Check the affected claims and prerequisites

@@ -1,14 +1,17 @@
-"""Compare recorded verification inputs with local files without running tools or writing snapshots."""
+"""Inspect formal evidence, or explicitly initialize project-owned registry files."""
 import argparse
 from graphlib import TopologicalSorter
 import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[4]
-FOLDER = "docs-harness/formal-verification"
+PROJECT = "formal-verification"
+BASE = "docs-harness/formal-verification"
+FILES = ("registry.json", "evidence.json")
 EXIT = {"CURRENT": 0, "STALE": 1, "INCONCLUSIVE": 2}
 
 
@@ -34,8 +37,38 @@ def local(root, name):
     return path
 
 
-def load(root, filename, field):
-    data = json.loads(local(root, f"{FOLDER}/{filename}").read_text(encoding="utf-8-sig"),
+def git(root, *args):
+    proc = subprocess.run(["git", "--no-optional-locks", "-C", str(root), *args],
+                          capture_output=True, timeout=15)
+    require(proc.returncode in (0, 1), proc.stderr.decode("utf-8", "replace").strip() or "Git failed")
+    return proc
+
+
+def base_checkout(root):
+    # The improvement index exists only in the base, including offline replay exports.
+    if not (root / "harness-improvements/README.md").is_file() or (root / "docs-harness/.base-revision").exists():
+        return False
+    return not (root / ".git").exists() or git(
+        root, "ls-files", "--error-unmatch", "--", "docs-harness/INDEX.md",
+        "harness-improvements/README.md").returncode == 0
+
+
+def location(root):
+    folder = root / PROJECT
+    if folder.is_symlink() or folder.exists():
+        require(folder.resolve() == folder, f"{PROJECT}/ must be a local project directory")
+        return PROJECT
+    if base_checkout(root):
+        return BASE
+    legacy = any((root / BASE / name).exists() for name in FILES)
+    hint = f" Review {BASE}/ before --init legacy. Do not import base pilots." if legacy else ""
+    raise ValueError(f"No project registry in {PROJECT}/. Use --init empty for a new project.{hint}")
+
+
+def load(root, folder, filename, field):
+    path = local(root, f"{folder}/{filename}")
+    require(path == root / folder / filename, f"expected a regular file at {folder}/{filename}")
+    data = json.loads(path.read_text(encoding="utf-8-sig"),
                       object_pairs_hook=unique)
     require(isinstance(data, dict) and set(data) == {"version", field}
             and type(data["version"]) is int and data["version"] == 1
@@ -53,7 +86,7 @@ def string_list(items):
 
 
 def specifications(models):
-    require(models and identifiers(models), "expected at least one named model")
+    require(identifiers(models), "invalid model ID")
     for model_id, model in models.items():
         require(isinstance(model, dict) and set(model) == {"name", "sources", "checks"}
                 and isinstance(model["name"], str) and model["name"].strip()
@@ -83,6 +116,14 @@ def digest(obj):
     return hashlib.sha256(data.encode("utf-8")).hexdigest()
 
 
+def report_digest(root, folder, selected, rows):
+    # Bind temporary project baselines to this checkout. Committed evidence stays portable.
+    payload = [selected, rows]
+    if folder == PROJECT:
+        payload.append(root.as_posix())
+    return digest(payload)
+
+
 def fingerprint(root, name):
     try:
         path = local(root, name)
@@ -104,9 +145,11 @@ def validate_result(label, saved):
                     for value in saved["sha256"].values()), f"invalid evidence: {label}")
 
 
-def inspect(root, selected=None):
-    models = load(root, "registry.json", "models")
-    evidence = load(root, "evidence.json", "checks")
+def inspect(root, selected=None, *, folder=None):
+    folder = folder or location(root)
+    models = load(root, folder, FILES[0], "models")
+    evidence = load(root, folder, FILES[1], "checks")
+    require(models or folder == PROJECT, "expected at least one named model")
     specs = list(specifications(models))
     unknown = evidence.keys() - {f"{m}.{k}" for m, k, _ in specs}
     require(not unknown, f"unregistered evidence: {sorted(unknown)}")
@@ -164,19 +207,22 @@ def inspect(root, selected=None):
             "reasons": reasons, "observed_sha256": observed,
             "evidence_sha256": digest(saved) if saved else None,
         }
-    overall = max((r["status"] for r in reports.values()), key=EXIT.get)
+    overall = max((r["status"] for r in reports.values()), key=EXIT.get, default="INCONCLUSIVE")
     rows = list(reports.values())
-    return {"status": overall, "checks": rows, "model_filter": selected,
-            "report_sha256": digest([selected, rows])}
+    return {"status": overall, "checks": rows, "model_filter": selected, "registry_dir": folder,
+            "report_sha256": report_digest(root, folder, selected, rows)}
 
 
-def compare(baseline, result):
+def compare(root, baseline, result):
     # A baseline is disposable working-tree evidence, never the saved verdict.
     prior = json.loads(baseline.read_bytes(), object_pairs_hook=unique)
-    require(isinstance(prior, dict) and "checks" in prior and prior["checks"]
+    require(isinstance(prior, dict) and isinstance(prior.get("checks"), list)
+            and prior.get("registry_dir", BASE) == result["registry_dir"]
+            and (prior["checks"] or result["registry_dir"] == PROJECT)
             and prior.get("model_filter") == result["model_filter"]
-            and prior.get("report_sha256") == digest([result["model_filter"], prior["checks"]]),
-            "expected an intact registry --json report with the same model filter")
+            and prior.get("report_sha256") == report_digest(
+                root, result["registry_dir"], result["model_filter"], prior["checks"]),
+            "expected an intact registry --json report for the same checkout and model filter")
     previous = unique((r["id"], r) for r in prior["checks"])
     impact = {}
     # inspect() emits prerequisites first. A changed stale input must also
@@ -208,24 +254,64 @@ def compare(baseline, result):
     return impact
 
 
+def initialize(root, mode):
+    require((root / ".git").exists() and not base_checkout(root),
+            "initialize only at the root of a consumer Git checkout")
+    folder = root / PROJECT
+    require(folder.resolve() == folder, f"refusing redirected directory {PROJECT}/")
+    paths = [f"{PROJECT}/{name}" for name in FILES]
+    for path in paths:
+        require(not (root / path).exists() and not (root / path).is_symlink(),
+                f"preserve existing {path}; review or restore the pair instead")
+    require(not git(root, "ls-files", "--", *paths).stdout,
+            "restore missing tracked registry files from Git instead")
+    ignored = git(root, "check-ignore", "--", *paths).stdout.decode("utf-8", "replace").strip()
+    require(not ignored, f"check project ignore rules before initialization: {ignored}")
+    if mode == "legacy":
+        report = inspect(root, folder=BASE)
+        require(all(not row["id"].startswith(("worker-authority.", "harness-permissions."))
+                    for row in report["checks"]),
+                "base pilot checks found; review local entries separately and use --init empty")
+        payloads = [(root / BASE / name).read_bytes() for name in FILES]
+    else:
+        payloads = [b'{"version":1,"models":{}}\n', b'{"version":1,"checks":{}}\n']
+    folder.mkdir(exist_ok=True)
+    for path, data in zip(paths, payloads):
+        with (root / path).open("xb") as out:
+            out.write(data)
+    print(f"Created {', '.join(paths)}. No files staged. Review inputs and run harness-check --formal.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT, help="checkout root (defaults to this skill's repo)")
     parser.add_argument("--model", help="one model ID, e.g. worker-authority")
     parser.add_argument("--baseline", type=Path, help="compare with a pre-edit --json report")
     parser.add_argument("--json", action="store_true", help="include observed SHA-256 values")
+    parser.add_argument("--init", choices=["empty", "legacy"],
+                        help="create a consumer pair, empty or copied from reviewed legacy files")
     args = parser.parse_args()
+    if args.init and (args.model or args.baseline or args.json):
+        parser.error("--init is separate from read-only inspection")
     try:
-        result = inspect(args.root.resolve(), args.model)
+        root = args.root.resolve()
+        if args.init:
+            initialize(root, args.init)
+            return 0
+        result = inspect(root, args.model)
         if args.baseline:
-            result["impact"] = compare(args.baseline, result)
-    except (OSError, ValueError, RuntimeError) as exc:
+            result["impact"] = compare(root, args.baseline, result)
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         result = {"status": "INCONCLUSIVE", "error": str(exc), "checks": []}
     if args.json:
         print(json.dumps(result, indent=2))
     else:
         if "error" in result:
             print(result["error"])
+        else:
+            print(f"Registry: {result['registry_dir']}/")
+            if not result["checks"]:
+                print("No project models registered. No verification coverage.")
         for row in result["checks"]:
             print(f"{row['status']}  {row['id']}  {row['skill']}")
             print(f"  {row['claim']}")

@@ -119,3 +119,8 @@ Tell the User:
 After a successful scaffold, add the next steps: layer instructions under
 `layers/layer-1/` and constraints under `harness-constraints/`, each with its
 toggle line, and templates under `templates/` as needed.
+
+Leave a project's root `formal-verification/` intact. For a consumer
+adopting formal checks, follow [consumer setup](../../../docs-harness/formal-verification/README.md#consumer-setup)
+after installing the shared tools. Registry creation is separate from
+the minimal scaffold.
