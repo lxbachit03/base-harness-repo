@@ -199,3 +199,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Evaluate formal verification and registry reuse in a consumer repository](1214-consumer-formal-verification-pilot.md) — `#179_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
 - [Keep consumer verification data under project version control across Harness syncs](1214-consumer-registry-ownership.md) — `#180_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
 - [Evaluate CI checks for formal evidence and selective verification](1214-formal-verification-ci-pilot.md) — `#181_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
+- [Compare formal coupon models with YGZ C# behavior](1214-ygz-coupon-formal-verification.md) — `#182_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
