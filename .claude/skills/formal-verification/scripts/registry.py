@@ -1,4 +1,4 @@
-"""Inspect formal evidence, or explicitly initialize project-owned registry files."""
+"""Inspect formal evidence, or initialize a private consumer registry."""
 import argparse
 from graphlib import TopologicalSorter
 import hashlib
@@ -11,6 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[4]
 PROJECT = "formal-verification"
 BASE = "docs-harness/formal-verification"
+PRIVATE = BASE + "/local"
 FILES = ("registry.json", "evidence.json")
 EXIT = {"CURRENT": 0, "STALE": 1, "INCONCLUSIVE": 2}
 
@@ -54,15 +55,17 @@ def base_checkout(root):
 
 
 def location(root):
-    folder = root / PROJECT
-    if folder.is_symlink() or folder.exists():
-        require(folder.resolve() == folder, f"{PROJECT}/ must be a local project directory")
-        return PROJECT
     if base_checkout(root):
         return BASE
+    # An incomplete local pair must never fall back to another catalog.
+    for name in (PRIVATE, PROJECT):
+        folder = root / name
+        if folder.is_symlink() or folder.exists():
+            require(folder.resolve() == folder and folder.is_dir(), f"invalid registry directory: {name}")
+            return name
     legacy = any((root / BASE / name).exists() for name in FILES)
     hint = f" Review {BASE}/ before --init legacy. Do not import base pilots." if legacy else ""
-    raise ValueError(f"No project registry in {PROJECT}/. Use --init empty for a new project.{hint}")
+    raise ValueError(f"No personal registry in {PRIVATE}/. Use --init empty for a new project.{hint}")
 
 
 def load(root, folder, filename, field):
@@ -119,8 +122,10 @@ def digest(obj):
 def report_digest(root, folder, selected, rows):
     # Bind temporary project baselines to this checkout. Committed evidence stays portable.
     payload = [selected, rows]
-    if folder == PROJECT:
+    if folder != BASE:
         payload.append(root.as_posix())
+    if folder == PRIVATE:
+        payload.append(folder)
     return digest(payload)
 
 
@@ -149,7 +154,7 @@ def inspect(root, selected=None, *, folder=None):
     folder = folder or location(root)
     models = load(root, folder, FILES[0], "models")
     evidence = load(root, folder, FILES[1], "checks")
-    require(models or folder == PROJECT, "expected at least one named model")
+    require(models or folder != BASE, "expected at least one named model")
     specs = list(specifications(models))
     unknown = evidence.keys() - {f"{m}.{k}" for m, k, _ in specs}
     require(not unknown, f"unregistered evidence: {sorted(unknown)}")
@@ -218,7 +223,7 @@ def compare(root, baseline, result):
     prior = json.loads(baseline.read_bytes(), object_pairs_hook=unique)
     require(isinstance(prior, dict) and isinstance(prior.get("checks"), list)
             and prior.get("registry_dir", BASE) == result["registry_dir"]
-            and (prior["checks"] or result["registry_dir"] == PROJECT)
+            and (prior["checks"] or result["registry_dir"] != BASE)
             and prior.get("model_filter") == result["model_filter"]
             and prior.get("report_sha256") == report_digest(
                 root, result["registry_dir"], result["model_filter"], prior["checks"]),
@@ -254,32 +259,74 @@ def compare(root, baseline, result):
     return impact
 
 
+def import_files(root, source):
+    """Copy reviewed consumer data. Moving inputs invalidates the old fingerprints."""
+    report = inspect(root, folder=source)
+    require(all(not row["id"].startswith(("worker-authority.", "harness-permissions."))
+                for row in report["checks"]), "base pilot checks found; do not import them")
+    origin = root / source
+    files = {}
+    for path in origin.rglob("*"):
+        name = path.relative_to(origin).as_posix()
+        require(not path.is_symlink() and path.resolve() == path and path.name.casefold() != ".git",
+                f"review redirected or nested Git path: {path}")
+        if path.is_dir() or name.casefold() == ".gitignore" or (source == BASE and name == "README.md"):
+            continue
+        require(path.is_file(), f"expected regular file: {path}")
+        files[name] = path.read_bytes()
+
+    def relocate(name):
+        if name.startswith(source + "/"):
+            suffix = name[len(source) + 1:]
+            require(suffix in files, f"review missing or reserved input before migration: {name}")
+            return PRIVATE + "/" + suffix
+        return name
+
+    catalog = json.loads(files[FILES[0]])
+    for model in catalog["models"].values():
+        model["sources"] = [relocate(p) for p in model["sources"]]
+        for check in model["checks"].values():
+            check["inputs"] = [relocate(p) for p in check["inputs"]]
+            check["record"] = relocate(check["record"])
+    # Keep evidence.json byte-identical. Never certify the new paths here.
+    files[FILES[0]] = (json.dumps(catalog, ensure_ascii=False, indent=2) + "\n").encode()
+    return files
+
+
 def initialize(root, mode):
     require((root / ".git").exists() and not base_checkout(root),
             "initialize only at the root of a consumer Git checkout")
-    folder = root / PROJECT
-    require(folder.resolve() == folder, f"refusing redirected directory {PROJECT}/")
-    paths = [f"{PROJECT}/{name}" for name in FILES]
-    for path in paths:
-        require(not (root / path).exists() and not (root / path).is_symlink(),
-                f"preserve existing {path}; review or restore the pair instead")
-    require(not git(root, "ls-files", "--", *paths).stdout,
-            "restore missing tracked registry files from Git instead")
-    ignored = git(root, "check-ignore", "--", *paths).stdout.decode("utf-8", "replace").strip()
-    require(not ignored, f"check project ignore rules before initialization: {ignored}")
-    if mode == "legacy":
-        report = inspect(root, folder=BASE)
-        require(all(not row["id"].startswith(("worker-authority.", "harness-permissions."))
-                    for row in report["checks"]),
-                "base pilot checks found; review local entries separately and use --init empty")
-        payloads = [(root / BASE / name).read_bytes() for name in FILES]
+    folder = root / PRIVATE
+    require(folder.resolve() == folder and not folder.is_symlink() and not folder.exists(),
+            f"preserve existing or redirected {PRIVATE}/; review or restore it instead")
+    require(not git(root, "ls-files", "--", PRIVATE).stdout,
+            "personal path already tracked; review the Git index before initialization")
+    if mode == "empty":
+        require(not (root / PROJECT).exists() and not (root / PROJECT).is_symlink()
+                and not git(root, "ls-files", "--", PROJECT).stdout,
+                f"review {PROJECT}/ first; use --init from-root for an existing project")
+        files = {FILES[0]: b'{"version":1,"models":{}}\n', FILES[1]: b'{"version":1,"checks":{}}\n'}
     else:
-        payloads = [b'{"version":1,"models":{}}\n', b'{"version":1,"checks":{}}\n']
-    folder.mkdir(exist_ok=True)
-    for path, data in zip(paths, payloads):
-        with (root / path).open("xb") as out:
+        files = import_files(root, PROJECT if mode == "from-root" else BASE)
+
+    files.setdefault("README.md", b"# Personal verification\n\nKeep a private backup outside this checkout.\n")
+    files.setdefault("models/README.md", b"# Local models\n\nDeclare inputs in the personal registry.\n")
+    files.setdefault("records/README.md", b"# Local records\n\nKeep commands, results, limits and observations here.\n")
+    folder.mkdir(parents=True)
+    # This rule also ignores itself, without editing project or user Git settings.
+    with (folder / ".gitignore").open("xb") as out:
+        out.write(b"*\n")
+    for name in (".gitignore", *FILES):
+        require(git(root, "check-ignore", "-q", "--", PRIVATE + "/" + name).returncode == 0,
+                f"personal path is visible to Git: {PRIVATE}/{name}")
+    for name, data in files.items():
+        path = folder / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("xb") as out:
             out.write(data)
-    print(f"Created {', '.join(paths)}. No files staged. Review inputs and run harness-check --formal.")
+    print(f"Created {PRIVATE}/. No files staged. Run harness-check --formal and keep a private backup.")
+    if mode != "empty":
+        print("Originals preserved. Review relocated inputs and stale evidence before reuse.")
 
 
 def main():
@@ -288,8 +335,8 @@ def main():
     parser.add_argument("--model", help="one model ID, e.g. worker-authority")
     parser.add_argument("--baseline", type=Path, help="compare with a pre-edit --json report")
     parser.add_argument("--json", action="store_true", help="include observed SHA-256 values")
-    parser.add_argument("--init", choices=["empty", "legacy"],
-                        help="create a consumer pair, empty or copied from reviewed legacy files")
+    parser.add_argument("--init", choices=["empty", "from-root", "legacy"],
+                        help="initialize private data, optionally copying the root or older docs-harness store")
     args = parser.parse_args()
     if args.init and (args.model or args.baseline or args.json):
         parser.error("--init is separate from read-only inspection")
@@ -310,6 +357,8 @@ def main():
             print(result["error"])
         else:
             print(f"Registry: {result['registry_dir']}/")
+            if result["registry_dir"] == PROJECT:
+                print("Previous root location. Review --init from-root for a private copy.")
             if not result["checks"]:
                 print("No project models registered. No verification coverage.")
         for row in result["checks"]:

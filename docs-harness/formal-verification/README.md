@@ -29,52 +29,61 @@ initializing a registry or changing a saved result.
 
 ## Consumer setup
 
-The consumer owns `formal-verification/` at the repository root. Keep its
-pair there, models in `formal-verification/models/` and reports in
-`formal-verification/records/`. Existing versioned paths outside the
-Harness sync area can stay in place. Keep project sources where they live.
-Use repository-relative paths in the catalog.
+Keep personal data in `docs-harness/formal-verification/local/` within
+each consumer checkout. This guide is shared. The base pilots next to
+it belong to the base repository. Neither supplies consumer evidence.
 
-For authorized setup, inspect the root and any legacy data under
-`docs-harness/formal-verification/` first. Run **one** of these commands
-from the consumer Git root.
+| Under `local/` | Purpose |
+| --- | --- |
+| `registry.json` and `evidence.json` | Personal catalog and recorded results |
+| `models/` and `records/` | Local specifications, adapters and evidence files |
+| `.gitignore` | Ignores everything in this directory, including itself |
+| `README.md` files | Local folder guides |
+
+Leave application sources in place. Use repository-relative paths such
+as `docs-harness/formal-verification/local/models/Order.tla`. Keep the
+shared skill runners as declared inputs when applicable. Their changes
+can still invalidate a result. Keep personal reports out of shared files.
+
+Inspect existing data first. For authorized setup, run **one** command
+from the consumer Git root. Nothing is initialized during sync or status.
 
 | Starting point | Command |
 | --- | --- |
-| New project or only copied base pilots | `python -I .agents/skills/formal-verification/scripts/registry.py --init empty` |
-| Reviewed legacy pair containing only this project's checks | `python -I .agents/skills/formal-verification/scripts/registry.py --init legacy` |
+| New consumer, including one with only copied base pilots | `python -I .agents/skills/formal-verification/scripts/registry.py --init empty` |
+| Reviewed data in the former top-level `formal-verification/` | `python -I .agents/skills/formal-verification/scripts/registry.py --init from-root` |
+| Reviewed consumer pair directly beside this guide | `python -I .agents/skills/formal-verification/scripts/registry.py --init legacy` |
 
-Both modes refuse existing destinations, missing tracked files and ignored
-destinations. Neither stages anything. An empty pair has no evidence
-and reports INCONCLUSIVE. Use its full JSON report as the baseline for
-the first registration. Restore a partial pair from Git or backup.
+Setup refuses existing, redirected or tracked destinations. It makes
+no changes to the Git index, configuration or top-level ignore files.
+An empty pair reports INCONCLUSIVE. Save its full JSON report as a
+baseline before registering the first check.
 
-Legacy import copies the pair byte for byte and leaves the originals
-in place. For mixed catalogs, keep a backup and start empty. Register
-only reviewed project checks. Move any project models or records out of
-synced folders separately. Review changed paths and rerun affected
-checks before recording new evidence. Never promote a base pilot result.
+Migration copies the selected store, preserving the originals. Review
+the source for unrelated data before copying. The local ignore rule
+replaces any top-level ignore file of that store in the copy. The
+shared guide stays outside the copy. The importer rejects base pilot
+IDs, relocates catalog paths and preserves evidence bytes. Inspect any
+paths embedded in model code or records. Review newly stale results
+and rerun the affected checks before recording a replacement. If both
+old locations contain consumer data, reconcile them before migration.
 
 Run `python -I .agents/skills/harness-check/scripts/harness_check.py --formal`.
-The `formal-git` row checks the entire project registry directory,
-including files awaiting registration, plus registered sources, inputs
-and records. Keep disposable outputs elsewhere. Keep project data outside
-`docs-harness/`, `.agents/`, `.claude/` and root `AGENTS.md`. Python runners
-installed directly in a skill's `scripts/` are shared dependencies.
-Their hashes still invalidate evidence on change.
-
-For ignored paths, use `git check-ignore -v -- <path>` to find the rule.
-Prefer a versioned project path or narrow repository exceptions.
-Review the exact files for private data. Stage and commit only with
+The `formal-git` row reports tracked or addable files in the personal
+and former root directories, including unregistered work. It flags
+evidence records outside personal storage. Check `git ls-files` and
+`git check-ignore -v` for the reported paths. Keep user data intact.
+Ignoring a path cannot remove it from the index or Git history. Any
+cleanup of old copies or tracking requires separate
 [authority](../harness-constraints/0822-user-authority-operation-gate.md).
-Check `git ls-files --error-unmatch -- <paths>` and repeat formal status
-in a fresh checkout with the same Harness tools. Index membership alone
-does not confirm that another checkout has the latest contents.
 
-During [Harness sync](../../.agents/skills/harness-retro/LOOP.md#5-sync-to-the-consumer),
-only this guide transfers from `docs-harness/formal-verification/`.
-Exclude the entire project registry, including untracked edits, from
-copies, patches and deletions. Keep snapshots unchanged when tools drift.
+[Harness sync](../../.agents/skills/harness-retro/LOOP.md#5-sync-to-the-consumer)
+can update only this guide within `docs-harness/formal-verification/`.
+Protect both storage locations from additions, overwrites and deletions.
+Check file names and hashes before and after sync. Keep a personal backup
+of `local/` outside the checkout, including its hidden files. A fresh
+clone will not contain ignored files. Restore the backup for the same
+project and inspect freshness before reuse.
 
 ## Inspect the working tree
 
@@ -93,11 +102,10 @@ The default root is the checkout containing the skill. Use `--root PATH`
 to inspect another local copy with its own catalog and snapshots.
 The default scan covers all registered checks. A model filter limits file
 comparisons to one group. Both JSON documents must be well formed.
-The project directory takes precedence, even if incomplete. Only the base
-uses the pair under `docs-harness/formal-verification/`. It has the base-only
-improvement index, no consumer revision marker and, in Git, tracks both
-that index and `docs-harness/INDEX.md`. A missing consumer registry is
-INCONCLUSIVE. Check the directory shown in text or `registry_dir` in JSON.
+The base reads its own pair beside this guide. A consumer reads
+`local/` first, even when incomplete. Only when it is absent can a
+consumer read the former root store. A missing or invalid pair is
+INCONCLUSIVE. Check the location shown in text or `registry_dir` in JSON.
 
 | Freshness | Exit | What to do |
 | --- | --- | --- |
@@ -135,8 +143,8 @@ python -I $checker --baseline $before
 Use the same model filter for both commands. Prefer the full catalog for
 shared rules and runners. Use a report generated by this version of the
 checker. Missing, corrupt or differently filtered baselines give exit 2.
-Capture a new baseline in each consumer checkout. Only the temporary
-report checksum depends on its root. Evidence remains portable across clones.
+Capture a new baseline per checkout and after migration. The temporary
+report checksum binds a personal baseline to this checkout and location.
 If comparison is unavailable, inspect current rows separately and use the
 original diff to identify affected claims.
 
@@ -173,8 +181,8 @@ The overall result still covers the full catalog, even when a ticket
 affects only one entry. Use the impact and ticket scope for acceptance.
 
 The status command evaluates the **recorded verdict** as well as
-freshness. Stale evidence, a current recorded failure or a project Git
-coverage issue gives exit 1. An unavailable project Git index gives exit 2.
+freshness. Stale evidence, a current recorded failure or exposure of
+personal files to Git gives exit 1. An unavailable Git index gives exit 2.
 An inconclusive check, a current inconclusive verdict or an unavailable
 report gives exit 2. Errors take precedence over drift. A clean report
 means all registered results are current and recorded as passing and

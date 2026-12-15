@@ -47,9 +47,11 @@ order. A current failure still needs attention. Report unavailable proof
 as inconclusive. Leave solvers, repairs and evidence updates out of status
 checks. Handle an explicit request for new proof separately.
 
-For a consumer, report each `formal-git` issue separately from freshness.
-Use [consumer setup](../../../docs-harness/formal-verification/README.md#consumer-setup)
-to propose the smallest tracking or migration fix. Keep status read-only.
+For a consumer, report each `formal-git` exposure separately from freshness.
+Ignored personal files are expected. Use
+[consumer setup](../../../docs-harness/formal-verification/README.md#consumer-setup)
+to propose a private copy or restore. Keep status read-only. Leave
+tracked files and the Git index untouched.
 
 Without Python 3, run the checks in the table below by hand and report the
 script run as unattempted.
@@ -90,16 +92,16 @@ Done when every finding carries a proposal and every gap in proof is named.
 | :--- | :--- | :--- |
 | `routing` | Every `docs-harness/` file with an `ID:` line is linked from INDEX, directly or through a folder README.md that INDEX links (templates excluded) | INDEX.md > Session retrieval |
 | `index-links` | Every local INDEX link and anchor resolves; in a consumer repository (git does not track `docs-harness/`) a missing target under a base-only path (`harness-improvements`, `docs/raw-requirements`, `docs/tools`, `Lessons`, `R&D`) is `info` | INDEX.md > Session retrieval |
-| `folder-tree` | Folders on disk and in INDEX's Folder Tree match both ways | INDEX.md > Session retrieval |
+| `folder-tree` | Shared folders on disk and in INDEX's Folder Tree match both ways. Personal Registry data stays outside the tree. | INDEX.md > Session retrieval |
 | `base-revision` | In a consumer only, an `info` row: the first line of `docs-harness/.base-revision` that the last sync wrote, or "base revision unknown" | harness-retro LOOP.md > 5. Sync to the consumer |
 | `ids` | IDs are unique, sequence numbers unreused, and the name prefix and CREATED match the ID date | templates/README.md > Immutable identity |
 | `metadata` | Required fields exist, PRIORITY is valid, STATUS fits the plans/ lifecycle folder, and each `ticket.md` under `tickets/completed/` has front-matter `status: completed` | templates/README.md > Common metadata |
 | `index-entries` | Each ID entry in INDEX and in the folder READMEs it links matches its file's ID and PRIORITY, once per route | templates/README.md > Routing and proof |
-| `links` | Local links and anchors in Markdown resolve, with exact letter case (`.claude/skills`, `docs-harness/templates` and `mock-sources` skipped); base-only targets in a consumer as in `index-links`; in a consumer, a missing file outside `docs-harness/` linked from inside it is one `info` row that lists every such link; each item names `file:line` | templates/README.md > Routing and proof |
+| `links` | Local links and anchors in Markdown resolve, with exact letter case (`.claude/skills`, `docs-harness/templates`, `mock-sources` and personal Registry data skipped); base-only targets in a consumer as in `index-links`; in a consumer, a missing file outside `docs-harness/` linked from inside it is one `info` row that lists every such link; each item names `file:line` | templates/README.md > Routing and proof |
 | `skill-mirror` | `.agents/skills` and `.claude/skills` are byte-identical | docs/tools/claude/README.md > 7.1 |
 | `folder-readmes` | Every `docs-harness/` folder outside template scaffolds has README.md; a folder that a ticket `docs/README.md` manifest links, and every folder inside it, is exempt and listed in an `info` row | docs/raw-requirements/skills/init-harness-repo.json > Yêu cầu 1.6 |
 | `formal` | With `--formal`, check registered inputs and recorded verdicts. List exceptions, or all checks with `--full`. | docs-harness/formal-verification/README.md > Harness status |
-| `formal-git` | With a project registry, check that Git tracks the pair, models, sources and evidence outside Harness sync paths. | docs-harness/formal-verification/README.md > Consumer setup |
+| `formal-git` | Report tracked or addable files under the consumer's personal and previous registry locations and records outside personal storage. | docs-harness/formal-verification/README.md > Consumer setup |
 | `formal-impact` | With `--formal --baseline FILE`, show affected checks and dependents separately from existing drift. | docs-harness/formal-verification/README.md > Harness status |
 | `requirements` | With `--requirements`, every `docs/raw-requirements/` JSON file parses; its text is printed for step 2 | docs/raw-requirements/README.md > JSON format |
 | `next-id` | With `--next-id`, prints the next ID (max + 1), CREATED in Asia/Bangkok and, with `--slug`, the file name; a lowercase-kebab-case slug whose file is free passes | templates/README.md > Immutable identity |

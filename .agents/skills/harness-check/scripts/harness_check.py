@@ -23,7 +23,7 @@ Usage (from any directory):
                 hashes of each ~/.harness-backup/<stamp>/ folder it names
 
 --quick         run only INDEX's session-start alignment check
---formal        add evidence status and project Git coverage, without running any prover
+--formal        add evidence status and check personal data exposure to Git, without running provers
 --full          with --formal, list all checks including current successes
 --baseline FILE with --formal, also show impact since a registry --json report
 --requirements  also print docs/raw-requirements/ as indented text for the
@@ -74,7 +74,9 @@ REQUIREMENTS_RULE = "docs/raw-requirements/README.md > JSON format"
 PRIORITIES = ("[CRITIAL]", "[MEDIUM]", "[NORMAL]")
 REQUIRED_FIELDS = ("ID", "PRIORITY", "TITLE", "CREATED", "STATUS", "REFERENCES")
 # mock-sources/ holds git-ignored clones of other projects for replays.
-SKIPPED_DIRS = (".claude/skills", "docs-harness/templates", "mock-sources")
+PRIVATE_REGISTRY = "docs-harness/formal-verification/local"
+OLD_REGISTRY = "formal-verification"
+SKIPPED_DIRS = (".claude/skills", "docs-harness/templates", "mock-sources", PRIVATE_REGISTRY)
 
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
 INLINE_CODE_RE = re.compile(r"(`+)(.+?)\1")
@@ -417,11 +419,18 @@ class Checker:
 
     # Resources -----------------------------------------------------------
 
+    def shared_folders(self):
+        """Personal models and records are data outside the shared INDEX."""
+        for folder, dirs, files in os.walk(self.harness):
+            if self.rel(folder) == "docs-harness/formal-verification":
+                dirs[:] = [d for d in dirs if d.casefold() != "local"]
+            yield folder, dirs, files
+
     def resources(self):
         """(path, fields) for every Markdown file with an ID line in docs-harness/
         and harness-improvements/."""
         found = []
-        walks = itertools.chain(os.walk(self.harness), os.walk(self.records))
+        walks = itertools.chain(self.shared_folders(), os.walk(self.records))
         for dirpath, dirnames, filenames in walks:
             dirnames.sort()
             if key(dirpath) == key(self.harness):
@@ -510,7 +519,7 @@ class Checker:
                        "INDEX has no Folder Tree code block")
             return
         disk = set()
-        for dirpath, dirnames, _ in os.walk(self.harness):
+        for dirpath, dirnames, _ in self.shared_folders():
             for name in dirnames:
                 disk.add(self.hrel(os.path.join(dirpath, name)))
         items = (["on disk, missing from Folder Tree: " + p for p in sorted(disk - tree)]
@@ -927,61 +936,32 @@ class Checker:
         return result
 
     def check_formal_git(self, report, rows):
-        """A project result may be current yet unavailable in another checkout."""
-        required = set()
-        records = {row["record"] for row in rows}
+        """Detect tracked or addable personal files, including unregistered work."""
         problems = []
-        for path in sorted({p for row in rows for p in row["observed_sha256"] if not p.startswith("@")}):
-            # Installed runners are supplied by sync. Their hashes still affect freshness.
-            if path not in records and re.fullmatch(r"\.(agents|claude)/skills/[^/]+/scripts/[^/]+\.py", path):
-                continue
-            folded = path.casefold()
-            if folded.startswith(("docs-harness/", ".agents/", ".claude/")) or folded == "agents.md":
-                problems.append("in Harness sync scope: " + path)
-            required.add(path)
-
         try:
             if not os.path.exists(os.path.join(self.root, ".git")):
-                raise ValueError("project Git checkout required to confirm tracking")
-            # Include work awaiting registration, even when ignored or absent from the index.
-            def collect(folder):
-                with os.scandir(folder) as entries:
-                    for entry in entries:
-                        if entry.is_dir(follow_symlinks=False):
-                            if key(os.path.realpath(entry.path)) != key(entry.path):
-                                raise ValueError("redirected project directory: " + self.rel(entry.path))
-                            collect(entry.path)
-                        else:
-                            required.add(self.rel(entry.path))
-
-            collect(os.path.join(os.path.realpath(self.root), "formal-verification"))
-            total = len(required)
-            cmd = ["git", "--no-optional-locks", "-C", self.root]
-            index = subprocess.run(cmd + ["ls-files", "--stage", "-z"], capture_output=True, timeout=20)
-            if index.returncode:
-                raise ValueError(index.stderr.decode("utf-8", "replace").strip() or "cannot read Git index")
-            for entry in index.stdout.split(b"\0"):
-                mode, _, name = entry.partition(b"\t")
-                if mode.startswith(b"100") and mode.endswith(b" 0"):
-                    required.discard(name.decode("utf-8", "surrogateescape"))
-            missing = sorted(required)
-            if missing:
-                data = b"".join(path.encode("utf-8") + b"\0" for path in missing)
-                match = subprocess.run(cmd + ["check-ignore", "--stdin", "-z"], input=data,
-                                       capture_output=True, timeout=20)
-                if match.returncode not in (0, 1):
-                    raise ValueError(match.stderr.decode("utf-8", "replace").strip() or "cannot check ignores")
-                ignored = match.stdout.decode("utf-8", "replace").split("\0")
-                problems.extend(("ignored: " if path in ignored else "not tracked as a file: ") + path
-                                for path in missing)
+                raise ValueError("consumer Git checkout required to check personal files")
+            cmd = ["git", "--no-optional-locks", "-C", self.root, "ls-files", "-z"]
+            for label, flags in (("tracked", ["--cached"]),
+                                 ("visible to Git", ["--others", "--exclude-standard"])):
+                proc = subprocess.run(cmd + flags + ["--", PRIVATE_REGISTRY, OLD_REGISTRY],
+                                      capture_output=True, timeout=20)
+                if proc.returncode:
+                    raise ValueError(proc.stderr.decode("utf-8", "replace").strip() or "cannot read Git index")
+                problems.extend(label + ": " + p.decode("utf-8", "replace")
+                                for p in proc.stdout.split(b"\0") if p)
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             report.add("error", "formal-git", FORMAL_RULE, "INCONCLUSIVE: %s" % exc, problems)
             return
+
+        for row in rows:
+            if not row["record"].startswith(PRIVATE_REGISTRY + "/"):
+                problems.append("record outside personal storage: " + row["record"])
         if problems:
             report.add("drift", "formal-git", FORMAL_RULE,
-                       "review project ownership and Git tracking before sharing evidence", problems)
+                       "review personal files and previous root copies before sharing", sorted(set(problems)))
         else:
-            report.add("ok", "formal-git", FORMAL_RULE, "%d project paths in the Git index" % total)
+            report.add("ok", "formal-git", FORMAL_RULE, "no tracked or addable files in consumer registry paths")
 
     def check_formal(self, report, full, baseline):
         # An unusable baseline should not hide the current registry.
@@ -993,6 +973,8 @@ class Checker:
             except (OSError, ValueError, subprocess.SubprocessError) as exc:
                 if not path:
                     report.add("error", "formal", FORMAL_RULE, "INCONCLUSIVE: %s" % exc)
+                    if any(os.path.lexists(os.path.join(self.root, p)) for p in (PRIVATE_REGISTRY, OLD_REGISTRY)):
+                        self.check_formal_git(report, [])
                     return
                 comparison_error = str(exc)
 
@@ -1025,7 +1007,10 @@ class Checker:
         else:
             status = "ok"
         report.add(status, "formal", FORMAL_RULE, summary, items)
-        if result.get("registry_dir") == "formal-verification":
+        if result.get("registry_dir") in (PRIVATE_REGISTRY, OLD_REGISTRY):
+            if result["registry_dir"] == OLD_REGISTRY:
+                report.add("info", "formal", FORMAL_RULE,
+                           "using previous root registry; review --init from-root for a private copy")
             self.check_formal_git(report, rows)
         if comparison_error is not None:
             report.add("error", "formal-impact", FORMAL_RULE, "INCONCLUSIVE: %s" % comparison_error)

@@ -119,10 +119,12 @@ python -I $guard $consumer --list $list | Set-Content -LiteralPath $before -Enco
 
 Continue only on exit 0. Apply the comparison below only to `review` files
 within the agreed scope. Report `skip` paths as preserved. Never mirror a
-whole directory. Keep `formal-verification/` entirely project-owned. Under
-`docs-harness/formal-verification/`, only `README.md` syncs. Leave other
-files untouched and missing files absent. Initialization and
-[legacy migration](../../../docs-harness/formal-verification/README.md#consumer-setup)
+whole directory. Under `docs-harness/formal-verification/`, only the
+shared `README.md` syncs. Protect `local/` including its hidden ignore
+rule, any older data beside the guide and the former root store
+`formal-verification/`. Leave missing files absent. Never remove ignored
+data while cleaning or replacing Harness files. Initialization and
+[migration](../../../docs-harness/formal-verification/README.md#consumer-setup)
 are separate project changes. If Python is unavailable, restrict review
 to AGENTS.md, Harness documents and installed skills with the same
 exclusions and compare protected files by path and bytes before and after.
@@ -155,8 +157,8 @@ the consumer's `harness-check` `skill-mirror` row is `ok`.
 A runs `harness-check` as its SKILL.md step 1 says, and the proof each record's Validation
 names, then reports to B per record: the RESULT line, each row that changed, each proof with
 its result, and the proof not attempted, all with sources.
-For an installed project registry include `--formal`. Report Git coverage and
-any changed runner fingerprints. Keep existing results for project review.
+For an installed consumer registry include `--formal`. Report files
+exposed to Git and changed runner fingerprints. Keep personal data local.
 
 Done when B has added the consumer result to each record and both sessions state, per
 record, whether its objective holds in the consumer.

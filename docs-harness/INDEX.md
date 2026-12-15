@@ -86,7 +86,9 @@ docs-harness/
 ```
 
 Filesystem folder paths are authoritative; order in this display is immaterial.
-Keep every descendant folder represented, including template scaffolds.
+Keep every shared folder represented, including template scaffolds.
+Consumer data under `formal-verification/local/` stays outside this shared
+tree and resource index. See [personal storage](formal-verification/README.md#consumer-setup).
 
 ## Routing
 

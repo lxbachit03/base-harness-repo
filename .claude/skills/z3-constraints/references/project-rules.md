@@ -61,7 +61,7 @@ and versions, expected and actual replies, witness and observed effect.
 A missing runtime comparison limits the conclusion to the model.
 
 For [retained evidence](../../../../docs-harness/formal-verification/README.md#register-or-reverify-a-check),
-use project-owned paths for the model and record. Include the actual
+use the consumer's private models and records folders when applicable. Include the actual
 sources, model, relevant adapters and runner in the registered inputs.
 Keep expected replies and their meaning with the claim. Review solver
 output before retaining it.

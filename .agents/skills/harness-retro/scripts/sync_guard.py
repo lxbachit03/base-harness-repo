@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 import sys
 
-PROJECT = "formal-verification"
-LEGACY = "docs-harness/formal-verification"
-GUIDE = LEGACY + "/README.md"
+PREVIOUS = "formal-verification"
+FORMAL = "docs-harness/formal-verification"
+GUIDE = FORMAL + "/README.md"
 
 
 def local(root, name):
@@ -22,19 +22,32 @@ def local(root, name):
 
 def protected(root):
     hashes = {}
-    for folder in (PROJECT, LEGACY):
-        for path in local(root, folder).rglob("*"):
+    # Explicit enumeration propagates unreadable-directory errors.
+    def collect(folder):
+        for path in folder.iterdir():
             name = path.relative_to(root).as_posix()
-            if local(root, name).is_file() and name != GUIDE:
+            path = local(root, name)
+            if path.is_dir():
+                collect(path)
+            elif not path.is_file():
+                raise ValueError(f"review non-file before sync: {name}")
+            elif name != GUIDE:
                 hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+
+    for name in (PREVIOUS, FORMAL):
+        folder = local(root, name)
+        if folder.exists():
+            collect(folder)
     return hashes
 
 
 def candidate(root, name):
     path = local(root, name)
     key = name.casefold()
-    if key == LEGACY or key.startswith(LEGACY + "/"):
-        return name == GUIDE
+    # Only the canonical guide can travel. Preserve all personal, old and
+    # as-yet unregistered files, including the local ignore rule.
+    if key == FORMAL or key.startswith(FORMAL + "/"):
+        return name == GUIDE and not path.is_dir()
     if key == "agents.md":
         return True
     return (key.startswith(("docs-harness/", ".agents/", ".claude/"))

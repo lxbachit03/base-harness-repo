@@ -84,9 +84,18 @@ Lệnh này chỉ đọc và không chạy bộ giải.
 python -I .agents/skills/harness-check/scripts/harness_check.py --formal --full
 ```
 
-Consumer Repo dùng Registry riêng tại `formal-verification/` ở thư mục gốc.
-Xem [cách khởi tạo hoặc chuyển dữ liệu cũ](docs-harness/formal-verification/README.md#consumer-setup).
-Giữ nguyên thư mục này khi đồng bộ Harness. Kiểm tra dòng `formal-git`
-trước khi dùng lại bằng chứng ở bản Git khác.
+### Registry cá nhân trong Consumer Repo
+
+Mỗi bản làm việc lưu Registry, mô hình và bằng chứng ở
+`docs-harness/formal-verification/local/`. Khi cần lưu kết quả lần đầu,
+yêu cầu `$formal-verification Khởi tạo Registry cá nhân cho dự án này`.
+Nếu đã có thư mục `formal-verification/` ở gốc, hãy yêu cầu chuyển dữ liệu cũ.
+Xem [các lệnh khởi tạo và chuyển dữ liệu](docs-harness/formal-verification/README.md#consumer-setup).
+
+Thư mục `local/` có quy tắc bỏ qua Git riêng. Trong
+`docs-harness/formal-verification/`, quy trình đồng bộ chỉ cập nhật
+`README.md` dùng chung. Dòng `formal-git` cảnh báo tệp Git đã theo dõi
+hoặc có thể thêm vào Git. Khi chuyển dữ liệu, bản gốc vẫn còn nguyên.
+Hãy sao lưu riêng `local/` trước khi xóa hoặc thay bản làm việc.
 
 [Tổng kết nghiên cứu và lộ trình tạm dừng](R&D/formal-methods-skills-research/README.md).
