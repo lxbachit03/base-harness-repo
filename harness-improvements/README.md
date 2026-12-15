@@ -202,3 +202,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Compare formal coupon models with YGZ C# behavior](1214-ygz-coupon-formal-verification.md) — `#182_IMPROVE_HARNESS_1214`, `PRIORITY: [MEDIUM]`
 - [Exercise coding, worker authority and Harness acceptance on one YGZ coupon ticket](1215-ygz-coupon-ticket-replay.md) — `#183_IMPROVE_HARNESS_1215`, `PRIORITY: [MEDIUM]`
 - [Verify YGZ coupon discount across service boundaries and worker handoffs](1215-ygz-discount-ticket-replay.md) — `#184_IMPROVE_HARNESS_1215`, `PRIORITY: [MEDIUM]`
+- [Verify the combined YGZ coupon lifecycle across Basket, Discount and Ordering](1215-ygz-coupon-lifecycle.md) — `#185_IMPROVE_HARNESS_1215`, `PRIORITY: [MEDIUM]`
