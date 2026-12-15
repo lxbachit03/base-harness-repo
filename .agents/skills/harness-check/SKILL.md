@@ -40,7 +40,9 @@ Keep the quick session check unchanged.
 
 Follow the status path in [$formal-verification](../formal-verification/SKILL.md).
 Use the rows to separate freshness, recorded verdicts and changes since
-baseline. Name affected claims and propose the smallest rerun in dependency
+baseline. State which claims the catalog covers. A clean report or empty
+impact leaves unregistered behavior unassessed. Name affected claims
+and propose the smallest rerun in dependency
 order. A current failure still needs attention. Report unavailable proof
 as inconclusive. Leave solvers, repairs and evidence updates out of status
 checks. Handle an explicit request for new proof separately.

@@ -1,6 +1,6 @@
 ---
 name: formal-verification
-description: Choose and combine TLA+, Z3, Lean and Rocq checks, find registered models, check whether evidence is stale, or reconcile models with observed behavior.
+description: Choose verification for code, Agent decisions and Harness rules. Check registered evidence or combine TLA+, Z3, Lean and Rocq with observed behavior.
 ---
 
 # Formal Verification
@@ -37,6 +37,30 @@ suffice. With a complete request, skip the menu.
   For a comparison, reuse supplied observations. If necessary, offer
   existing logs or an authorized trial on disposable data.
 
+## Decide the scope
+
+For a complete request, start from the expected observable result.
+Use the same decision for direct coding, tickets and Harness changes.
+
+1. **Advice, status or intake.** Give the recommendation, inspect the
+   requested status or record the source, then stop. Keep reviews
+   read-only. A request for verification can include local checks.
+2. **Routine work.** For a local change with clear examples and no
+   affected formal claim or registered input, use ordinary project
+   checks. Skip solver setup, the menu and extra paperwork. A CRUD
+   change can still affect a rule such as uniqueness under retries.
+3. **Relevant change.** Name the rule that could break, its source and
+   an observation that would contradict it. Check the local catalog for
+   affected inputs and prerequisites. For an edit to a rule, transition,
+   algorithm or registered input, save the [working-tree baseline](../../../docs-harness/formal-verification/README.md#compare-an-improvement)
+   before editing. Compare it with the final inputs and inspect the
+   diff for unregistered behavior.
+4. **Choose the proof.** Honor requested methods and required acceptance
+   checks. For other claims add a method only for a specific gap, such
+   as combinations beyond the examples or competing event orders.
+   Stop when the required claims have adequate evidence. Optional checks
+   and unrelated drift do not add acceptance criteria.
+
 ## Check existing evidence
 
 For a registry or freshness request, changes to modeled behavior, or
@@ -48,15 +72,20 @@ and claim before using a result. Check unregistered changes separately.
 Use the reported registry directory. A consumer owns its root
 `formal-verification/`. For authorized setup or migration follow
 [consumer setup](../../../docs-harness/formal-verification/README.md#consumer-setup).
-On missing or empty data report the coverage gap. Before relying on
-another checkout, check the `formal-git` row of `harness-check --formal`.
+On missing or empty data report the coverage gap. Continue independent
+checks. A new claim can use a scoped model in scratch. When a required
+proof is unavailable, leave that claim open and name the next check.
+Before relying on another checkout, check the `formal-git` row of
+`harness-check --formal`.
 
 For a Harness improvement or authorized ticket solution, reuse its
 [before/after comparison](../../../docs-harness/formal-verification/README.md#compare-an-improvement)
 if it covers the current files. Check the affected claims and prerequisites
 against the requested outcome. Keep unrelated stale rows separate.
-Return evidence to the existing improvement record or the ticket's
-[Validation section](../../../docs-harness/tickets/README.md#formal-evidence-when-solving).
+Return evidence to the existing improvement record, the ticket's
+[Validation section](../../../docs-harness/tickets/README.md#formal-evidence-when-solving)
+or the direct coding reply. Retain models and results in a project
+registry only when recording them is in scope.
 
 For a [Harness status report](../../../docs-harness/formal-verification/README.md#harness-status),
 reuse the formal rows. Identify the check to rerun and its prerequisites.
@@ -75,15 +104,15 @@ planning alone, answer and stop before running checks.
 
 | Question | Procedure to follow | Evidence |
 | --- | --- | --- |
-| Which conditions allow, deny or conflict at one instant? | [Z3 constraints](../z3-constraints/SKILL.md) | Satisfying facts or an excluded outcome under the encoded rules |
+| Can a decision, bound or calculation violate a rule for some input? | [Z3 constraints](../z3-constraints/SKILL.md) | A witness or an exclusion under the encoded rules. Use project arithmetic for numbers and the permission model for modeled grants. |
 | Can a sequence reach a bad state, block valid work or miss progress? | [TLA+ workflows](../tla-workflows/SKILL.md) | TLC trace or bounded search with explicit properties and scheduling assumptions |
 | Does a claim hold for all inputs or arbitrary finite histories? | [Lean proofs](../lean-proofs/SKILL.md) | Checked theorem or refutation with its hypotheses and axioms |
 | Does an executable algorithm satisfy an independent specification? | [Rocq proofs](../rocq-proofs/SKILL.md) | Checked implications, with extraction and replay when needed |
 
 For proofs, prefer the project's existing Lean or Coq/Rocq development.
-For a documentation-only change without a formal claim, explain why
-ordinary review suffices. Add a method only for a distinct obligation or
-a requested cross-check.
+For shared work give each participant the same revision, claim, units
+and expected result. Compare effects at the receiver. A worker order
+alone cannot establish that an operation completed.
 
 ## Run and report
 
@@ -98,8 +127,14 @@ Stay within [task authority](../../../docs-harness/harness-constraints/0822-user
 A menu choice gives no permission to edit policy, dispatch workers, issue
 real grants or install dependencies.
 
-Report the answer in the user's language. For each claim give the method,
-scope, evidence and limits. Interpret the result against the claim.
+For implementation claims, replay a meaningful witness, boundary or
+trace on the actual code under the same assumptions. Report the first
+difference. Separate the recorded verdict and its freshness, the new
+model result and the observed behavior. A theorem about a reference
+function alone leaves correspondence with production code open.
+
+Report in the user's language. Give the method, evidence and bounds.
+Interpret the result against the claim.
 For example, a conflict-free rule set can still leave an action uncovered.
 Distinguish a counterexample from a failed tool. For an unresolved claim
 name the smallest check or input needed.

@@ -33,19 +33,20 @@ Stop here for intake-only work.
    create or reuse its decision/ index for authorized solving. Retrieve
    completed history only for a named request or dependency.
 2. Establish acceptance proof, inherited task authority, and current state.
-   When a criterion or proposed edit involves a rule, workflow transition,
-   algorithm, model or registered input, map it to the claim and check IDs.
-   Before editing, save a [registry baseline](../../../docs-harness/formal-verification/README.md#compare-an-improvement)
-   for this ticket. Keep ordinary checks for work without a formal claim.
+   For a rule, workflow transition, algorithm, model or registered input,
+   [decide the scope](../formal-verification/SKILL.md#decide-the-scope).
+   Map each affected criterion to its claim, observable effect and check
+   IDs if any. Save the applicable baseline for this ticket before edits.
+   Use ordinary checks for routine work.
 3. Implement the scoped solution and run routine local verification under
    docs-harness/harness-constraints/0822-user-authority-operation-gate.md. Record each solution decision as it is made in the ticket's dated
    decision/ files and maintain its index per the workspace guide. Keep
    implementation code in its normal repository paths.
-4. For those claims, compare the final inputs with `--baseline`. Match
-   the impact to this ticket's diff, including new or unregistered behavior.
-   Follow [$formal-verification](../formal-verification/SKILL.md) with the
-   criterion, expected outcome, scope and observations. Run the relevant
-   checks in dependency order without repeating the opening menu.
+4. Compare any baseline with the final inputs. Match the impact to this
+   ticket's diff, including unregistered behavior. For formal claims, pass
+   the criterion, expected outcome and observations to
+   [$formal-verification](../formal-verification/SKILL.md). Run relevant
+   checks in dependency order and compare with the implementation.
    For every ticket, record progress, [acceptance evidence](../../../docs-harness/tickets/README.md#formal-evidence-when-solving)
    and applicable artifacts. Add a triaged `ticket-DoD.md` item whenever
    the work needs a User answer or action. Close items with the answer

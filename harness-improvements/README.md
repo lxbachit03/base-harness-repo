@@ -205,3 +205,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Verify the combined YGZ coupon lifecycle across Basket, Discount and Ordering](1215-ygz-coupon-lifecycle.md) — `#185_IMPROVE_HARNESS_1215`, `PRIORITY: [MEDIUM]`
 - [Return pending checkout, recover carts and reconcile held coupons](1215-ygz-pending-checkout-recovery.md) — `#186_IMPROVE_HARNESS_1215`, `PRIORITY: [MEDIUM]`
 - [Compare YGZ ticket reviews with and without formal methods](1215-ygz-formal-methods-controlled-trial.md) — `#187_IMPROVE_HARNESS_1215`, `PRIORITY: [MEDIUM]`
+- [Choose proportionate formal checks for everyday Harness work](1215-formal-verification-in-practice.md) — `#188_IMPROVE_HARNESS_1215`, `PRIORITY: [MEDIUM]`

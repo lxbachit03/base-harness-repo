@@ -49,7 +49,44 @@ Global Git excludes có thể chứa `docs-harness/` để giữ context cá nh�
 consumer repo. Quy tắc ignore không untrack các file đã được quản lý trong base
 repo này. Kiểm tra Git khi cần lưu resource mới; không tự force-add hoặc commit.
 
-Mỗi Consumer Repo lưu Registry, mô hình và bằng chứng trong
-`formal-verification/` ở thư mục gốc. Xem [cách khởi tạo hoặc chuyển dữ liệu cũ](docs-harness/formal-verification/README.md#consumer-setup).
-Khi đồng bộ Harness, giữ nguyên thư mục này. Chạy `harness-check --formal`
-để xem trạng thái bằng chứng và các tệp Git chưa quản lý.
+## Dùng Formal Methods trong công việc
+
+Với thay đổi đơn giản, hãy chạy kiểm tra thông thường của dự án. Khi một
+quy tắc có thể sai ở tổ hợp khó thấy, hãy nêu điều cần bảo đảm và đưa
+mã hoặc quy trình liên quan cho [`$formal-verification`](.agents/skills/formal-verification/SKILL.md).
+Skill sẽ chọn phương pháp phù hợp. Nếu chỉ gọi tên skill, bạn sẽ nhận
+được câu hỏi hướng dẫn.
+
+Ví dụ khi kiểm tra mã, bạn có thể yêu cầu
+`$formal-verification Tìm giỏ hàng khiến tổng giảm từng dòng lệch tổng giảm của giỏ. Đối chiếu với hàm tính giá.`
+
+| Câu hỏi | Phương pháp phù hợp | Công cụ khi chạy |
+|---|---|---|
+| Có tổ hợp đầu vào nào vi phạm quy tắc không? | [Z3](.agents/skills/z3-constraints/SKILL.md) cho quyền hoặc [phép tính nghiệp vụ](.agents/skills/z3-constraints/references/project-rules.md) | Z3 (`Z3_EXE`), có thể đối chiếu cvc5 (`CVC5_EXE`) |
+| Sau khi cấp lại quyền, Worker có thể dùng lệnh cũ không? | [TLA+](.agents/skills/tla-workflows/references/model-checking.md) cho thứ tự sự kiện | Java và TLC (`TLA2TOOLS_JAR`) |
+| Một tính chất có đúng với mọi đầu vào thỏa giả thiết không? | [Lean](.agents/skills/lean-proofs/references/proving.md) cho định lý | Lean 4 (`LEAN_EXE`) |
+| Thuật toán có khớp với đặc tả độc lập không? | [Rocq](.agents/skills/rocq-proofs/references/proving.md) cho chứng minh và đối chiếu thực thi | Rocq (`ROCQ`) |
+
+Chỉ cần công cụ của phương pháp đã chọn. Nếu công cụ nằm ngoài `PATH`,
+dùng biến môi trường tương ứng hoặc chỉ định đường dẫn theo hướng dẫn.
+
+Khi [giải ticket](.agents/skills/ticket-solving/SKILL.md) hoặc
+[cải tiến Harness](.agents/skills/improve-harness/SKILL.md), Agent áp dụng cùng
+[cách chọn kiểm tra](docs-harness/formal-verification/README.md#working-with-a-claim)
+cho phần liên quan. Kết luận về mã phải nêu hành vi đã quan sát và
+phạm vi còn thiếu. Một trạng thái Registry sạch chỉ bao phủ các mục đã đăng ký.
+
+Để xem kết quả **đã ghi**, yêu cầu `$harness-check Báo cáo trạng thái kiểm chứng hình thức`.
+Bạn cũng có thể chạy lệnh sau từ thư mục gốc với Python 3.9 trở lên.
+Lệnh này chỉ đọc và không chạy bộ giải.
+
+```text
+python -I .agents/skills/harness-check/scripts/harness_check.py --formal --full
+```
+
+Consumer Repo dùng Registry riêng tại `formal-verification/` ở thư mục gốc.
+Xem [cách khởi tạo hoặc chuyển dữ liệu cũ](docs-harness/formal-verification/README.md#consumer-setup).
+Giữ nguyên thư mục này khi đồng bộ Harness. Kiểm tra dòng `formal-git`
+trước khi dùng lại bằng chứng ở bản Git khác.
+
+[Tổng kết nghiên cứu và lộ trình tạm dừng](R&D/formal-methods-skills-research/README.md).

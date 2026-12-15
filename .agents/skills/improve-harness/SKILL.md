@@ -95,8 +95,9 @@ A question about the skill or an explicitly read-only review does not start a
 new improvement and creates no record. If the requested change lacks evidence,
 record the gap and proposed investigation before pausing the intervention.
 
-**Formal scope.** Before editing a decision rule, transition, algorithm,
-model or registered input, identify the claim and save a
+**Formal scope.** For a decision rule, transition, algorithm, model or
+registered input, [decide the scope](../formal-verification/SKILL.md#decide-the-scope).
+Before editing, identify the observable claim and save a
 [registry baseline](../../../docs-harness/formal-verification/README.md#compare-an-improvement).
 Include changes to a cited record or verifier. Note relevant check IDs,
 freshness and recorded verdicts under Current State. Preserve prior gaps.
@@ -138,10 +139,10 @@ edited file outside git has its backup and `RESTORE.md`.
 
 For affected formal claims, follow [$formal-verification](../formal-verification/SKILL.md)
 with the scoped diff, expected behavior, prior verdicts and registry impact.
-Pass a complete request without restarting the menu. Run relevant checks
-in prerequisite order. For unregistered behavior, select a suitable check
-or explain the coverage gap. Preserve the saved evidence unless recording
-new results is in scope. Keep native checks and the fresh replay below.
+Run relevant checks in prerequisite order. For unregistered behavior,
+use native observations and add a method for a specific unresolved claim
+or an explicit request. Report gaps. Preserve the saved evidence unless
+recording new results is in scope. Keep native checks and the fresh replay below.
 
 Use a fresh agent session with equivalent task, tools, authority, and relevant
 conditions. Match the replay to the change: instruction routing/permission

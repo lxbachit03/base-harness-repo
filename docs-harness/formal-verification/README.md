@@ -1,9 +1,31 @@
 # Formal verification registry
 
-Use the local `registry.json` to find a check and `evidence.json` to see
-which inputs its last recorded result covered. The
-[formal-verification skill](../../.agents/skills/formal-verification/SKILL.md)
-coordinates new checks on demand.
+For a code change, Agent decision or Harness rule, start with
+[scope and stopping criteria](../../.agents/skills/formal-verification/SKILL.md#decide-the-scope).
+Use `registry.json` to find a check and `evidence.json` to see which
+inputs its last recorded result covered.
+
+## Working with a claim
+
+| Task | Action |
+| --- | --- |
+| Routine local change with no affected claim or registered input | Use focused project checks. No Registry setup is needed. |
+| Inspect recorded results | Use [Harness status](#harness-status). Report coverage and stop. |
+| Change a rule, transition, algorithm, model or registered input | [Compare the working tree](#compare-an-improvement) before and after. Check direct changes and prerequisites. |
+| Verify a specific claim | [Choose a method](../../.agents/skills/formal-verification/SKILL.md#select-by-evidence), then compare with the actual implementation when the claim concerns code. |
+| Keep a result for reuse | Follow [consumer setup](#consumer-setup) if needed, then [register the verified inputs](#register-or-reverify-a-check) within scope. |
+
+For example, a retry can return success twice while creating two orders.
+Observe the order count and stored key after both deliveries. Use TLA+
+if the question depends on delivery order. Use Z3 for combinations of
+conditions at one decision. A proof for a reference function needs a
+separate comparison to the receiving service.
+
+Keep the evidence with the task. For each affected claim, give its source
+and revision, prior freshness and verdict if any, new check and bounds,
+observed effect and remaining gap. A missing catalog leaves coverage
+unknown. Continue the checks available for this task without silently
+initializing a registry or changing a saved result.
 
 ## Consumer setup
 
@@ -90,7 +112,7 @@ this report. Check unaffected rows even when another input is unreadable.
 
 ## Compare an improvement
 
-For an [authorized improvement](../../.agents/skills/improve-harness/SKILL.md)
+For a direct code change, [authorized improvement](../../.agents/skills/improve-harness/SKILL.md)
 or [ticket solution](../tickets/README.md#formal-evidence-when-solving)
 affecting formal claims or inputs, save the full pre-edit report outside
 the checkout. Use a separate baseline for each intervention or ticket.
@@ -126,7 +148,7 @@ original diff to identify affected claims.
   check can disappear from the current selection and still need review.
 - **Verification** uses [formal-verification](../../.agents/skills/formal-verification/SKILL.md)
   for the affected claims. Empty impact says nothing about unregistered
-  changes. Keep new results in the improvement record or ticket. This
+  changes. Keep new results in the reply, improvement record or ticket. This
   temporary report is separate from `evidence.json`.
 
 ## Harness status

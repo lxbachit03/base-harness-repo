@@ -1,6 +1,6 @@
 ---
 name: z3-constraints
-description: Use Z3 to check a permission scenario, find conflicting Harness constraints, try a proposed rule change, or compare a modeled decision with agent behavior.
+description: Use Z3 to find conflicting permissions, check proposed rules, compare Agent decisions or find counterexamples to business rules and calculations.
 ---
 
 # Z3 Constraints
@@ -16,6 +16,7 @@ Use the host's question tool when available. Otherwise ask in chat.
 > 2. Tìm xung đột giữa các quy tắc đã mô hình hóa.
 > 3. Thử thêm hoặc sửa một quy tắc.
 > 4. Đối chiếu kết quả Z3 với hành vi của agent.
+> 5. Tìm phản ví dụ cho quy tắc nghiệp vụ hoặc phép tính.
 
 Wait for the answer. Accept numbers, short phrases and combined choices.
 Ask one missing decision at a time. Offer numbered examples for an unclear
@@ -24,12 +25,19 @@ review or delegating from a worker. For a draft, accept a sentence or file
 and propose the conditions yourself. Reuse previous answers. Handle a
 complete request directly and answer usage questions without running tools.
 
-## Check the selected case
+## Select the model
+
+For arithmetic, bounds or a project rule outside the permission model,
+use the [project SMT-LIB guide](references/project-rules.md). Start with
+the project's own inputs, expected property and units. For claims about
+event order, use [TLA+](../tla-workflows/SKILL.md).
+
+## Check a permission decision
 
 Read the [model and run guide](references/checking.md) before solving.
 Resolve paths from this skill. Read the applicable source rules, identify
 the same actor, action, target and task, and state any assumptions that
-change the answer. Use TLA+ for claims about the order of events.
+change the answer.
 
 - **Scenario.** Set the known facts. If multiple outcomes remain possible,
   name the missing fact that changes the answer. Ask only if it matters.
