@@ -9,6 +9,7 @@ Usage (from any directory):
     ... harness_check.py --findings < findings.txt
     ... harness_check.py --next-id KIND [--slug SLUG]
     ... harness_check.py --record harness-improvements/<record>.md
+    ... harness_check.py --ticket PATH [--check-resolution] [--root PATH]
 
 --findings      check review finding lines read from stdin instead of the
                 repository: each "- " line must have the improve-harness shape
@@ -21,6 +22,9 @@ Usage (from any directory):
 --record PATH   check one improvement record: metadata and name, template
                 sections, README entry, STATUS against its decision, and the
                 hashes of each ~/.harness-backup/<stamp>/ folder it names
+
+--ticket PATH   check one ticket folder or ticket.md and its Definition of Done
+--check-resolution  apply resolution checks before changing the ticket status
 
 --quick         run only INDEX's session-start alignment check
 --formal        add evidence status and check personal data exposure to Git, without running provers
@@ -62,6 +66,8 @@ BASE_ONLY_SHOWN = 3  # examples listed in a base-only info row
 INDEX_RULE = "docs-harness/INDEX.md > Session retrieval"
 IDENTITY_RULE = "docs-harness/templates/README.md > Immutable identity"
 METADATA_RULE = "docs-harness/templates/README.md > Common metadata"
+TICKET_RULE = "docs-harness/tickets/README.md > Work and lifecycle"
+DOD_RULE = "docs-harness/tickets/README.md > Ticket DoD"
 ENTRY_RULE = "docs-harness/templates/README.md > Routing and proof"
 LINK_RULE = "docs-harness/templates/README.md > Routing and proof"
 MIRROR_RULE = "docs/tools/claude/README.md > 7.1"
@@ -85,8 +91,10 @@ HEADING_RE = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 ANCHOR_ATTR_RE = re.compile(r"""\b(?:id|name)\s*=\s*["']([^"']+)["']""")
 SCHEME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 FIELD_RE = re.compile(r"^([A-Z]+):\s*(.*)$")
-FRONT_MATTER_RE = re.compile(r"\A---\n(.*?)\n---", re.S)
-TICKET_STATUS_RE = re.compile(r"^status:\s*(.*?)\s*$", re.M)
+FRONT_MATTER_RE = re.compile(r"\A\ufeff?---[ \t]*\n(.*?)^---[ \t]*$", re.M | re.S)
+TICKET_STATES = {"active": ("intake", "ready", "in-progress", "blocked", "resolved"),
+                 "completed": ("completed",)}
+DOD_OUTCOMES = ("answered", "answered-from-evidence", "done", "waived", "defaulted")
 ID_RE = re.compile(r"^#(\d{3,})_([A-Z][A-Z_]*)_(\d{4})$")
 DATE_RE = re.compile(r"^\d{4}-(\d{2})-(\d{2})$")
 INDEX_ENTRY_RE = re.compile(
@@ -176,6 +184,160 @@ def section(text, title):
     """Body of the level-two section with this title, or an empty string."""
     match = re.search(r"^## %s\s*$(.*?)(?=^## |\Z)" % re.escape(title), text, re.M | re.S)
     return match.group(1) if match else ""
+
+
+def ticket_folders(base):
+    """Discover workspaces, including batch children. Attachments are not tickets."""
+    def unreadable(error):
+        raise error
+
+    if not os.path.isdir(base):
+        return
+    for folder, dirs, files in os.walk(base, onerror=unreadable):
+        if folder != base and ("ticket.md" in files or "ticket-DoD.md" in files or "decision" in dirs):
+            yield folder
+            dirs.clear()
+        else:
+            dirs[:] = sorted(d for d in dirs if d not in ("docs", "decision", ".git"))
+
+
+def ticket_header(text, where="", problems=None):
+    """Read only the ticket template's scalar fields from front matter."""
+    front = FRONT_MATTER_RE.match(text)
+    if not front:
+        return {}
+    fields = {}
+    for field, value in re.findall(r"^(ticket_id|title|status|created|source|owner):[ \t]*(.*)$", front[1], re.M):
+        if field in fields and problems is not None:
+            problems.append(f"{where}: duplicate front matter field {field}")
+        fields[field] = value.strip().strip("\"'")
+    return fields
+
+
+def valid_date(value):
+    try:
+        return bool(DATE_RE.fullmatch(value) and datetime.date.fromisoformat(value))
+    except ValueError:
+        return False
+
+
+def filled(value):
+    """Discard blank text, bare checkboxes and unfilled template prompts."""
+    value = re.sub(r"^\s*[-*] +\[[ xX]\] *", "", value).strip()
+    return bool(value and not (value.startswith("<") and value.endswith(">")))
+
+
+def check_ticket_evidence(text, name, problems, review):
+    """Find actual headings outside code blocks, retaining command output as evidence."""
+    raw = text.split("\n")
+    sections = {"Acceptance Criteria": [], "Validation": []}
+    heading = None
+    unchecked = []
+    for n, visible in enumerate(strip_code(text, inline=False).split("\n")):
+        if visible.startswith("## "):
+            heading = visible[3:].strip()
+        elif heading in sections and not FENCE_RE.match(raw[n]):
+            sections[heading].append(raw[n])
+            if heading == "Acceptance Criteria" and re.match(r"^\s*[-*] +\[ \]", visible):
+                unchecked.append(str(n + 1))
+    for heading, lines in sections.items():
+        value = "\n".join(lines).strip()
+        if not filled(value) or value.lower().rstrip(".") in ("tbd", "todo", "none", "pending", "n/a"):
+            problems.append(f"{name}: missing or empty ## {heading}")
+    if unchecked:
+        review.append(f"{name}:{', '.join(unchecked)}: unchecked criteria, review scope and acceptance evidence")
+
+
+def bullet_fields(text, where, problems):
+    """Read template bullets and continuations without treating prose as fields."""
+    fields = {}
+    field = None
+    for line in text.splitlines():
+        match = re.match(r"^[-*] +([A-Za-z][ A-Za-z-]*):[ \t]*(.*)$", line.replace("**", ""))
+        if match:
+            field = match[1].lower()
+            if field in fields:
+                problems.append(f"{where}: duplicate {match[1]}")
+            fields[field] = match[2].strip().strip("`")
+        elif field and line.startswith(("  ", "\t")):
+            fields[field] += " " + line.strip()
+        else:
+            field = None
+    return fields
+
+
+def check_dod(text, name, final, resolving, problems, review):
+    """Check one DoD. An open item is normal during work, a required one blocks resolution."""
+    lines = strip_code(text, inline=False).splitlines()
+    headings = [(n, s.strip()) for n, s in enumerate(lines) if re.match(r"^ {0,3}#{2,3} +", s)]
+    sections, seen = set(), set()
+    group = None
+    empty = any(s.strip().strip("`") == "Nothing awaiting the User." for s in lines)
+    pending = {"required": [], "optional": []}
+    defaulted = []
+    open_items = 0
+    for i, (start, heading) in enumerate(headings):
+        where = f"{name}:{start + 1}"
+        if heading.startswith("## "):
+            group = heading[3:].strip().lower()
+            if group in sections:
+                problems.append(f"{where}: repeated {heading}")
+            sections.add(group)
+            continue
+        item = re.fullmatch(r"### +(U[0-9]+)\b[ \t—–:-]+([^ \t—–:-].*)", heading)
+        if not item or group not in ("open", "closed"):
+            problems.append(f"{where}: expected ### U<number> and title under ## Open or ## Closed")
+            continue
+        uid = item[1]
+        where += " " + uid
+        if uid in seen:
+            problems.append(f"{where}: duplicate DoD ID")
+        seen.add(uid)
+        end = headings[i + 1][0] if i + 1 < len(headings) else len(lines)
+        fields = bullet_fields("\n".join(lines[start + 1:end]), where, problems)
+        if not filled(item[2]) or fields.get("kind") not in ("question", "action"):
+            problems.append(f"{where}: supply a title and Kind question or action")
+        priority = fields.get("priority")
+        if group == "open":
+            open_items += 1
+            if fields.get("status") in DOD_OUTCOMES:
+                problems.append(f"{where}: closed Status under Open")
+            if priority not in pending:
+                problems.append(f"{where}: expected Priority required or optional")
+            else:
+                pending[priority].append(uid)
+            required = ["needed", "blocks", "options"]
+            if priority == "optional":
+                required.append("default")
+            date = "asked"
+        else:
+            outcome = fields.get("status")
+            if outcome not in DOD_OUTCOMES:
+                problems.append(f"{where}: invalid or missing closed Status")
+            if outcome == "defaulted" and priority == "required":
+                problems.append(f"{where}: a required item cannot be defaulted")
+            elif outcome == "defaulted":
+                defaulted.append(uid)
+            required = ["answer", "applied in"]
+            date = "closed"
+        missing = [k.title() for k in required if not filled(fields.get(k, ""))]
+        if missing:
+            problems.append(f"{where}: missing " + ", ".join(missing))
+        if not valid_date(fields.get(date, "")):
+            problems.append(f"{where}: expected {date.title()} date YYYY-MM-DD")
+
+    if empty and open_items:
+        problems.append(f"{name}: open items contradict 'Nothing awaiting the User.'")
+    if not empty and not open_items:
+        problems.append(f"{name}: list open items or state 'Nothing awaiting the User.'")
+    if pending["required"]:
+        row = f"{name}: open required (blocks resolution): " + ", ".join(pending["required"])
+        (problems if final or resolving else review).append(row)
+    if pending["optional"]:
+        row = f"{name}: open optional (record defaults at resolution): " + ", ".join(pending["optional"])
+        (problems if final else review).append(row)
+    if defaulted:
+        review.append(f"{name}: defaulted: " + ", ".join(defaulted))
 
 
 def folder_tree(index_text):
@@ -725,9 +887,24 @@ class Checker:
                            "unused sequence numbers (a retired number stays consumed): "
                            + ", ".join("%03d" % n for n in gaps))
 
-    def check_metadata(self, report, resources):
+    def ticket_paths(self, target=None):
+        base = os.path.join(self.harness, "tickets")
+        if target is None:
+            return [(area, folder) for area in TICKET_STATES
+                    for folder in ticket_folders(os.path.join(base, area))]
+        path = os.path.abspath(os.path.join(self.root, target))
+        folder = os.path.dirname(path) if os.path.basename(path) == "ticket.md" else path
+        parts = os.path.relpath(folder, base).split(os.sep)
+        expected = os.path.join(os.path.realpath(self.root), os.path.relpath(folder, self.root))
+        if (len(parts) < 2 or parts[0] not in TICKET_STATES or not os.path.isdir(folder)
+                or any(part in ("docs", "decision", ".git") for part in parts[1:])
+                or key(os.path.realpath(folder)) != key(expected)):
+            raise ValueError("--ticket expects a ticket folder or ticket.md under tickets/active or tickets/completed")
+        return [(parts[0], folder)]
+
+    def check_metadata(self, report, resources, tickets):
         problems, statuses = [], Counter()
-        for path, fields in resources:
+        for path, fields in resources or ():
             where = self.hrel(path)
             needed = REQUIRED_FIELDS if where.startswith("plans/") else REQUIRED_FIELDS + ("TAG",)
             missing = [name for name in needed if name not in fields]
@@ -747,25 +924,167 @@ class Checker:
             if where.startswith("plans/active/") and status.lower() == "completed":
                 problems.append("%s: STATUS completed in plans/active/ (plans/README.md > Lifecycle)"
                                 % self.rel(path))
-        tickets = 0
-        for dirpath, dirnames, filenames in os.walk(os.path.join(self.harness, "tickets", "completed")):
-            dirnames.sort()
-            if "ticket.md" not in filenames:
+        counts, identities, collisions = Counter(), {}, []
+        detail = "missing ticket.md"
+        for area, folder in tickets:
+            path = os.path.join(folder, "ticket.md")
+            if not os.path.isfile(path):
+                problems.append("%s: missing ticket.md" % self.rel(folder))
                 continue
-            tickets += 1
-            path = os.path.join(dirpath, "ticket.md")
-            front = FRONT_MATTER_RE.match(self.text(path))
-            match = front and TICKET_STATUS_RE.search(front.group(1))
-            status = match.group(1) if match else ""
-            if status.lower() != "completed":
-                problems.append("%s: status %s in tickets/completed/ (tickets/README.md > Work and lifecycle)"
-                                % (self.rel(path), status or "(none)"))
-        summary = "%d resources; STATUS %s; %d ticket(s) in tickets/completed/" % (
-            len(resources), ", ".join("%s %d" % item for item in sorted(statuses.items())), tickets)
+            counts[area] += 1
+            fields = ticket_header(self.text(path), self.rel(path), problems)
+            missing = [k for k in ("ticket_id", "title", "source") if not filled(fields.get(k, ""))]
+            if missing:
+                problems.append("%s: missing front matter: %s" % (self.rel(path), ", ".join(missing)))
+            if not valid_date(fields.get("created", "")):
+                problems.append("%s: expected created date YYYY-MM-DD" % self.rel(path))
+            status = fields.get("status", "").lower()
+            if status not in TICKET_STATES[area]:
+                problems.append("%s: status %s in tickets/%s/ (expected %s)"
+                                % (self.rel(path), status or "(none)", area, ", ".join(TICKET_STATES[area])))
+            identity = fields.get("ticket_id")
+            detail = "%s, status %s in %s/" % (identity or "(no ID)", status or "(none)", area)
+            if identity and identity != "TBD":
+                if identity in identities:
+                    collisions.append("%s: ticket_id %s also in %s"
+                                      % (self.rel(path), identity, identities[identity]))
+                identities[identity] = self.rel(path)
+        if collisions:
+            report.add("info", "ticket-review", TICKET_RULE, "check repeated IDs against their sources", collisions)
+        if resources is None:
+            report.add("drift" if problems else "ok", "ticket-lifecycle", TICKET_RULE, detail, problems)
+            return
+        summary = "%d ticket(s) in tickets/active/, %d ticket(s) in tickets/completed/" % (
+            counts["active"], counts["completed"])
+        summary = "%d resources; STATUS %s; %s" % (
+            len(resources), ", ".join("%s %d" % item for item in sorted(statuses.items())) or "none", summary)
         if problems:
             report.add("drift", "metadata", METADATA_RULE, summary, problems)
         else:
             report.add("ok", "metadata", METADATA_RULE, summary)
+
+    def check_tickets(self, report, tickets, scoped=False, resolving=False):
+        records, dod, review = [], [], []
+        documents = set()
+        for area, folder in tickets:
+            path = os.path.join(folder, "ticket.md")
+            if not os.path.isfile(path):
+                continue
+            text = self.text(path)
+            status = ticket_header(text).get("status", "").lower()
+            final = area == "completed" or status in ("resolved", "completed")
+            if final or resolving:
+                check_ticket_evidence(text, self.rel(path), records, review)
+
+            self.ticket_records(folder, documents, records)
+            items = os.path.join(folder, "ticket-DoD.md")
+            if os.path.isfile(items):
+                documents.add(items)
+                check_dod(self.text(items), self.rel(items), final, resolving, dod, review)
+            else:
+                dod.append("%s: missing ticket-DoD.md" % self.rel(folder))
+        if not documents:
+            return
+        self.record_row(report, "ticket-records", TICKET_RULE, records,
+                        "ticket files, indexes and applicable evidence sections present")
+        self.record_row(report, "ticket-dod", DOD_RULE, dod, "DoD matches ticket state")
+        if review:
+            report.add("info", "ticket-review", DOD_RULE, "review items and defaults at handoff", review)
+        if scoped:
+            self.check_links(report, documents)
+
+    def ticket_records(self, folder, documents, problems):
+        """Verify ownership links, dated decisions and artifacts without inferring product intent."""
+        def targets(path, shared_index=False):
+            if not os.path.isfile(path):
+                problems.append("%s: missing file" % self.rel(path))
+                return set()
+            if not shared_index:
+                documents.add(path)
+            return {key(dest[0]) for dest in (self.resolve(path, t) for t in self.links(path)) if dest}
+
+        def require_link(source, links, dest):
+            if key(dest) not in links:
+                problems.append("%s: missing link to %s" % (self.rel(source), self.rel(dest)))
+
+        ticket = os.path.join(folder, "ticket.md")
+        links = targets(ticket)
+        index = os.path.join(folder, "decision", "README.md")
+        require_link(ticket, links, index)
+        require_link(ticket, links, os.path.join(folder, "ticket-DoD.md"))
+        decisions = targets(index)
+        if os.path.isfile(index):
+            names = sorted(n for n in self.names(os.path.dirname(index)) if n.endswith(".md") and n != "README.md")
+            empty = "No decisions recorded yet" in self.text(index)
+            if not names and not empty:
+                problems.append("%s: expected 'No decisions recorded yet'" % self.rel(index))
+            if names and empty:
+                problems.append("%s: remove the empty-index note when listing decisions" % self.rel(index))
+            for name in names:
+                path = os.path.join(folder, "decision", name)
+                require_link(index, decisions, path)
+                documents.add(path)
+                where = self.rel(path)
+                fields = bullet_fields(strip_code(self.text(path), inline=False).split("\n## ", 1)[0],
+                                       where, problems)
+                date = fields.get("date", "")
+                if (not re.fullmatch(r"\d\d-\d\d-[a-z0-9]+(?:-[a-z0-9]+)*\.md", name)
+                        or not valid_date(date) or date[5:] != name[:5]):
+                    problems.append("%s: expected MM-DD-slug.md matching Date" % where)
+                if not re.fullmatch(r"(proposed|accepted|rejected|superseded)(?: \(.+\))?", fields.get("status", "")):
+                    problems.append("%s: invalid or missing decision Status" % where)
+                for field in ("decision-maker or authority", "source and evidence"):
+                    if not filled(fields.get(field, "")):
+                        problems.append(f"{where}: missing {field}")
+
+        for inventory in ("apis.md", "entities.md"):
+            path = os.path.join(folder, inventory)
+            if os.path.isfile(path):
+                documents.add(path)
+        # The batch owns its shared manifest. Only inspect the selected child's link.
+        parent = os.path.dirname(folder)
+        owners = [folder] if os.path.dirname(parent) == os.path.join(self.harness, "tickets") else [folder, parent]
+        for owner in owners:
+            readme = os.path.join(owner, "README.md")
+            links = targets(readme, shared_index=owner != folder)
+            if owner == folder or key(folder) not in links:
+                require_link(readme, links, ticket)
+            docs = os.path.join(owner, "docs")
+            if os.path.isdir(docs):
+                manifest = os.path.join(docs, "README.md")
+                if not os.path.isfile(manifest):
+                    problems.append("%s: missing artifact manifest" % self.rel(manifest))
+                elif manifest not in documents:
+                    documents.add(manifest)
+                    self.ticket_manifest(manifest, problems)
+
+    def ticket_manifest(self, manifest, problems):
+        """Count artifact rows, not mentions in the ownership or 'Linked from' columns."""
+        docs = os.path.dirname(manifest)
+        inventory = section(strip_code(self.text(manifest), inline=False), "Artifact Inventory")
+        listed = set()
+        for row in inventory.splitlines():
+            if "|" not in row:
+                continue
+            cells = [c.strip() for c in re.split(r"(?<!\\)\|", row.strip().strip("|"))]
+            link = LINK_RE.search(cells[0])
+            if not link:
+                continue
+            target = self.resolve(manifest, link[1].strip("<>"))
+            if not target or not key(target[0]).startswith(key(docs) + os.sep):
+                problems.append(f"{self.rel(manifest)}: expected a local artifact under docs/")
+                continue
+            dest = key(target[0])
+            where = "%s: %s" % (self.rel(manifest), self.rel(target[0]))
+            if dest in listed:
+                problems.append(where + " listed more than once")
+            listed.add(dest)
+            if len(cells) != 7 or any(not filled(cells[i].strip("`")) for i in (1, 2, 3, 4, 6)):
+                problems.append(where + " needs type, owner, purpose, source and status in the manifest table")
+        # A listed folder can own an entire raw evidence tree.
+        for name in sorted(self.names(docs) - {"README.md"}):
+            if key(os.path.join(docs, name)) not in listed:
+                problems.append(f"{self.rel(manifest)}: unlisted artifact {name}")
 
     def check_index_entries(self, report, resources):
         by_key = dict((key(path), fields) for path, fields in resources)
@@ -805,33 +1124,36 @@ class Checker:
             report.add("ok", "index-entries", ENTRY_RULE,
                        "%d ID entries in %s match their files' ID and PRIORITY" % (count, where))
 
-    def check_links(self, report):
+    def link_sources(self):
         skipped = set(key(os.path.join(self.root, p)) for p in SKIPPED_DIRS)
-        files, checked, problems, base_only, outside = 0, 0, [], [], []
         for dirpath, dirnames, filenames in os.walk(self.root):
             dirnames[:] = sorted(
                 d for d in dirnames
                 if d not in (".git", "node_modules")
                 and key(os.path.join(dirpath, d)) not in skipped)
             for name in sorted(filenames):
-                if not name.endswith(".md"):
-                    continue
-                path = os.path.join(dirpath, name)
-                files += 1
-                for number, target in self.link_lines(path):
-                    is_local, problem = self.local_link(path, target)
-                    checked += is_local
-                    where = "%s:%d" % (self.rel(path), number)
-                    if self.base_only_miss(path, target, problem):
-                        base_only.append("%s: %s" % (where, target))
-                    elif self.outside_miss(path, target, problem):
-                        outside.append("%s: %s" % (where, target))
-                    elif problem:
-                        problems.append("%s: %s (%s)" % (where, target, problem))
+                if name.endswith(".md"):
+                    yield os.path.join(dirpath, name)
+
+    def check_links(self, report, documents=None):
+        files, checked, problems, base_only, outside = 0, 0, [], [], []
+        for path in self.link_sources() if documents is None else sorted(documents):
+            files += 1
+            for number, target in self.link_lines(path):
+                is_local, problem = self.local_link(path, target)
+                checked += is_local
+                where = "%s:%d" % (self.rel(path), number)
+                if self.base_only_miss(path, target, problem):
+                    base_only.append("%s: %s" % (where, target))
+                elif self.outside_miss(path, target, problem):
+                    outside.append("%s: %s" % (where, target))
+                elif problem:
+                    problems.append("%s: %s (%s)" % (where, target, problem))
         summary = "%d of %d local links in %d Markdown files fail" % (len(problems), checked, files) \
             if problems else "%d local links in %d Markdown files resolve" % (
                 checked - len(base_only) - len(outside), files)
-        summary += "; skipped %s" % ", ".join(SKIPPED_DIRS)
+        if documents is None:
+            summary += "; skipped %s" % ", ".join(SKIPPED_DIRS)
         report.add("drift" if problems else "ok", "links", LINK_RULE, summary, problems)
         self.report_base_only(report, "links", LINK_RULE, base_only)
         if outside:
@@ -1309,11 +1631,12 @@ def work_lines(docs, root, read):
             fields.get("STATUS", "no STATUS"), fields.get("PRIORITY", "no PRIORITY")))
     if not plans:
         lines.append("  plans/active: none")
-    tickets = [md for md in markdown_files(os.path.join(docs, "tickets", "active"), root)
-               if md.endswith("/ticket.md")]
-    for md in tickets:
-        head = read(os.path.join(root, md)).split("\n---", 1)[0]
-        fields = dict(re.findall(r"^(ticket_id|title|status):\s*(.*)$", head, re.M))
+    tickets = [os.path.join(folder, "ticket.md")
+               for folder in ticket_folders(os.path.join(docs, "tickets", "active"))
+               if os.path.isfile(os.path.join(folder, "ticket.md"))]
+    for path in tickets:
+        md = os.path.relpath(path, root).replace(os.sep, "/")
+        fields = ticket_header(read(path))
         lines.append("  ticket %s | %s | %s | %s" % (
             md, fields.get("ticket_id", "no ticket_id"), fields.get("title", "no title"),
             fields.get("status", "no status")))
@@ -1349,6 +1672,10 @@ def main(argv=None):
     parser.add_argument("--slug", help="lowercase-kebab-case meaning for --next-id's file name")
     parser.add_argument("--record", metavar="PATH",
                         help="check one improvement record against improve-harness's rules")
+    parser.add_argument("--ticket", metavar="PATH",
+                        help="check one ticket folder or ticket.md and its DoD")
+    parser.add_argument("--check-resolution", action="store_true",
+                        help="with --ticket, check resolution requirements before changing status")
     parser.add_argument("--session", action="store_true",
                         help="also print the files INDEX's Session retrieval selects")
     parser.add_argument("--model", help="exact model ID for --session, with effort when reported")
@@ -1357,6 +1684,11 @@ def main(argv=None):
                              " Antigravity (agy) or other. Defaults to claude for Claude models,"
                              " other for another model, unknown without --model.")
     args = parser.parse_args(argv)
+    if args.check_resolution and not args.ticket:
+        parser.error("--check-resolution requires --ticket PATH")
+    if args.ticket is not None and (not args.ticket or args.quick or args.session or args.record
+                                   or args.findings or args.next_id or args.formal or args.requirements):
+        parser.error("--ticket needs a path and runs separately from other checks")
     if (args.full or args.baseline) and not args.formal:
         parser.error("--full and --baseline require --formal")
     if args.formal and (args.quick or args.session or args.record or args.findings or args.next_id):
@@ -1378,6 +1710,15 @@ def main(argv=None):
         return 2
 
     report = Report()
+    if args.ticket:
+        tickets = checker.ticket_paths(args.ticket)
+        print("harness-check %s | root: %s | ticket: %s" % (
+            "resolution" if args.check_resolution else "ticket", root.replace(os.sep, "/"),
+            checker.rel(tickets[0][1])))
+        checker.check_metadata(report, None, tickets)
+        checker.check_tickets(report, tickets, scoped=True, resolving=args.check_resolution)
+        report.emit()
+        return report.exit_code()
     if args.record:
         path = args.record if os.path.isabs(args.record) else os.path.join(root, args.record)
         if not os.path.isfile(path):
@@ -1404,7 +1745,9 @@ def main(argv=None):
     requirement_text = []
     if not args.quick:
         checker.check_ids(report, resources)
-        checker.check_metadata(report, resources)
+        tickets = checker.ticket_paths()
+        checker.check_metadata(report, resources, tickets)
+        checker.check_tickets(report, tickets)
         checker.check_index_entries(report, resources)
         checker.check_links(report)
         checker.check_mirror(report)

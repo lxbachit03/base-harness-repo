@@ -209,3 +209,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Keep personal consumer verification data out of Git and Harness sync](1215-private-consumer-verification.md) — `#189_IMPROVE_HARNESS_1215`, `PRIORITY: [MEDIUM]`
 - [Prefer deterministic checks across AI providers](1215-deterministic-checks.md) — `#190_IMPROVE_HARNESS_1215`, `PRIORITY: [MEDIUM]`
 - [Select session reads by host and model](1216-session-retrieval-by-host-and-model.md) — `#191_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
+- [Check ticket lifecycle and Definition of Done before handoff](1216-ticket-lifecycle-and-dod.md) — `#192_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`

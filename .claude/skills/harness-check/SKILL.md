@@ -33,6 +33,17 @@ A Claude model on Antigravity gets both sets of instructions.
 writer creating a resource. `--record PATH` runs only the `record-*` rows, for
 one improvement record.
 
+### One ticket
+
+Use `--ticket "<path>"` for a ticket folder or its `ticket.md` under
+`docs-harness/tickets/active/` or `completed/`. Add `--check-resolution`
+to evaluate resolution while the ticket is still in progress.
+Follow the [ticket guide](../../../docs-harness/tickets/README.md#automated-ticket-checks)
+for timing, defaults and interpretation. This mode checks the selected
+workspace and its links without running the full inventory. Report
+blocking IDs, optional items and evidence gaps. Leave acceptance,
+status changes and closure to the authorized ticket workflow.
+
 ### Formal evidence on request
 
 When asked about registered models, stale evidence or formal status,
@@ -99,7 +110,10 @@ Done when every finding carries a proposal and every gap in proof is named.
 | `folder-tree` | Shared folders on disk and in INDEX's Folder Tree match both ways. Personal Registry data stays outside the tree. | INDEX.md > Session retrieval |
 | `base-revision` | In a consumer only, an `info` row: the first line of `docs-harness/.base-revision` that the last sync wrote, or "base revision unknown" | harness-retro LOOP.md > 5. Sync to the consumer |
 | `ids` | IDs are unique, sequence numbers unreused, and the name prefix and CREATED match the ID date | templates/README.md > Immutable identity |
-| `metadata` | Required fields exist, PRIORITY is valid, STATUS fits the plans/ lifecycle folder, and each `ticket.md` under `tickets/completed/` has front-matter `status: completed` | templates/README.md > Common metadata |
+| `metadata` | Required fields, PRIORITY, plan lifecycle, ticket identity, creation date, source and status in active and completed folders. Scoped checks show `ticket-lifecycle`. | templates/README.md > Common metadata and tickets/README.md > Work and lifecycle |
+| `ticket-records` | Ticket links, folder README, decision index and dated records, applicable artifact manifests, populated Acceptance Criteria and Validation for resolution and completion | tickets/README.md > Ticket records and decision history |
+| `ticket-dod` | Unique User item IDs, open priorities and defaults, closed outcomes and dates, required blockers and optional closeout | tickets/README.md > Ticket DoD |
+| `ticket-review` | Informational IDs, recorded defaults and unchecked criteria that need review. Check what the evidence establishes. | tickets/README.md > Evidence and handoff |
 | `index-entries` | Each ID entry in INDEX and in the folder READMEs it links matches its file's ID and PRIORITY, once per route | templates/README.md > Routing and proof |
 | `links` | Local links and anchors in Markdown resolve, with exact letter case (`.claude/skills`, `docs-harness/templates`, `mock-sources` and personal Registry data skipped); base-only targets in a consumer as in `index-links`; in a consumer, a missing file outside `docs-harness/` linked from inside it is one `info` row that lists every such link; each item names `file:line` | templates/README.md > Routing and proof |
 | `skill-mirror` | `.agents/skills` and `.claude/skills` are byte-identical | docs/tools/claude/README.md > 7.1 |

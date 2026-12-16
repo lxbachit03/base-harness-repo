@@ -24,7 +24,8 @@ requested outcomes.
 5. Record each unknown acceptance criterion as an open item in
    `ticket-DoD.md` instead of inventing requirements.
 
-Done when each requested ticket has a traceable source and coherent workspace.
+Run the [ticket check](../../../docs-harness/tickets/README.md#automated-ticket-checks)
+for each ticket. Confirm the source and workspace match the request.
 Stop here for intake-only work.
 
 ## Solve
@@ -55,22 +56,26 @@ Stop here for intake-only work.
    pair every reported risk with an inline mitigation or investigation proposal.
 6. Keep the ticket open while a required claim is contradicted or lacks
    adequate evidence. Separate unrelated registry drift from ticket scope.
-   Mark resolved only with acceptance evidence and no open required
-   `ticket-DoD.md` item; close open optional items as defaulted. Apply completed moves and
-   metadata correction only under the guide's authorized maintenance boundary.
+   Before marking resolved, run the ticket check with `--check-resolution`
+   and inspect the evidence for each criterion. Keep the ticket open
+   while any required DoD item is open. Close remaining optional items as
+   defaulted with the applied choice. Move to completed or correct metadata
+   only within the guide's authorized maintenance boundary.
 
 For a requested batch, continue another independent ticket when one is blocked.
 Do not expand from source organization to implementation or external actions.
 
 ## Validate and report
 
-Verify ticket count and identity, ticket.md, decision/ records and
-`ticket-DoD.md`, folder READMEs, applicable inventories/manifests, their evidence and links, acceptance proof, lifecycle,
-and final diff. Inspect only relevant records; an inspection never normalizes
-metadata. Update stable INDEX routes and folder tree when their structure
-changes; ordinary tickets are not classified Harness resources.
+Run `python -I .agents/skills/harness-check/scripts/harness_check.py --ticket "<path>"`
+on each final ticket folder, including after an approved move. Follow
+[the result rules](../../../docs-harness/tickets/README.md#automated-ticket-checks).
+Verify count, identity, decision rationale, artifact ownership, actual
+acceptance proof and final diff. Keep inspections read-only. Update INDEX
+routes and folder tree when their structure changes. Tickets have no Harness IDs.
 
-Report outcome, changed paths, checks, and unresolved dependencies. Ask the
-User every open `ticket-DoD.md` item by its `U<n>` ID, required first, and
-list the defaults that optional items will apply.
+Report outcome, changed paths, checks and unresolved dependencies.
+Present each open DoD item by its `U<n>` ID. Ask required questions first.
+For optional items, state the default and invite an override without
+waiting for a reply. Report any defaults applied at resolution.
 A missing tool is not a failing test. Prepared intake is not a solved ticket.

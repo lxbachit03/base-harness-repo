@@ -70,7 +70,8 @@ Add an item as soon as the work needs the User: an unknown acceptance
 criterion, a choice between approaches, a missing access, an approval for an
 external or authority-gated action, a manual check only the User can run. Give
 it the next `U<n>` ID, state what is needed, link what it blocks, and offer
-options with your recommendation. Ask the User the open items in the report.
+options with your recommendation. Ask about open items in the report.
+Present optional items with their defaults so work can proceed without a reply.
 
 Triage every item before asking: does the User really need to answer it? Take
 the first rung that fits:
@@ -163,6 +164,48 @@ only describes the recorded result. A stale snapshot can coexist with a
 new successful run. If a required check is unavailable, record the missing
 proof and next step. Add a DoD item only for an action or answer the User
 must supply. Do not make optional checks or unrelated drift new criteria.
+
+## Automated ticket checks
+
+Run the [read-only checker](../../.agents/skills/harness-check/SKILL.md)
+from the repository root for each selected ticket. Replace `<path>` with
+its folder or `ticket.md` under `docs-harness/tickets/active/` or
+`docs-harness/tickets/completed/`, including a batch child.
+
+```text
+python -I .agents/skills/harness-check/scripts/harness_check.py --ticket "<path>"
+```
+
+Run it after intake, before handoff and after any authorized closure.
+Before marking a ticket resolved, add `--check-resolution` to the same
+command while the ticket still has its working status.
+
+| When | Required items still open | Optional items still open |
+| --- | --- | --- |
+| Work in progress | Report their IDs and what they block | Report their IDs and defaults |
+| Checking proposed resolution | Keep the ticket open | Apply and record the defaults at resolution |
+| Already resolved or completed | Report inconsistent state | Report missing closeout records |
+
+The checker reads the [ticket](../templates/ticket.md) and
+[DoD](../templates/ticket-DoD.md) formats. Use `## Open` and `## Closed`
+with one `### U<n> — title` per item, template fields and real dates.
+When nothing is open, keep `Nothing awaiting the User.` on its own line.
+Preserve closed history. A required item needs an answer, action or
+explicit waiver. A recorded default requires no new User answer.
+
+Keep decision dates and index links current. For attachments, list each
+file or folder once in the [manifest table](../templates/ticket-docs-README.md).
+A listed raw evidence folder covers its contents. The scoped check
+includes the selected ticket's links and applicable shared manifest.
+Run the full Harness check to inspect other tickets and shared routes.
+
+Exit 0 means the checked records are consistent. Review any
+`ticket-review` items, including unchecked criteria. Verify the actual
+acceptance evidence and decisions yourself. Exit 1 lists inconsistencies.
+Exit 2 means the check could not run. For either, address the relevant
+gap within task authority and rerun. Without the checker, inspect the
+same rules by hand and disclose the missing run. Each command leaves
+status, files and closure authority unchanged.
 
 ## Evidence and handoff
 
