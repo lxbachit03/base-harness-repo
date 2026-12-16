@@ -8,6 +8,9 @@ For a sync plan alone, follow [Preview a sync](LOOP.md#preview-a-sync)
 and stop. Use the supplied base and consumer paths. Ask only for a
 missing root that the current checkout and request cannot identify.
 
+For an authorized trial on a copy, follow [Rehearse an upgrade](LOOP.md#rehearse-an-upgrade).
+Leave the working consumer and its Git state unchanged.
+
 For a **retrospective**, suggest improvements to the coding agent's environment to improve future runs.
 
 ## Steps

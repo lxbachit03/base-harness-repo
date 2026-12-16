@@ -195,9 +195,9 @@ def metadata(text):
     return fields
 
 
-def section(text, title):
+def section(text, title, flags=0):
     """Body of the level-two section with this title, or an empty string."""
-    match = re.search(r"^## %s\s*$(.*?)(?=^## |\Z)" % re.escape(title), text, re.M | re.S)
+    match = re.search(r"^## %s\s*$(.*?)(?=^## |\Z)" % re.escape(title), text, re.M | re.S | flags)
     return match.group(1) if match else ""
 
 
@@ -211,9 +211,8 @@ def ticket_folders(base):
     for folder, dirs, files in os.walk(base, onerror=unreadable):
         if folder != base and ("ticket.md" in files or "ticket-DoD.md" in files or "decision" in dirs):
             yield folder
-            dirs.clear()
-        else:
-            dirs[:] = sorted(d for d in dirs if d not in ("docs", "decision", ".git"))
+        # Some older containers have their own ticket.md as well as child tickets.
+        dirs[:] = sorted(d for d in dirs if d not in ("docs", "decision", ".git"))
 
 
 def ticket_header(text, where="", problems=None):
@@ -1655,7 +1654,7 @@ class Checker:
     def ticket_manifest(self, manifest, problems):
         """Count artifact rows, not mentions in the ownership or 'Linked from' columns."""
         docs = os.path.dirname(manifest)
-        inventory = section(strip_code(self.text(manifest), inline=False), "Artifact Inventory")
+        inventory = section(strip_code(self.text(manifest), inline=False), "Artifact Inventory", re.I)
         listed = {}
         for row in inventory.splitlines():
             if "|" not in row:
@@ -1691,11 +1690,8 @@ class Checker:
         scoped = inventory is None
         if scoped:
             manifest = os.path.join(docs, "README.md")
-            if not os.path.isfile(manifest):
-                problems.append(f"{self.rel(manifest)}: missing artifact manifest")
-                inventory = {}
-            else:
-                inventory = self.ticket_manifest(manifest, problems)
+            has_manifest = os.path.isfile(manifest)
+            inventory = self.ticket_manifest(manifest, problems) if has_manifest else {}
             if os.path.isfile(dod):
                 status = ticket_header(self.text(ticket)).get("status") if os.path.isfile(ticket) else None
                 items = check_dod(self.text(dod), self.rel(dod), status in ("resolved", "completed"),
@@ -1712,10 +1708,29 @@ class Checker:
             if filename.endswith(("-research.md", "-research.html")):
                 stem = os.path.splitext(filename)[0]
                 stems[os.path.normcase(stem)] = stem
-        if not stems and not scoped and not os.path.isdir(research) and not any(
-                "prd-research/" in fields.get("source", "") for _, group, _, fields in items if group == "open"):
+        # A batch report can cover several children. Its questions cannot be
+        # assigned to this child from the parent folder or question ID alone.
+        sources = {where: fields["source"] for where, group, _, fields in items or ()
+                   if group == "open" and "prd-research/" in fields.get("source", "")}
+        batch = os.path.dirname(folder)
+        shared = set()
+        if os.path.dirname(batch) != os.path.join(self.harness, "tickets"):
+            parent_reports = key(os.path.join(batch, "docs", "prd-research"))
+            for where, source in sources.items():
+                for link in PRD_LINK.finditer(source):
+                    dest = self.resolve(dod, link[2].strip("<>"))
+                    if (dest and key(os.path.dirname(dest[0])) == parent_reports
+                            and dest[0].endswith(("-research.md", "-research.html"))):
+                        shared.add(where)
+                        problems.append(f'{where}: shared PRD source, run --prd "{self.rel(batch)}" '
+                                        'and verify which questions belong to this ticket')
+                        break
+        if not scoped and not stems and not os.path.isdir(research) and not sources:
             return
-        if not stems:
+        shared_only = bool(shared) and shared == sources.keys() and not stems and not os.path.isdir(research)
+        if scoped and not has_manifest and (not shared_only or os.path.isdir(docs)):
+            problems.append(f"{self.rel(manifest)}: missing artifact manifest")
+        if not stems and not shared_only:
             problems.append(f"{self.rel(research)}: no *-research.md and .html pair")
         reports, pending = {}, {}
         ac_count = question_count = links = 0
@@ -1756,7 +1771,7 @@ class Checker:
         if items is None:
             review.append(f"{self.rel(folder)}: no ticket.md or DoD, report comparison only")
         else:
-            self.prd_items(dod, items, reports, pending, problems)
+            self.prd_items(dod, items, reports, pending, problems, shared)
         summary = (f"{self.rel(folder)} | pairs {len(reports) // 2}, ACs {ac_count}, "
                    f"questions {question_count}, AC-question links {links}, pending {len(pending)}")
         report.data.setdefault("prd", []).append({
@@ -1767,7 +1782,7 @@ class Checker:
         if review:
             report.add("info", "prd-review", PRD_RULE, "scope and User items", review)
 
-    def prd_items(self, dod, items, reports, pending, problems):
+    def prd_items(self, dod, items, reports, pending, problems, shared):
         """Question IDs are local to a report pair. Other User items and closed history stay separate."""
         matched = {}
         for where, group, title, fields in items:
@@ -1789,6 +1804,8 @@ class Checker:
                 continue
             if len(questions) != 1 or fields.get("kind") != "question":
                 problems.append(f"{where}: expected one PRD question ID in the title and Kind question")
+                continue
+            if where in shared and not refs:
                 continue
             ident = questions[0]
             stems = {stem for stem, _ in refs}

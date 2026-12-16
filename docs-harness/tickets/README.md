@@ -198,6 +198,8 @@ file or folder once in the [manifest table](../templates/ticket-docs-README.md).
 A listed raw evidence folder covers its contents. The scoped check
 includes the selected ticket's links and applicable shared manifest.
 Run the full Harness check to inspect other tickets and shared routes.
+Discovery includes nested tickets even when an older parent has its
+own ticket record. It skips `docs/`, `decision/` and `.git/` subtrees.
 
 Exit 0 means the checked records are consistent. Review any
 `ticket-review` items, including unchecked criteria. Verify the actual
@@ -227,6 +229,11 @@ List both `docs/prd-research/<slug>-research.md` and its `.html` partner
 in the ticket manifest. Keep one slug per source. Mark both rows
 `superseded` to preserve an older pair outside the current comparison.
 Question IDs belong to that pair. Two documents may both have `Q-01`.
+
+If a child's open item cites a shared report in the batch's `docs/prd-research/`,
+run `--prd` on the batch folder as well. The child check flags the
+unverified mapping. Review which questions belong to each child against
+the source. A matching batch report alone cannot settle a child's DoD.
 
 Use stable AC and question IDs such as `AC-01-02` and `Q-01`. Start with
 `AC` or `Q` followed by digits or alphanumeric parts separated by hyphens

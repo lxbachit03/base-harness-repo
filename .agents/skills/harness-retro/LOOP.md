@@ -56,6 +56,35 @@ and 2 means the plan is incomplete. Report the baseline, counts, backup
 needs and conflicts. For a preview, leave both trees and the revision
 marker untouched. Approval, backup and application are separate actions.
 
+## Rehearse an upgrade
+
+Use this path when the User asks to try an upgrade on a copy. Keep
+reports, file lists and backups private and outside both repositories.
+
+1. Record the installed revision, Git status and hashes of local changes
+   and Harness files. Include ignored files, ticket evidence, settings and
+   personal verification data. [Preview the delta](#preview-a-sync).
+2. Copy the agreed files to a disposable folder. Check their hashes and
+   avoid links back to the original. For a Harness-only trial, use an empty
+   Git repository there so the checker sees untracked Harness files.
+   Report omitted code, branch links and Git history as coverage gaps.
+3. Compare the installed checker with the candidate on the same input.
+   In the base repository run `python -I .agents/skills/harness-check/scripts/harness_check.py --root "$copy" --json`.
+   Save this candidate baseline. Count ticket paths as well as findings.
+4. Recreate the plan against the copy. Verify the same actions, save its
+   JSON, and apply only the agreed files there. Try conflict resolutions
+   separately. Keep local rules and the project folder tree. Check links
+   to new sections, including those in files held for review.
+5. Run the copied checker with `--quick --session --model <id>`, then a
+   full check with `--json`. Compare findings by check, path and message
+   with step 3. Inspect the skill mirrors and exercise relevant
+   [ticket checks](../../../docs-harness/tickets/README.md#automated-ticket-checks).
+   Include `--formal` for an installed Registry. Report exit 2 as incomplete.
+6. Run `--before` with the copy's plan. It covers protected stores only.
+   Compare all changes with the allowed paths and recheck the original
+   hashes and Git state. Report old issues, new issues, unverified claims
+   and unresolved choices separately. Leave the live marker untouched.
+
 ## Message rules
 
 Both sessions apply these to every message.

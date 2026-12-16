@@ -217,3 +217,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Generate and verify the initial Harness scaffold from interview answers](1216-automate-harness-scaffold.md) — `#197_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
 - [Score agent replays against shared criteria across providers](1216-score-agent-replays.md) — `#198_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
 - [Report Harness checks as versioned JSON (roadmap 200)](1216-harness-check-json.md) — `#199_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
+- [Rehearse a Harness upgrade with an existing consumer (roadmap 205)](1216-consumer-rollout-rehearsal.md) — `#200_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
