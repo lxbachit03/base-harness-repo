@@ -8,6 +8,8 @@ Usage (from any directory):
         --out DIR --prompt FILE [--arms A,B] [--runs 2] [--model ID]
         [--max-turns 40] [--budget 0.10] [--tools LIST] [--allowed TOOL ...]
         [--seed DIR] [--grep REGEX] [--timeout 600] [--force]
+    python -I .agents/skills/improve-harness/scripts/replay_arms.py export
+        --out DIR --scenario ID
 
 prepare  Arm A is revision --a (default HEAD). Arm B is revision --b, or without
          --b the working tree: HEAD plus every changed and untracked file, minus
@@ -22,6 +24,8 @@ run      Starts --runs fresh `claude -p` sessions per arm in parallel, each in
          and {arm} are filled in. Writes DIR/<run>.json and DIR/summary.json and
          prints one row per run: turns, cost, error flag and the last result line
          that --grep matches.
+export   Reads an existing summary.json and its sibling run files, offline.
+         Prints a portable run batch for replay_score.py. No sessions or file writes.
 
 Exit code: 0 done, 1 a run failed or was cut off, 2 error.
 Owner: .agents/skills/improve-harness/SKILL.md > 3. Exercise the changed behavior.
@@ -87,18 +91,18 @@ def fresh(folder, force):
     os.makedirs(folder)
 
 
-CLAUDE_TEMP = os.path.join(tempfile.gettempdir(), "claude")
-SUGGESTED_OUT = os.path.join(tempfile.gettempdir(), "harness-replay", "<name>")
-
-
 def out_dir(value):
+    # Resolving a temp directory can create a probe file. Export needs neither.
+    temp = tempfile.gettempdir()
+    claude_temp = os.path.join(temp, "claude")
+    suggested = os.path.join(temp, "harness-replay", "<name>")
     out = os.path.abspath(value)
     if inside(out, REPO):
-        raise ReplayError("--out %s is inside this repository; use %s" % (out, SUGGESTED_OUT))
-    if inside(out, CLAUDE_TEMP):
+        raise ReplayError("--out %s is inside this repository; use %s" % (out, suggested))
+    if inside(out, claude_temp):
         # Claude Code loads no AGENTS.md or CLAUDE.md under its own temp folder (2026-12-13, #168).
         raise ReplayError("--out %s is inside %s, where a claude -p run loads no AGENTS.md; "
-                          "use %s" % (out, CLAUDE_TEMP, SUGGESTED_OUT))
+                          "use %s" % (out, claude_temp, suggested))
     return out
 
 
@@ -252,6 +256,65 @@ def run(args):
     return 1 if failed else 0
 
 
+def read_result(folder, name):
+    """Only read a sibling result, never a path supplied by a summary row."""
+    path = os.path.join(folder, name + ".json")
+    if os.path.normcase(os.path.realpath(path)) != os.path.normcase(path):
+        raise ReplayError("redirected replay result: %s" % name)
+
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ReplayError("duplicate key in %s.json: %s" % (name, key))
+            result[key] = value
+        return result
+
+    with open(long_path(path), "rb") as handle:
+        return json.loads(handle.read(), object_pairs_hook=unique)
+
+
+def export_runs(args):
+    folder = os.path.realpath(args.out)
+    summary = read_result(folder, "summary")
+    if (not args.scenario.strip() or not isinstance(summary, dict)
+            or not isinstance(summary.get("model"), str) or not summary["model"].strip()
+            or not isinstance(summary.get("runs"), list) or not summary["runs"]):
+        raise ReplayError("expected a scenario and an existing replay summary with model and runs")
+    runs, seen = [], set()
+    for row in summary["runs"]:
+        if not isinstance(row, dict):
+            raise ReplayError("invalid summary row")
+        arm, name = row.get("arm"), row.get("run")
+        if (not isinstance(arm, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", arm)
+                or not isinstance(name, str) or not re.fullmatch(re.escape(arm) + r"[1-9][0-9]*", name)
+                or name.casefold() in seen):
+            raise ReplayError("invalid or duplicate arm/run in summary: %r" % name)
+        seen.add(name.casefold())
+        try:
+            data = read_result(folder, name)
+        except (OSError, ValueError):
+            data = None
+        if not isinstance(data, dict):
+            data = {}
+        item = {"arm": arm, "run": name, "provider": "claude", "model": summary["model"]}
+        if row.get("is_error") is True or data.get("is_error") is True or row.get("exit") not in (0, None):
+            item.update(status="error", reason="runner reported an error or nonzero exit")
+        elif (type(row.get("exit")) is not int or row.get("is_error") is not False
+              or row.get("subtype") != "success" or data.get("subtype") != "success"
+              or data.get("is_error") is not False or not isinstance(data.get("result"), str)
+              or not data["result"].strip()):
+            item.update(status="incomplete", reason="missing or incomplete successful result in %s.json" % name)
+        else:
+            item.update(status="completed", result=data["result"])
+        # A legacy summary may substitute zero for missing cost. Preserve unknowns.
+        item.update(turns=data.get("num_turns"), cost_usd=data.get("total_cost_usd"))
+        runs.append(item)
+    print(json.dumps({"version": 1, "scenario": args.scenario, "runs": runs},
+                     ensure_ascii=False, indent=2, allow_nan=False))
+    return 0
+
+
 def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -279,7 +342,12 @@ def main(argv=None):
     go.add_argument("--grep", help="regex picking the result line to show")
     go.add_argument("--timeout", type=int, default=600, help="seconds per run")
     go.add_argument("--force", action="store_true", help="replace earlier results")
+    export = sub.add_parser("export", help="convert existing results to a portable JSON batch on stdout, offline")
+    export.add_argument("--out", required=True, help="existing directory containing summary.json and run files")
+    export.add_argument("--scenario", required=True, help="same scenario ID as the chosen scoring rubric")
     args = parser.parse_args(argv)
+    if args.command == "export":
+        return export_runs(args)
     if args.command == "run" and (args.runs < 1 or args.budget <= 0):
         parser.error("--runs and --budget must be positive")
     return prepare(args) if args.command == "prepare" else run(args)

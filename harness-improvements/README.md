@@ -215,3 +215,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Check PRD report criteria and questions against ticket DoD](1216-check-prd-ac-dod.md) — `#195_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
 - [Check Domain metadata and freshness against changed sources](1216-check-domain-freshness.md) — `#196_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
 - [Generate and verify the initial Harness scaffold from interview answers](1216-automate-harness-scaffold.md) — `#197_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
+- [Score agent replays against shared criteria across providers](1216-score-agent-replays.md) — `#198_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`

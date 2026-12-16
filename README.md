@@ -22,6 +22,7 @@ giao việc kiểm tra cho công cụ và khi nào agent cần hỏi người d�
 | Đối chiếu AC và câu hỏi giữa báo cáo PRD, HTML và DoD | [Kiểm tra bằng `--prd`](docs-harness/tickets/README.md#prd-report-consistency) |
 | Template, ID và metadata | [templates/README.md](docs-harness/templates/README.md) |
 | Khởi tạo Harness tối thiểu trong repo mới | [`$init-harness-repo`](.agents/skills/init-harness-repo/SKILL.md) hỏi bốn câu, cho xem trước, tạo và kiểm tra các tệp. |
+| Đánh giá Agent theo cùng tiêu chí trên nhiều nền tảng | [Chấm kết quả chạy thử](.agents/skills/improve-harness/references/replay-scoring.md) từ dữ liệu cục bộ, không cần gọi lại model. |
 | Tự kiểm tra Harness | [1120-work-shape-proof-completion.md](docs-harness/harness-constraints/1120-work-shape-proof-completion.md) |
 
 Ở đầu phiên, agent đọc hai constraint task authority và session role, project constraints, persona và thông tin
