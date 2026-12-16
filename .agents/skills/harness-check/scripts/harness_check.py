@@ -1148,23 +1148,34 @@ def markdown_files(base, root):
 
 
 def activation(text):
-    """True or False from a hook's first Activation checkbox, None without one."""
+    """First Activation checkbox and optional scope. Older files may omit either."""
     inside = False
-    for line in text.split("\n"):
+    checked, scopes = None, []
+    for line in strip_code(text, inline=False).split("\n"):
         if line.startswith("## "):
             if inside:
                 break
             inside = line[3:].strip().startswith("Activation")
             continue
-        match = CHECKBOX_RE.match(line) if inside else None
-        if match:
-            return match.group(1) != " "
-    return None
+        if not inside:
+            continue
+        if line.startswith("Scope:"):
+            scopes.append(line.partition(":")[2].strip())
+        match = CHECKBOX_RE.match(line)
+        if match and checked is None:
+            checked = match.group(1) != " "
+    return checked, scopes[0] if len(scopes) == 1 else None
 
 
 def session_manifest(root, model, host):
     """Files INDEX's Session retrieval selects for this model and host."""
     docs = os.path.join(root, "docs-harness")
+    claude_model = "claude" in (model or "").lower()
+    if not host:
+        host = "claude" if claude_model else "other" if model else "unknown"
+    claude_guides = claude_model or host in ("claude", "claude-other")
+    # When identity is incomplete, leave the gate guide visible for a manual check.
+    possible_claude_code = host in ("claude", "unknown") and (claude_model or not model)
 
     def rel(path):
         return os.path.relpath(path, root).replace(os.sep, "/")
@@ -1196,8 +1207,11 @@ def session_manifest(root, model, host):
                 lines.append("  host unknown: rerun with --model or --host to select %s" % name)
                 continue
             if name == "docs-harness/claude-instructions/README.md":
-                if host != "claude":
-                    lines.append("  skip Claude instructions (host %s)" % host)
+                if not claude_guides:
+                    if model:
+                        lines.append("  skip Claude instructions (host %s, non-Claude model)" % host)
+                    else:
+                        lines.append("  model unknown: rerun with --model to select %s" % name)
                     continue
                 owner = " (owner: %s)" % name
                 for md in markdown_files(os.path.dirname(path), root):
@@ -1226,14 +1240,14 @@ def session_manifest(root, model, host):
                           else "Default (%d personas checked; PERSONA.md fallback rule)" % len(picked))
                 lines.append("  persona: %s" % choice)
             elif name == "docs-harness/layers/README.md":
-                lines.extend(layer_lines(os.path.dirname(path), root, model, read))
+                lines.extend(layer_lines(os.path.dirname(path), root, model, read, possible_claude_code))
         if "plans/active/" in text:
             lines.extend(work_lines(docs, root, read))
     return lines
 
 
-def layer_lines(layers, root, model, read):
-    """Matching layer add-ons and checked hooks (layers/README.md, hooks/README.md)."""
+def layer_lines(layers, root, model, read, possible_claude_code):
+    """Enabled exact add-ons and applicable hooks (layers/README.md, hooks/README.md)."""
     lines = []
     found = sorted((d for d in os.listdir(layers) if re.match(r"^layer-\d+$", d)),
                    key=lambda d: int(d.split("-")[1]))
@@ -1241,15 +1255,20 @@ def layer_lines(layers, root, model, read):
         agents = os.path.join(layers, layer, "agents")
         if os.path.isdir(agents):
             names = sorted(n[:-3] for n in os.listdir(agents)
-                           if n.endswith(".md") and n != "README.md")
+                           if n.endswith(".md") and n not in ("README.md", "reasons-and-purposes.md")
+                           and os.path.isfile(os.path.join(agents, n)))
             if not model:
                 lines.append("  %s add-on: no --model given; compare your exact model+effort"
                              " identifier with: %s" % (layer, ", ".join(names) or "none"))
             elif model in names:
-                lines.append("  read %s/agents/%s.md (announce its path to the User first;"
-                             " owner: docs-harness/layers/README.md)"
-                             % (os.path.relpath(os.path.join(layers, layer), root).replace(os.sep, "/"),
-                                model))
+                path = os.path.join(agents, model + ".md")
+                enabled, _ = activation(read(path))
+                if enabled is False:
+                    lines.append("  skip %s add-on %s (unchecked)" % (layer, model))
+                else:
+                    lines.append("  read %s (announce its path to the User first;"
+                                 " owner: docs-harness/layers/README.md)"
+                                 % os.path.relpath(path, root).replace(os.sep, "/"))
             else:
                 lines.append("  %s add-on: none matches %s" % (layer, model))
         hooks = os.path.join(layers, layer, "hooks")
@@ -1263,9 +1282,11 @@ def layer_lines(layers, root, model, read):
             elif os.path.isfile(os.path.join(path, "README.md")):
                 files.append((name, os.path.join(path, "README.md")))
         for name, path in files:
-            state = activation(read(path))
+            state, scope = activation(read(path))
             where = os.path.relpath(path, root).replace(os.sep, "/")
-            if state:
+            if state and scope == "claude-code" and not possible_claude_code:
+                lines.append("  skip hook %s (requires a Claude model on Claude Code CLI or desktop)" % name)
+            elif state:
                 lines.append("  read %s (hook %s checked; owner: %s)"
                              % (where, name, os.path.relpath(os.path.join(hooks, "README.md"),
                                                              root).replace(os.sep, "/")))
@@ -1330,10 +1351,11 @@ def main(argv=None):
                         help="check one improvement record against improve-harness's rules")
     parser.add_argument("--session", action="store_true",
                         help="also print the files INDEX's Session retrieval selects")
-    parser.add_argument("--model", help="exact model+effort identifier for --session")
-    parser.add_argument("--host", choices=("claude", "agy", "other"),
-                        help="host for --session (default: claude when --model contains"
-                             " 'claude', other for another model, unknown without --model)")
+    parser.add_argument("--model", help="exact model ID for --session, with effort when reported")
+    parser.add_argument("--host", choices=("claude", "claude-other", "agy", "other"),
+                        help="Claude Code CLI/desktop (claude), other Claude platforms (claude-other),"
+                             " Antigravity (agy) or other. Defaults to claude for Claude models,"
+                             " other for another model, unknown without --model.")
     args = parser.parse_args(argv)
     if (args.full or args.baseline) and not args.formal:
         parser.error("--full and --baseline require --formal")
@@ -1401,10 +1423,8 @@ def main(argv=None):
         for line in requirement_text:
             print(line)
     if args.session:
-        host = args.host or ("unknown" if not args.model
-                             else "claude" if "claude" in args.model.lower() else "other")
         print()
-        for line in session_manifest(root, args.model, host):
+        for line in session_manifest(root, args.model, args.host):
             print(line)
     return report.exit_code()
 

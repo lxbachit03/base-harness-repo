@@ -2,23 +2,21 @@
 
 `docs-harness/layers/layer-<N>/hooks/` holds hook files: agent-facing
 pre-action gates that may invoke runnable local tooling (PowerShell scripts,
-CLIs, helpers) at defined session moments. Hooks are not model-matched; they
-load through the same session-start layers walk that ../README.md describes.
+CLIs, helpers) at defined session moments. Their activation and scope
+determine which hook guides a session needs.
 
 ## Loading
 
-At the session-start layers walk (ascending `layer-<N>` order):
+Use the session read list. Without it, inspect `## Activation` in each
+hook's Markdown file or folder README in layer order.
 
-1. In every layer that contains `hooks/`, read each hook file's Activation
-   section (the `## Activation` heading and its checklist); a search for its
-   checklist line is enough. A hook file is a `*.md` file directly in `hooks/`
-   other than this README, or the `README.md` of a hook folder
-   `hooks/<hook-name>/` that keeps the hook's scripts beside it.
-2. Read the rest of a hook only when its activation checklist is checked; an
-   unchecked hook is dormant, so skip it and work normally. The hook file's
-   current checkbox state is the only authority; User prose or conversation
-   does not override it.
-3. Agents never toggle a checklist. Only the User toggles, anytime; the
+1. The first checkbox controls activation. Skip an unchecked hook.
+2. For a checked hook, `Scope: claude-code` requires a Claude model on
+   the Claude Code CLI or desktop app. Skip the guide when either condition
+   is known to be false. Other checked hooks remain in the read list.
+   If identity, scope or activation is unclear, read the guide and resolve
+   applicability before acting. A read line alone never enables a hook.
+3. Only the User toggles a checklist. Conversation cannot override it. The
    change applies at the next load point — session start, post-compaction
    reload, a workspace switch, or when the User reports a toggle mid-session.
 

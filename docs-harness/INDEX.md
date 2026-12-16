@@ -17,20 +17,22 @@ change to a file they load; otherwise reuse the loaded INDEX.
    and [session role and judgment](harness-constraints/1120-session-role-and-judgment.md).
 2. From the repository root, run the read-only alignment check
    `python -I .agents/skills/harness-check/scripts/harness_check.py --quick --session --model <id>`
-   with your exact model+effort identifier (step 4), adding `--host agy` on
-   Antigravity, or `--host claude` for a non-Claude model on a Claude platform. Open the first answer to the User with its RESULT line, then any
-   drift rows. Its Session reads list names every file steps 3–7 select: read each
-   `read` line. Without Python 3 or a shell,
-   compare docs-harness/ folder and file names (templates/ excluded) with the
-   routes below by hand, and select the files by the rules below.
+   with the exact model+effort ID. Use the model ID alone if the runtime
+   omits effort. The host defaults to `claude` for Claude models and `other`
+   otherwise. If needed, override it with `--host`. Use `claude`
+   for Claude Code CLI or desktop, `claude-other` for other Claude platforms,
+   `agy` for Antigravity and `other` elsewhere. Open the first answer with the
+   RESULT line and any drift rows. Follow each `read` line in order.
+   Without Python 3 or a shell, compare docs-harness/ paths (templates/
+   excluded) with the routes below and apply these selection rules by hand.
 3. Read [PERSONA.md](PERSONA.md) and use the single selected style, or Default
    when the selection is empty or ambiguous. Apply persona to conversation only.
-4. Follow [layers/README.md](layers/README.md): load any add-on layer matching
-   the session's exact resolved model, announcing each loaded file's path to the
-   User first, and apply every hook whose activation checklist is checked.
-5. Claude model or Claude platform: read [claude-instructions/README.md](claude-instructions/README.md)
-   and the files it loads. Antigravity (AGY) host: read [agy-instructions/README.md](agy-instructions/README.md)
-   and every Markdown file under `agy-instructions/`. Other sessions skip both.
+4. Follow [layers/README.md](layers/README.md). Announce each enabled exact
+   add-on's path before loading it. Apply checked hooks within their scope.
+5. For a Claude model or platform, read [claude-instructions/README.md](claude-instructions/README.md)
+   and the files it loads. On Antigravity, read [agy-instructions/README.md](agy-instructions/README.md)
+   and every Markdown file below it. Both apply to Claude on Antigravity,
+   with Antigravity tools taking precedence.
 6. Read [project-constraints/README.md](project-constraints/README.md) and every
    Markdown file recursively under `project-constraints/`, including unindexed
    files; apply active constraints as the guide directs.

@@ -5,6 +5,10 @@ Applies only to a session resolved as `gemini-3.8-flash-high` (Gemini Flash
 scope boundaries, or the Bale/worker role in docs-harness/harness-constraints/1120-session-role-and-judgment.md; it changes how much
 time and rigor to spend before treating code as finished.
 
+## Activation (User-controlled)
+
+- [x] Enable this [model add-on](README.md).
+
 ## Why
 
 This exact model/effort combination has been observed responding very fast

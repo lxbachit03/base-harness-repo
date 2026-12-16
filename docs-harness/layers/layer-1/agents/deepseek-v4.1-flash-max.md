@@ -5,6 +5,10 @@ Flash, effort max, inside OpenCode Go). It does not change task authority,
 scope boundaries, or the Bale/worker role in docs-harness/harness-constraints/1120-session-role-and-judgment.md; it changes how much
 time and rigor to spend before treating code as finished.
 
+## Activation (User-controlled)
+
+- [x] Enable this [model add-on](README.md).
+
 ## Why
 
 This exact model/effort combination has been observed responding very fast

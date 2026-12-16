@@ -7,6 +7,8 @@ written rule in
 
 ## Activation (User-controlled)
 
+Scope: claude-code
+
 - [x] Enable search-worker-gate: check at session start that the PreToolUse gate is
   installed, and offer to install it when it is not
 

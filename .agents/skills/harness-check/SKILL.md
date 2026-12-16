@@ -23,8 +23,12 @@ with one line per row and the RESULT line, then each row's items under
 failing run, so send a full run to a file (`... harness_check.py > <scratch file>`)
 and read that file. Each row names its check, its result and the owner of the
 rule it enforces; `info` rows give context and are not drift. `--quick` runs
-only INDEX's session-start alignment check. `--session --model <id> [--host claude|agy|other]` adds the
-Session reads list INDEX step 2 uses; it prints reads and never changes RESULT.
+only INDEX's session-start alignment check. `--session --model <id>` adds
+the [session read list](../../../docs-harness/INDEX.md#session-retrieval)
+without changing RESULT. Include effort only if the runtime reports it. Override the
+default host with `--host claude|claude-other|agy|other` as INDEX directs.
+The list selects enabled exact add-ons and checks hook scope separately.
+A Claude model on Antigravity gets both sets of instructions.
 `--next-id KIND [--slug SLUG]` runs only the `ids` row and its own row, for a
 writer creating a resource. `--record PATH` runs only the `record-*` rows, for
 one improvement record.
