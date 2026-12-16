@@ -4,16 +4,8 @@
 làm việc, kế hoạch, ticket và kiến thức domain. Bắt đầu từ
 [AGENTS.md](AGENTS.md), rồi [INDEX.md](docs-harness/INDEX.md).
 
-## Triết lý thiết kế
-
-> càng đẩy nhiều thứ từ chỗ agent tự đoán sang công cụ kiểm chứng tất định, kết quả càng đều, tiết kiệm token và không bị khoá vào vendor nào
-
-Khi [cải tiến Harness](.agents/skills/improve-harness/SKILL.md), hãy ưu tiên
-phép kiểm tra có thể dùng lại khi đổi nhà cung cấp AI. Ví dụ,
-[`harness_check.py --quick`](.agents/skills/harness-check/scripts/harness_check.py)
-đối chiếu cây thư mục trong `INDEX.md` với các thư mục thực tế.
-Nếu công cụ báo thiếu một thư mục, agent xem diff để phân biệt việc đổi tên
-có chủ đích với việc xóa nhầm. Nếu vẫn chưa rõ, agent hỏi người dùng.
+Xem [Triết lý thiết kế Harness](docs/PHILOSOPHY.md) để biết khi nào nên
+giao việc kiểm tra cho công cụ và khi nào agent cần hỏi người dùng.
 
 ## Nguồn quy tắc
 

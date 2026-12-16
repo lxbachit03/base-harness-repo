@@ -8,6 +8,7 @@ CREATED: 2026-12-15
 STATUS: completed
 REFERENCES:
 - README.md
+- docs/PHILOSOPHY.md
 - .agents/skills/improve-harness/SKILL.md
 - .agents/skills/harness-check/scripts/harness_check.py
 
@@ -47,7 +48,8 @@ the example only while its command reports the stated evidence.
 
 ## Scope
 
-Root README, both copies of improve-harness, this record and its index.
+Root README, the team guide and its index, both copies of improve-harness,
+this record and its index.
 Keep session startup, permissions, tools and Registry setup unchanged.
 
 ## Progress
@@ -56,6 +58,11 @@ Keep session startup, permissions, tools and Registry setup unchanged.
 [README](../README.md). Clarified the existing script preference in
 [improve-harness](../.agents/skills/improve-harness/SKILL.md) and its
 Claude copy. No new command or session-start text was needed.
+
+2026-12-16. After commit `fc6879a`, the User requested a dedicated
+PHILOSOPHY.md. The only local change was the empty `docs/PHILOSOPHY.md`.
+Moved the quotation and example into the [guide](../docs/PHILOSOPHY.md)
+and linked it from the root and team READMEs. The skill stayed unchanged.
 
 ## Validation
 
@@ -72,6 +79,12 @@ The worker explained that the command reserves nothing and left title
 quality to the team pending agreed criteria. It created no record.
 No repeated questions or errors were observed.
 
+**Guide navigation.** A second fresh reader followed the root README
+to the guide, ran the documented command and saw 36 matching folders.
+It distinguished the hypothetical mismatch from the observed result
+and recommended checking intent before editing. No repeated questions
+or errors. The quotation matches the original in `fc6879a` exactly.
+
 **Repository.** Finding, record, routing, ID, link, folder and skill
 mirror checks passed. The Registry comparison found zero changed checks.
 All six retained CURRENT and recorded PASS. No solver rerun was needed.
@@ -84,6 +97,7 @@ and portability as goals until measured.
 
 ## Decision and Result
 
-Decision: keep. The example reproduced the discrepancy. The worker
+Decision: keep the dedicated guide and the skill guidance.
+The example reproduced the discrepancy. The worker
 applied the principle to another command and identified its limits.
-One replay cannot establish token savings or behavior on other providers.
+These replays did not measure token savings or behavior on other providers.
