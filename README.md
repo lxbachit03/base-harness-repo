@@ -52,6 +52,20 @@ Global Git excludes có thể chứa `docs-harness/` để giữ context cá nh�
 consumer repo. Quy tắc ignore không untrack các file đã được quản lý trong base
 repo này. Kiểm tra Git khi cần lưu resource mới; không tự force-add hoặc commit.
 
+## Lập kế hoạch đồng bộ Harness
+
+Từ thư mục gốc của Base Harness, thay đường dẫn ví dụ bằng Consumer Repo của bạn.
+
+```powershell
+python -I .agents/skills/harness-retro/scripts/sync_guard.py "E:\du-an\consumer" --plan .
+```
+
+Bạn cũng có thể yêu cầu `$harness-retro Lập kế hoạch đồng bộ từ Base Harness sang E:\du-an\consumer`.
+Công cụ đề xuất tệp cần sao chép, ghép thay đổi, giữ nguyên hoặc xử lý xung đột.
+Lệnh chỉ đọc và giữ nguyên Registry cá nhân cùng `docs-harness/.base-revision`.
+Nếu chưa biết phiên bản đã đồng bộ, công cụ sẽ báo xung đột cho tệp có sẵn
+với nội dung khác. Xem [cách chọn mốc so sánh và giới hạn phạm vi](.agents/skills/harness-retro/LOOP.md#preview-a-sync).
+
 ## Dùng Formal Methods trong công việc
 
 Với thay đổi đơn giản, hãy chạy kiểm tra thông thường của dự án. Khi một

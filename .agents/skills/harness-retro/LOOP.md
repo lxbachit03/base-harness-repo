@@ -1,6 +1,7 @@
 # Retro loop: consumer session A and base session B
 
-Read this file when the User accepts step 6 of [SKILL.md](SKILL.md). **A** is the session
+For a plan-only request, use [Preview a sync](#preview-a-sync) and stop.
+The two-session loop starts when the User accepts step 6 of [SKILL.md](SKILL.md). **A** is the session
 that ran the retro in the consumer repository. **B** is a session in the base Harness
 repository that A starts through the Herdr app. A coordinates. B is a worker
 ([#074](../../../docs-harness/harness-constraints/1120-session-role-and-judgment.md)): it
@@ -11,6 +12,49 @@ unstaged, uncommitted edits B applies and A syncs. The **User** decides at phase
 to keep, change or drop them, and whether to commit or push each repository. Stop and ask
 the User before editing a file the User owns, such as `docs/raw-requirements/`, and when
 the host refuses a step.
+
+## Preview a sync
+
+Use the [guard](scripts/sync_guard.py) from the updated base. From the
+base root run the following with Python 3.9+ and Git.
+
+```powershell
+python -I .agents/skills/harness-retro/scripts/sync_guard.py $consumer --plan .
+```
+
+The planner reads the base working tree and the consumer. A Git SHA in
+`docs-harness/.base-revision` selects the changes since that commit,
+including staged, unstaged and non-ignored new files. The consumer's
+own Git revision is independent. A previous partial sync can leave older
+differences outside this delta. Name those paths explicitly to inspect them.
+A missing marker or one that includes
+uncommitted work selects an inventory without a trusted ancestor.
+Existing differing files then require review. A malformed or unavailable
+revision needs a verified baseline.
+
+- Use `--baseline REV` to select an agreed commit in the base.
+- Add `--baseline-dir DIR` for phase 1 copies that override individual
+  paths at that commit. Used alone, the directory is a full snapshot.
+- Supply individual repository-relative paths with forward slashes or
+  `--list FILE` (UTF-8, one path per line) to limit the scope. An empty
+  list selects nothing. Without a list or paths the tool discovers them.
+- Use `--json` for every path, reason and backup flag. It includes the
+  consumer's protected filenames and hashes for `--before`. Keep it local.
+
+| Result | Meaning |
+| --- | --- |
+| `copy` | The target is missing or matches its baseline. |
+| `merge` | Git combined both edits in a disposable three-way preview. Preserve the consumer changes. |
+| `skip` | Already current, only changed locally, protected, outside scope or in an uninstalled skill tree. |
+| `conflict` | Inspect overlapping edits, missing history, removals, binary changes or diverging skill mirrors. Keep the local file. |
+
+Text comparison ignores line-ending style and one final newline. Binary
+comparison uses bytes. The planner excludes host installation files,
+project records and private verification data. The shared guides remain
+eligible. Exit 0 means no conflicts, 1 means review the listed conflicts,
+and 2 means the plan is incomplete. Report the baseline, counts, backup
+needs and conflicts. For a preview, leave both trees and the revision
+marker untouched. Approval, backup and application are separate actions.
 
 ## Message rules
 
@@ -105,20 +149,27 @@ was uncommitted then. Base-only paths stay out: `harness-improvements/`,
 the others `harness-check` lists for `index-links`, and each skill's `evals/` folder.
 
 **Protect project data first**, even on initial installation or a deletion.
-Use the [sync guard](scripts/sync_guard.py) from the updated base. Pass the
-consumer root and the proposed individual paths relative to the repository,
-with forward slashes. Save its JSON outside both repositories.
+[Preview the sync](#preview-a-sync) for B's agreed paths only. Use the
+phase 1 SHA in `$baseline` and the saved files for paths dirty at that
+time. Reconcile missing copies and any base HEAD movement with B first.
+Save the JSON outside both repositories.
 
 ```powershell
 $guard = Join-Path $base '.agents/skills/harness-retro/scripts/sync_guard.py'
 $before = Join-Path $loopFolder 'before-sync.json'
 $list = Join-Path $loopFolder 'proposed-paths.txt'
-$paths | Set-Content -LiteralPath $list -Encoding utf8
-python -I $guard $consumer --list $list | Set-Content -LiteralPath $before -Encoding utf8
+Set-Content -LiteralPath $list -Value $paths -Encoding utf8
+$options = @('--plan', $base, '--baseline', $baseline, '--list', $list, '--json')
+$saved = Join-Path $loopFolder 'baseline'
+if (Test-Path -LiteralPath $saved) { $options += @('--baseline-dir', $saved) }
+python -I $guard $consumer @options | Set-Content -LiteralPath $before -Encoding utf8
 ```
 
-Continue only on exit 0. Apply the comparison below only to `review` files
-within the agreed scope. Report `skip` paths as preserved. Never mirror a
+Check `$LASTEXITCODE` and inspect the plan. On exit 2, correct the inputs
+before relying on it. On exit 1, hold the conflicting files for a decision
+and continue independent agreed work with a scoped plan. Keep the original
+protected snapshot for the final comparison.
+Report `skip` paths as preserved. Never mirror a
 whole directory. Under `docs-harness/formal-verification/`, only the
 shared `README.md` syncs. Protect `local/` including its hidden ignore
 rule, any older data beside the guide and the former root store
@@ -129,20 +180,18 @@ are separate project changes. If Python is unavailable, restrict review
 to AGENTS.md, Harness documents and installed skills with the same
 exclusions and compare protected files by path and bytes before and after.
 
-Before editing an existing untracked consumer file, back it up with the
-base copy of `improve-harness`'s `backup_host_files.py`. For each reviewed file:
-
-1. Compare the consumer file with its baseline: `git -C <base> show <baseline>:<path>
-   2>/dev/null`, or the phase 1 copy. It counts as different only when the text still
-   differs after normalising line endings and the final newline.
-2. Equal, or missing in the consumer: copy the base working file.
-3. Different: apply only the agreed delta (`git -C <base> diff <baseline> -- <path>`, or
-   `git diff --no-index` from the phase 1 copy); when a hunk does not fit the consumer text,
-   ask the User.
+Recheck the plan if any input changes. Before editing an existing untracked
+consumer file, back it up with the base copy of `improve-harness`'s
+`backup_host_files.py`. For `copy`, use the base working file. For `merge`,
+apply only the agreed delta from the saved file or baseline revision and
+inspect the result against the local edits. If a hunk no longer fits,
+preserve the file and ask the User.
 
 Keep each skill folder byte-identical in every skill tree the consumer has.
-Run `python -I $guard $consumer --before $before` before advancing the
-revision. Exit 1 lists changes to protected files. Exit 2 means the check
+After resolving all in-scope paths, run
+`python -I $guard $consumer --before $before` before advancing the
+revision. This compares protected data only. Exit 1 lists changes to
+protected files. Exit 2 means the check
 could not run. On either result, preserve local edits, investigate and
 repeat the check before marking this sync complete. Then write the
 base revision to the consumer's `docs-harness/.base-revision`: `git -C <base> rev-parse

@@ -1,10 +1,14 @@
 ---
 name: harness-retro
-description: "Conduct a retrospective on the coding work of one or more tickets, write a Harness handoff and, in a consumer repository, carry it to the base Harness repo in a two-session loop."
+description: "Plan a read-only Harness sync or conduct a ticket retrospective and carry its handoff to the base Harness repo in a two-session loop."
 disable-model-invocation: true
 ---
 
-The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
+For a sync plan alone, follow [Preview a sync](LOOP.md#preview-a-sync)
+and stop. Use the supplied base and consumer paths. Ask only for a
+missing root that the current checkout and request cannot identify.
+
+For a **retrospective**, suggest improvements to the coding agent's environment to improve future runs.
 
 ## Steps
 
