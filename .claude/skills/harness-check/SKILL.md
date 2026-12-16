@@ -17,6 +17,10 @@ From the repository root:
 python -I .agents/skills/harness-check/scripts/harness_check.py
 ```
 
+For automation or a large report, add `--json` to the same command.
+See [JSON fields and examples](references/json-output.md). Preserve
+repeated rows, review items and exit 2 even when other checks passed.
+
 Exit 0 is clean, 1 is drift, 2 is an error to report verbatim. The output opens
 with one line per row and the RESULT line, then each row's items under
 `[<status>] <check> items:`. A host may cut a long output and save no file for a

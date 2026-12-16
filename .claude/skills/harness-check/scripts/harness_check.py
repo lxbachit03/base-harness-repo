@@ -40,6 +40,7 @@ Usage (from any directory):
                 agent's requirement comparison
 --root PATH     check another checkout (default: the repository that holds
                 this script)
+--json          emit one versioned report on stdout, including on drift or error
 --session       also print the files INDEX's Session retrieval selects for
                 --model (exact model+effort identifier) and --host; it lists
                 reads and does not change the result
@@ -371,7 +372,7 @@ def bullet_fields(text, where, problems):
     return fields
 
 
-def check_dod(text, name, final, resolving, problems, review):
+def check_dod(text, name, final, resolving, problems, review, data):
     """Check one DoD. An open item is normal during work, a required one blocks resolution."""
     lines = strip_code(text, inline=False).splitlines()
     headings = [(n, s.strip()) for n, s in enumerate(lines) if re.match(r"^ {0,3}#{2,3} +", s)]
@@ -381,6 +382,7 @@ def check_dod(text, name, final, resolving, problems, review):
     pending = {"required": [], "optional": []}
     defaulted = []
     items = []
+    locations = []
     open_items = 0
     for i, (start, heading) in enumerate(headings):
         where = f"{name}:{start + 1}"
@@ -395,6 +397,7 @@ def check_dod(text, name, final, resolving, problems, review):
             problems.append(f"{where}: expected ### U<number> and title under ## Open or ## Closed")
             continue
         uid = item[1]
+        locations.append({"id": uid, "line": start + 1, "section": group})
         where += " " + uid
         if uid in seen:
             problems.append(f"{where}: duplicate DoD ID")
@@ -445,6 +448,8 @@ def check_dod(text, name, final, resolving, problems, review):
         (problems if final else review).append(row)
     if defaulted:
         review.append(f"{name}: defaulted: " + ", ".join(defaulted))
+    data.setdefault("dod", []).append({"path": name, "open": pending, "defaulted": defaulted,
+                                       "locations": locations})
     return items
 
 
@@ -721,9 +726,64 @@ def requirement_lines(node, depth=0):
             yield line
 
 
+NEXT_ACTION = {
+    "folder-tree": "Compare the listed folders with INDEX before editing the tree.",
+    "folder-readmes": "Check the folder owner and manifest exemption before adding a README.",
+    "routing": "Locate the resource and its classification route in INDEX or the linked folder guide.",
+    "index-links": "Verify the target path and anchor from INDEX.",
+    "index-entries": "Compare each entry with its canonical ID and priority.",
+    "links": "Verify the target and branch from the cited source location.",
+    "ids": "Resolve the collision or date discrepancy without renumbering existing resources.",
+    "metadata": "Compare the record with its template and the applicable lifecycle.",
+    "ticket-lifecycle": "Verify the ticket identity, location and lifecycle state.",
+    "ticket-records": "Inspect the named ticket records, evidence and manifest.",
+    "ticket-dod": "Reconcile required questions, answers and defaults before resolution.",
+    "ticket-review": "Review open items, defaults and acceptance evidence with the ticket owner.",
+    "ticket-prd": "Compare the named ACs and questions with the source and DoD.",
+    "prd-review": "Check skipped coverage and open User items.",
+    "domain-metadata": "Check the canonical README, tags, identity and cited evidence.",
+    "domain-freshness": "Revalidate the unresolved claim before relying on it.",
+    "domain-impact": "Inspect the affected sources and dependent claims before changing freshness.",
+    "domain-review": "Resolve evidence gaps or supply explicit changed paths.",
+    "skill-mirror": "Compare both installed copies before reconciling differences.",
+    "formal": "Inspect the recorded claim and prerequisites. Keep the saved result intact.",
+    "formal-impact": "Review the baseline and changed inputs before reusing evidence.",
+    "formal-git": "Inspect Git visibility and preserve the private data.",
+    "findings": "Verify the cited lines against the source and check the finding format.",
+    "arguments": "Check the options with --help.",
+    "execution": "Check the input paths and reported error before retrying.",
+}
+
+
+def evidence_item(check, message):
+    """Keep the whole finding. Only expose locations from known evidence formats."""
+    path = line = None
+    located = re.match(r"^([^:\n]+):(\d+)(?=[: ,])", message)
+    if check == "findings":
+        match = re.match(r"line (\d+):", message)
+        line = int(match[1]) if match else None
+    elif check == "folder-tree":
+        path = "docs-harness/" + message.split(": ", 1)[1]
+    elif check == "index-links":
+        path = "docs-harness/INDEX.md"
+    elif check == "skill-mirror":
+        prefix, _, value = message.partition(": ")
+        if prefix in ("only in .agents/skills", "only in .claude/skills"):
+            path = prefix[len("only in "):] + "/" + value
+        else:
+            path = ".agents/skills/" + (value or message)
+    elif check == "links" and located:
+        path, line = located[1], int(located[2])
+    elif message.startswith(("docs-harness/", "docs/raw-requirements/", "harness-improvements/")):
+        path = re.split(r":| \(?#\d+_", message, maxsplit=1)[0]
+        line = int(located[2]) if located else None
+    return {"message": message, "path": path, "line": line}
+
+
 class Report:
     def __init__(self):
         self.rows = []
+        self.data = {}
 
     def add(self, status, check, owner, summary, items=()):
         self.rows.append((status, check, owner, summary, list(items)))
@@ -735,6 +795,21 @@ class Report:
         if any(row[0] == "error" for row in self.rows):
             return 2
         return 1 if self.drift() else 0
+
+    def document(self, mode, root, target=None):
+        code = self.exit_code()
+        rows = []
+        counts = dict.fromkeys(("ok", "info", "drift", "error"), 0)
+        for status, check, owner, summary, items in self.rows:
+            counts[status] += 1
+            suggestion = None
+            if status in ("drift", "error") or (status == "info" and items):
+                suggestion = NEXT_ACTION.get(check, "Review the cited rule and evidence.")
+            rows.append({"check": check, "status": status, "owner": owner, "summary": summary,
+                         "items": [evidence_item(check, s) for s in items], "suggestion": suggestion})
+        return {"version": 1, "mode": mode, "root": root.replace(os.sep, "/") if root else None,
+                "target": target, "status": ("clean", "drift", "incomplete")[code], "exit": code,
+                "counts": counts, "rows": rows, "data": self.data}
 
     def emit(self):
         """Every row line and RESULT first, then the item lists, so a host that keeps
@@ -805,6 +880,7 @@ class Checker:
             return
         path = os.path.join(self.harness, ".base-revision")
         line = self.text(path).strip().split("\n")[0].strip() if os.path.isfile(path) else ""
+        report.data["base_revision"] = line or None
         report.add("info", "base-revision", BASE_REVISION_RULE,
                    "base Harness revision of the last sync: %s" % line if line
                    else "base revision unknown: no docs-harness/.base-revision")
@@ -1035,8 +1111,10 @@ class Checker:
         numbers = [int(m.group(1)) for m in (ID_RE.match(f["ID"]) for _, f in resources) if m]
         today = datetime.datetime.now(BANGKOK).date()
         mmdd = today.strftime("%m%d")
+        identity = "#%03d_%s_%s" % (max(numbers, default=0) + 1, kind, mmdd)
+        report.data["next_id"] = {"id": identity, "created": today.isoformat(), "paths": []}
         lines = ["## Next resource identity (%s)" % IDENTITY_RULE,
-                 "ID: #%03d_%s_%s" % (max(numbers, default=0) + 1, kind, mmdd),
+                 "ID: " + identity,
                  "CREATED: %s (Asia/Bangkok)" % today.isoformat()]
         if not slug:
             lines.append("file: pass --slug to name the file and check that it is free")
@@ -1061,6 +1139,7 @@ class Checker:
             name = "%s-%s-%d.md" % (mmdd, slug, suffix)
         wanted = targets("%s-%s.md" % (mmdd, slug))
         shown = [self.rel(p) for p in targets(name)]
+        report.data["next_id"]["paths"] = shown
         lines.append("file: %s" % " or ".join(shown))
         if suffix > 1:
             report.add("drift", "next-id", IDENTITY_RULE,
@@ -1260,6 +1339,7 @@ class Checker:
                 problems.append("%s: STATUS completed in plans/active/ (plans/README.md > Lifecycle)"
                                 % self.rel(path))
         counts, identities, collisions = Counter(), {}, []
+        report.data["tickets"] = []
         detail = "missing ticket.md"
         for area, folder in tickets:
             path = os.path.join(folder, "ticket.md")
@@ -1278,6 +1358,8 @@ class Checker:
                 problems.append("%s: status %s in tickets/%s/ (expected %s)"
                                 % (self.rel(path), status or "(none)", area, ", ".join(TICKET_STATES[area])))
             identity = fields.get("ticket_id")
+            report.data["tickets"].append({"path": self.rel(path), "area": area,
+                                           "id": identity, "status": status or None})
             detail = "%s, status %s in %s/" % (identity or "(no ID)", status or "(none)", area)
             if identity and identity != "TBD":
                 if identity in identities:
@@ -1381,6 +1463,8 @@ class Checker:
                             docs[child] = strip_code(self.text(child), inline=False)
             documents[path] = (fields, docs)
         count = len(documents)
+        report.data["domain"] = {"records": count, "confirmed": states["CONFIRMED"],
+                                 "uncertain": states["UNCERTAIN"], "impact": None}
         self.record_row(report, "domain-metadata", DOMAIN_RULE, problems,
                         f"{count} domain records, {states['CONFIRMED']} CONFIRMED, {states['UNCERTAIN']} UNCERTAIN")
         self.record_row(report, "domain-freshness", FRESHNESS_RULE, stale,
@@ -1406,6 +1490,9 @@ class Checker:
             return
 
         reasons = self.domain_impact(documents, catalog, changes, review, unresolved)
+        report.data["domain"]["impact"] = [
+            {"path": self.rel(path), "id": documents[path][0].get("ID"), "reasons": sorted(reasons[path])}
+            for path in sorted(reasons)]
         scope = "explicit paths" if changed is not None else "local changes"
         if exported:
             scope = "recorded state only"
@@ -1482,7 +1569,7 @@ class Checker:
             parsed = []
             if os.path.isfile(items):
                 documents.add(items)
-                parsed = check_dod(self.text(items), self.rel(items), final, resolving, dod, review)
+                parsed = check_dod(self.text(items), self.rel(items), final, resolving, dod, review, report.data)
             else:
                 dod.append("%s: missing ticket-DoD.md" % self.rel(folder))
             self.check_prd(report, folder, inventory, parsed)
@@ -1612,7 +1699,7 @@ class Checker:
             if os.path.isfile(dod):
                 status = ticket_header(self.text(ticket)).get("status") if os.path.isfile(ticket) else None
                 items = check_dod(self.text(dod), self.rel(dod), status in ("resolved", "completed"),
-                                  False, problems, review)
+                                  False, problems, review, report.data)
             elif os.path.isfile(ticket):
                 problems.append(f"{self.rel(dod)}: missing ticket DoD")
                 items = []
@@ -1672,6 +1759,10 @@ class Checker:
             self.prd_items(dod, items, reports, pending, problems)
         summary = (f"{self.rel(folder)} | pairs {len(reports) // 2}, ACs {ac_count}, "
                    f"questions {question_count}, AC-question links {links}, pending {len(pending)}")
+        report.data.setdefault("prd", []).append({
+            "path": self.rel(folder), "pairs": len(reports) // 2, "criteria": ac_count,
+            "questions": question_count, "links": links, "pending": len(pending),
+            "dod_present": os.path.isfile(dod), "issues": len(problems)})
         report.add("drift" if problems else "ok", "ticket-prd", PRD_RULE, summary, problems)
         if review:
             report.add("info", "prd-review", PRD_RULE, "scope and User items", review)
@@ -1964,6 +2055,11 @@ class Checker:
         else:
             status = "ok"
         report.add(status, "formal", FORMAL_RULE, summary, items)
+        report.data["formal"] = {
+            "registry_dir": result["registry_dir"], "freshness": dict(counts), "current_verdicts": dict(current),
+            "checks": [{k: row[k] for k in ("id", "skill", "status", "verdict", "record", "revision", "reasons")}
+                       for row in rows if full or row["status"] != "CURRENT" or row["verdict"] != "PASS"],
+            "impact": result.get("impact")}
         if result.get("registry_dir") in (PRIVATE_REGISTRY, OLD_REGISTRY):
             if result["registry_dir"] == OLD_REGISTRY:
                 report.add("info", "formal", FORMAL_RULE,
@@ -1982,6 +2078,7 @@ class Checker:
         """Parse docs/raw-requirements/ and return its text lines for the agent."""
         base = os.path.join(self.root, "docs", "raw-requirements")
         lines, problems, count = [], [], 0
+        report.data["requirements"] = []
         if not os.path.isdir(base):
             report.add("info", "requirements", REQUIREMENTS_RULE, "docs/raw-requirements/ is absent")
             return lines
@@ -1997,6 +2094,7 @@ class Checker:
                     problems.append("%s: not valid JSON (%s)" % (self.rel(path), exc))
                     continue
                 count += 1
+                report.data["requirements"].append({"path": self.rel(path), "content": node})
                 lines.append("### " + self.rel(path))
                 lines.extend(requirement_lines(node))
         if problems:
@@ -2016,9 +2114,9 @@ def squash(text):
     return " ".join(text.split())
 
 
-def check_findings(root, lines):
+def check_findings(report, root, lines):
     """Check review finding lines against the improve-harness shape and the files they cite."""
-    report, good, bad, commands = Report(), 0, [], []
+    good, bad, commands = 0, [], []
     for number, raw in enumerate(lines, 1):
         line = raw.strip()
         if not line.startswith("- "):
@@ -2073,7 +2171,6 @@ def check_findings(root, lines):
     if commands:
         report.add("info", "findings", FINDING_RULE,
                    "%d command source(s): quote taken as given" % len(commands), commands)
-    return report
 
 
 def retrieval_steps(index_text):
@@ -2124,7 +2221,7 @@ def activation(text):
     return checked, scopes[0] if len(scopes) == 1 else None
 
 
-def session_manifest(root, model, host):
+def session_manifest(root, model, host, data):
     """Files INDEX's Session retrieval selects for this model and host."""
     docs = os.path.join(root, "docs-harness")
     claude_model = "claude" in (model or "").lower()
@@ -2141,11 +2238,22 @@ def session_manifest(root, model, host):
         with open(path, encoding="utf-8", errors="replace") as handle:
             return handle.read()
 
+    session = {"model": model, "host": host, "persona": None, "steps": [], "plans": [], "tickets": []}
+    data["session"] = session
     index_text = read(os.path.join(docs, "INDEX.md"))
     lines = ["## Session reads (docs-harness/INDEX.md > Session retrieval)",
              "model: %s | host: %s" % (model or "not given", host),
              "Read every file marked 'read' in step order; each extra line names the owner of its rule."]
     for number, text in retrieval_steps(index_text):
+        entries = []
+        session["steps"].append({"step": int(number), "entries": entries})
+
+        def select(path, note="", announce=False):
+            entries.append({"path": path, "note": note or None, "announce": announce})
+
+        def note(message):
+            entries.append({"note": message})
+
         lines.append("step %s:" % number)
         targets = []
         for target in LINK_RE.findall(strip_code(text)):
@@ -2155,57 +2263,63 @@ def session_manifest(root, model, host):
                 if path not in targets:
                     targets.append(path)
         if not targets and "--quick" in text:
-            lines.append("  this command")
+            note("this command")
         for path in targets:
             name = rel(path)
             if host == "unknown" and name in (
                     "docs-harness/claude-instructions/README.md",
                     "docs-harness/agy-instructions/README.md"):
-                lines.append("  host unknown: rerun with --model or --host to select %s" % name)
+                note("host unknown: rerun with --model or --host to select %s" % name)
                 continue
             if name == "docs-harness/claude-instructions/README.md":
                 if not claude_guides:
                     if model:
-                        lines.append("  skip Claude instructions (host %s, non-Claude model)" % host)
+                        note("skip Claude instructions (host %s, non-Claude model)" % host)
                     else:
-                        lines.append("  model unknown: rerun with --model to select %s" % name)
+                        note("model unknown: rerun with --model to select %s" % name)
                     continue
-                owner = " (owner: %s)" % name
+                owner = "owner: %s" % name
                 for md in markdown_files(os.path.dirname(path), root):
                     sub = md[len("docs-harness/claude-instructions/"):]
                     if "/" in sub and sub != "mods/README.md":
                         continue
-                    lines.append("  read %s%s" % (md, owner if md != name else ""))
+                    select(md, owner if md != name else "")
                 continue
             if name == "docs-harness/agy-instructions/README.md":
                 if host != "agy":
-                    lines.append("  skip Antigravity instructions (host %s)" % host)
+                    note("skip Antigravity instructions (host %s)" % host)
                     continue
                 for md in markdown_files(os.path.dirname(path), root):
-                    lines.append("  read %s" % md)
+                    select(md)
                 continue
             if name == "docs-harness/project-constraints/README.md":
                 for md in markdown_files(os.path.dirname(path), root):
                     status = metadata(read(os.path.join(root, md))).get("STATUS")
-                    lines.append("  read %s%s" % (md, " (STATUS: %s)" % status if status else ""))
+                    select(md, "STATUS: %s" % status if status else "")
                 continue
-            lines.append("  read %s" % name)
+            select(name)
             if name == "docs-harness/PERSONA.md":
                 picked = [m.group(2) for m in map(CHECKBOX_RE.match, read(path).split("\n"))
                           if m and m.group(1) != " "]
                 choice = (re.sub(r"\*\*(.+?)\*\*.*", r"\1", picked[0]) if len(picked) == 1
                           else "Default (%d personas checked; PERSONA.md fallback rule)" % len(picked))
-                lines.append("  persona: %s" % choice)
+                session["persona"] = choice
+                note("persona: %s" % choice)
             elif name == "docs-harness/layers/README.md":
-                lines.extend(layer_lines(os.path.dirname(path), root, model, read, possible_claude_code))
+                select_layers(os.path.dirname(path), root, model, read, possible_claude_code, select, note)
+        for entry in entries:
+            if "path" in entry:
+                suffix = " (%s)" % entry["note"] if entry["note"] else ""
+                lines.append("  read " + entry["path"] + suffix)
+            else:
+                lines.append("  " + entry["note"])
         if "plans/active/" in text:
-            lines.extend(work_lines(docs, root, read))
+            lines.extend(work_lines(docs, root, read, session))
     return lines
 
 
-def layer_lines(layers, root, model, read, possible_claude_code):
+def select_layers(layers, root, model, read, possible_claude_code, select, note):
     """Enabled exact add-ons and applicable hooks (layers/README.md, hooks/README.md)."""
-    lines = []
     found = sorted((d for d in os.listdir(layers) if re.match(r"^layer-\d+$", d)),
                    key=lambda d: int(d.split("-")[1]))
     for layer in found:
@@ -2215,19 +2329,19 @@ def layer_lines(layers, root, model, read, possible_claude_code):
                            if n.endswith(".md") and n not in ("README.md", "reasons-and-purposes.md")
                            and os.path.isfile(os.path.join(agents, n)))
             if not model:
-                lines.append("  %s add-on: no --model given; compare your exact model+effort"
-                             " identifier with: %s" % (layer, ", ".join(names) or "none"))
+                note("%s add-on: no --model given; compare your exact model+effort"
+                     " identifier with: %s" % (layer, ", ".join(names) or "none"))
             elif model in names:
                 path = os.path.join(agents, model + ".md")
                 enabled, _ = activation(read(path))
                 if enabled is False:
-                    lines.append("  skip %s add-on %s (unchecked)" % (layer, model))
+                    note("skip %s add-on %s (unchecked)" % (layer, model))
                 else:
-                    lines.append("  read %s (announce its path to the User first;"
-                                 " owner: docs-harness/layers/README.md)"
-                                 % os.path.relpath(path, root).replace(os.sep, "/"))
+                    select(os.path.relpath(path, root).replace(os.sep, "/"),
+                           "announce its path to the User first; owner: docs-harness/layers/README.md",
+                           announce=True)
             else:
-                lines.append("  %s add-on: none matches %s" % (layer, model))
+                note("%s add-on: none matches %s" % (layer, model))
         hooks = os.path.join(layers, layer, "hooks")
         if not os.path.isdir(hooks):
             continue
@@ -2242,25 +2356,25 @@ def layer_lines(layers, root, model, read, possible_claude_code):
             state, scope = activation(read(path))
             where = os.path.relpath(path, root).replace(os.sep, "/")
             if state and scope == "claude-code" and not possible_claude_code:
-                lines.append("  skip hook %s (requires a Claude model on Claude Code CLI or desktop)" % name)
+                note("skip hook %s (requires a Claude model on Claude Code CLI or desktop)" % name)
             elif state:
-                lines.append("  read %s (hook %s checked; owner: %s)"
-                             % (where, name, os.path.relpath(os.path.join(hooks, "README.md"),
-                                                             root).replace(os.sep, "/")))
+                owner = os.path.relpath(os.path.join(hooks, "README.md"), root).replace(os.sep, "/")
+                select(where, "hook %s checked; owner: %s" % (name, owner))
             elif state is None:
-                lines.append("  read %s (hook %s has no Activation checklist)" % (where, name))
+                select(where, "hook %s has no Activation checklist" % name)
             else:
-                lines.append("  skip hook %s (unchecked)" % name)
-    return lines
+                note("skip hook %s (unchecked)" % name)
 
 
-def work_lines(docs, root, read):
+def work_lines(docs, root, read, session):
     """Active plan and ticket metadata, never their bodies (INDEX step 7)."""
     lines = ["  metadata only; read a body when the task needs that record"]
     plans = [md for md in markdown_files(os.path.join(docs, "plans", "active"), root)
              if not md.endswith("/README.md")]
     for md in plans:
         fields = metadata(read(os.path.join(root, md)))
+        session["plans"].append({"path": md, "id": fields.get("ID"), "title": fields.get("TITLE"),
+                                 "status": fields.get("STATUS"), "priority": fields.get("PRIORITY")})
         lines.append("  plan %s | %s | %s | %s | %s" % (
             md, fields.get("ID", "no ID"), fields.get("TITLE", "no TITLE"),
             fields.get("STATUS", "no STATUS"), fields.get("PRIORITY", "no PRIORITY")))
@@ -2272,6 +2386,8 @@ def work_lines(docs, root, read):
     for path in tickets:
         md = os.path.relpath(path, root).replace(os.sep, "/")
         fields = ticket_header(read(path))
+        session["tickets"].append({"path": md, "id": fields.get("ticket_id"),
+                                   "title": fields.get("title"), "status": fields.get("status")})
         lines.append("  ticket %s | %s | %s | %s" % (
             md, fields.get("ticket_id", "no ticket_id"), fields.get("title", "no title"),
             fields.get("status", "no status")))
@@ -2285,9 +2401,17 @@ def default_root():
     return os.path.abspath(os.path.join(here, os.pardir, os.pardir, os.pardir, os.pardir))
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(
+class JsonParser(argparse.ArgumentParser):
+    def error(self, message):
+        raise ValueError(message)
+
+
+def options(argv):
+    parser_type = JsonParser if "--json" in argv else argparse.ArgumentParser
+    parser = parser_type(
         description="Read-only Harness drift check. Exit 0 clean, 1 drift, 2 error.")
+    parser.add_argument("--json", action="store_true",
+                        help="return a single versioned JSON document, including drift and errors")
     parser.add_argument("--quick", action="store_true",
                         help="only INDEX's session-start alignment check")
     parser.add_argument("--formal", action="store_true",
@@ -2346,62 +2470,51 @@ def main(argv=None):
         parser.error("--full and --baseline require --formal")
     if args.formal and (args.quick or args.session or args.record or args.findings or args.next_id):
         parser.error("--formal cannot be combined with --quick, --session, --record, --findings or --next-id")
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    return args
 
-    root = os.path.abspath(args.root) if args.root else default_root()
+
+def check_mode(args):
+    for mode in ("findings", "prd", "ticket", "record", "domain", "next_id", "quick"):
+        if getattr(args, mode):
+            if mode == "ticket" and args.check_resolution:
+                return "resolution"
+            return mode.replace("_", "-")
+    return "full"
+
+
+def collect(args, root, report):
+    """Collect once. The text renderer keeps its existing command-specific appendices."""
     if args.findings:
         if hasattr(sys.stdin, "reconfigure"):
             sys.stdin.reconfigure(encoding="utf-8", errors="replace")
-        report = check_findings(root, sys.stdin.read().splitlines())
-        print("harness-check findings | root: %s" % root.replace(os.sep, "/"))
-        report.emit()
-        return 1 if report.drift() else 0
+        check_findings(report, root, sys.stdin.read().splitlines())
+        return None, []
     checker = Checker(root)
     if not os.path.isfile(checker.index):
-        print("[error] no docs-harness/INDEX.md under %s" % root)
-        return 2
+        raise FileNotFoundError("no docs-harness/INDEX.md under %s" % root)
 
-    report = Report()
     if args.prd:
         _, folder = checker.ticket_paths(args.prd)[0]
-        print("harness-check PRD | root: %s | ticket: %s" % (root.replace(os.sep, "/"), checker.rel(folder)))
         checker.check_prd(report, folder)
-        report.emit()
-        return report.exit_code()
+        return checker.rel(folder), []
     if args.ticket:
         tickets = checker.ticket_paths(args.ticket)
-        print("harness-check %s | root: %s | ticket: %s" % (
-            "resolution" if args.check_resolution else "ticket", root.replace(os.sep, "/"),
-            checker.rel(tickets[0][1])))
         checker.check_metadata(report, None, tickets)
         checker.check_tickets(report, tickets, scoped=True, resolving=args.check_resolution)
-        report.emit()
-        return report.exit_code()
+        return checker.rel(tickets[0][1]), []
     if args.record:
         path = args.record if os.path.isabs(args.record) else os.path.join(root, args.record)
         if not os.path.isfile(path):
-            print("[error] record not found: %s" % args.record)
-            return 2
+            raise FileNotFoundError("record not found: %s" % args.record)
         checker.check_record(report, os.path.abspath(path))
-        print("harness-check record | root: %s" % root.replace(os.sep, "/"))
-        report.emit()
-        return 1 if report.drift() else 0
+        return checker.rel(path), []
     resources = checker.resources()
     if args.domain:
-        print("harness-check domain | root: %s" % root.replace(os.sep, "/"))
         checker.check_domains(report, resources, focused=True, since=args.since, changed=args.changed)
-        report.emit()
-        return report.exit_code()
+        return None, []
     if args.next_id:
         checker.check_ids(report, resources)
-        lines = checker.next_identity(report, resources, args.next_id, args.slug)
-        print("harness-check next-id | root: %s" % root.replace(os.sep, "/"))
-        report.emit()
-        print()
-        for line in lines:
-            print(line)
-        return 1 if report.drift() else 0
+        return None, checker.next_identity(report, resources, args.next_id, args.slug)
     checker.check_routing(report, resources)
     checker.check_index_links(report)
     checker.check_folder_tree(report)
@@ -2422,24 +2535,51 @@ def main(argv=None):
         if args.requirements:
             requirement_text = checker.requirements(report)
 
-    print("harness-check %s | root: %s" % ("quick" if args.quick else "full",
-                                            root.replace(os.sep, "/")))
-    report.emit()
+    appendix = []
     if requirement_text:
-        print()
-        print("## docs/raw-requirements (User-owned: compare with the implementation, never edit)")
-        for line in requirement_text:
-            print(line)
+        appendix.append("## docs/raw-requirements (User-owned: compare with the implementation, never edit)")
+        appendix.extend(requirement_text)
     if args.session:
-        print()
-        for line in session_manifest(root, args.model, args.host):
-            print(line)
+        if appendix:
+            appendix.append("")
+        appendix.extend(session_manifest(root, args.model, args.host, report.data))
+    return None, appendix
+
+
+def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    argv = sys.argv[1:] if argv is None else argv
+    report = Report()
+    mode, root, target = "arguments", None, None
+    try:
+        args = options(argv)
+        mode = check_mode(args)
+        root = os.path.abspath(args.root) if args.root else default_root()
+        requested = args.ticket or args.prd or args.record
+        if requested:
+            target = requested.replace(os.sep, "/")
+        target, appendix = collect(args, root, report)
+    except Exception as exc:
+        message = str(exc) if isinstance(exc, FileNotFoundError) else f"{type(exc).__name__}: {exc}"
+        if "--json" not in argv:
+            print("[error] " + message)
+            return 2
+        report.add("error", "arguments" if mode == "arguments" else "execution",
+                   "harness-check --help", message)
+    if "--json" in argv:
+        print(json.dumps(report.document(mode, root, target), ensure_ascii=False, separators=(",", ":")))
+    else:
+        heading = "harness-check %s | root: %s" % ("PRD" if mode == "prd" else mode, root.replace(os.sep, "/"))
+        if mode in ("ticket", "resolution", "prd"):
+            heading += " | ticket: " + target
+        print(heading)
+        report.emit()
+        if appendix:
+            print()
+            print("\n".join(appendix))
     return report.exit_code()
 
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main())
-    except Exception as exc:  # an unexpected failure is reported, never hidden
-        print("[error] %s: %s" % (type(exc).__name__, exc))
-        sys.exit(2)
+    sys.exit(main())

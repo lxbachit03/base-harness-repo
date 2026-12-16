@@ -41,6 +41,9 @@ routing hoặc dependency; không tự bootstrap tài liệu team.
 
 ## Skills và kiểm tra
 
+Thêm [`--json`](.agents/skills/harness-check/references/json-output.md) vào lệnh
+`harness_check.py` để lọc kết quả theo trạng thái, vị trí và bằng chứng.
+
 Phiên chính mặc định là Bale, giữ model hiện tại và tự làm việc nhỏ. Worker
 có vai trò riêng từ lúc khởi chạy, thực hiện phạm vi được giao và trả bằng
 chứng cho coordinator theo `docs-harness/harness-constraints/1120-session-role-and-judgment.md`.
