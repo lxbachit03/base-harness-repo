@@ -1310,7 +1310,8 @@ class Checker:
             item = "%s (%s): %s, recorded %s" % (
                 row["id"], row["skill"], row["status"], row["verdict"] or "none")
             if row["revision"]:
-                item += " at %s in %s" % (row["revision"][:12], row["record"])
+                source = "working tree based on" if "run" in row else "at"
+                item += " %s %s in %s" % (source, row["revision"][:12], row["record"])
             items.append(item)
             if full:
                 items.append("  " + row["claim"])

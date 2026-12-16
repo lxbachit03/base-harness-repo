@@ -109,6 +109,12 @@ yêu cầu `$formal-verification Khởi tạo Registry cá nhân cho dự án n�
 Nếu đã có thư mục `formal-verification/` ở gốc, hãy yêu cầu chuyển dữ liệu cũ.
 Xem [các lệnh khởi tạo và chuyển dữ liệu](docs-harness/formal-verification/README.md#consumer-setup).
 
+Khi đã đăng ký phép kiểm tra, bạn có thể yêu cầu
+`$formal-verification Chạy lại example.split và lưu bằng chứng vào Registry cá nhân.`
+Thay `example.split` bằng mã trong báo cáo `--formal --full`.
+Agent sẽ [ghi lại lần chạy, đối chiếu kết quả và xem trước thay đổi](docs-harness/formal-verification/README.md#register-or-reverify-a-check).
+Registry tự tính các mã băm. Chỉ `--write` mới cập nhật kết quả đã lưu.
+
 Thư mục `local/` có quy tắc bỏ qua Git riêng. Trong
 `docs-harness/formal-verification/`, quy trình đồng bộ chỉ cập nhật
 `README.md` dùng chung. Dòng `formal-git` cảnh báo tệp Git đã theo dõi

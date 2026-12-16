@@ -88,6 +88,13 @@ Return evidence to the existing improvement record, the ticket's
 or the direct coding reply. Retain models and results in a project
 registry only when recording them is in scope.
 
+When asked to save or update evidence, follow
+[capture and review](../../../docs-harness/formal-verification/README.md#register-or-reverify-a-check)
+**before running** the verifier. Check the registered claim and prerequisites,
+capture the reviewed command, then inspect its output and preview the
+verdict. Use `--write` only for the authorized check. Report affected
+dependents. Never copy hashes from a status report into evidence.
+
 For a [Harness status report](../../../docs-harness/formal-verification/README.md#harness-status),
 reuse the formal rows. Identify the check to rerun and its prerequisites.
 Leave verification and repairs for a request that includes them.

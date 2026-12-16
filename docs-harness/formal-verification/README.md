@@ -220,21 +220,83 @@ consumer claims.
    change the result. Use repository-relative paths with forward slashes.
    Optional `requires` lists prerequisite check IDs in the same model.
    Keep dependencies acyclic.
-2. Review the changed sources and their translation. Respect each
-   specialist's own checks, including Z3 source fingerprints. Run the
-   affected checks in prerequisite order. Record the command, versions,
-   assumptions, limits, result and controls in the authorized evidence
-   record. A new check without evidence stays `INCONCLUSIVE`.
-3. Only when recording evidence is in scope, use `--json` on the verified
-   inputs. Confirm they still match the run and the cited record.
-   Set that check's entry in `evidence.json` under `model-id.check-id`.
-   Use the full 40-character Git revision identifying the verified source,
-   the actual `verdict` (`PASS`, `FAIL` or `INCONCLUSIVE`) and the complete
-   `observed_sha256` map as `sha256`. Preserve other snapshots. Never
-   promote an unavailable input or copy hashes just to clear a warning.
-4. Rerun the registry. Verify downstream comparisons against the new
-   prerequisite evidence before recording their own results. Remove
-   a retired check and its snapshot together after reviewing dependents.
+2. Review the sources and their translation, including Z3 source
+   fingerprints. A new check without evidence stays `INCONCLUSIVE`.
+   Before capturing a dependent, verify that every prerequisite is
+   `CURRENT` with a recorded `PASS`. Resolve any counterexample first.
+3. When saving evidence is in scope, capture the actual verifier run,
+   review it and preview the change as below. A status report cannot
+   serve as a run. Keep `evidence.json` under the recorder's control.
+4. After writing, inspect `harness-check --formal --full`. Rerun each
+   affected comparison separately within scope. When retiring a check,
+   review dependents and remove its definition and snapshot together.
+
+### Capture and review
+
+Run from the Git root. For example, the base policy check uses the
+declared runner below. In a consumer, substitute the local check ID,
+runner and arguments. With `--root DIR`, the verifier runs in DIR.
+Use the exact forward-slash paths declared in `inputs`. Review the
+script and arguments yourself. Only `--capture` runs the explicit
+Python command after `--`. Use each specialist's usual tool setup.
+
+```powershell
+$registry = '.agents/skills/formal-verification/scripts/registry.py'
+$run = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString() + '.json')
+python -I $registry --capture harness-permissions.z3 --out $run -- .agents/skills/z3-constraints/scripts/check.py
+(Get-Content -LiteralPath $run -Raw -Encoding UTF8 | ConvertFrom-Json).run
+```
+
+Choose a new file outside this checkout or in ignored private `records/`.
+Receipts contain local paths, arguments and output. Keep secrets out and
+retain needed receipts privately. The verifier may have its own output
+options. The Registry checks inputs and prior evidence before and after
+execution. Capture exits 0 for a possible PASS, 1 for a possible FAIL,
+or 2 for INCONCLUSIVE or a refused operation. Check for a receipt.
+
+Review the exact claim, coverage, controls and limits. Check any runtime
+observations separately. Keep the command, versions, assumptions, result
+and controls in the declared `record`. An existing record must match its
+capture. After editing it, capture again. A new note can be created
+between capture and preview. Keep earlier historical records intact.
+
+| Output | Supported interpretation |
+| --- | --- |
+| TLC completed a bounded search or found a violation | Check properties and trace before choosing PASS or FAIL. |
+| Z3 policy or SMT runner | Review the full policy or model and expected answers. A filtered policy query cannot certify the whole policy. |
+| Lean or Rocq | Check the targets and assumptions. A failed proof attempt leaves the claim open. |
+| Project adapter | Emit one JSON object with the check `id`, `verdict` and nonempty `evidence`. Use exit 0 for PASS or 1 for FAIL. |
+| Missing tool, unknown output or incomplete coverage | Use INCONCLUSIVE or leave the prior evidence untouched. Exit 0 alone cannot justify PASS. |
+
+For a reviewed pass, preview first. To cover several configurations of
+one check, pass all receipts after `--record` together. Use the same
+runner and exit code. Keep deliberate negative controls separate.
+
+```powershell
+python -I $registry --record $run --verdict PASS --json
+```
+
+Check the previous status, record, input hashes and affected dependents.
+In a preview, `freshness` describes the proposed catalog state. Inspect
+the registry separately for its current state. Only after review,
+publish the same selection with `--write`.
+
+```powershell
+python -I $registry --record $run --verdict PASS --write
+python -I .agents/skills/harness-check/scripts/harness_check.py --formal --full
+```
+
+Recording exits 0 for an accepted preview, write or identical retry,
+including a reviewed FAIL or INCONCLUSIVE. A refusal exits 2. On changed
+inputs, another checkout, a different HEAD or a newer result, inspect
+the change and capture again. If another writer owns `evidence.json.lock`,
+wait for it to finish. A write replaces one result atomically.
+
+The revision anchors the working tree at capture. Hashes cover the
+actual declared inputs, including local edits. New results also bind
+the runner, exit code and receipt digests to the snapshot. Earlier
+version 1 results remain readable. Checksums detect accidental edits.
+They do not authenticate the operator or establish proof coverage.
 
 Files use SHA-256 of UTF-8 text without a leading BOM, with CRLF and CR
 normalized to LF. Other whitespace and comments count. `@definition`
