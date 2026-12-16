@@ -207,3 +207,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Compare YGZ ticket reviews with and without formal methods](1215-ygz-formal-methods-controlled-trial.md) — `#187_IMPROVE_HARNESS_1215`, `PRIORITY: [MEDIUM]`
 - [Choose proportionate formal checks for everyday Harness work](1215-formal-verification-in-practice.md) — `#188_IMPROVE_HARNESS_1215`, `PRIORITY: [MEDIUM]`
 - [Keep personal consumer verification data out of Git and Harness sync](1215-private-consumer-verification.md) — `#189_IMPROVE_HARNESS_1215`, `PRIORITY: [MEDIUM]`
+- [Prefer deterministic checks across AI providers](1215-deterministic-checks.md) — `#190_IMPROVE_HARNESS_1215`, `PRIORITY: [MEDIUM]`

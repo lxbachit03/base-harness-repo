@@ -56,8 +56,11 @@ lines to `python -I .agents/skills/harness-check/scripts/harness_check.py --find
 and run it until its RESULT is clean: fix each line it lists, or drop a finding that
 has no source line.
 
-A mechanical mistake (a fixed pattern, a naming or file-location rule) gets a check in
-an existing script as its proposal, ahead of a new written rule.
+For a mechanical mistake (a fixed pattern, naming rule or file location),
+propose a deterministic check in an existing script before adding a written
+rule. Prefer checks that run independently of the agent's model or provider.
+Return a short verdict and point to the evidence. Ask the User about any
+unresolved policy choice before encoding it.
 
 Every new authorized improvement, including a small single-session change,
 gets one Markdown record directly under harness-improvements/ at the repository root.
