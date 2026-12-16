@@ -213,3 +213,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Plan Base Harness and consumer syncs before editing](1216-plan-harness-sync.md) — `#193_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
 - [Capture verifier runs and validate Formal Registry evidence before recording](1216-record-formal-evidence.md) — `#194_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
 - [Check PRD report criteria and questions against ticket DoD](1216-check-prd-ac-dod.md) — `#195_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
+- [Check Domain metadata and freshness against changed sources](1216-check-domain-freshness.md) — `#196_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`

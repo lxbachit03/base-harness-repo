@@ -7,6 +7,11 @@ New observed knowledge keeps `TAG: [UNCERTAIN]` with creation kind
 explicitly confirmed uses `TAG: [CONFIRMED]` with creation kind
 `DOMAIN_CONFIRMED`.
 
+List one source per reference. Use repository-relative paths, quoted
+paths in backticks, local Markdown links or full resource IDs. Include
+the source file for each symbol. Follow the domain guide's dependency
+format so `harness_check.py --domain` can select affected claims.
+
 ID: #<next-sequence>_<creation-kind>_<MMDD>
 TAG: [DOMAIN]
 TAG: [UNCERTAIN]
@@ -34,8 +39,9 @@ Freshness: <CURRENT|STALE>
 Validation result: <what was checked and observed>
 Changed sources: <None or paths/symbols that triggered review>
 
-<Set CURRENT only after recording the validation scope and observed result.
-Use STALE with STATUS: needs-review when affected claims cannot be revalidated.>
+<Use active with CURRENT after recording the validation scope and result.
+Use needs-review with STALE and name the unresolved claim in Validation result.
+Keep the original ID, creation date and User-confirmed statements.>
 
 ## Confidence
 

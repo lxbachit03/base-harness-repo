@@ -52,8 +52,9 @@ Stop here for intake-only work.
    and applicable artifacts. Add a triaged `ticket-DoD.md` item whenever
    the work needs a User answer or action. Close items with the answer
    and where it was applied.
-5. For domain discovery or runtime changes apply docs-harness/domain/README.md;
-   pair every reported risk with an inline mitigation or investigation proposal.
+5. For domain discovery or runtime changes, follow the
+   [domain check and scoped review](../../../docs-harness/domain/README.md#check-metadata-and-change-impact).
+   Pair every reported risk with an inline mitigation or investigation proposal.
 6. Keep the ticket open while a required claim is contradicted or lacks
    adequate evidence. Separate unrelated registry drift from ticket scope.
    Before marking resolved, run the ticket check with `--check-resolution`

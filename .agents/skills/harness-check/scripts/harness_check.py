@@ -11,6 +11,7 @@ Usage (from any directory):
     ... harness_check.py --record harness-improvements/<record>.md
     ... harness_check.py --ticket PATH [--check-resolution] [--root PATH]
     ... harness_check.py --prd PATH [--root PATH]
+    ... harness_check.py --domain [--since REV | --changed PATH ...] [--root PATH]
 
 --findings      check review finding lines read from stdin instead of the
                 repository: each "- " line must have the improve-harness shape
@@ -26,6 +27,9 @@ Usage (from any directory):
 
 --ticket PATH   check one ticket folder or ticket.md and its Definition of Done
 --prd PATH      compare PRD research reports and questions in one ticket folder
+--domain        check domain records and select claims to review for local changes
+--since REV     include committed changes from REV to HEAD
+--changed PATH  use explicit repository-relative paths instead of Git
 --check-resolution  apply resolution checks before changing the ticket status
 
 --quick         run only INDEX's session-start alignment check
@@ -72,6 +76,8 @@ METADATA_RULE = "docs-harness/templates/README.md > Common metadata"
 TICKET_RULE = "docs-harness/tickets/README.md > Work and lifecycle"
 DOD_RULE = "docs-harness/tickets/README.md > Ticket DoD"
 PRD_RULE = "docs-harness/tickets/README.md > PRD report consistency"
+DOMAIN_RULE = "docs-harness/domain/README.md > Capture and layout"
+FRESHNESS_RULE = "docs-harness/domain/README.md > Freshness after changes"
 ENTRY_RULE = "docs-harness/templates/README.md > Routing and proof"
 LINK_RULE = "docs-harness/templates/README.md > Routing and proof"
 MIRROR_RULE = "docs/tools/claude/README.md > 7.1"
@@ -179,8 +185,12 @@ def metadata(text):
     fields = {}
     for line in head.split("\n"):
         match = FIELD_RE.match(line.strip())
-        if match and match.group(1) not in fields:
-            fields[match.group(1)] = match.group(2).strip()
+        if match:
+            name, value = match[1], match[2].strip()
+            if name == "TAG" and name in fields:
+                fields[name] += " " + value
+            else:
+                fields.setdefault(name, value)
     return fields
 
 
@@ -229,6 +239,97 @@ def filled(value):
     """Discard blank text, bare checkboxes and unfilled template prompts."""
     value = re.sub(r"^\s*[-*] +\[[ xX]\] *", "", value).strip()
     return bool(value and not (value.startswith("<") and value.endswith(">")))
+
+
+DOMAIN_FOLDER = re.compile(r"(\d{4})-[a-z0-9]+(?:-[a-z0-9]+)*")
+DOMAIN_KINDS = ("DOMAIN_UNCERTAIN", "DOMAIN_CONFIRMED")
+DOMAIN_REFERENCE = re.compile(r"(?<!\w)#\d{3,}_[A-Z][A-Z_]*_\d{4}\b")
+FRESHNESS_FIELDS = ("Last validated", "Validation scope", "Freshness", "Validation result", "Changed sources")
+
+
+def domain_metadata(text, name, folder, problems):
+    """The ID records creation. Current confirmation comes only from the two classifications."""
+    head = re.split(r"^## ", text, maxsplit=1, flags=re.M)[0]
+    fields = metadata(head)
+    counts = Counter(m[1] for line in head.splitlines() if (m := FIELD_RE.match(line.strip())))
+    for field in REQUIRED_FIELDS:
+        if counts[field] != 1 or (field != "REFERENCES" and not filled(fields.get(field, ""))):
+            problems.append(f"{name}: expected one populated {field} field")
+    tags = fields.get("TAG", "")
+    tokens = re.findall(r"\[([A-Z_]+)\]", tags)
+    if (not re.fullmatch(r"\[[A-Z_]+\](?:[,\s]*\[[A-Z_]+\])*", tags)
+            or tokens.count("DOMAIN") != 1 or len(tokens) != 2
+            or tokens.count("CONFIRMED") + tokens.count("UNCERTAIN") != 1):
+        problems.append(f"{name}: expected [DOMAIN] and exactly one [CONFIRMED] or [UNCERTAIN], got {tags!r}")
+    ident = ID_RE.fullmatch(fields.get("ID", ""))
+    created = fields.get("CREATED", "")
+    match = DOMAIN_FOLDER.fullmatch(folder)
+    if not match:
+        problems.append(f"{name}: expected <MMDD>-<lowercase-kebab-case-name>/README.md")
+    if not ident or ident[2] not in DOMAIN_KINDS:
+        problems.append(f"{name}: expected a DOMAIN_UNCERTAIN or DOMAIN_CONFIRMED creation ID")
+    if not valid_date(created):
+        problems.append(f"{name}: invalid CREATED date {created!r}")
+    elif any(day != created[5:7] + created[8:] for day in (match and match[1], ident and ident[3]) if day):
+        problems.append(f"{name}: folder, ID and CREATED must agree on MMDD")
+    if fields.get("PRIORITY") not in PRIORITIES:
+        problems.append(f"{name}: invalid PRIORITY")
+
+    refs = re.search(r"^REFERENCES:[ \t]*(.*(?:\n(?:[ \t]+|[-*] ).*)*)", head, re.M)
+    references = refs[1].strip() if refs else ""
+    values = [re.sub(r"^[-*]\s+", "", line.strip()) for line in references.splitlines()]
+    if not values or any(not filled(v) or v.lower() in ("none", "tbd", "n/a", "-") for v in values):
+        problems.append(f"{name}: supply concrete REFERENCES")
+    for heading in ("Domain Statement", "Evidence/Authority", "Confidence", "Open Questions"):
+        if not filled(section(text, heading)):
+            problems.append(f"{name}: missing or empty ## {heading}")
+    return fields, references, section(text, "Evidence/Authority")
+
+
+def domain_freshness(text, name, fields, problems):
+    """Validate the recorded review separately from any newly detected source overlap."""
+    if SECTION_RE.findall(text).count("Freshness") != 1:
+        problems.append(f"{name}: expected one ## Freshness section")
+        return
+    body = section(text, "Freshness")
+    review = {}
+    for label in FRESHNESS_FIELDS:
+        values = re.findall(rf"^{label}:[ \t]*(.*)$", body, re.M)
+        if (len(values) != 1 or not filled(values[0]) or
+                (label != "Changed sources" and values[0].strip().lower() in ("none", "tbd", "n/a"))):
+            problems.append(f"{name}: expected one populated {label} field")
+        else:
+            review[label] = values[0].strip()
+    date = review.get("Last validated")
+    if date and (not valid_date(date) or date < fields.get("CREATED", "")):
+        problems.append(f"{name}: invalid Last validated date or earlier than CREATED: {date}")
+    state, status = review.get("Freshness"), fields.get("STATUS")
+    if (state, status) not in (("CURRENT", "active"), ("STALE", "needs-review")):
+        problems.append(f"{name}: got {status}/{state or 'unknown'}, expected active/CURRENT or needs-review/STALE")
+    elif state == "STALE":
+        result = review.get("Validation result", "see ## Freshness")
+        problems.append(f"{name}: recorded STALE ({date or 'unknown date'}) — {result[:180]}")
+
+
+def domain_git_paths(root, since):
+    """Keep both sides of renames and changes that cancel between the index and worktree."""
+    def git(*args):
+        command = ["git", "--no-optional-locks", "-C", root, *args]
+        proc = subprocess.run(command, capture_output=True, timeout=30)
+        if proc.returncode:
+            raise ValueError(proc.stderr.decode("utf-8", "replace").strip() or "Git failed")
+        return proc.stdout
+
+    if git("rev-parse", "--show-prefix").strip():
+        raise ValueError("run the comparison at the Git root")
+    diff = ("diff", "--no-ext-diff", "--no-textconv", "--no-renames", "--name-only", "-z")
+    groups = []
+    if since is not None:
+        commit = git("rev-parse", "--verify", "--end-of-options", since + "^{commit}").decode().strip()
+        groups.append(git(*diff, commit, "HEAD", "--"))
+    groups.extend((git(*diff, "--cached", "--"), git(*diff, "--"),
+                   git("ls-files", "--others", "--exclude-standard", "-z", "--")))
+    return {os.fsdecode(p) for group in groups for p in group.split(b"\0") if p}
 
 
 def check_ticket_evidence(text, name, problems, review):
@@ -1197,6 +1298,172 @@ class Checker:
         else:
             report.add("ok", "metadata", METADATA_RULE, summary)
 
+    def domain_sources(self, path, text, resources, review):
+        """Resolve citations without opening project code, following URLs or running report content."""
+        root = key(self.root) + os.sep
+        for ident in sorted(set(DOMAIN_REFERENCE.findall(text))):
+            if ident in resources:
+                yield key(resources[ident])
+            else:
+                review.add(f"{self.rel(path)}: unresolved resource {ident}")
+
+        for line in text.splitlines():
+            # Markdown targets are document-relative. Code citations and plain
+            # REFERENCES entries are repository-relative, including deleted files.
+            plain = INLINE_CODE_RE.sub(" ", line)
+            for link in LINK_RE.finditer(plain):
+                target = link[1].strip("<>")
+                resolved = self.resolve(path, target)
+                if resolved and not target.startswith("#") and key(resolved[0]).startswith(root):
+                    yield key(resolved[0])
+            cited = [m[2] for m in INLINE_CODE_RE.finditer(line)]
+            bare = re.sub(r"^\s*(?:[-*]\s+)?(?:Sources?:\s*)?", "", plain)
+            if bare.strip() and not LINK_RE.search(bare):
+                cited.append(bare.split()[0].rstrip(",;."))
+                # An unquoted line citation in prose is still a precise file reference.
+                cited.extend(re.findall(r"(?<![\w./:])([\w./\\-]+\.\w+)(?::|#)L?\d+\b", bare))
+            for name in cited:
+                name = re.split(r"#|::|:(?=L?\d)|\s+@", name.replace("\\", "/"), maxsplit=1)[0]
+                if (not name or name.startswith("/") or SCHEME_RE.match(name)
+                        or ("/" not in name and not re.search(r"\.\w+$", name)
+                            and not os.path.isfile(os.path.join(self.root, name)))):
+                    continue
+                start = os.path.dirname(path) if name.startswith("../") else self.root
+                dest = key(os.path.join(start, name))
+                if dest.startswith(root):
+                    yield dest
+
+    def check_domains(self, report, resources, *, focused=False, since=None, changed=None):
+        base = os.path.join(self.harness, "domain")
+        catalog, documents = {}, {}
+        problems, stale = [], []
+        review, unresolved = set(), set()
+        states = Counter()
+        for path, fields in resources:
+            ident = fields["ID"]
+            if ident in catalog and "_DOMAIN_" in ident:
+                problems.append(f"{self.rel(path)}: duplicate domain ID {ident}")
+            catalog[ident] = path
+            if "[DOMAIN]" in fields.get("TAG", "") or "_DOMAIN_" in ident:
+                if os.path.basename(path) != "README.md" or key(os.path.dirname(os.path.dirname(path))) != key(base):
+                    problems.append(f"{self.rel(path)}: expected a canonical README under docs-harness/domain/")
+
+        # An absent ID must not hide a canonical README from the inventory.
+        for folder in sorted(self.names(base) if os.path.isdir(base) else ()):
+            directory = os.path.join(base, folder)
+            if not os.path.isdir(directory):
+                continue
+            path = os.path.join(directory, "README.md")
+            name = self.rel(path)
+            if "README.md" not in self.names(directory) or not os.path.isfile(path):
+                problems.append(f"{name}: missing domain README")
+                continue
+            if key(os.path.realpath(path)) != key(os.path.join(os.path.realpath(self.root), name)):
+                problems.append(f"{name}: redirected domain README")
+                continue
+            text = strip_code(self.text(path), inline=False)
+            fields, refs, evidence = domain_metadata(text, name, folder, problems)
+            states.update(re.findall(r"\[(CONFIRMED|UNCERTAIN)\]", fields.get("TAG", "")))
+            previous = len(stale)
+            domain_freshness(text, name, fields, stale)
+            if len(stale) != previous:
+                unresolved.add(path)
+            docs = {path: refs + "\n" + evidence + "\n" + section(text, "Dependencies")}
+            for support in ("schemas", "data-flows"):
+                subtree = os.path.join(directory, support)
+                if key(os.path.realpath(subtree)) != key(os.path.join(os.path.realpath(directory), support)):
+                    review.add(f"{name}: redirected {support}/, inspect dependencies manually")
+                    continue
+                for here, dirs, files in os.walk(subtree):
+                    for file in sorted(files):
+                        child = os.path.join(here, file)
+                        if file.endswith(".md") and not os.path.islink(child):
+                            docs[child] = strip_code(self.text(child), inline=False)
+            documents[path] = (fields, docs)
+        count = len(documents)
+        self.record_row(report, "domain-metadata", DOMAIN_RULE, problems,
+                        f"{count} domain records, {states['CONFIRMED']} CONFIRMED, {states['UNCERTAIN']} UNCERTAIN")
+        self.record_row(report, "domain-freshness", FRESHNESS_RULE, stale,
+                        f"{count} recorded CURRENT, no revalidation" if count else "no recorded claims to assess")
+        if not count and since is None and changed is None:
+            return
+        exported = not focused and not os.path.exists(os.path.join(self.root, ".git"))
+        if exported:
+            review.add("no Git checkout, supply paths with --domain --changed")
+            changed = []
+        try:
+            paths = changed if changed is not None else domain_git_paths(self.root, since)
+            changes = {}
+            for path in sorted(paths):
+                local = path.replace("\\", "/")
+                if (not local or local.startswith("/") or SCHEME_RE.match(local)
+                        or ".." in local.split("/") or os.path.normpath(local) == "."):
+                    raise ValueError(f"expected a repository-relative changed path: {path!r}")
+                changes[key(os.path.join(self.root, local))] = local
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            report.add("error", "domain-impact", FRESHNESS_RULE,
+                       f"comparison unavailable: {exc}. Check the revision or use --domain --changed PATH")
+            return
+
+        reasons = self.domain_impact(documents, catalog, changes, review, unresolved)
+        scope = "explicit paths" if changed is not None else "local changes"
+        if exported:
+            scope = "recorded state only"
+        if since is not None:
+            scope += f" and {since} to HEAD"
+        items = []
+        for path in sorted(reasons):
+            fields = documents[path][0]
+            causes = sorted(reasons[path])
+            if len(causes) > 5:
+                causes = causes[:5] + [f"and {len(causes) - 5} more"]
+            items.append(f"{self.rel(path)} {fields.get('ID', '?')} {fields.get('TAG', '')}: "
+                         + ", ".join(causes))
+        report.add("info", "domain-impact", FRESHNESS_RULE,
+                   f"{scope} | paths {len(changes)}, domains to review {len(items)}, no verdict changed", items)
+        if review:
+            report.add("info", "domain-review", FRESHNESS_RULE,
+                       "check missing sources or non-file evidence manually", sorted(review))
+
+    def domain_impact(self, documents, catalog, changes, review, unresolved):
+        """Match declared paths, then walk the reverse dependency graph once, including cycles."""
+        owners = {key(file): path for path, (_, docs) in documents.items() for file in docs}
+        owners.update({key(os.path.dirname(path)): path for path in documents})
+        dependents = {path: set() for path in documents}
+        reasons = {path: {"unresolved recorded freshness"} for path in unresolved}
+        # Keep directory boundaries even if the last file under a prefix was removed.
+        by_source = {}
+        root = key(self.root)
+        for dest, display in changes.items():
+            while dest != root and os.path.dirname(dest) != dest:
+                by_source.setdefault(dest, set()).add(display)
+                dest = os.path.dirname(dest)
+        for path, (_, docs) in documents.items():
+            sources = set()
+            for file, text in docs.items():
+                sources.update(self.domain_sources(file, text, catalog, review))
+                if file != path:
+                    sources.add(key(file))
+            if not sources:
+                review.add(f"{self.rel(path)}: no file dependency identified")
+            for source in sorted(sources):
+                parent = owners.get(source)
+                if source == key(path):
+                    continue
+                if parent and parent != path:
+                    dependents[parent].add(path)
+                if source in by_source:
+                    reasons.setdefault(path, set()).update(by_source[source])
+                elif not os.path.exists(source):
+                    review.add(f"{self.rel(path)}: source unavailable {self.rel(source)}")
+        queue = sorted(reasons)
+        for parent in queue:
+            for child in sorted(dependents[parent]):
+                if child not in reasons:
+                    reasons[child] = {"depends on " + self.rel(parent)}
+                    queue.append(child)
+        return reasons
+
     def check_tickets(self, report, tickets, scoped=False, resolving=False):
         records, dod, review = [], [], []
         documents = set()
@@ -2044,6 +2311,12 @@ def main(argv=None):
                         help="check one ticket folder or ticket.md and its DoD")
     parser.add_argument("--prd", metavar="PATH",
                         help="compare PRD Markdown, HTML and DoD in one ticket folder")
+    parser.add_argument("--domain", action="store_true",
+                        help="inspect domain metadata, recorded freshness and change impact")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--since", metavar="REV", help="with --domain, include changes from REV to HEAD")
+    selection.add_argument("--changed", metavar="PATH", nargs="+", action="extend",
+                           help="with --domain, compare these paths instead of asking Git")
     parser.add_argument("--check-resolution", action="store_true",
                         help="with --ticket, check resolution requirements before changing status")
     parser.add_argument("--session", action="store_true",
@@ -2054,6 +2327,13 @@ def main(argv=None):
                              " Antigravity (agy) or other. Defaults to claude for Claude models,"
                              " other for another model, unknown without --model.")
     args = parser.parse_args(argv)
+    if (args.since is not None or args.changed) and not args.domain:
+        parser.error("--since and --changed require --domain")
+    if args.domain and (args.ticket is not None or args.prd is not None or args.quick or args.session
+                        or args.record or args.findings or args.next_id or args.formal or args.requirements):
+        parser.error("--domain runs separately from other checks")
+    if args.since is not None and not args.since.strip():
+        parser.error("--since needs a revision")
     if args.check_resolution and not args.ticket:
         parser.error("--check-resolution requires --ticket PATH")
     if args.prd is not None and args.ticket is not None:
@@ -2108,6 +2388,11 @@ def main(argv=None):
         report.emit()
         return 1 if report.drift() else 0
     resources = checker.resources()
+    if args.domain:
+        print("harness-check domain | root: %s" % root.replace(os.sep, "/"))
+        checker.check_domains(report, resources, focused=True, since=args.since, changed=args.changed)
+        report.emit()
+        return report.exit_code()
     if args.next_id:
         checker.check_ids(report, resources)
         lines = checker.next_identity(report, resources, args.next_id, args.slug)
@@ -2126,6 +2411,7 @@ def main(argv=None):
         checker.check_ids(report, resources)
         tickets = checker.ticket_paths()
         checker.check_metadata(report, resources, tickets)
+        checker.check_domains(report, resources)
         checker.check_tickets(report, tickets)
         checker.check_index_entries(report, resources)
         checker.check_links(report)

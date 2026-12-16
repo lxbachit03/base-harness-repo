@@ -53,6 +53,16 @@ with research. Identify the report, AC, question and DoD IDs involved.
 Report a skipped DoD comparison separately. A matching pair can still
 omit the same BA criterion.
 
+### Domain knowledge
+
+Run `python -I .agents/skills/harness-check/scripts/harness_check.py --domain`
+from the repository root for a focused review. Follow
+[change selection and interpretation](../../../docs-harness/domain/README.md#check-metadata-and-change-impact)
+for committed changes, explicit paths or an export. Report invalid
+records and recorded stale claims separately from candidates for
+revalidation. Name each source or dependency and the next claim to
+check. A read-only review leaves tags, policy and freshness untouched.
+
 ### Formal evidence on request
 
 When asked about registered models, stale evidence or formal status,
@@ -120,6 +130,8 @@ Done when every finding carries a proposal and every gap in proof is named.
 | `base-revision` | In a consumer only, an `info` row: the first line of `docs-harness/.base-revision` that the last sync wrote, or "base revision unknown" | harness-retro LOOP.md > 5. Sync to the consumer |
 | `ids` | IDs are unique, sequence numbers unreused, and the name prefix and CREATED match the ID date | templates/README.md > Immutable identity |
 | `metadata` | Required fields, PRIORITY, plan lifecycle, ticket identity, creation date, source and status in active and completed folders. Scoped checks show `ticket-lifecycle`. | templates/README.md > Common metadata and tickets/README.md > Work and lifecycle |
+| `domain-metadata`, `domain-freshness` | Canonical paths, both classifications, identity, evidence fields and recorded validation state | domain/README.md > Check metadata and change impact |
+| `domain-impact`, `domain-review` | Changed paths, dependent domains and manual review gaps. A match selects claims to inspect. | domain/README.md > Freshness after changes |
 | `ticket-records` | Ticket links, folder README, decision index and dated records, applicable artifact manifests, populated Acceptance Criteria and Validation for resolution and completion | tickets/README.md > Ticket records and decision history |
 | `ticket-dod` | Unique User item IDs, open priorities and defaults, closed outcomes and dates, required blockers and optional closeout | tickets/README.md > Ticket DoD |
 | `ticket-prd`, `prd-review` | Paired report entries, quoted AC text, question links and pending questions against open User items. Scope notes identify any excluded reports or missing ticket. | tickets/README.md > PRD report consistency |

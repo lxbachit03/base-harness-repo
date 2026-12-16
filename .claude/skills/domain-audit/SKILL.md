@@ -26,9 +26,11 @@ Done when the boundary and source map support the resource without guessed polic
 
 ## 2. Check freshness
 
-For runtime/contract changes, select affected domains by changed paths/symbols,
-REFERENCES, and dependencies. Apply the domain guide's scoped claim check and
-CURRENT/STALE rules. Continue independent work when a claim needs a decision.
+For runtime or contract changes, run the
+[domain check](../../../docs-harness/domain/README.md#check-metadata-and-change-impact).
+Inspect affected symbols and undeclared dependencies. Apply the domain
+guide's scoped claim check and CURRENT/STALE rules. Continue independent
+work when a claim needs a decision.
 
 Done when affected claims have an explicit result or a reported dependency.
 
@@ -45,9 +47,9 @@ ID and creation date, and move its claims the User did not confirm into open
 questions. Keep detailed source artifacts with their owner.
 
 Add applicable supporting schema/flow evidence, then update INDEX tree and
-classification routes. Perform a targeted manual review of the tree, route
-links, metadata, IDs, evidence state, and diff, and report the evidence
-inspected. Do not automatically commit ignored or untracked domain files.
+classification routes. Run the full Harness check. Review its findings,
+the evidence and the diff. Do not automatically commit ignored or
+untracked domain files.
 
 Report canonical path, sources, current classification, freshness results,
 proof, and unresolved decisions. A source gap needs an evidence-gathering

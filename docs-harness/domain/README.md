@@ -69,3 +69,66 @@ Continue independent authorized work and propose the next verification or
 User decision. A read-only request reports stale state inline and leaves files
 unchanged. For an authorized code change, related freshness metadata and
 routing maintenance are included in the task.
+
+## Check metadata and change impact
+
+Run the read-only [Harness checker](../../.agents/skills/harness-check/SKILL.md)
+from the repository root before relying on a domain after a change.
+Run it again after recording a validation result.
+
+```sh
+python -I .agents/skills/harness-check/scripts/harness_check.py --domain
+```
+
+The full Harness check includes domain metadata and recorded freshness.
+In a Git checkout it also checks local changes when there are domain
+records. The quick session check skips this work.
+
+| With `--domain` | Paths to compare |
+| --- | --- |
+| No other option | Staged, unstaged and untracked files visible to Git. A rename includes the old and new paths. |
+| `--since REV` | Also include differences from that commit to HEAD. Choose the revision that covers the claims under review. |
+| `--changed src/Price.cs "src/Order rules.cs"` | Use only the supplied repository-relative paths. Include both names of a rename. Use this for ignored files or a copy without Git. |
+
+To check a separate export from the base repository, give `--root` the
+export folder. Supply changed paths relative to that folder.
+
+```sh
+python -I .agents/skills/harness-check/scripts/harness_check.py --domain --root "../consumer-export" --changed src/Price.cs
+```
+
+### Declare dependencies
+
+List concrete sources in `REFERENCES` and cite the claim in
+`## Evidence/Authority`. The checker also reads `## Dependencies` when
+present and Markdown under the same domain's `schemas/` and `data-flows/`.
+
+- Use one repository-relative path per reference, such as
+  `src/Price.cs:40-56`. Use backticks in prose or for paths with spaces.
+  A directory such as `src/Billing/` covers its descendants.
+- A Markdown link resolves from the document that contains it. A
+  backticked repository path can include a line range, `#L40` or
+  `::Calculate`. Include the file path even when citing a symbol.
+- To depend on another domain, cite its full immutable ID or link
+  its canonical README. If Checkout depends on Pricing, a change to a
+  Pricing source selects both. A change to Checkout alone does not
+  select Pricing.
+
+### Interpret the result
+
+| Row | Action |
+| --- | --- |
+| `domain-metadata` | Check layout, creation ID and date, both classifications, unique fields, references and core sections. Legacy combined tags remain readable. Promotion changes the confirmation tag in place. |
+| `domain-freshness` | Read the recorded validation date, scope, result and changed sources. Use `active` with `CURRENT`. Use `needs-review` with `STALE` and identify the unresolved claim in the result. A recorded stale claim remains visible until reviewed. |
+| `domain-impact` | Inspect each listed path or dependency. The list includes dependents of unresolved freshness. Recheck the affected claims under [Freshness after changes](#freshness-after-changes). |
+| `domain-review` | Resolve unavailable sources, unknown IDs or gaps in automatic comparison. Supply an explicit path list when Git is unavailable. |
+
+Exit 0 allows review candidates. Exit 1 reports inconsistent records or
+recorded stale knowledge. Exit 2 means a requested check could not run.
+Use the full check for global ID uniqueness, INDEX routes and links.
+The command never changes a record or grants confirmation.
+
+The comparison works at file and directory level. It cannot infer the
+meaning of a changed symbol, discover undeclared dependencies or decide
+whether a User confirmed a policy. Check those separately. A clean Git
+working tree alone says nothing about changes since earlier validation.

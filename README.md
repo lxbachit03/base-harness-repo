@@ -16,7 +16,8 @@ giao việc kiểm tra cho công cụ và khi nào agent cần hỏi người d�
 | Quy tắc của project, đọc ở mỗi phiên | [project-constraints/README.md](docs-harness/project-constraints/README.md) |
 | Thực thi và bằng chứng hoàn tất | [1120-work-shape-proof-completion.md](docs-harness/harness-constraints/1120-work-shape-proof-completion.md) |
 | Kế hoạch qua nhiều phiên | [plans/README.md](docs-harness/plans/README.md) |
-| Domain capture, confirmation, freshness | [domain/README.md](docs-harness/domain/README.md) |
+| Ghi nhận và xác nhận kiến thức Domain | [domain/README.md](docs-harness/domain/README.md) |
+| Tìm Domain cần kiểm tra lại khi mã nguồn thay đổi | [Kiểm tra bằng `--domain`](docs-harness/domain/README.md#check-metadata-and-change-impact) |
 | Ticket và artifact theo nhu cầu | [tickets/README.md](docs-harness/tickets/README.md) |
 | Đối chiếu AC và câu hỏi giữa báo cáo PRD, HTML và DoD | [Kiểm tra bằng `--prd`](docs-harness/tickets/README.md#prd-report-consistency) |
 | Template, ID và metadata | [templates/README.md](docs-harness/templates/README.md) |
