@@ -10,6 +10,7 @@ Usage (from any directory):
     ... harness_check.py --next-id KIND [--slug SLUG]
     ... harness_check.py --record harness-improvements/<record>.md
     ... harness_check.py --ticket PATH [--check-resolution] [--root PATH]
+    ... harness_check.py --prd PATH [--root PATH]
 
 --findings      check review finding lines read from stdin instead of the
                 repository: each "- " line must have the improve-harness shape
@@ -24,6 +25,7 @@ Usage (from any directory):
                 hashes of each ~/.harness-backup/<stamp>/ folder it names
 
 --ticket PATH   check one ticket folder or ticket.md and its Definition of Done
+--prd PATH      compare PRD research reports and questions in one ticket folder
 --check-resolution  apply resolution checks before changing the ticket status
 
 --quick         run only INDEX's session-start alignment check
@@ -57,6 +59,7 @@ import subprocess
 import sys
 import urllib.parse
 from collections import Counter
+from html.parser import HTMLParser
 
 # Paths that exist only in the base Harness repository; a consumer repository receives
 # docs-harness/, AGENTS.md and the skills, so links into these are expected to miss there.
@@ -68,6 +71,7 @@ IDENTITY_RULE = "docs-harness/templates/README.md > Immutable identity"
 METADATA_RULE = "docs-harness/templates/README.md > Common metadata"
 TICKET_RULE = "docs-harness/tickets/README.md > Work and lifecycle"
 DOD_RULE = "docs-harness/tickets/README.md > Ticket DoD"
+PRD_RULE = "docs-harness/tickets/README.md > PRD report consistency"
 ENTRY_RULE = "docs-harness/templates/README.md > Routing and proof"
 LINK_RULE = "docs-harness/templates/README.md > Routing and proof"
 MIRROR_RULE = "docs/tools/claude/README.md > 7.1"
@@ -275,6 +279,7 @@ def check_dod(text, name, final, resolving, problems, review):
     empty = any(s.strip().strip("`") == "Nothing awaiting the User." for s in lines)
     pending = {"required": [], "optional": []}
     defaulted = []
+    items = []
     open_items = 0
     for i, (start, heading) in enumerate(headings):
         where = f"{name}:{start + 1}"
@@ -295,6 +300,7 @@ def check_dod(text, name, final, resolving, problems, review):
         seen.add(uid)
         end = headings[i + 1][0] if i + 1 < len(headings) else len(lines)
         fields = bullet_fields("\n".join(lines[start + 1:end]), where, problems)
+        items.append((where, group, item[2], fields))
         if not filled(item[2]) or fields.get("kind") not in ("question", "action"):
             problems.append(f"{where}: supply a title and Kind question or action")
         priority = fields.get("priority")
@@ -338,6 +344,234 @@ def check_dod(text, name, final, resolving, problems, review):
         (problems if final else review).append(row)
     if defaulted:
         review.append(f"{name}: defaulted: " + ", ".join(defaulted))
+    return items
+
+
+# PRD reports: an entry is defined by a heading, not by mentions in prose,
+# code examples, filter controls, the BA's quoted text or reverse indexes.
+PRD_ID = r"(?:AC|Q)(?:\d+|[-.][A-Za-z0-9]+)(?:[-.][A-Za-z0-9]+)*"
+PRD_IDS = re.compile(rf"(?<![\w.-]){PRD_ID}(?![\w-])", re.I)
+PRD_LINK = re.compile(r"\[([^\]\n]*)" + LINK_RE.pattern)
+PRD_STATUS = {"pending": "pending", "answered": "answered",
+              "chờ trả lời": "pending", "đã trả lời": "answered"}
+
+
+def prd_entry(heading, where, problems, entries):
+    match = PRD_IDS.match(heading.strip())
+    if not match:
+        return None
+    ident = match[0].upper()
+    if ident in entries:
+        problems.append(f"{where}: duplicate {ident}, first at {entries[ident]['where']}")
+    entry = {"where": f"{where} {ident}", "id": ident, "refs": set(), "quotes": [], "inline": {},
+             "status": "", "question": "", "answer": ""}
+    entries[ident] = entry
+    return entry
+
+
+def prd_field(entry, line, problems):
+    """Read visible question fields in the report language or with stable English labels."""
+    if not entry["id"].startswith("Q"):
+        return
+    label, _, value = line.partition(":")
+    field = {"status": "status", "trạng thái": "status", "question": "question",
+             "câu hỏi": "question", "answer": "answer", "trả lời": "answer",
+             "câu trả lời": "answer"}.get(label.strip().casefold())
+    if not field:
+        return
+    value = " ".join(value.split())
+    if field == "status":
+        value = PRD_STATUS.get(value.casefold().rstrip("."), "")
+    if entry[field]:
+        problems.append(f"{entry['where']}: duplicate {field}")
+    entry[field] = value
+
+
+def prd_link(entry, label, href, problems):
+    """An AC points to each question. A question can list example ACs only."""
+    label, fragment = label.strip().upper(), href.lstrip("#").upper()
+    if not (PRD_IDS.fullmatch(label) or (href.startswith("#") and PRD_IDS.fullmatch(fragment))):
+        return
+    if not PRD_IDS.fullmatch(label) or href != "#" + label.lower():
+        problems.append(f"{entry['where']}: inconsistent report link {label} -> {href}")
+        return
+    if entry["id"].startswith("AC") != label.startswith("AC"):
+        if label in entry["refs"]:
+            problems.append(f"{entry['where']}: repeated link to {label}")
+        entry["refs"].add(label)
+
+
+def prd_inline(entry, label, rest):
+    """Capture a labeled copy of the question beside its AC."""
+    state, _, question = rest.lstrip(" —–-·:").partition(":")
+    state = PRD_STATUS.get(state.strip().casefold())
+    if state and label.upper() in entry["refs"]:
+        entry["inline"][label.upper()] = (state, " ".join(question.split()))
+
+
+def prd_markdown(text, path, problems):
+    entries = {}
+    entry = fence = anchor = None
+    for n, line in enumerate(text.splitlines(), 1):
+        if fence:
+            if re.fullmatch(re.escape(fence[0]) + "{%d,}" % len(fence), line.strip()):
+                if entry and entry["id"].startswith("AC"):
+                    entry["quotes"].append("\n".join(quote))
+                fence = None
+            else:
+                quote.append(line)
+            continue
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if marker:
+            fence, quote = marker[1], []
+            continue
+        clean = INLINE_CODE_RE.sub("", line)
+        for attr in ANCHOR_ATTR_RE.findall(clean):
+            if PRD_IDS.fullmatch(attr):
+                if anchor:
+                    problems.append(f"{path}:{n}: unused anchor #{anchor}")
+                anchor = attr
+        heading = HEADING_RE.match(line)
+        if heading:
+            entry = prd_entry(heading[1].replace("**", "").strip("`"), f"{path}:{n}", problems, entries)
+            if entry and anchor != entry["id"].lower():
+                problems.append(f"{entry['where']}: expected anchor #{entry['id'].lower()} before heading")
+            anchor = None
+        elif entry:
+            prd_field(entry, line.replace("**", ""), problems)
+            for link in PRD_LINK.finditer(clean):
+                prd_link(entry, link[1], link[2].strip("<>"), problems)
+                if entry["id"].startswith("AC"):
+                    prd_inline(entry, link[1], clean[link.end():].replace("**", ""))
+    if fence:
+        problems.append(f"{path}: unclosed fence")
+    if anchor:
+        problems.append(f"{path}: unused anchor #{anchor}")
+    return entries
+
+
+class PrdHTML(HTMLParser):
+    """Read static cards only. Never run the report or load linked assets."""
+    def __init__(self, text, path, problems):
+        super().__init__()
+        self.entries, self.problems, self.path = {}, problems, path
+        self.card = self.entry = self.field = self.label = None
+        self.inline = []
+        self.feed(text)
+        self.close()
+        if self.card is not None:
+            problems.append(f"{self.where}: unclosed article")
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "article":
+            if self.card is not None:
+                self.problems.append(f"{self.where}: nested article")
+            self.where = f"{self.path}:{self.getpos()[0]}"
+            self.card, self.entry, self.field = attrs, None, None
+        elif self.card is not None:
+            if self.field == "pre":
+                self.problems.append(f"{self.where}: escape markup inside the BA quote")
+            elif tag == "a":
+                self.finish_inline()
+                self.href, self.label = attrs.get("href") or "", []
+            elif self.field is None and (tag in ("pre", "p", "li") or re.fullmatch("h[1-6]", tag)
+                                         or tag == "span" and {"tag", "status"}.intersection(
+                                             (attrs.get("class") or "").split())):
+                self.finish_inline()
+                self.field, self.content = tag, []
+
+    def handle_data(self, data):
+        if self.card is not None:
+            if self.field:
+                self.content.append(data)
+            if self.label is not None:
+                self.label.append(data)
+            if self.inline:
+                self.inline.append(data)
+
+    def finish_inline(self):
+        if self.inline:
+            prd_inline(self.entry, self.inline[0], "".join(self.inline[1:]))
+            self.inline = []
+
+    def handle_endtag(self, tag):
+        if self.card is None:
+            return
+        if tag in ("article", "li", "p", "div"):
+            self.finish_inline()
+        if tag == "article":
+            if not self.entry and ("data-ac" in self.card or PRD_IDS.fullmatch(self.card.get("id") or "")):
+                self.problems.append(f"{self.where}: missing AC or question heading")
+            self.card = self.entry = self.field = self.label = None
+        elif tag == "a" and self.label is not None:
+            if self.entry:
+                label = "".join(self.label).strip()
+                prd_link(self.entry, label, self.href, self.problems)
+                if self.entry["id"].startswith("AC") and label.upper() in self.entry["refs"]:
+                    self.inline = [label]
+            self.label = None
+        elif tag == self.field:
+            value, self.field = "".join(self.content), None
+            if tag.startswith("h") and self.entry is None:
+                self.entry = prd_entry(value, self.where, self.problems, self.entries)
+                if self.entry:
+                    ident = self.entry["id"]
+                    if (self.card.get("id") != ident.lower()
+                            or self.card.get("data-ac", ident) != ident):
+                        self.problems.append(f"{self.where}: article id or data-ac disagrees with {ident}")
+            elif self.entry:
+                if tag == "pre":
+                    self.entry["quotes"].append(value)
+                elif tag in ("p", "li"):
+                    prd_field(self.entry, value, self.problems)
+                elif tag == "span" and value.strip().casefold() in PRD_STATUS:
+                    prd_field(self.entry, "Status: " + value, self.problems)
+
+
+def compare_prd(md, page, path, problems):
+    """Return the Markdown question inventory and its ACs, never the reverse-index count."""
+    if not any(k.startswith("AC") for k in md):
+        problems.append(f"{path}: no readable AC inventory, review the source and report format")
+    questions = {k: set() for k in md if k.startswith("Q")}
+    for ident in sorted(md.keys() | page.keys()):
+        if ident not in md or ident not in page:
+            missing = "Markdown" if ident not in md else "HTML"
+            problems.append(f"{(md.get(ident) or page[ident])['where']}: missing in {missing}")
+            continue
+        left, right = md[ident], page[ident]
+        where = f"{left['where']} vs {right['where']}"
+        if ident.startswith("AC"):
+            if not left["quotes"] or not all(q.strip() for q in left["quotes"]):
+                problems.append(f"{left['where']}: missing BA text")
+            if left["quotes"] != right["quotes"]:
+                problems.append(f"{where}: different BA text")
+            if left["refs"] != right["refs"]:
+                problems.append(f"{where}: different question links {sorted(left['refs'] ^ right['refs'])}")
+        else:
+            for field in ("status", "question", "answer"):
+                required = field != "answer" or left["status"] == "answered"
+                if left[field] != right[field] or (required and not left[field]):
+                    problems.append(f"{where}: missing or different {field}")
+    for entries in (md, page):
+        for ident, entry in entries.items():
+            for ref in sorted(entry["refs"]):
+                if ref not in entries:
+                    problems.append(f"{entry['where']}: unknown {ref}")
+                    continue
+                if ref in entry["inline"] and entry["inline"][ref] != (
+                        entries[ref]["status"], entries[ref]["question"]):
+                    problems.append(f"{entry['where']}: inline status or wording differs from {ref}")
+                if ident.startswith("Q") and ident not in entries[ref]["refs"]:
+                    problems.append(f"{entry['where']}: {ref} does not link back")
+                elif entries is md and ref in questions:
+                    questions[ref].add(ident)
+    result = {}
+    for ident, acs in questions.items():
+        if not acs:
+            problems.append(f"{md[ident]['where']}: no AC links to this question")
+        result[ident] = (md[ident]["status"], acs)
+    return result
 
 
 def folder_tree(index_text):
@@ -899,7 +1133,7 @@ class Checker:
         if (len(parts) < 2 or parts[0] not in TICKET_STATES or not os.path.isdir(folder)
                 or any(part in ("docs", "decision", ".git") for part in parts[1:])
                 or key(os.path.realpath(folder)) != key(expected)):
-            raise ValueError("--ticket expects a ticket folder or ticket.md under tickets/active or tickets/completed")
+            raise ValueError("expected a ticket folder or ticket.md under tickets/active or tickets/completed")
         return [(parts[0], folder)]
 
     def check_metadata(self, report, resources, tickets):
@@ -976,13 +1210,15 @@ class Checker:
             if final or resolving:
                 check_ticket_evidence(text, self.rel(path), records, review)
 
-            self.ticket_records(folder, documents, records)
+            inventory = self.ticket_records(folder, documents, records)
             items = os.path.join(folder, "ticket-DoD.md")
+            parsed = []
             if os.path.isfile(items):
                 documents.add(items)
-                check_dod(self.text(items), self.rel(items), final, resolving, dod, review)
+                parsed = check_dod(self.text(items), self.rel(items), final, resolving, dod, review)
             else:
                 dod.append("%s: missing ticket-DoD.md" % self.rel(folder))
+            self.check_prd(report, folder, inventory, parsed)
         if not documents:
             return
         self.record_row(report, "ticket-records", TICKET_RULE, records,
@@ -1042,6 +1278,7 @@ class Checker:
             if os.path.isfile(path):
                 documents.add(path)
         # The batch owns its shared manifest. Only inspect the selected child's link.
+        artifacts = {}
         parent = os.path.dirname(folder)
         owners = [folder] if os.path.dirname(parent) == os.path.join(self.harness, "tickets") else [folder, parent]
         for owner in owners:
@@ -1056,13 +1293,16 @@ class Checker:
                     problems.append("%s: missing artifact manifest" % self.rel(manifest))
                 elif manifest not in documents:
                     documents.add(manifest)
-                    self.ticket_manifest(manifest, problems)
+                    listed = self.ticket_manifest(manifest, problems)
+                    if owner == folder:
+                        artifacts = listed
+        return artifacts
 
     def ticket_manifest(self, manifest, problems):
         """Count artifact rows, not mentions in the ownership or 'Linked from' columns."""
         docs = os.path.dirname(manifest)
         inventory = section(strip_code(self.text(manifest), inline=False), "Artifact Inventory")
-        listed = set()
+        listed = {}
         for row in inventory.splitlines():
             if "|" not in row:
                 continue
@@ -1078,13 +1318,140 @@ class Checker:
             where = "%s: %s" % (self.rel(manifest), self.rel(target[0]))
             if dest in listed:
                 problems.append(where + " listed more than once")
-            listed.add(dest)
+            listed[dest] = cells[6].strip("`").lower() if len(cells) == 7 else ""
             if len(cells) != 7 or any(not filled(cells[i].strip("`")) for i in (1, 2, 3, 4, 6)):
                 problems.append(where + " needs type, owner, purpose, source and status in the manifest table")
         # A listed folder can own an entire raw evidence tree.
         for name in sorted(self.names(docs) - {"README.md"}):
             if key(os.path.join(docs, name)) not in listed:
                 problems.append(f"{self.rel(manifest)}: unlisted artifact {name}")
+        return listed
+
+    def check_prd(self, report, folder, inventory=None, items=None):
+        """Check all report pairs for one ticket. A report-only sample has no ticket obligations."""
+        docs = os.path.join(folder, "docs")
+        research = os.path.join(docs, "prd-research")
+        dod = os.path.join(folder, "ticket-DoD.md")
+        ticket = os.path.join(folder, "ticket.md")
+        problems, review = [], []
+        scoped = inventory is None
+        if scoped:
+            manifest = os.path.join(docs, "README.md")
+            if not os.path.isfile(manifest):
+                problems.append(f"{self.rel(manifest)}: missing artifact manifest")
+                inventory = {}
+            else:
+                inventory = self.ticket_manifest(manifest, problems)
+            if os.path.isfile(dod):
+                status = ticket_header(self.text(ticket)).get("status") if os.path.isfile(ticket) else None
+                items = check_dod(self.text(dod), self.rel(dod), status in ("resolved", "completed"),
+                                  False, problems, review)
+            elif os.path.isfile(ticket):
+                problems.append(f"{self.rel(dod)}: missing ticket DoD")
+                items = []
+
+        # Include declared paths so deleting both reports cannot silently erase coverage.
+        names = self.names(research) if os.path.isdir(research) else set()
+        files = {os.path.basename(k) for k in inventory if os.path.dirname(k) == key(research)}
+        stems = {}
+        for filename in sorted(files) + sorted(names):
+            if filename.endswith(("-research.md", "-research.html")):
+                stem = os.path.splitext(filename)[0]
+                stems[os.path.normcase(stem)] = stem
+        if not stems and not scoped and not os.path.isdir(research) and not any(
+                "prd-research/" in fields.get("source", "") for _, group, _, fields in items if group == "open"):
+            return
+        if not stems:
+            problems.append(f"{self.rel(research)}: no *-research.md and .html pair")
+        reports, pending = {}, {}
+        ac_count = question_count = links = 0
+        for stem in sorted(stems.values()):
+            paths = [os.path.join(research, stem + suffix) for suffix in (".md", ".html")]
+            statuses = [inventory.get(key(p)) for p in paths]
+            if statuses == ["superseded", "superseded"]:
+                review.append(f"{stem}: superseded pair excluded from current questions")
+                continue
+            if "superseded" in statuses:
+                problems.append(f"{stem}: only one report marked superseded")
+            readable = True
+            for path, status in zip(paths, statuses):
+                if status is None:
+                    problems.append(f"{self.rel(path)}: missing manifest row")
+                if os.path.basename(path) not in names or not os.path.isfile(path):
+                    problems.append(f"{self.rel(path)}: missing report")
+                    readable = False
+                elif key(os.path.realpath(path)) != key(os.path.join(os.path.realpath(folder),
+                                                                   os.path.relpath(path, folder))):
+                    problems.append(f"{self.rel(path)}: redirected report")
+                    readable = False
+            if not readable:
+                continue
+            md, page = paths
+            entries = prd_markdown(self.text(md), self.rel(md), problems)
+            cards = PrdHTML(self.text(page), self.rel(page), problems).entries
+            questions = compare_prd(entries, cards, self.rel(md), problems)
+            ac_count += len(entries) - len(questions)
+            question_count += len(questions)
+            links += sum(len(acs) for _, acs in questions.values())
+            for path in paths:
+                reports[key(path)] = stem
+            for ident, (status, acs) in questions.items():
+                if status == "pending":
+                    pending[stem, ident] = acs
+
+        if items is None:
+            review.append(f"{self.rel(folder)}: no ticket.md or DoD, report comparison only")
+        else:
+            self.prd_items(dod, items, reports, pending, problems)
+        summary = (f"{self.rel(folder)} | pairs {len(reports) // 2}, ACs {ac_count}, "
+                   f"questions {question_count}, AC-question links {links}, pending {len(pending)}")
+        report.add("drift" if problems else "ok", "ticket-prd", PRD_RULE, summary, problems)
+        if review:
+            report.add("info", "prd-review", PRD_RULE, "scope and User items", review)
+
+    def prd_items(self, dod, items, reports, pending, problems):
+        """Question IDs are local to a report pair. Other User items and closed history stay separate."""
+        matched = {}
+        for where, group, title, fields in items:
+            if group != "open":
+                continue
+            source = fields.get("source", "")
+            ids = [i.upper() for i in PRD_IDS.findall(title)]
+            questions = [i for i in ids if i.startswith("Q")]
+            acs = {i for i in ids if i.startswith("AC")}
+            refs = []
+            for link in PRD_LINK.finditer(source):
+                dest = self.resolve(dod, link[2].strip("<>"))
+                if dest and key(dest[0]) in reports:
+                    label = link[1].strip("` ")
+                    if dest[1] != dest[1].lower() or (PRD_IDS.fullmatch(label) and label.lower() != dest[1]):
+                        problems.append(f"{where}: Source label or fragment differs from #{dest[1].lower()}")
+                    refs.append((reports[key(dest[0])], dest[1].upper()))
+            if not refs and "prd-research/" not in source and not (questions and acs and reports):
+                continue
+            if len(questions) != 1 or fields.get("kind") != "question":
+                problems.append(f"{where}: expected one PRD question ID in the title and Kind question")
+                continue
+            ident = questions[0]
+            stems = {stem for stem, _ in refs}
+            if len(stems) != 1:
+                problems.append(f"{where} {ident}: Source must link to one current report pair")
+                continue
+            stem = stems.pop()
+            pair = (stem, ident)
+            if pair not in pending:
+                problems.append(f"{where}: {stem} {ident} is not a pending question")
+                continue
+            if pair in matched:
+                problems.append(f"{where}: duplicate {stem} {ident}, also open at {matched[pair]}")
+            matched[pair] = where
+            if acs != pending[pair]:
+                problems.append(f"{where} {ident}: affected ACs differ {sorted(acs ^ pending[pair])}")
+            anchors = {anchor for _, anchor in refs}
+            if not anchors & pending[pair] or anchors - pending[pair] - {ident}:
+                problems.append(f"{where} {ident}: Source must link to an affected AC in {stem}")
+        for stem, ident in sorted(pending.keys() - matched.keys()):
+            problems.append(f"{self.rel(dod)}: {stem} {ident} needs one open item")
 
     def check_index_entries(self, report, resources):
         by_key = dict((key(path), fields) for path, fields in resources)
@@ -1675,6 +2042,8 @@ def main(argv=None):
                         help="check one improvement record against improve-harness's rules")
     parser.add_argument("--ticket", metavar="PATH",
                         help="check one ticket folder or ticket.md and its DoD")
+    parser.add_argument("--prd", metavar="PATH",
+                        help="compare PRD Markdown, HTML and DoD in one ticket folder")
     parser.add_argument("--check-resolution", action="store_true",
                         help="with --ticket, check resolution requirements before changing status")
     parser.add_argument("--session", action="store_true",
@@ -1687,9 +2056,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.check_resolution and not args.ticket:
         parser.error("--check-resolution requires --ticket PATH")
-    if args.ticket is not None and (not args.ticket or args.quick or args.session or args.record
-                                   or args.findings or args.next_id or args.formal or args.requirements):
-        parser.error("--ticket needs a path and runs separately from other checks")
+    if args.prd is not None and args.ticket is not None:
+        parser.error("choose --prd or --ticket")
+    if args.ticket is not None or args.prd is not None:
+        if (not (args.ticket or args.prd) or args.quick or args.session or args.record
+                or args.findings or args.next_id or args.formal or args.requirements):
+            parser.error("--ticket or --prd needs a path and runs separately from other checks")
     if (args.full or args.baseline) and not args.formal:
         parser.error("--full and --baseline require --formal")
     if args.formal and (args.quick or args.session or args.record or args.findings or args.next_id):
@@ -1711,6 +2083,12 @@ def main(argv=None):
         return 2
 
     report = Report()
+    if args.prd:
+        _, folder = checker.ticket_paths(args.prd)[0]
+        print("harness-check PRD | root: %s | ticket: %s" % (root.replace(os.sep, "/"), checker.rel(folder)))
+        checker.check_prd(report, folder)
+        report.emit()
+        return report.exit_code()
     if args.ticket:
         tickets = checker.ticket_paths(args.ticket)
         print("harness-check %s | root: %s | ticket: %s" % (

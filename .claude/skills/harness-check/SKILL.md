@@ -44,6 +44,15 @@ workspace and its links without running the full inventory. Report
 blocking IDs, optional items and evidence gaps. Leave acceptance,
 status changes and closure to the authorized ticket workflow.
 
+### PRD or FRD research
+
+Use `--prd "<ticket-folder>"` for a focused comparison of Markdown,
+HTML and open User questions. Follow [PRD report consistency](../../../docs-harness/tickets/README.md#prd-report-consistency).
+The normal full check and `--ticket` include this comparison for tickets
+with research. Identify the report, AC, question and DoD IDs involved.
+Report a skipped DoD comparison separately. A matching pair can still
+omit the same BA criterion.
+
 ### Formal evidence on request
 
 When asked about registered models, stale evidence or formal status,
@@ -113,6 +122,7 @@ Done when every finding carries a proposal and every gap in proof is named.
 | `metadata` | Required fields, PRIORITY, plan lifecycle, ticket identity, creation date, source and status in active and completed folders. Scoped checks show `ticket-lifecycle`. | templates/README.md > Common metadata and tickets/README.md > Work and lifecycle |
 | `ticket-records` | Ticket links, folder README, decision index and dated records, applicable artifact manifests, populated Acceptance Criteria and Validation for resolution and completion | tickets/README.md > Ticket records and decision history |
 | `ticket-dod` | Unique User item IDs, open priorities and defaults, closed outcomes and dates, required blockers and optional closeout | tickets/README.md > Ticket DoD |
+| `ticket-prd`, `prd-review` | Paired report entries, quoted AC text, question links and pending questions against open User items. Scope notes identify any excluded reports or missing ticket. | tickets/README.md > PRD report consistency |
 | `ticket-review` | Informational IDs, recorded defaults and unchecked criteria that need review. Check what the evidence establishes. | tickets/README.md > Evidence and handoff |
 | `index-entries` | Each ID entry in INDEX and in the folder READMEs it links matches its file's ID and PRIORITY, once per route | templates/README.md > Routing and proof |
 | `links` | Local links and anchors in Markdown resolve, with exact letter case (`.claude/skills`, `docs-harness/templates`, `mock-sources` and personal Registry data skipped); base-only targets in a consumer as in `index-links`; in a consumer, a missing file outside `docs-harness/` linked from inside it is one `info` row that lists every such link; each item names `file:line` | templates/README.md > Routing and proof |

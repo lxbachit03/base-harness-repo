@@ -207,6 +207,52 @@ gap within task authority and rerun. Without the checker, inspect the
 same rules by hand and disclose the missing run. Each command leaves
 status, files and closure authority unchanged.
 
+## PRD report consistency
+
+For [prd-research](../../.agents/skills/prd-research/SKILL.md), compare
+reports after writing the DoD and whenever an answer changes. From the
+repository root, pass the ticket folder or its `ticket.md`.
+
+```text
+python -I .agents/skills/harness-check/scripts/harness_check.py --prd "<ticket-folder>"
+```
+
+`--ticket`, `--check-resolution` with `--ticket` and the full check
+include this comparison for tickets with research. The focused command
+also works on a report folder's owning workspace without a ticket.
+When both `ticket.md` and the DoD are absent, `prd-review` reports the
+skipped DoD comparison. Preserve the unassigned workspace.
+
+List both `docs/prd-research/<slug>-research.md` and its `.html` partner
+in the ticket manifest. Keep one slug per source. Mark both rows
+`superseded` to preserve an older pair outside the current comparison.
+Question IDs belong to that pair. Two documents may both have `Q-01`.
+
+Use stable AC and question IDs such as `AC-01-02` and `Q-01`. Start with
+`AC` or `Q` followed by digits or alphanumeric parts separated by hyphens
+or dots. Keep the original BA IDs and text. If necessary, add an explicit
+report ID alongside the original.
+
+| Entry | Markdown | HTML |
+| --- | --- | --- |
+| AC | Put `<a id="ac-01"></a>` before `#### AC-01 — title`. Put the original wording in a fenced block. | Use `<article id="ac-01" data-ac="AC-01">` with the same ID first in its heading and escaped wording in `<pre>`. |
+| Question link on each affected AC | Use `[Q-01](#q-01)` followed by the status and question. | Use `<li><a href="#q-01">Q-01</a> · Pending: Who decides?</li>`. |
+| Question | Put `<a id="q-01"></a>` before `### Q-01 — title`. Use one line each for `Status:` and `Question:`. Include `Answer:` when answered. | Use `<article id="q-01">` with the ID first in its heading. Put each labeled field in its own `<p>`. |
+
+Use `Pending` or `Answered`. The checker also reads `Trạng thái`, `Câu hỏi`,
+`Câu trả lời`, `Chờ trả lời` and `Đã trả lời`. Keep partial answers pending.
+The links from ACs define the affected set. A question summary may show
+only examples. For a shared question create **one** open DoD item. Include
+the question and affected AC IDs in its title, such as
+`### U3 — Q-01 AC-01 AC-02`. In `Source` cite the BA section and link
+an affected AC in that pair. Preserve unrelated items and closed history.
+Close the matching item when settled and update both reports.
+
+`ticket-prd` checks the declared format, quoted text, question fields,
+links and open items. An unreadable inventory needs review. Verify source
+coverage, citations, ownership, decisions and the HTML display separately.
+The checker does not read the original PDF or execute the HTML.
+
 ## Evidence and handoff
 
 Read the ticket and applicable inventories/manifest before solving. Record

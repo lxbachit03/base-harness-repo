@@ -87,6 +87,10 @@ question, but each affected AC must link to it.
 
 ## 4. Produce and check both reports
 
+Use the [paired report layout](../../../docs-harness/tickets/README.md#prd-report-consistency)
+for IDs, anchors, quoted BA text, questions and answers. Keep each source
+ID visible when you add a local key for the checker.
+
 Write both outputs in the User's language for explanations while preserving
 quoted BA criteria in their original language. Both must contain the same
 substantive analysis, AC IDs, original criteria, citations, ownership proposals,
@@ -146,6 +150,12 @@ identified ticket, keep the questions in the reports and report the gap.
 
 Done when every pending question in the reports has exactly one open item with
 a priority, and every open prd-research item maps to a pending question.
+
+After step 5 and after each answer, run
+`python -I .agents/skills/harness-check/scripts/harness_check.py --prd "<ticket-folder>"`
+from the repository root. Reconcile the named entries against their sources.
+Report any gaps, including a skipped DoD comparison. Keep the source and
+render checks from step 4.
 
 When the User answers later, reopen the relevant source and reports, associate
 each answer with its AC/question ID, update both reports consistently, and

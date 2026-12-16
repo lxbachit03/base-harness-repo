@@ -18,6 +18,7 @@ giao việc kiểm tra cho công cụ và khi nào agent cần hỏi người d�
 | Kế hoạch qua nhiều phiên | [plans/README.md](docs-harness/plans/README.md) |
 | Domain capture, confirmation, freshness | [domain/README.md](docs-harness/domain/README.md) |
 | Ticket và artifact theo nhu cầu | [tickets/README.md](docs-harness/tickets/README.md) |
+| Đối chiếu AC và câu hỏi giữa báo cáo PRD, HTML và DoD | [Kiểm tra bằng `--prd`](docs-harness/tickets/README.md#prd-report-consistency) |
 | Template, ID và metadata | [templates/README.md](docs-harness/templates/README.md) |
 | Tự kiểm tra Harness | [1120-work-shape-proof-completion.md](docs-harness/harness-constraints/1120-work-shape-proof-completion.md) |
 

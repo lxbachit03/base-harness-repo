@@ -212,3 +212,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Check ticket lifecycle and Definition of Done before handoff](1216-ticket-lifecycle-and-dod.md) — `#192_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
 - [Plan Base Harness and consumer syncs before editing](1216-plan-harness-sync.md) — `#193_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
 - [Capture verifier runs and validate Formal Registry evidence before recording](1216-record-formal-evidence.md) — `#194_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
+- [Check PRD report criteria and questions against ticket DoD](1216-check-prd-ac-dod.md) — `#195_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
