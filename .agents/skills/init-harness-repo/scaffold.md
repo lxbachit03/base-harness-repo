@@ -1,7 +1,8 @@
 # Scaffold contents
 
-Reference for [SKILL.md](SKILL.md) step 3. Create each file below at its path,
-relative to the repository root, replacing every placeholder:
+The [generator](scripts/scaffold.py) reads each path heading and its
+Markdown fence below. See [the workflow](SKILL.md) for the interview,
+conflict choices and verification. Paths start at the repository root.
 
 | Placeholder | Value |
 | --- | --- |
@@ -9,6 +10,8 @@ relative to the repository root, replacing every placeholder:
 | `{{ORCHESTRATOR}}` | answer 2, e.g. `BALE` |
 | `{{HARNESS_GOAL}}` | answer 3, as the User worded it |
 | `{{ROUTING_FILE}}` | answer 4, e.g. `INDEX.md` |
+| `{{HARNESS_URL}}` | answer 1 encoded for a Markdown link destination, preserving directory separators |
+| `{{ROUTING_URL}}` | answer 4 encoded for a Markdown link destination |
 | `{{TO_ROOT}}` | relative path from `{{HARNESS_DIR}}` back to the root: `..` for one segment, `../..` for two |
 
 Write each file's content exactly as shown inside its fence, without the fence
@@ -19,7 +22,7 @@ lines.
 ```markdown
 # Agent Instructions
 
-Harness repo: [`{{HARNESS_DIR}}/`]({{HARNESS_DIR}}/{{ROUTING_FILE}}). Whenever
+Harness repo: [`{{HARNESS_DIR}}/`]({{HARNESS_URL}}/{{ROUTING_URL}}). Whenever
 the User says "harness repo", they mean this folder.
 
 Harness goal: {{HARNESS_GOAL}}
@@ -29,12 +32,12 @@ main agent of the current session coordinates other main agents for the task.
 
 ## Session start
 
-1. Read [{{ROUTING_FILE}}]({{HARNESS_DIR}}/{{ROUTING_FILE}}) before any other
+1. Read [{{ROUTING_FILE}}]({{HARNESS_URL}}/{{ROUTING_URL}}) before any other
    repository documentation.
 2. Load the enabled layer instructions per
-   [layers/README.md]({{HARNESS_DIR}}/layers/README.md).
+   [layers/README.md]({{HARNESS_URL}}/layers/README.md).
 3. Apply every enabled constraint in
-   [harness-constraints/]({{HARNESS_DIR}}/harness-constraints/README.md) for
+   [harness-constraints/]({{HARNESS_URL}}/harness-constraints/README.md) for
    the whole session.
 
 ## Mindsets
@@ -56,12 +59,12 @@ main agent of the current session coordinates other main agents for the task.
   improvement record. Report drift with a proposed fix.
 - **Templates first:** before creating a `.md` file in the harness repo, look
   for a matching template in
-  [templates/]({{HARNESS_DIR}}/templates/README.md). If none exists, ask the
+  [templates/]({{HARNESS_URL}}/templates/README.md). If none exists, ask the
   User whether you should create one, and offer a free-text input for a custom
   template.
 - **Improvements:** when the User asks to improve the harness repo or invokes
   an `improve-harness` skill, record the change in
-  [harness-improvements/]({{HARNESS_DIR}}/harness-improvements/README.md).
+  [harness-improvements/]({{HARNESS_URL}}/harness-improvements/README.md).
 ```
 
 ## `CLAUDE.md`
@@ -145,7 +148,7 @@ Resources:
 ```markdown
 # Harness Improvements
 
-Back to [{{ROUTING_FILE}}](../{{ROUTING_FILE}}).
+Back to [{{ROUTING_FILE}}](../{{ROUTING_URL}}).
 
 Purpose: audit trail of every improvement to the harness repo.
 
@@ -169,7 +172,7 @@ Rules:
 ```markdown
 # Layers
 
-Back to [{{ROUTING_FILE}}](../{{ROUTING_FILE}}).
+Back to [{{ROUTING_FILE}}](../{{ROUTING_URL}}).
 
 Purpose: layered instructions that the agent loads into context before it
 takes a task from the User and when the User asks for the harness repo's
@@ -216,7 +219,7 @@ the `layers/` Resources list in `../{{ROUTING_FILE}}`.
 # Layer 1
 
 Back to [layers/README.md](../README.md) and
-[{{ROUTING_FILE}}](../../{{ROUTING_FILE}}).
+[{{ROUTING_FILE}}](../../{{ROUTING_URL}}).
 
 First instruction layer. Add instruction files here, each starting with the
 toggle line defined in `../README.md`.
@@ -227,7 +230,7 @@ toggle line defined in `../README.md`.
 ```markdown
 # Harness Constraints
 
-Back to [{{ROUTING_FILE}}](../{{ROUTING_FILE}}).
+Back to [{{ROUTING_FILE}}](../{{ROUTING_URL}}).
 
 Purpose: constraints on the harness repo that the agent must follow for the
 whole session.
@@ -261,7 +264,7 @@ that works as the User's on/off switch:
 ```markdown
 # Templates
 
-Back to [{{ROUTING_FILE}}](../{{ROUTING_FILE}}).
+Back to [{{ROUTING_FILE}}](../{{ROUTING_URL}}).
 
 Purpose: templates the agent uses before creating a `.md` file in the
 harness repo.

@@ -214,3 +214,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Capture verifier runs and validate Formal Registry evidence before recording](1216-record-formal-evidence.md) — `#194_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
 - [Check PRD report criteria and questions against ticket DoD](1216-check-prd-ac-dod.md) — `#195_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
 - [Check Domain metadata and freshness against changed sources](1216-check-domain-freshness.md) — `#196_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
+- [Generate and verify the initial Harness scaffold from interview answers](1216-automate-harness-scaffold.md) — `#197_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`

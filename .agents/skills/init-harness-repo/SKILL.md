@@ -15,9 +15,9 @@ two mindsets, written into its `AGENTS.md`:
 - **Bottom-Up** (agent's judgment): search files directly when Top-Down
   routing cannot answer, trading tokens for retrieval quality.
 
-Run this skill with the same mindsets: inspect only what each step needs.
-The generated file contents live in [scaffold.md](scaffold.md); read it at
-step 3.
+Inspect only what each step needs. Use [the generator](scripts/scaffold.py)
+for the plan, creation and verification. It reads the file contents from
+[scaffold.md](scaffold.md). The interview supplies the answers and decisions.
 
 **Asking the User.** Every question in this skill is asked one at a time
 (Meta-Prompting), through the host's structured question tool when it has
@@ -55,34 +55,71 @@ either does, the User has chosen.
 4. **Routing filename**: recommended `INDEX.md`, the Top-Down entry file
    inside the harness folder.
 
-Check for conflicts right after the answer that creates them: after
-question 1, whether the harness folder exists; after question 4, whether any
-scaffold path inside it exists (the paths are listed in
-[scaffold.md](scaffold.md)). On a conflict, list the existing paths and
-ask:
+After question 1, check whether the selected folder exists. Allow nested
+repository-relative folders. After question 4, run the preview below
+to find existing scaffold files. On a conflict, list the paths and ask:
 
 - **Pick another name** (recommended): ask that question again.
 - **Skip existing paths**: create only the missing files.
 - **Cancel**: create nothing; go to step 5.
 
-If an answer is ambiguous, ask a follow-up before moving on.
+If an answer is ambiguous, ask a follow-up before moving on. Reuse any
+explicit answers and keep decisions. A cancel stops before `--write`.
 
 Done when all four answers are recorded and every conflict has a User
 decision. Existing files stay byte-identical whatever the User chooses.
 
-## 3. Scaffold
+## 3. Preview and create
 
-Read [scaffold.md](scaffold.md). Create each file it lists, substituting the
-four answers for its placeholders. Create only the listed paths, skipping
-any the User chose to keep.
+Resolve `scripts/scaffold.py` from this skill. Run with Python 3.9 or
+later. Pass answers as individual arguments without executing the text.
+For example, from the checkout containing the skill in PowerShell:
 
-Done when every listed path the User did not skip exists with its
-placeholders filled (search the new files for `{{`; zero matches).
+```powershell
+$script = '.agents/skills/init-harness-repo/scripts/scaffold.py'
+$answers = @('--root', '../consumer', '--folder', 'docs-harness',
+             '--orchestrator', 'BALE', '--goal', 'Explain changes to checkout.',
+             '--routing', 'INDEX.md')
+python -I $script @answers
+```
+
+Substitute the target and all four answers. Use `.claude` when running
+its copy. The default mode previews without writing. Add `--json` for
+structured results. A plan is not authorization to create files.
+
+Pass each approved existing path with `--keep`. For example, after the
+User keeps `AGENTS.md` and accepts an existing `docs-harness` folder,
+append `@('--keep', 'AGENTS.md', 'docs-harness')` to `$answers`. Keeping
+the folder leaves each file inside it a separate choice. Group the
+remaining conflicts in the step 2 question. Never infer consent from
+the preview. If a path is unsafe, redirected or blocked by a file,
+resolve the destination before retrying. Preview the final selection.
+
+For an authorized creation with a clean plan, use the same arguments:
+
+```powershell
+python -I $script @answers --write
+```
+
+The command creates only missing files and verifies them on disk.
+It never overwrites an existing file. If interrupted, review the listed
+paths and preview again. Never clear a folder to retry.
 
 ## 4. Verify the routes
 
-Check every Markdown link (`[text](target)`) in the files you created,
-resolving each target from the directory of the file that contains it:
+Read the write report. To repeat verification without changing files,
+run `python -I $script @answers --check`. This checks the initial
+scaffold against the same answers and templates. It excludes kept
+files from content and outgoing link checks. Report their coverage gap.
+Use the full project workflow for later intentional customization.
+
+Exit 0 means the selected checks passed. Exit 1 lists conflicts or
+drift. Exit 2 reports invalid input or an execution failure. Never
+report a preview as a completed write. Review Git coverage separately.
+
+Without Python, apply [the templates](scaffold.md) by hand. Check for
+unfilled `{{` markers and verify each local Markdown link in the new
+files from the directory containing it. Apply the same checks:
 
 - every link target exists;
 - the routing file links to `AGENTS.md` and to each folder README;
@@ -92,11 +129,14 @@ resolving each target from the directory of the file that contains it:
 - `layers/README.md` and `harness-constraints/README.md` state the toggle
   rule.
 
-Fix a broken link in a file you created, then check again. Also run
-`git check-ignore -v` on each created path. If any path is ignored, ask the
-User: add re-include rules (for example `!AGENTS.md`, `!<harness-folder>/`)
-to the repository `.gitignore` (recommended), leave them ignored, or a
-free-text answer.
+Correct only errors in files you created, then recheck. The script runs
+`git check-ignore -v` for scaffold files, including kept files. It labels
+ignored files the User kept. Without the script, run the Git check
+yourself. Report unavailable Git checks and any external links separately.
+For ignored paths ask whether to add narrowly scoped re-include rules
+to the repository `.gitignore` (recommended), leave the paths ignored,
+or use a free-text answer. Only edit ignore rules after that decision.
+Recheck the selected paths and preserve personal exclusions.
 
 Done when every link resolves, every back-link above is present, and every
 ignored path has a User decision.
