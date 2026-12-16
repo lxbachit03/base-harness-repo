@@ -174,8 +174,8 @@ baseline and whether base HEAD moved since it.
 
 A writes the consumer repository; B gives its changed paths. The **baseline** is the
 revision in the `Agreed scope` section, or the phase 1 copy in `baseline/` for a path that
-was uncommitted then. Base-only paths stay out: `harness-improvements/`,
-the others `harness-check` lists for `index-links`, and each skill's `evals/` folder.
+was uncommitted then. Exclude each skill's `evals/` folder and the base-only
+paths listed under `index-links` in the [checklist](../harness-check/references/manual-checks.md).
 
 **Protect project data first**, even on initial installation or a deletion.
 [Preview the sync](#preview-a-sync) for B's agreed paths only. Use the

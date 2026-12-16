@@ -1,49 +1,42 @@
 # Harness Index
 
-`docs-harness/` is the Harness context workspace. This file is the navigation
-hub: it routes the agent to canonical resources without copying their contents.
-Start here after `AGENTS.md` and before reading other repository documentation.
+Start here after `AGENTS.md`, before other repository documents.
 
 ## Session retrieval
 
-Every session, including delegated workers, runs these steps in order before
-task work or other repository documentation, whatever the request's size: a
-one-line question or a read-only lookup runs them too. If a step's file cannot be read,
-report the gap and pause the work whose rules it owns. Rerun the steps after a
-workspace switch, a compaction that loses routing context, or a User-reported
-change to a file they load; otherwise reuse the loaded INDEX.
+Every session, including workers, runs these steps in order before any
+task, even a read-only lookup. Report unreadable files and pause dependent
+work. Reuse this INDEX until a workspace switch, loss of routing context
+or a User-reported change to a loaded file. Then repeat retrieval.
 
 1. Read and apply [task authority](harness-constraints/0822-user-authority-operation-gate.md)
    and [session role and judgment](harness-constraints/1120-session-role-and-judgment.md).
-2. From the repository root, run the read-only alignment check
+2. From the repository root, run
    `python -I .agents/skills/harness-check/scripts/harness_check.py --quick --session --model <id>`
-   with the exact model+effort ID. Use the model ID alone if the runtime
-   omits effort. The host defaults to `claude` for Claude models and `other`
-   otherwise. If needed, override it with `--host`. Use `claude`
-   for Claude Code CLI or desktop, `claude-other` for other Claude platforms,
-   `agy` for Antigravity and `other` elsewhere. Open the first answer with the
-   RESULT line and any drift rows. Follow each `read` line in order.
-   Without Python 3 or a shell, compare docs-harness/ paths (templates/
-   excluded) with the routes below and apply these selection rules by hand.
-3. Read [PERSONA.md](PERSONA.md) and use the single selected style, or Default
-   when the selection is empty or ambiguous. Apply persona to conversation only.
+   with the exact model+effort ID, omitting unavailable effort. The host
+   defaults to `claude` for Claude models and `other` otherwise. Override
+   with `--host` as needed. Use `claude` for Claude Code CLI or desktop,
+   `claude-other` for other Claude platforms, `agy` for Antigravity and
+   `other` elsewhere. Open the first answer with RESULT and any drift rows.
+   Follow each `read` in order. Without Python 3 or a shell, compare
+   `docs-harness/` paths except `templates/` with these routes and select
+   files manually.
+3. Read [PERSONA.md](PERSONA.md) for conversation only. Use Default unless
+   exactly one style is selected.
 4. Follow [layers/README.md](layers/README.md). Announce each enabled exact
    add-on's path before loading it. Apply checked hooks within their scope.
-5. For a Claude model or platform, read [claude-instructions/README.md](claude-instructions/README.md)
-   and the files it loads. On Antigravity, read [agy-instructions/README.md](agy-instructions/README.md)
-   and every Markdown file below it. Both apply to Claude on Antigravity,
-   with Antigravity tools taking precedence.
-6. Read [project-constraints/README.md](project-constraints/README.md) and every
-   Markdown file recursively under `project-constraints/`, including unindexed
-   files; apply active constraints as the guide directs.
-7. Discover current work by metadata, not by loading bodies: `plans/active/`
-   (ID, title, status, priority, references) and nested `tickets/active/**/ticket.md`
-   (identity, status).
+5. Claude model or platform — read [Claude instructions](claude-instructions/README.md)
+   and their required files. On Antigravity, read [its guide](agy-instructions/README.md)
+   and all Markdown below it. For Claude on Antigravity load both.
+   Antigravity tools take precedence.
+6. Read [project constraints](project-constraints/README.md) and all Markdown
+   under that folder recursively, even unindexed files. Apply active rules.
+7. Read only metadata for `plans/active/` (ID, title, status, priority,
+   references) and nested `tickets/active/**/ticket.md` (identity, status).
 
-Then read only the records the task needs. Retrieve completed history for a named
-request or dependency; read task-local proposals with their ticket or plan.
-Historical and pending experiment text does not override the current policy
-owner; read an experiment's recorded scope and decision before resuming it.
+Load bodies as needed, including proposals with their ticket or plan.
+Read completed history only by request or dependency. Before resuming
+an experiment, check its scope and decision. Current policy governs.
 
 ## Folder Tree
 
@@ -87,63 +80,45 @@ docs-harness/
     └── {ticket-number}-{single-ticket}/
 ```
 
-Filesystem folder paths are authoritative; order in this display is immaterial.
-Keep every shared folder represented, including template scaffolds.
-Consumer data under `formal-verification/local/` stays outside this shared
-tree and resource index. See [personal storage](formal-verification/README.md#consumer-setup).
+Match all shared folders on disk, including template scaffolds, in any
+order. Exclude [personal storage](formal-verification/README.md#consumer-setup)
+under `formal-verification/local/` from this tree and index.
 
 ## Routing
 
-Start from the route whose "Read when" fits the intent, then follow its README,
-references and code dependencies until evidence answers the task. A missing route
-may be reported; it does not block safe read-only discovery. A broad unrelated
-survey needs a separate scope. Before creating, moving or reclassifying a
-resource, or editing this file, apply
-[Routing and proof](templates/README.md#routing-and-proof); read-only work reports
-drift without repairing it.
+Choose by intent. Follow the owner's README, references and dependencies
+until the evidence answers the task. Continue safe discovery across a
+missing route. Separate unrelated surveys. Apply [Routing and proof](templates/README.md#routing-and-proof)
+before editing INDEX or creating, moving or reclassifying a resource.
+Read-only work reports drift without repair.
 
 ## WARNING: User-owned raw requirements
 
-`docs/raw-requirements/` is the User's single source of truth for what they want
-from the repository and its Harness. Read [its README](../docs/raw-requirements/README.md)
-when a task touches something a requirement there describes, or when the User asks
-whether the repository meets their requirements. Leave its files exactly as the
-User wrote them: propose the exact change in the reply and let the User edit it,
-unless the User's request spells out the exact result. A mismatch found there does
-not by itself authorize changing code.
+[Raw requirements](../docs/raw-requirements/README.md) are the User's source of
+truth. Read that guide when work touches a requirement or the User asks
+about compliance. Leave the files to the User unless they specify the
+exact edit. Otherwise propose the exact change in the reply. A mismatch
+alone grants no authority to edit code.
 
 ## Root resources
 
 - [README.md](README.md)
-- [Work shape, proof and completion](harness-constraints/1120-work-shape-proof-completion.md):
-  read before changing anything and before reporting a result; it also owns
-  self-review (inspect affected routes, metadata, links and diff; disclose
-  unattempted proof).
-- [Ubiquitous language](UBIQUITOUS-LANGUAGES.md): shared terms and shorthand (for
-  example HDA = Herdr desktop app); read when a User's word or abbreviation is not
-  defined in a loaded document.
-- [Harness status check](../.agents/skills/harness-check/SKILL.md): follow it for
-  every User request to check the Harness status or whether the repository meets
-  the User's requirements.
-- [Outside code reviewers](AGENTS-CODE-REVIEW.md): the other AI providers' models
-  and commands that the user-invoked `cross-review` skill calls; read when running it
-  or choosing an outside reviewer model.
-- [Jev System One configuration manifest](JEV-AI.md): project context, semantic
-  scripts catalog and dynamic criteria.
-- [Desktop and browser control](DESKTOP-CONTROL.md): which tool drives a web page
-  or a Windows app on each host; read when a task drives either through its UI.
-- [Herdr TUI orchestration](HERDR-TUI.md): only when the User asks for the Herdr
-  TUI, a Herdr pane or the `herdr` command. When the User names only "Herdr", ask
-  whether they mean the TUI or the desktop app before reading either.
-- [Herdr desktop app and `hc` orchestration](HERDR-APP.md): only when the User asks
-  for the Herdr app, the desktop app or `hc`.
+- Read [work shape, proof and completion](harness-constraints/1120-work-shape-proof-completion.md)
+  before any change and before reporting results, including self-review.
+- Look up unfamiliar terms and abbreviations in [Ubiquitous language](UBIQUITOUS-LANGUAGES.md).
+- Follow [harness-check](../.agents/skills/harness-check/SKILL.md) for Harness
+  status or User requirements checks.
+- Use [outside reviewers](AGENTS-CODE-REVIEW.md) for `cross-review` or reviewer selection.
+- See [Jev](JEV-AI.md) for project context, semantic scripts and criteria.
+- Read [UI controls](DESKTOP-CONTROL.md) before driving a web page or Windows app.
+- Only on request, use [Herdr TUI](HERDR-TUI.md) for the TUI, a pane or `herdr`,
+  and [Herdr desktop](HERDR-APP.md) for the app or `hc`. If the User says only
+  "Herdr", clarify which before reading either.
 
 ## TAG: [CONSTRAINTS]
 
-Read [harness-constraints/README.md](harness-constraints/README.md) and
-[project-constraints/README.md](project-constraints/README.md) when the intent
-creates, edits, moves or validates files under a known constraint. Session
-retrieval steps 1 and 6 load the rest.
+Before creating, editing, moving or validating constrained files, consult
+[Harness rules](harness-constraints/README.md) and [project rules](project-constraints/README.md).
 
 - [Risk and proposed response constraint](harness-constraints/0812-risk-proposal-suggestion-cross-link.md) — `#001_CONSTRAINTS_0812`, `PRIORITY: [MEDIUM]`
 - [Task authority for local work and explicit external boundaries](harness-constraints/0822-user-authority-operation-gate.md) — `#009_CONSTRAINTS_0822`, `PRIORITY: [CRITIAL]`
@@ -151,36 +126,32 @@ retrieval steps 1 and 6 load the rest.
 - [Work shape, proof and completion](harness-constraints/1120-work-shape-proof-completion.md) — `#075_CONSTRAINTS_1120`, `PRIORITY: [MEDIUM]`
 - [User authority for writing unit tests](project-constraints/1115-unit-test-authority.md) — `#058_CONSTRAINTS_1115`, `PRIORITY: [MEDIUM]`
 
-Proposed, not applied: drafts waiting for the User's approval, read only when the User
-reviews them ([proposed-constraints/README.md](proposed-constraints/README.md)).
+Read [proposals](proposed-constraints/README.md) only for User review.
+They await approval and do not apply.
 
 - [Commit on main; branch or open a pull request only when the User asks](proposed-constraints/1210-commit-on-main.md) — `#143_CONSTRAINTS_1210`, `PRIORITY: [MEDIUM]`
 - [Keep fresh-session replays cheap and state their cost and gaps first](proposed-constraints/1210-cheap-replays.md) — `#144_CONSTRAINTS_1210`, `PRIORITY: [MEDIUM]`
 
 ## TAG: [DOMAIN]
 
-Project/domain knowledge marked `[CONFIRMED]` or `[UNCERTAIN]`, in date-prefixed
-folders `domain/<MMDD>-<lowercase-kebab-case-name>/README.md`. Read
-[the capture and freshness contract](domain/README.md) when the intent depends on
-project vocabulary, domain behavior or User-confirmed context. No confirmed or
-uncertain domain resources are indexed yet.
+Read [capture and freshness](domain/README.md) for project vocabulary,
+domain behavior or User-confirmed context. No `[CONFIRMED]` or
+`[UNCERTAIN]` entries yet.
 
 ## Folder routes
 
-Each folder's README owns its rules and lists its resources.
-
 | Folder | Read when |
 | :--- | :--- |
-| [harness-improvements/](../harness-improvements/README.md) `[IMPROVE_HARNESS]` | The intent changes Harness guidance, tooling, routing or agent workflow, or names an improvement record. Lists every record from `#015`; legacy plans `#002`–`#014` are in plans/completed/. |
-| [formal-verification/](formal-verification/README.md) | Choose checks for a rule, algorithm or workflow change, find models, inspect freshness or register evidence. |
-| [plans/](plans/README.md) | The task spans sessions, contributors or dependencies, or needs recovery. |
-| [plans/active/](plans/active/README.md) | Resuming or coordinating an unfinished durable task. No active plans are indexed. |
-| [plans/completed/](plans/completed/README.md) | Prior execution history is directly relevant. Lists every completed plan with its ID and priority. |
-| [tickets/](tickets/README.md) | The User invokes `$ticket-solving` or supplies a ticket source. |
-| [tickets/active/](tickets/active/README.md) | Creating, resuming or solving a ticket (the default ticket folder). |
-| [tickets/completed/](tickets/completed/README.md) | The User names completed history, or the current ticket depends on it. |
-| [layers/](layers/README.md) | Every session (step 4). [Layer 1](layers/layer-1/README.md), its [model add-ons](layers/layer-1/agents/README.md), [Layer 2](layers/layer-2/README.md) and its [hooks](layers/layer-2/hooks/README.md). |
-| [claude-instructions/](claude-instructions/README.md) | Claude sessions (step 5). |
-| [agy-instructions/](agy-instructions/README.md) | Antigravity sessions (step 5). |
-| [onboarding/](onboarding/README.md) | The User invokes `$onboarding` or a task targets one flow workspace; load only that workspace. |
-| [templates/](templates/README.md) | Creating a new resource. The README catalogs every template and owns resource IDs and metadata; folder-layout examples there are scaffolding, not records. |
+| [harness-improvements/](../harness-improvements/README.md) `[IMPROVE_HARNESS]` | Changing Harness guidance, tools, routing or workflows, or locating a record from `#015`. See completed plans for `#002`–`#014`. |
+| [formal-verification/](formal-verification/README.md) | Selecting checks for a rule, algorithm or workflow, finding models, reviewing freshness or registering evidence. |
+| [plans/](plans/README.md) | Work spans sessions, contributors or dependencies, or needs recovery. |
+| [plans/active/](plans/active/README.md) | Resuming or coordinating work. None indexed. |
+| [plans/completed/](plans/completed/README.md) | Relevant execution history. |
+| [tickets/](tickets/README.md) | `$ticket-solving` or a supplied ticket source. |
+| [tickets/active/](tickets/active/README.md) | Creating, resuming or solving tickets. Default location. |
+| [tickets/completed/](tickets/completed/README.md) | Named history or a ticket dependency. |
+| [layers/](layers/README.md) | Step 4. [Layer 1](layers/layer-1/README.md) and [add-ons](layers/layer-1/agents/README.md), [Layer 2](layers/layer-2/README.md) and [hooks](layers/layer-2/hooks/README.md). |
+| [claude-instructions/](claude-instructions/README.md) | Claude model or platform, step 5. |
+| [agy-instructions/](agy-instructions/README.md) | Antigravity, step 5. |
+| [onboarding/](onboarding/README.md) | `$onboarding` or one flow. Load only that workspace. |
+| [templates/](templates/README.md) | Creating resources, choosing templates or checking IDs and metadata. Exclude example scaffolds from records. |
