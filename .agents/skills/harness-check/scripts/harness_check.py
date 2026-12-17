@@ -468,7 +468,7 @@ def prd_entry(heading, where, problems, entries):
     ident = match[0].upper()
     if ident in entries:
         problems.append(f"{where}: duplicate {ident}, first at {entries[ident]['where']}")
-    entry = {"where": f"{where} {ident}", "id": ident, "refs": set(), "quotes": [], "inline": {},
+    entry = {"where": f"{where} {ident}", "id": ident, "refs": set(), "quotes": [], "inline": {}, "targets": [],
              "status": "", "question": "", "answer": ""}
     entries[ident] = entry
     return entry
@@ -494,6 +494,7 @@ def prd_field(entry, line, problems):
 
 def prd_link(entry, label, href, problems):
     """An AC points to each question. A question can list example ACs only."""
+    entry["targets"].append(href)
     label, fragment = label.strip().upper(), href.lstrip("#").upper()
     if not (PRD_IDS.fullmatch(label) or (href.startswith("#") and PRD_IDS.fullmatch(fragment))):
         return
@@ -515,11 +516,14 @@ def prd_inline(entry, label, rest):
 
 
 def prd_markdown(text, path, problems):
+    """Keep one-based entry bounds and non-code links for scoped PDF evidence."""
     entries = {}
     entry = fence = anchor = None
     for n, line in enumerate(text.splitlines(), 1):
         if fence:
             if re.fullmatch(re.escape(fence[0]) + "{%d,}" % len(fence), line.strip()):
+                if entry:
+                    entry["end"] = n
                 if entry and entry["id"].startswith("AC"):
                     entry["quotes"].append("\n".join(quote))
                 fence = None
@@ -539,10 +543,14 @@ def prd_markdown(text, path, problems):
         heading = HEADING_RE.match(line)
         if heading:
             entry = prd_entry(heading[1].replace("**", "").strip("`"), f"{path}:{n}", problems, entries)
+            if entry:
+                entry.update(start=n, end=n)
             if entry and anchor != entry["id"].lower():
                 problems.append(f"{entry['where']}: expected anchor #{entry['id'].lower()} before heading")
             anchor = None
         elif entry:
+            if line.strip() and not anchor:
+                entry["end"] = n
             prd_field(entry, line.replace("**", ""), problems)
             for link in PRD_LINK.finditer(clean):
                 prd_link(entry, link[1], link[2].strip("<>"), problems)
@@ -1680,8 +1688,8 @@ class Checker:
                 problems.append(f"{self.rel(manifest)}: unlisted artifact {name}")
         return listed
 
-    def check_prd(self, report, folder, inventory=None, items=None):
-        """Check all report pairs for one ticket. A report-only sample has no ticket obligations."""
+    def check_prd(self, report, folder, inventory=None, items=None, *, pairs=None):
+        """Optionally collect current pairs. Use them only after checking report.exit_code()."""
         docs = os.path.join(folder, "docs")
         research = os.path.join(docs, "prd-research")
         dod = os.path.join(folder, "ticket-DoD.md")
@@ -1759,6 +1767,8 @@ class Checker:
             entries = prd_markdown(self.text(md), self.rel(md), problems)
             cards = PrdHTML(self.text(page), self.rel(page), problems).entries
             questions = compare_prd(entries, cards, self.rel(md), problems)
+            if pairs is not None:
+                pairs[key(md)] = entries, cards
             ac_count += len(entries) - len(questions)
             question_count += len(questions)
             links += sum(len(acs) for _, acs in questions.values())

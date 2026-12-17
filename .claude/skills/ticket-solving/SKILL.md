@@ -14,6 +14,7 @@ requested outcomes.
 ## Intake
 
 1. Locate the supplied source and read it completely. Preserve its wording.
+   For PDFs use the [full source check](../prd-research/references/pdf-evidence.md#read-the-source).
 2. Establish ticket count, source IDs or TBD, boundaries, and attachment owners.
    Clarify conflicting sources or identity collisions before creating records.
 3. Use the guide's direct or batch-child layout and docs-harness/templates/ticket.md;
@@ -30,9 +31,20 @@ Stop here for intake-only work.
 
 ## Solve
 
-1. Read the relevant active ticket and its applicable inventories/manifest;
-   create or reuse its decision/ index for authorized solving. Retrieve
+1. Read the relevant active ticket, DoD, decisions and applicable inventories/manifest.
+   Create or reuse its decision/ index for authorized solving. Retrieve
    completed history only for a named request or dependency.
+   For known ACs in a current PDF research pair, read shared rules and topic
+   notes once. From the root, batch related IDs from one report per call.
+
+   ```text
+   python -I -B .agents/skills/prd-research/scripts/prd_evidence.py "<source.pdf>" --report "<report-research.md>" --ac AC-01 AC-02
+   ```
+
+   Inspect flagged pages and relevant diagrams in the PDF. Follow dependencies
+   and reconcile linked answers with the DoD. On failure or incomplete context,
+   [review the source](../prd-research/references/pdf-evidence.md#review-incomplete-evidence).
+   Without a current pair, use the source directly. Keep unresolved rules pending.
 2. Establish acceptance proof, inherited task authority, and current state.
    For a rule, workflow transition, algorithm, model or registered input,
    [decide the scope](../formal-verification/SKILL.md#decide-the-scope).

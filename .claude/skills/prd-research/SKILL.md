@@ -38,12 +38,12 @@ not receive global Harness IDs.
 
 ## 2. Read the complete source and relevant project evidence
 
-Account for every source page or section, including tables, images, diagrams,
-footnotes and continuation rows. For PDFs record page count and one-based page
-references; extract text and inspect or OCR material visual regions and pages
-with sparse or missing text. A low-text page can contain a substantive image.
-Use available local document tools and the PDF skill when available; do not
-install tools or upload the document without the authority those actions need.
+Account for every page or section, including footnotes and continuations.
+For a PDF, follow [PDF evidence](references/pdf-evidence.md#read-the-source)
+and use the PDF skill when available. Read all page text once. Inspect flagged
+pages, tables, images, diagrams and any other material visual regions against
+the rendered source. Record the page count and one-based references. Tool
+installation and uploads need their own authority.
 
 If any page or region cannot be read, record its location, reason, affected
 coverage and next investigation. Do not call the analysis complete or invent
@@ -70,6 +70,10 @@ retain source IDs or assign clearly marked report IDs when none exist. Keep
 inferred or proposed criteria separate from criteria actually stated by the BA.
 Do not fill gaps with invented criteria.
 
+Keep struck wording in the quotation. Beside it, identify the exact affected
+span and any replacement. Distinguish historical text and visual examples from
+current requirements. Link a question if the applicable version is unclear.
+
 For each material requirement and each AC, propose the applicable FE, backend
 and/or internal-service responsibilities, allowing multiple layers. Give the
 reason and project evidence for each assignment. Mark missing or conflicting
@@ -89,7 +93,9 @@ question, but each affected AC must link to it.
 
 Use the [paired report layout](../../../docs-harness/tickets/README.md#prd-report-consistency)
 for IDs, anchors, quoted BA text, questions and answers. Keep each source
-ID visible when you add a local key for the checker.
+ID visible when you add a local key for the checker. For PDFs, include
+[source identity, page markers and visual evidence](references/pdf-evidence.md#record-and-check-the-pair)
+in both reports.
 
 Write both outputs in the User's language for explanations while preserving
 quoted BA criteria in their original language. Both must contain the same
@@ -151,7 +157,9 @@ identified ticket, keep the questions in the reports and report the gap.
 Done when every pending question in the reports has exactly one open item with
 a priority, and every open prd-research item maps to a pending question.
 
-After step 5 and after each answer, run
+After step 5 and after each answer, run the [page comparison](references/pdf-evidence.md#record-and-check-the-pair)
+for each PDF. It includes the ticket's PRD check. For other sources or
+when the PDF comparison cannot run, use
 `python -I .agents/skills/harness-check/scripts/harness_check.py --prd "<ticket-folder>"`
 from the repository root. Reconcile the named entries against their sources.
 Report any gaps, including a skipped DoD comparison. Keep the source and
