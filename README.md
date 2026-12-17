@@ -1,4 +1,4 @@
-# Base Harness Repository
+# Base Harness Repository version tag 2.0.0
 
 `docs-harness/` là context của repo dành cho AI agent: nguồn bằng chứng, quy tắc
 làm việc, kế hoạch, ticket và kiến thức domain. Bắt đầu từ
