@@ -180,9 +180,13 @@ def heading_slugs(heading, seen):
     return {slug, slug.replace("_", "")}
 
 
+def metadata_header(text):
+    return re.split(r"^## ", text, maxsplit=1, flags=re.M)[0]
+
+
 def metadata(text):
     """Fields such as ID or STATUS written before the first level-two heading."""
-    head = re.split(r"^## ", text, maxsplit=1, flags=re.M)[0]
+    head = metadata_header(text)
     fields = {}
     for line in head.split("\n"):
         match = FIELD_RE.match(line.strip())
@@ -193,6 +197,13 @@ def metadata(text):
             else:
                 fields.setdefault(name, value)
     return fields
+
+
+def reference_block(head):
+    """Keep the original block for Domain impact and ordered values for session reads."""
+    refs = re.search(r"^REFERENCES:[ \t]*(.*(?:\n(?:[ \t]+|[-*] ).*)*)", head, re.M)
+    block = refs[1].strip() if refs else ""
+    return block, [re.sub(r"^[-*]\s+", "", line.strip()) for line in block.splitlines()]
 
 
 def section(text, title, flags=0):
@@ -249,7 +260,7 @@ FRESHNESS_FIELDS = ("Last validated", "Validation scope", "Freshness", "Validati
 
 def domain_metadata(text, name, folder, problems):
     """The ID records creation. Current confirmation comes only from the two classifications."""
-    head = re.split(r"^## ", text, maxsplit=1, flags=re.M)[0]
+    head = metadata_header(text)
     fields = metadata(head)
     counts = Counter(m[1] for line in head.splitlines() if (m := FIELD_RE.match(line.strip())))
     for field in REQUIRED_FIELDS:
@@ -275,9 +286,7 @@ def domain_metadata(text, name, folder, problems):
     if fields.get("PRIORITY") not in PRIORITIES:
         problems.append(f"{name}: invalid PRIORITY")
 
-    refs = re.search(r"^REFERENCES:[ \t]*(.*(?:\n(?:[ \t]+|[-*] ).*)*)", head, re.M)
-    references = refs[1].strip() if refs else ""
-    values = [re.sub(r"^[-*]\s+", "", line.strip()) for line in references.splitlines()]
+    references, values = reference_block(head)
     if not values or any(not filled(v) or v.lower() in ("none", "tbd", "n/a", "-") for v in values):
         problems.append(f"{name}: supply concrete REFERENCES")
     for heading in ("Domain Statement", "Evidence/Authority", "Confidence", "Open Questions"):
@@ -2399,12 +2408,18 @@ def work_lines(docs, root, read, session):
     plans = [md for md in markdown_files(os.path.join(docs, "plans", "active"), root)
              if not md.endswith("/README.md")]
     for md in plans:
-        fields = metadata(read(os.path.join(root, md)))
+        head = metadata_header(read(os.path.join(root, md)))
+        fields = metadata(head)
+        # Allow blank lines in Markdown plan lists without relaxing Domain validation.
+        _, references = reference_block("\n".join(line for line in head.splitlines() if line.strip()))
         session["plans"].append({"path": md, "id": fields.get("ID"), "title": fields.get("TITLE"),
-                                 "status": fields.get("STATUS"), "priority": fields.get("PRIORITY")})
+                                 "status": fields.get("STATUS"), "priority": fields.get("PRIORITY"),
+                                 "references": references})
         lines.append("  plan %s | %s | %s | %s | %s" % (
             md, fields.get("ID", "no ID"), fields.get("TITLE", "no TITLE"),
             fields.get("STATUS", "no STATUS"), fields.get("PRIORITY", "no PRIORITY")))
+        lines.append("    REFERENCES:" if references else "    REFERENCES: (none listed)")
+        lines.extend("    - " + ref for ref in references)
     if not plans:
         lines.append("  plans/active: none")
     tickets = [os.path.join(folder, "ticket.md")

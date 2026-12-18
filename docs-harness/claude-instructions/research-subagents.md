@@ -46,7 +46,5 @@ Edit, Write, NotebookEdit and Agent.
   ([steps](search-worker/herdr.md))
 
 On no answer within the wait, a script error or two failed searches, ask the User
-once: retry, switch host, use a Haiku Explore subagent (marked effort), or search here.
-Leave the worker's tab or space open at the end of the session; the User closes it.
-User decisions behind these switches are recorded in
-[search-worker/README.md](search-worker/README.md).
+once using the [available recovery options](search-worker/README.md#recover-a-failed-search).
+Leave the worker's tab or space open at the end of the session. The User closes it.

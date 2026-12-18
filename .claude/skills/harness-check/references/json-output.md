@@ -41,5 +41,9 @@ check as a pass.
 | `--formal` | `formal` includes freshness, verdict counts for current inputs, exceptions and any baseline impact. Add `--full` for all checks. Use the Registry CLI's own `--json` for its baseline. |
 | `--requirements` | `requirements` contains parsed source nodes only when explicitly requested. It does not assess compliance. |
 
+Each `data.session.plans[]` entry includes `references`, an ordered list of
+header references without list markers. An empty array means none were
+listed. The list omits plan bodies and does not establish target validity.
+
 Use `--record` or `--findings` for the same checks as in text mode.
 The [skill](../SKILL.md) explains when a scoped check is sufficient.

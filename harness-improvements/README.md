@@ -221,3 +221,6 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Trim repeated guidance from session and checker reads (roadmap 207)](1216-trim-repeated-harness-guidance.md) — `#201_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
 - [Trace PDF evidence by acceptance criterion](1217-trace-pdf-evidence-by-ac.md) — `#202_IMPROVE_HARNESS_1217`, `PRIORITY: [MEDIUM]`
 - [Explain Top-Down and Bottom-Up retrieval in the Harness design guide](1218-top-down-and-bottom-up-retrieval.md) — `#203_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
+- [Include active plan references in session retrieval](1218-include-plan-references-in-session.md) — `#204_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
+- [Align worker failure choices with the active search gate](1218-align-search-worker-fallback.md) — `#205_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
+- [Define when INDEX routing needs Bottom-Up evidence](1218-define-retrieval-fallback-in-index.md) — `#206_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`

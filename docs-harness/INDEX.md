@@ -86,9 +86,21 @@ under `formal-verification/local/` from this tree and index.
 
 ## Routing
 
-Choose by intent. Follow the owner's README, references and dependencies
-until the evidence answers the task. Continue safe discovery across a
-missing route. Separate unrelated surveys. Apply [Routing and proof](templates/README.md#routing-and-proof)
+**Top-Down (default).** Choose by intent. After mandatory session retrieval,
+use the owner's README and metadata to select relevant records. Follow
+references and dependencies only as far as the task and its checks require.
+
+**Bottom-Up.** If a route is missing or evidence is stale, conflicting,
+incomplete or unverified, decide when a targeted search is worth the
+extra tokens. Search by identifier or trace the behavior at its source.
+For example, if an AC summary conflicts with a linked table, check the
+original row, units and revisions. Respect task authority and host search
+rules. An unreadable startup INDEX still stops work under AGENTS.md.
+
+Stop when the evidence answers the question or relevant permitted sources
+are exhausted. Report unresolved gaps with their sources. Ask the User
+before acting on a missing decision. Separate unrelated surveys.
+Apply [Routing and proof](templates/README.md#routing-and-proof)
 before editing INDEX or creating, moving or reclassifying a resource.
 Read-only work reports drift without repair.
 
