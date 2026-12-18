@@ -23,10 +23,11 @@
 - **Nguyên nhân gốc rễ**: Agent quét và đọc file vô tội vạ mà không có cơ chế phân loại (router) hoặc người dùng yêu cầu phân tích một dự án lớn nhưng không giới hạn phạm vi.
 - **Tác động**: Tốn kém chi phí token cực lớn, chạm giới hạn token window, tốc độ phản hồi chậm và chất lượng suy luận giảm mạnh.
 - **Đề xuất / Giải pháp**:
-  - *Áp dụng Top-Down Routing (`INDEX.md`)*: Chỉ đọc file mục lục định tuyến, từ đó chỉ mở đúng các file cần thiết cho intent hiện tại.
-  - *Chính sách nạp chọn lọc*: Chỉ tự động nạp các tài nguyên đang hoạt động (`active/`), tuyệt đối không tự ý nạp các file lịch sử đã đóng (`completed/`) hay các bản đề xuất chưa duyệt (`proposals/`).
-  - *Sử dụng công cụ xác thực độc lập ($O(1)$ tool execution)* thay vì bắt Agent đọc toàn bộ dữ liệu để suy luận thủ công.
-  - *Đẩy việc tìm kiếm sang worker rẻ*: Phiên chính không tự grep cả repo; mỗi câu hỏi tìm code được gửi cho một worker Haiku ở Code Mode (`docs-harness/claude-instructions/research-subagents.md`), và hook PreToolUse `search_worker_gate.py` chặn tìm kiếm toàn repo trong phiên chính khi công tắc đang bật.
+  - **Đầu phiên.** Agent làm đủ [các bước bắt buộc](../docs-harness/INDEX.md#session-retrieval), kể cả với câu hỏi ngắn. Nếu không đọc được INDEX, agent báo thiếu và dừng theo [AGENTS.md](../AGENTS.md). Với plan và ticket đang mở, agent lấy thông tin tóm tắt trước.
+  - **Top-Down** bắt đầu từ mục lục và README phụ trách. Chỉ mở nội dung cần cho yêu cầu và các phần phụ thuộc. Đọc `completed/` khi người dùng yêu cầu hoặc khi công việc phụ thuộc vào lịch sử đó.
+  - **Đề xuất** đi cùng ticket hoặc plan được đọc khi cần. [Quy tắc đề xuất](../docs-harness/proposed-constraints/README.md) chờ người dùng xem xét. Agent chưa áp dụng chúng.
+  - **Bottom-Up** giúp kiểm tra nguồn khi thiếu đường dẫn hoặc khi bằng chứng đã cũ, mâu thuẫn, chưa đủ hay chưa được xác minh. Ví dụ, nếu báo cáo và bảng phí khác nhau, đối chiếu dòng gốc, đơn vị và lần sửa đổi. [Dừng tra cứu](../docs-harness/INDEX.md#routing) khi đủ căn cứ hoặc đã hết nguồn liên quan được phép đọc.
+  - **Tìm kiếm theo nền tảng.** Tuân theo hướng dẫn của [Claude](../docs-harness/claude-instructions/research-subagents.md) hoặc [Antigravity](../docs-harness/agy-instructions/research-subagents.md) khi áp dụng. Trên Claude Code, nếu worker lỗi, chỉ đưa ra [lựa chọn khả thi](../docs-harness/claude-instructions/search-worker/README.md#recover-a-failed-search) theo phạm vi và trạng thái của hook.
 
 ---
 
@@ -35,8 +36,7 @@
 - **Nguyên nhân gốc rễ**: Lượng token log và output của các lệnh terminal chèn ép, đẩy các chỉ dẫn quan trọng của prompt ban đầu ra khỏi vùng chú ý (Attention Horizon).
 - **Tác động**: Agent đi vào ngõ cụt, giải quyết các vấn đề phụ không liên quan và không thể chốt hạ công việc chính.
 - **Đề xuất / Giải pháp**:
-  - *Thiết lập Hard Gates (`goal-griller`)*: Định nghĩa rõ `Outcome` (Kết quả duy nhất), `Scope Boundary` (Ranh giới phạm vi) và `Done When` ngay từ đầu.
-  - *Sử dụng bản ghi kế hoạch bền vững (`plans/active/*.md`)* để neo giữ trạng thái và mục tiêu giữa các bước.
+  - Xác định kết quả, phạm vi và bằng chứng hoàn thành. Dùng [kế hoạch lưu trong repo](../docs-harness/plans/README.md) khi cần giữ tiến độ qua nhiều phiên hoặc phối hợp nhiều người.
   - *Cơ chế Checkpoint / Truncation*: Tóm tắt lại tiến độ sau các chuỗi tool call dài thay vì giữ nguyên toàn bộ raw log.
 
 ---
@@ -81,8 +81,8 @@
 - **Nguyên nhân gốc rễ**: Agent chỉ đánh giá hoàn thành dựa trên việc "lệnh ghi file đã chạy thành công" chứ không thực sự chạy lệnh test/kiểm thử để đối chiếu kết quả đầu ra.
 - **Tác động**: Làm mất lòng tin của người dùng, biến người dùng thành người đi test lỗi cho AI.
 - **Đề xuất / Giải pháp**:
-  - *Nguyên tắc "Claim completion ONLY with observable proof"*: Agent chỉ được tuyên bố hoàn thành khi có bằng chứng rõ ràng từ việc tự kiểm tra các file, diff, liên kết, hành vi liên quan và các test/build phù hợp; script validation không phải mặc định.
-  - *Authority cho Script*: Agent chỉ tạo hoặc chạy script validation khi User cấp authority rõ ràng, với phạm vi, lý do và bằng chứng đầu ra được báo cáo. Ngoại lệ đã được duyệt: kiểm tra chỉ đọc `harness_check.py --quick` chạy ở mọi đầu phiên, và dòng `RESULT` của nó mở đầu câu trả lời đầu tiên (`docs-harness/INDEX.md`, Session retrieval bước 2).
+  - Dùng [Harness Check](../.agents/skills/harness-check/SKILL.md) để kiểm tra cấu trúc. Một đường dẫn hợp lệ vẫn có thể dẫn đến nội dung cũ. Kiểm tra hành vi bằng [bằng chứng phù hợp với tác vụ](../docs-harness/harness-constraints/1120-work-shape-proof-completion.md).
+  - Theo [quyền thao tác](../docs-harness/harness-constraints/0822-user-authority-operation-gate.md), yêu cầu triển khai bao gồm các kiểm tra cục bộ thông thường trong phạm vi. Khi chỉ rà soát, agent báo sai lệch và đề xuất cách sửa, giữ nguyên tệp.
 
 ---
 
@@ -91,8 +91,7 @@
 - **Nguyên nhân gốc rễ**: Thiếu Stop/Pause Rules và thiếu khả năng phân tích ngữ cảnh hệ điều hành (Windows PowerShell vs Linux Bash).
 - **Tác động**: Cạn kiệt token trong phiên, làm hỏng workspace hoặc tạo rác trên hệ thống file.
 - **Đề xuất / Giải pháp**:
-  - *Quy tắc Pause If*: Nếu gặp lỗi bất thường quá 2 lần liên tiếp hoặc không có giải pháp an toàn, Agent phải dừng lại giải thích lý do và xin ý kiến người dùng.
-  - *Hỗ trợ Script Đa Nền Tảng*: Chỉ viết script tiện ích sau khi User cấp authority; khi được cấp, giữ chúng tương thích cả Windows và POSIX.
+  - Kiểm tra nguyên nhân và thử cách khác trong phạm vi được phép. Nếu còn thiếu quyền hoặc quyết định, chỉ tạm dừng phần phụ thuộc và tiếp tục việc độc lập.
 
 ---
 
@@ -103,8 +102,7 @@
 - **Nguyên nhân gốc rễ**: Mỗi phiên chat (Session) là độc lập và LLM không có bộ nhớ dùng chung ngoài các file trên ổ đĩa.
 - **Tác động**: Người dùng phải giải thích lại bối cảnh nhiều lần, gây lãng phí thời gian và giảm năng suất.
 - **Đề xuất / Giải pháp**:
-  - *Duy trì "Harness State on Disk"*: Lưu trạng thái dự án vào hệ thống file thay vì dựa vào bộ nhớ session (ví dụ: `tickets/active/`, `plans/active/`, `decisions/`).
-  - *Session Context Loading*: Quy định quy trình nạp đầu phiên bắt buộc để Agent tự động đọc trạng thái active trước khi nhận lệnh.
+  - Lưu quyết định của từng ticket trong `decision/` của ticket đó. Khi tiếp tục công việc, đối chiếu trạng thái và `REFERENCES` của plan với nguồn hiện tại. Quy tắc đang có hiệu lực chi phối việc thực hiện.
 
 ---
 
@@ -113,7 +111,7 @@
 - **Nguyên nhân gốc rễ**: Không có cấu hình giao tiếp (Communication Style / Persona) rõ ràng và có thể tùy biến bởi người dùng.
 - **Tác động**: Trải nghiệm người dùng kém, mất thời gian đọc lọc thông tin.
 - **Đề xuất / Giải pháp**:
-  - *File cấu hình Persona tập trung (`docs-harness/PERSONA.md`)*: Cho phép người dùng tick chọn phong cách phản hồi mong muốn (Default, Senior Architect, Minimalist, Friendly Pair Programmer, Plain/Controlled STE-lite, Zero-Context Newcomer).
+  - Chọn một phong cách trong [PERSONA.md](../docs-harness/PERSONA.md). Đầu phiên, công cụ trả về hướng dẫn được chọn và phần kế thừa. Nếu không chọn hoặc chọn nhiều, dùng Default. Phong cách chỉ áp dụng cho trò chuyện.
 
 ---
 
@@ -175,14 +173,14 @@
 
 | STT | Vấn đề của AI Agent | Nguyên nhân gốc rễ | Giải pháp trong Kiến trúc Harness |
 | :--- | :--- | :--- | :--- |
-| **1** | **Context Bloat / Token Exhaustion** | Quét file vô tội vạ, nạp cả lịch sử cũ | `Top-Down Routing` qua `INDEX.md`, chỉ nạp `active`, chặn `completed`/`proposals`; tìm kiếm qua worker Haiku và hook chặn. |
-| **2** | **Context Drift** | Quên mục tiêu ban đầu sau nhiều turn | Hard Gates qua `goal-griller`, neo giữ mục tiêu trong `plans/active/*.md`. |
-| **3** | **Vague Intent & Guessing** | Prompt mơ hồ, Agent tự phỏng đoán | Vòng phỏng vấn làm rõ (`Interview Loop`), yêu cầu xác nhận trước khi code. |
+| **1** | **Context Bloat / Token Exhaustion** | Đọc quá rộng | [Tra mục lục trước, kiểm tra nguồn khi cần](../docs-harness/INDEX.md#routing). Mở lịch sử theo yêu cầu hoặc phụ thuộc. |
+| **2** | **Context Drift** | Quên mục tiêu ban đầu sau nhiều turn | Giữ rõ mục tiêu và bằng chứng hoàn thành. Lưu kế hoạch khi cần duy trì tiến độ. |
+| **3** | **Vague Intent & Guessing** | Prompt mơ hồ, Agent tự phỏng đoán | Hỏi về quyết định còn thiếu nếu quyết định đó ảnh hưởng kết quả. |
 | **4** | **Scope Creep / Over-editing** | Tiện tay sửa thêm các file ngoài lề | Xác định `Scope Boundary` (In-scope / Out-of-scope), quy tắc Bounded Change, phép thử từng dòng và "noticed, not touched" (#075). |
 | **5** | **Hallucination of Authority** | Tự ý đặt chính sách/mặc định mới | Quy tắc kiểm tra thẩm quyền (`Authority Check`), tách biệt Proposal với Decision. |
 | **6** | **Premature Completion** | Tuyên bố xong việc khi chưa kiểm thử | Quy tắc kiểm chứng bằng chứng thực thi (`Observable Proof`), tự kiểm tra có checklist và báo cáo rõ giới hạn. |
-| **7** | **Tool Looping & Cascades** | Lặp vô tận khi gặp lỗi môi trường | `Pause If` rules, dừng lại khi bế tắc, tự kiểm tra bounded; script chỉ sau khi có authority. |
-| **8** | **Session Amnesia** | Quên toàn bộ ngữ cảnh khi mở session mới | Lưu trạng thái lên ổ đĩa (`plans/active/`, `tickets/active/`), tự nạp ở Session Start. |
+| **7** | **Tool Looping & Cascades** | Lặp vô tận khi gặp lỗi môi trường | Đổi cách kiểm tra trong phạm vi và nêu rõ phần còn bị chặn. |
+| **8** | **Session Amnesia** | Quên toàn bộ ngữ cảnh khi mở session mới | Đọc metadata của plan và ticket đang mở, sau đó chọn bản ghi liên quan. |
 | **9** | **Persona Mismatch** | Giọng văn không đúng kỳ vọng người dùng | Cấu hình phong cách phản hồi qua Checklist tại `docs-harness/PERSONA.md`. |
 | **10** | **Test Gaming** | Coi test xanh là mục tiêu thay vì hành vi đúng | Quyền viết test (#058), bằng chứng thay điểm số (#075); chưa có rule cấm làm yếu test. |
 | **11** | **Hallucinated APIs & Packages** | Viết theo trí nhớ, lẫn phiên bản | Đọc nguồn thật (#075 bước 2, `xia`), cài dependency cần quyền riêng (#009). |

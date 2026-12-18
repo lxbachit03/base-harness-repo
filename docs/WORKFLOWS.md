@@ -48,7 +48,7 @@
 ### 3. Đề Xuất & Giải Pháp Cải Thiện
 - **Thiết lập Hard Iteration Limits & Timeout**: Giới hạn tối đa số bước trong một loop và có bộ đếm thời gian thực.
 - **Cơ chế Checkpoint & Context Pruning**: Rút gọn log sau mỗi bước; chỉ giữ lại bản tóm tắt trạng thái (State Delta) thay vì toàn bộ lịch sử stdout/stderr.
-- **Cơ chế Hard Gates & Observable Proofs**: Buộc Agent phải tự kiểm tra bằng chứng độc lập trước khi được phép kích hoạt trạng thái "Done"; script validation chỉ dùng khi User cấp authority rõ ràng.
+- **Kiểm tra trước khi kết thúc.** Chọn bằng chứng quan sát được cho từng tiêu chí. Với Harness, [quyền của tác vụ](../docs-harness/harness-constraints/0822-user-authority-operation-gate.md) xác định những kiểm tra được phép chạy.
 
 ---
 
@@ -91,11 +91,11 @@
 ## Workflow 5: Harness Engineering & System of Record
 
 ### 1. Khái Niệm & Cơ Chế Hoạt Động
-- **Cơ chế**: Xây dựng một "bộ khung cương tỏa" (Harness Framework) lấy chính Repository và File System làm **System of Record (Nguồn Chân Lý Duy Nhất)**. Kết hợp:
-  - **Top-Down Navigation Router (`INDEX.md`)**: Định tuyến ngữ cảnh có cấu trúc, ngăn ngừa quét file bừa bãi ($O(1)$ token routing).
-  - **Kế hoạch Linh hoạt vs Kế hoạch Bền vững**: Dùng *Ephemeral Plans* cho tác vụ nhỏ có ranh giới rõ và *Durable Plans (`plans/active/`)* cho các tác vụ phức tạp dài hơi.
-  - **Bộ Lọc Cổng Chặt Chẽ (Hard Gates qua `goal-griller`)**: Làm rõ 6 tiêu chí (Outcome, Success Condition, Scope Boundary, Context, Validation Loop, Stop Rules) trước khi cho phép Agent viết code.
-  - **Agent-led Evidence Review**: Agent tự kiểm tra tree, route, metadata, liên kết, diff và hành vi liên quan; không mặc định dựa vào validator script.
+- **Cơ chế.** Harness lưu quy tắc, trạng thái công việc và đường dẫn đến bằng chứng trong repo. Agent kiểm tra lại nguồn khi cần.
+  - **Đầu phiên.** Sau [các bước bắt buộc](../docs-harness/INDEX.md#session-retrieval), agent biết quyền hạn, quy tắc dự án và công việc đang mở. Hướng dẫn điều phối coding và PRD chỉ được nạp khi tác vụ cần đến chúng.
+  - **Top-Down.** Tra README phụ trách và metadata trước. Với ticket đang mở, chỉ truy xuất lịch sử đã hoàn thành nếu người dùng yêu cầu hoặc ticket phụ thuộc vào lịch sử đó.
+  - **Bottom-Up.** Nếu thiếu đường dẫn hoặc bằng chứng chưa đáng tin, truy vết tới nguồn trong phạm vi cho phép. [Quy tắc định tuyến](../docs-harness/INDEX.md#routing) xác định khi nào dừng và báo phần chưa rõ.
+  - **Kiểm chứng.** [Harness Check](../.agents/skills/harness-check/SKILL.md) kiểm tra cấu trúc và liên kết. Agent đối chiếu nội dung với hành vi thực tế trước khi kết luận.
   - **Ràng Buộc Kép Rủi ro - Đề xuất (Risk-to-Proposal Constraint)**: Mọi rủi ro phát hiện đều phải đi kèm đề xuất giải pháp khả thi.
 - **Trường hợp sử dụng tối ưu**: Phát triển phần mềm nghiêm ngặt, tự động hóa tác vụ code phức tạp nhiều phiên, duy trì tính bền vững và nhất quán lâu dài của dự án AI-assisted.
 
@@ -104,9 +104,9 @@
 - **Đòi hỏi Kỷ luật Cao (Discipline Requirement)**: Người dùng có thể cảm thấy phiền nếu Agent liên tục hỏi làm rõ (Hard Gate Interview) cho các tác vụ cực kỳ đơn giản.
 
 ### 3. Đề Xuất & Giải Pháp Cải Thiện
-- **Cập Nhật INDEX Có Kiểm Soát**: Agent tự đối chiếu filesystem với `INDEX.md` và cập nhật thủ công trong cùng task; chỉ tạo hoặc chạy script hỗ trợ khi User cấp authority riêng.
-- **Cơ Chế Phân Luồng Linh Hoạt (Triage & Route)**: Tự động phân loại tác vụ: việc nhỏ thì dùng nhánh `direct` (không tạo goal rườm rà), việc lớn thì mới kích hoạt `goal-griller` đầy đủ.
-- **Cá Nhân Hóa Trải Nghiệm Qua `PERSONA.md`**: Cho phép người dùng chuyển đổi phong cách giao tiếp (Minimalist, Mentor, Pair Programmer) mà không làm ảnh hưởng đến kỷ luật kỹ thuật.
+- **Đường dẫn hai chiều.** Trong Base, `--quick` và kiểm tra đầy đủ đều có mục `guide-routes` cho [hướng dẫn dùng chung không có ID](../docs-harness/templates/README.md#routing-and-proof). Mục lục hoặc README phụ trách dẫn tới hướng dẫn, và hướng dẫn có liên kết quay về. Liên kết đến hook đang tắt không kích hoạt hook đó.
+- **Quyền sửa.** Khi chỉ rà soát, agent báo vị trí và đề xuất cách sửa. Khi được phép tạo, di chuyển hoặc đổi phân loại tài liệu, cập nhật đường dẫn liên quan trong cùng tác vụ.
+- **Đổi nhiệm vụ.** Ví dụ, sau khi trả lời câu hỏi, người dùng yêu cầu sửa code. Agent đọc hướng dẫn coding của nền tảng trước khi thực hiện. [Ví dụ CLI](../README.md#agent-chọn-tài-liệu-như-thế-nào) minh họa cách chọn theo tác vụ. Phong cách trong [PERSONA.md](../docs-harness/PERSONA.md) chỉ áp dụng cho trò chuyện.
 
 ---
 
@@ -115,7 +115,7 @@
 | Tiêu Chí Đánh Giá | Prompt Engineering | Loop Engineering | Graph Engineering | Context / RAG | Harness Engineering |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Mức độ tự trị (Autonomy)** | Thấp (1 lượt) | Cao (Tự lặp) | Trung bình - Cao | Thấp - Trung bình | Rất cao (Có kiểm soát) |
-| **Mức tiêu thụ Token** | Rất thấp ($O(1)$) | Rất cao ($O(N)$) | Cao ($O(M \times N)$) | Trung bình | Tối ưu ($O(1)$ Router) |
+| **Mức tiêu thụ Token** | Rất thấp ($O(1)$) | Rất cao ($O(N)$) | Cao ($O(M \times N)$) | Trung bình | Tùy quy tắc bắt buộc, tác vụ và bằng chứng cần đọc |
 | **Khả năng kiểm soát (Control)** | Rất cao | Thấp (Dễ drift) | Rất cao (Theo đồ thị) | Trung bình | Cực kỳ chặt chẽ |
 | **Khả năng tự sửa lỗi (Self-Correction)**| Không có | Rất tốt | Theo kịch bản | Phụ thuộc Prompt | Tốt (Có kiểm chứng độc lập) |
 | **Độ phức tạp cài đặt** | Cực kỳ đơn giản | Đơn giản | Phức tạp | Trung bình | Trung bình - Chuẩn hóa |

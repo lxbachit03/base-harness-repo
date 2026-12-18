@@ -21,13 +21,34 @@ nên tra mục lục (Top-Down), tìm trực tiếp từ nguồn (Bottom-Up) ho�
 | Ticket và artifact theo nhu cầu | [tickets/README.md](docs-harness/tickets/README.md) |
 | Đối chiếu AC và câu hỏi giữa báo cáo PRD, HTML và DoD | [Kiểm tra bằng `--prd`](docs-harness/tickets/README.md#prd-report-consistency) |
 | Template, ID và metadata | [templates/README.md](docs-harness/templates/README.md) |
-| Khởi tạo Harness tối thiểu trong repo mới | [`$init-harness-repo`](.agents/skills/init-harness-repo/SKILL.md) hỏi bốn câu, cho xem trước, tạo và kiểm tra các tệp. |
+| Khởi tạo Harness tối thiểu trong repo mới | [`$init-harness-repo`](.agents/skills/init-harness-repo/SKILL.md) hỏi bốn câu, cho xem trước rồi tạo và kiểm tra các tệp. Hướng dẫn riêng theo model đặt trong `layers/layer-1/agents/`. |
 | Đánh giá Agent theo cùng tiêu chí trên nhiều nền tảng | [Chấm kết quả chạy thử](.agents/skills/improve-harness/references/replay-scoring.md) từ dữ liệu cục bộ, không cần gọi lại model. |
 | Tự kiểm tra Harness | [1120-work-shape-proof-completion.md](docs-harness/harness-constraints/1120-work-shape-proof-completion.md) |
 
-Ở đầu phiên, agent đọc hai constraint task authority và session role, project constraints, persona và thông tin
-định danh/trạng thái của công việc đang mở, sau đó chỉ nạp nội dung liên quan.
-Quyền đã cấp được giữ trong task; yêu cầu triển khai bao gồm sửa cục bộ và kiểm
+## Agent chọn tài liệu như thế nào?
+
+Trong Base Harness, agent thực hiện [các bước đầu phiên](docs-harness/INDEX.md#session-retrieval)
+cho cả câu hỏi ngắn. Agent đọc quyền hạn, vai trò, quy tắc dự án và
+hướng dẫn áp dụng cho nền tảng, model và công việc. Công cụ trả về
+phong cách trò chuyện đã chọn và thông tin tóm tắt của plan, ticket đang mở.
+
+Ví dụ, để xem danh sách đọc cho một yêu cầu sửa code trên Claude Code,
+chạy từ thư mục gốc với đúng mã model và mức effort mà môi trường cung cấp.
+
+```sh
+python -I -B .agents/skills/harness-check/scripts/harness_check.py --quick --session --model claude-opus-5-5 --host claude --intent coding
+```
+
+Agent chọn `--intent coding` khi sửa code và `--intent prd-research` khi
+nghiên cứu PRD. Có thể dùng cả hai hoặc bỏ cả hai. Khi nhiệm vụ đổi giữa
+phiên, agent đọc hướng dẫn tương ứng trước khi làm. Các cờ chỉ chọn tài
+liệu, không cấp quyền. Thêm [`--json`](.agents/skills/harness-check/references/json-output.md)
+để kiểm tra danh sách này bằng chương trình.
+
+Harness tối thiểu mới tạo dùng file định tuyến do bạn chọn và hướng dẫn
+trong `layers/README.md`. Lệnh trên cần bộ công cụ của Base Harness.
+
+Quyền đã cấp được giữ trong task. Yêu cầu triển khai bao gồm sửa cục bộ và kiểm
 tra phù hợp, trong giới hạn của project constraints. Review vẫn chỉ đọc.
 Deploy, thao tác dữ liệu thật, external writes và commit/push có ranh giới riêng
 theo `0822-user-authority-operation-gate.md`.
@@ -40,9 +61,6 @@ thành CONFIRMED vẫn thuộc User.
 routing hoặc dependency; không tự bootstrap tài liệu team.
 
 ## Skills và kiểm tra
-
-Thêm [`--json`](.agents/skills/harness-check/references/json-output.md) vào lệnh
-`harness_check.py` để lọc kết quả theo trạng thái, vị trí và bằng chứng.
 
 Phiên chính mặc định là Bale, giữ model hiện tại và tự làm việc nhỏ. Worker
 có vai trò riêng từ lúc khởi chạy, thực hiện phạm vi được giao và trả bằng

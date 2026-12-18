@@ -227,3 +227,5 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Select host workflow guides by task intent](1218-select-workflow-guides-by-intent.md) — `#207_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
 - [Return only the selected chat persona during session retrieval](1218-return-selected-persona-only.md) — `#208_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
 - [Check routes and backlinks for unnumbered Harness guides](1218-check-guide-routes-and-backlinks.md) — `#209_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
+- [Select exact model add-ons in newly scaffolded Harness layers](1218-scaffold-model-specific-layers.md) — `#210_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
+- [Align the retrieval guides with the current Harness workflow](1218-align-retrieval-documentation.md) — `#211_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`

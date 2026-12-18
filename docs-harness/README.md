@@ -1,7 +1,8 @@
 # Documentation Map
 
-Start with the smallest current map. Retrieve compatibility, historical, or
-upstream-maintenance material only when the task explicitly needs it.
+Follow [session retrieval](INDEX.md#session-retrieval) first. Use
+[routing](INDEX.md#routing) to select current evidence. Open completed
+history only on request or when the task depends on it.
 
 ## Installed Core
 
@@ -53,12 +54,12 @@ because its subject overlaps:
 - [`../harness-improvements/`](../harness-improvements/README.md) (at the repository
   root): the routing category for improvements to agent guidance, tools, runbooks, or
   validation.
-- `agy-instructions/`: instructions for working on Antigravity (AGY), read at
-  session start by Antigravity host sessions.
-- `claude-instructions/`: instructions for working with Claude, read at session
-  start by Claude models and platforms.
-- `layers/`: model-specific add-on prompt layers and hooks loaded at session
-  start.
+- [Antigravity](agy-instructions/README.md) and [Claude](claude-instructions/README.md):
+  common rules at startup on applicable hosts and models. Read coding
+  and PRD dispatch details for the matching tasks, including later turns.
+  On Antigravity with Claude, use both common guides and Antigravity dispatch.
+- [Layers](layers/README.md): exact model and effort matching, activation
+  switches and hook scope determine what loads.
 - `onboarding/`: brownfield flow investigation workspaces managed by
   `$onboarding`.
 - `plans/`: durable execution working memory, with active and completed
@@ -68,8 +69,8 @@ because its subject overlaps:
   route and `completed/` is historical context.
 - `templates/`: stable placeholders used to create supported resources.
 
-Start with `AGENTS.md`, then `INDEX.md`. Read task authority, session role and project
-constraints at session start, then retrieve resources needed for the intent.
+Use [routing and proof](templates/README.md#routing-and-proof) to check
+guide links in both directions. A routing check never activates a guide.
 
 ## Source-Repository Indexes
 

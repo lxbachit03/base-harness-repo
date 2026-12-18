@@ -13,7 +13,8 @@ from urllib.parse import quote, unquote, urlsplit
 
 SPEC = Path(__file__).resolve().parents[1] / "scaffold.md"
 ROOTS = ("AGENTS.md", "CLAUDE.md")
-FOLDERS = ("harness-improvements", "layers", "layers/layer-1", "harness-constraints", "templates")
+FOLDERS = ("harness-improvements", "layers", "layers/layer-1", "layers/layer-1/agents",
+           "harness-constraints", "templates")
 TOKEN = re.compile(r"{{([A-Z_]+)}}")
 LINK = re.compile(r"\]\((<[^>\n]+>|[^)\s]+)(?:\s+\"[^\"\n]*\")?\)")
 
@@ -91,6 +92,8 @@ def verify(root, files, route, readmes, kept, on_disk, report):
     problems = report["problems"]
     total = missing = 0
     folder = posixpath.dirname(route)
+    layer = f"{folder}/layers/layer-1/README.md"
+    agents = f"{folder}/layers/layer-1/agents/README.md"
     available = set(files)
     if on_disk:
         available = {name for name in files if inspect_path(root, name)}
@@ -127,6 +130,10 @@ def verify(root, files, route, readmes, kept, on_disk, report):
                 problems.append("CLAUDE.md: missing @AGENTS.md import")
             continue
         required = readmes | {"AGENTS.md"} if name == route else {route}
+        if name == layer:
+            required.add(agents)
+        elif name == agents:
+            required.update((layer, f"{folder}/layers/README.md"))
         for dest in sorted(required - links):
             problems.append(f"{name}: missing route to {dest}")
         if name in (folder + "/layers/README.md", folder + "/harness-constraints/README.md"):
