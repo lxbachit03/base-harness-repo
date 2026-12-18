@@ -9,7 +9,7 @@ Thư mục này chứa các tài liệu nghiên cứu, đúc kết kinh nghiệm
 
 ## Danh Sách Tài Liệu
 
-- [**`PHILOSOPHY.md`**](PHILOSOPHY.md) giải thích cách chọn công cụ kiểm chứng tất định và phần việc cần agent phán đoán.
+- [**`PHILOSOPHY.md`**](PHILOSOPHY.md) giải thích cách kết hợp Top-Down, Bottom-Up và kiểm chứng tất định để tìm đủ bằng chứng và tiết kiệm token.
 - [**`AI_PROBLEMS.md`**](AI_PROBLEMS.md): Tổng hợp toàn diện 9 vấn đề / rào cản phổ biến nhất mà AI Agent thường gặp phải khi làm việc cùng User (Context Bloat, Trôi dạt mục tiêu, Sửa code ngoài phạm vi, Tuyên bố xong sớm, Mất trí nhớ giữa các session...) kèm theo phân tích nguyên nhân gốc rễ và bảng giải pháp kiến trúc khắc phục.
 - [**`WORKFLOWS.md`**](WORKFLOWS.md): Phân tích chi tiết 5 trường phái kiến trúc & quy trình làm việc phổ biến của AI Agents hiện đại (Prompt Engineering, Loop Engineering, Graph Engineering, Context / RAG Engineering, Harness Engineering), chỉ ra ưu nhược điểm, cạm bẫy thực tế và ma trận ra quyết định lựa chọn kiến trúc.
 - [**`claude-mods/README.md`**](claude-mods/README.md): Tác dụng và hướng dẫn sử dụng 4 mod Claude Code của `lxbachit03/claude-mods` (mod-cache-watch, mod-read-router, mod-subagent-router, mod-effort-optimizer): cài đặt, cập nhật, gỡ và các lệnh.

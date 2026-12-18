@@ -220,3 +220,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Rehearse a Harness upgrade with an existing consumer (roadmap 205)](1216-consumer-rollout-rehearsal.md) — `#200_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
 - [Trim repeated guidance from session and checker reads (roadmap 207)](1216-trim-repeated-harness-guidance.md) — `#201_IMPROVE_HARNESS_1216`, `PRIORITY: [MEDIUM]`
 - [Trace PDF evidence by acceptance criterion](1217-trace-pdf-evidence-by-ac.md) — `#202_IMPROVE_HARNESS_1217`, `PRIORITY: [MEDIUM]`
+- [Explain Top-Down and Bottom-Up retrieval in the Harness design guide](1218-top-down-and-bottom-up-retrieval.md) — `#203_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`

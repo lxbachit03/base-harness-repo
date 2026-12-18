@@ -4,8 +4,8 @@
 làm việc, kế hoạch, ticket và kiến thức domain. Bắt đầu từ
 [AGENTS.md](AGENTS.md), rồi [INDEX.md](docs-harness/INDEX.md).
 
-Xem [Triết lý thiết kế Harness](docs/PHILOSOPHY.md) để biết khi nào nên
-giao việc kiểm tra cho công cụ và khi nào agent cần hỏi người dùng.
+Xem [Triết lý thiết kế Harness](docs/PHILOSOPHY.md) để biết khi nào agent
+nên tra mục lục (Top-Down), tìm trực tiếp từ nguồn (Bottom-Up) hoặc dùng công cụ kiểm chứng.
 
 ## Nguồn quy tắc
 
