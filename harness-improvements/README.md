@@ -224,3 +224,6 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Include active plan references in session retrieval](1218-include-plan-references-in-session.md) — `#204_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
 - [Align worker failure choices with the active search gate](1218-align-search-worker-fallback.md) — `#205_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
 - [Define when INDEX routing needs Bottom-Up evidence](1218-define-retrieval-fallback-in-index.md) — `#206_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
+- [Select host workflow guides by task intent](1218-select-workflow-guides-by-intent.md) — `#207_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
+- [Return only the selected chat persona during session retrieval](1218-return-selected-persona-only.md) — `#208_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
+- [Check routes and backlinks for unnumbered Harness guides](1218-check-guide-routes-and-backlinks.md) — `#209_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`

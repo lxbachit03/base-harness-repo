@@ -1,8 +1,8 @@
 # Antigravity (AGY) Instructions
 
-Instructions written for working on Google Antigravity (AGY). A session running on an
-Antigravity host reads this file and every Markdown file under this folder at session
-start, after the layers step and before task work.
+After layers, read all Markdown under this folder except the two
+workflow guides below. Read those before the matching task, including
+on later turns and with Claude models.
 
 A session counts as Antigravity when its host is Antigravity App 2.0, Antigravity CLI
 (`agy`), Antigravity IDE, or the Antigravity SDK (recognizable from AGY-native tools such
@@ -31,8 +31,8 @@ User selects `/swarm` in [coding-subagent.md](coding-subagent.md).
 
 ## Adding an instruction
 
-One topic per file, lowercase-kebab-case name, as short as the topic allows: every file
-loads in every Antigravity session. Instruction files are not canonical resources and take
+One topic per file, with a lowercase-kebab-case name. New files load
+at startup. Instruction files are not canonical resources and take
 no ID. An instruction for one exact model and effort belongs in
 [layers/layer-1/agents/](../layers/layer-1/agents/README.md) instead.
 
@@ -42,14 +42,19 @@ no ID. An instruction for one exact model and effort belongs in
   Antigravity tool catalog.
 - `.agents/skills/utilizing-tools-agy/SKILL.md`: the capability routing skill.
 
-## Instruction files
+## Common instructions
 
 - [research-subagents.md](research-subagents.md): run code research in `research`
   subagents, with a selectable Gemini model-tier checklist.
 - [compact-before-task.md](compact-before-task.md): above 50% context, ask the User about
   `/compact` before a task and write the prompt for it.
+
+## Workflow guides
+
 - [prd-research-subagent.md](prd-research-subagent.md): run `prd-research` in a fresh
   `self` subagent, with a selectable Gemini model-tier checklist.
 - [coding-subagent.md](coding-subagent.md): run non-trivial coding tasks in a `self`
   subagent or `/swarm` worker, with selectable dispatch-mode, tier, and `/swarm` Gemini
   model checklists.
+
+[Harness Index](../INDEX.md)

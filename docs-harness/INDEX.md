@@ -17,18 +17,22 @@ or a User-reported change to a loaded file. Then repeat retrieval.
    defaults to `claude` for Claude models and `other` otherwise. Override
    with `--host` as needed. Use `claude` for Claude Code CLI or desktop,
    `claude-other` for other Claude platforms, `agy` for Antigravity and
-   `other` elsewhere. Open the first answer with RESULT and any drift rows.
+   `other` elsewhere. Add `--intent coding` for code changes and
+   `--intent prd-research` for PRD research. Pass both for both tasks,
+   neither for other work. Open the first answer with RESULT and any drift rows.
    Follow each `read` in order. Without Python 3 or a shell, compare
    `docs-harness/` paths except `templates/` with these routes and select
    files manually.
-3. Read [PERSONA.md](PERSONA.md) for conversation only. Use Default unless
-   exactly one style is selected.
+3. Apply the inline [PERSONA.md](PERSONA.md) style to chat only, never
+   repository content or commits. If unavailable, read the file manually.
+   Use Default unless exactly one style is selected.
 4. Follow [layers/README.md](layers/README.md). Announce each enabled exact
    add-on's path before loading it. Apply checked hooks within their scope.
-5. Claude model or platform — read [Claude instructions](claude-instructions/README.md)
-   and their required files. On Antigravity, read [its guide](agy-instructions/README.md)
-   and all Markdown below it. For Claude on Antigravity load both.
-   Antigravity tools take precedence.
+5. For a Claude model or platform follow [Claude instructions](claude-instructions/README.md).
+   On Antigravity follow [its guide](agy-instructions/README.md). For Claude
+   on Antigravity load both sets of common rules and use Antigravity dispatch.
+   If intent changes, read the relevant host guide's workflow instructions
+   before starting that work, even when reusing INDEX.
 6. Read [project constraints](project-constraints/README.md) and all Markdown
    under that folder recursively, even unindexed files. Apply active rules.
 7. Read only metadata for `plans/active/` (ID, title, status, priority,

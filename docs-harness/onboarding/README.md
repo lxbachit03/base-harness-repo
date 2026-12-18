@@ -122,3 +122,5 @@ Keep explicitly synthetic examples identified as examples, not real project
 domain facts. Preserve exploration artifacts here; confirmation of domain policy
 is a separate User decision. A directory or an artifact count does not prove
 the flow is understood.
+
+[Harness Index](../INDEX.md)

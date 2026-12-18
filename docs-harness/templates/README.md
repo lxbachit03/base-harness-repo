@@ -87,6 +87,15 @@ classification and lifecycle routes in the same task; an improvement record or
 completed plan goes in its folder list instead of an INDEX entry. Content-only
 changes need no INDEX rewrite unless routing metadata changed.
 
+For guides without IDs, link both ways with INDEX or the owning
+README. A folder README uses its parent as owner. Root guides and
+top-level folder READMEs use INDEX. The quick and full checks cover
+these guides, active and completed list READMEs, and Markdown in
+`layers/`, `claude-instructions/` and `agy-instructions/`. List disabled
+hooks too. Navigation does not enable a hook or select a session read.
+Ticket artifacts, plan bodies, template contents and personal data
+follow their own rules.
+
 Write each ID entry as ``- [title](path) — `#ID`, `PRIORITY: [X]` `` with the file's
 current ID and priority. List a resource once per route; the same link in two
 different routes is intentional. Ordinary tickets and supporting artifacts are
@@ -106,3 +115,5 @@ Risk and proposed-response notes follow the canonical constraint and stay
 together inline in the authorized ticket or plan. Keep accepted decisions
 separate from unaccepted recommendations. Templates keep stable names and no
 real IDs.
+
+[Harness Index](../INDEX.md)

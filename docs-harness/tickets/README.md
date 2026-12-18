@@ -278,3 +278,5 @@ acceptance
 evidence, lifecycle, and the final diff. Report outcomes, checks, open
 required and optional `ticket-DoD.md` items, defaults applied, and any unattempted proof. INDEX routes to stable ticket lifecycle
 folders; ordinary ticket records do not receive Harness IDs.
+
+[Harness Index](../INDEX.md)

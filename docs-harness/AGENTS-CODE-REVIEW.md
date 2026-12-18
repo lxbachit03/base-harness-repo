@@ -128,3 +128,5 @@ replaces the ticks for that run. If nothing is ticked, the skill asks.
 - [ ] `gemini-pro-orchestrator-neon`: Orchestrator (Neon), multi-agent, not tried for review
 - [ ] `gemini-pro-orchestrator`: Orchestrator (Carbon), multi-agent, not tried for review
 - [ ] `gemini-pro-orchestrator-argon`: Orchestrator (Argon), multi-agent, not tried for review
+
+[Harness Index](INDEX.md)

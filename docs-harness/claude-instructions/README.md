@@ -1,10 +1,9 @@
 # Claude Instructions
 
-Instructions written for working with Claude. A session that runs a Claude model or
-a Claude platform reads this file, every Markdown file directly in this folder and
-`mods/README.md` at session start, after the layers step and before task work.
-`mods/README.md` routes each mod's own file; research-subagents.md routes the step
-files in `search-worker/`. `harness_check.py --session` prints this list.
+After layers, read this file, `mods/README.md` and the other Markdown
+files directly here except the two workflow guides below. Read those
+only for their tasks, including later turns. On Antigravity use its
+workflow guides instead. Mod and worker steps load on demand.
 
 A session counts as Claude when its resolved model ID contains `claude`, or its host
 is a Claude platform: Claude Code (CLI, desktop app, IDE extension), claude.ai, or the
@@ -17,8 +16,8 @@ or the session role ([#009](../harness-constraints/0822-user-authority-operation
 
 ## Adding an instruction
 
-One topic per file, a lowercase-kebab-case name, as short as the topic allows: every
-file directly in this folder loads in every Claude session. Instruction files are not canonical resources and
+One topic per file, with a lowercase-kebab-case name. New files directly
+here load at startup. Instruction files are not canonical resources and
 take no ID. An instruction for one exact model and effort belongs in
 [layers/layer-1/agents/](../layers/layer-1/agents/README.md) instead.
 
@@ -28,13 +27,16 @@ take no ID. An instruction for one exact model and effort belongs in
   catalog.
 - `.agents/skills/utilizing-tools-claude/SKILL.md`: the capability routing skill.
 
-## Instruction files
+## Workflow guides
 
 - [prd-research-sub-session.md](prd-research-sub-session.md): run `prd-research` in a
   new Opus 5.5 high-effort session.
 - [coding-sub-session.md](coding-sub-session.md): run a coding task in a new Sonnet 5.5
   session, with a checklist for its effort and an optional Opus 5.5 advisor (on/off
   checkbox, effort checklist).
+
+## Common instructions
+
 - [research-subagents.md](research-subagents.md): send every search of code or file
   content to a Haiku 5.5 Code Mode worker the User can watch: a TUI per question in a
   Terminal panel tab (default), `claude -p` with progress lines, or a Herdr app space;
@@ -44,3 +46,5 @@ take no ID. An instruction for one exact model and effort belongs in
   check which are not installed and ask the User once before installing any.
 - [compact-before-task.md](compact-before-task.md): above 50% context, ask the User about
   `/compact` before a task and write the prompt for it.
+
+[Harness Index](../INDEX.md)

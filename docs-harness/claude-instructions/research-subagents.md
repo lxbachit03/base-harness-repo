@@ -48,3 +48,5 @@ Edit, Write, NotebookEdit and Agent.
 On no answer within the wait, a script error or two failed searches, ask the User
 once using the [available recovery options](search-worker/README.md#recover-a-failed-search).
 Leave the worker's tab or space open at the end of the session. The User closes it.
+
+[Claude Instructions](README.md)

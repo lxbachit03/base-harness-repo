@@ -8,6 +8,7 @@ any manual gaps. For reporting and requirements comparison, return to
 | Check | Verifies | Rule owner |
 | :--- | :--- | :--- |
 | `routing` | Every `docs-harness/` file with an `ID:` line is linked from INDEX, directly or through a folder README.md that INDEX links (templates excluded) | INDEX.md > Session retrieval |
+| `guide-routes` | Enumerate unnumbered shared guides on disk, including disabled hooks. Check links both ways with INDEX or the owning README, and follow owner links to detect missing children. See [scope](../../../../docs-harness/templates/README.md#routing-and-proof). | templates/README.md > Routing and proof |
 | `index-links` | Every local INDEX link and anchor resolves; in a consumer repository (git does not track `docs-harness/`) a missing target under a base-only path (`harness-improvements`, `docs/raw-requirements`, `docs/tools`, `Lessons`, `R&D`) is `info` | INDEX.md > Session retrieval |
 | `folder-tree` | Shared folders on disk and in INDEX's Folder Tree match both ways. Personal Registry data stays outside the tree. | INDEX.md > Session retrieval |
 | `base-revision` | In a consumer only, an `info` row: the first line of `docs-harness/.base-revision` that the last sync wrote, or "base revision unknown" | harness-retro LOOP.md > 5. Sync to the consumer |

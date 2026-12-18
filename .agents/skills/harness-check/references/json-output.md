@@ -41,6 +41,16 @@ check as a pass.
 | `--formal` | `formal` includes freshness, verdict counts for current inputs, exceptions and any baseline impact. Add `--full` for all checks. Use the Registry CLI's own `--json` for its baseline. |
 | `--requirements` | `requirements` contains parsed source nodes only when explicitly requested. It does not assess compliance. |
 
+`data.session.intents` lists the requested workflows once, in argument
+order. Omit `--intent` for common startup reads. Add `--intent coding`
+or `--intent prd-research` with `--session`, or pass both flags. Only the
+applicable host supplies dispatch details. These flags grant no authority.
+
+`data.session.persona` identifies the conversation style. Apply the
+step 3 `note` with the selected instructions, including inherited rules.
+For an unresolved style follow the `path` to the catalog instead.
+The chat style never applies to repository content.
+
 Each `data.session.plans[]` entry includes `references`, an ordered list of
 header references without list markers. An empty array means none were
 listed. The list omits plan bodies and does not establish target validity.
