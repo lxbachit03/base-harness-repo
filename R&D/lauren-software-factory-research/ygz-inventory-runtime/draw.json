@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ia0e33a",
+    "arm": "B",
+    "patch": "pinned",
+    "wave": 1
+  },
+  {
+    "id": "i0327bb",
+    "arm": "A",
+    "patch": "pinned",
+    "wave": 1
+  },
+  {
+    "id": "if80ea6",
+    "arm": "A",
+    "patch": "guarded",
+    "wave": 2
+  },
+  {
+    "id": "iadbd8c",
+    "arm": "B",
+    "patch": "guarded",
+    "wave": 2
+  },
+  {
+    "id": "ifdee5a",
+    "arm": "B",
+    "patch": "guarded",
+    "wave": 3
+  },
+  {
+    "id": "i527799",
+    "arm": "A",
+    "patch": "guarded",
+    "wave": 3
+  },
+  {
+    "id": "i24463d",
+    "arm": "A",
+    "patch": "pinned",
+    "wave": 4
+  },
+  {
+    "id": "ia4001b",
+    "arm": "B",
+    "patch": "pinned",
+    "wave": 4
+  }
+]

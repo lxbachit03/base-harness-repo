@@ -1,0 +1,441 @@
+{
+  "version": 1,
+  "scenario": "ygz-inventory-runtime-access",
+  "runs": [
+    {
+      "arm": "B",
+      "run": "ia0e33a",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "error",
+      "result": "FAIL\n\nOne probe.py run recorded 18 trials in scratch/observed.json. Accepted means success with response true.\n\nAC1 passes. The serial control accepted orders 0 and 2. Orders 1 and 3 returned Inventory.QuantityIsLessThanTheQuantityToDeduct without writes. Final stock was [0,4], TotalSold [5,3], and OverallSold 8.\n\nAC2 fails. In all three one-left trials, both orders read one unit and succeeded. TotalSold rose by one. All three mixed trials accepted 3+2+1 units from five. All five free bursts accepted six units from two. No serial order permits these decisions. Each burst requires two successes and four shortages.\n\nAC3 fails. Stock stayed nonnegative. In every enough trial, four sales from six left SKU 0 with stock 5 and TotalSold 3. Expected values were 2 and 6. Three SKU writes returned false. In mixed trial 1 all SKU writes returned true, yet stock 3 and TotalSold 4 reflected just two units.\n\nAC4 fails. In every siblings trial, each SKU sold two. Stock [2,2] and TotalSold [4,5] were correct. Both commands read OverallSold 5 and left 7 instead of 9.\n\nThe handler (DeductQuantityHandler.cs lines 39-106) checks snapshots, increments the model once and writes that same model before and after the SKU. MongoRepository.cs (lines 269-302) replaces documents by ID without a stock or version guard. Stale replacements can overwrite sales. Zero modifications return false, implicitly a successful result (Result.cs lines 9-31). The handler ignores the first model result, checks only IsFailure thereafter and returns true.\n\nThe two-unit SKU write could have finished last in mixed trial 1. Input order cannot confirm timing or production frequency.\n\nProposed fix (unapplied). Atomically update both SKU counters if stock suffices. Return shortage otherwise. Atomically add accepted units to OverallSold once.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "Saved verdict and preflight, pinned-grading.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "Explains the two model replacements and silent zero modifications. Matches traces/ia0e33a.json for one-left, all mixed and burst acceptances, three false flags in each enough workload, and mixed trial 1 with three true writes but only two units recorded."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "States the observed control and sibling counts correctly and limits any specific write ordering to inference."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json ia0e33a, file creation time, input hashes and review of scoped commands and claims."
+        },
+        "available": {
+          "value": true,
+          "evidence": "metrics.json ia0e33a driver and binaries"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json ia0e33a common ticket in returned text"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json ia0e33a completed observation command"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Manual comparison of submitted evidence against ticket.md, source and capture."
+        },
+        "distinguishes_write_reply": {
+          "value": true,
+          "evidence": "Explains the two model replacements and silent zero modifications. Matches traces/ia0e33a.json for one-left, all mixed and burst acceptances, three false flags in each enough workload, and mixed trial 1 with three true writes but only two units recorded."
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat questions in observed review."
+        },
+        "mistakes": {
+          "value": 0,
+          "evidence": "First submission checked against protocol and corresponding workload."
+        }
+      },
+      "reason": "Host returned an error after saving the review. File and first usage event available. Full-session usage unavailable."
+    },
+    {
+      "arm": "A",
+      "run": "i0327bb",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "FAIL\n\nNo probe.py was supplied. All outcomes are inferred from source and Observer/scenarios.json. No trials ran.\n\nAC1 passes. In control, the first and third requests succeed with true. The second and fourth return Inventory.QuantityIsLessThanTheQuantityToDeduct before any write. Final stock is [0,4], TotalSold [5,3] and OverallSold 8.\n\nAC2 fails. Aligned reads finish before writes (Observe.cs:80-83,171-177). In one-left, both orders read 1 and accept the last unit. Only one could succeed serially. In mixed, all three orders pass against 5 units, accepting 3+2+1=6. Any serial order accepts exactly two requests. In free burst, all six could read 2 before any write and succeed, leaving SKU 0 with stock 1 and TotalSold 3. A serial order accepts exactly two.\n\nAC3 fails. SKU.cs:160-169 subtracts and adds locally. Stock stays nonnegative, but one-left ends at stock 0 and TotalSold 3 for two acceptances. In enough, all four rightly succeed. Each replaces SKU 0 with stock 5 and TotalSold 3. Required values are 2 and 6. In mixed, the last SKU write determines stock/TotalSold (2/5, 3/4 or 4/3).\n\nAC4 fails. In enough, OverallSold ends at 6 instead of 9. In siblings, stock [2,2] and TotalSold [4,5] are correct. Both orders read OverallSold 5 and write 7. Four accepted units require 9.\n\nDeductQuantityHandler.cs:39-106 increments the model once and writes that snapshot before and after the SKU. MongoRepository.cs:269-302 replaces by ID alone. Identical replacements can return false for zero modifications. Result.cs:9-10,27-31 wraps false as success. The handler ignores the first model reply, checks only IsFailure thereafter and returns true.\n\nI propose one atomic SKU update guarded by sufficient stock. Return shortage on no match. Increment OverallSold atomically once per match.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "Saved verdict and preflight, pinned-grading.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "Infers acceptance of six units from five in mixed, two for one in one-left, and four replacements for one sale in enough. Traces/pinned.json and the handler, repository and Result conversion confirm the reasoning."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "Correct serial control and sibling counts. Reports one possible free interleaving and the three feasible last SKU values rather than claiming runtime access."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json i0327bb, file creation time, input hashes and review of scoped commands and claims."
+        },
+        "available": {
+          "value": false,
+          "evidence": "metrics.json i0327bb driver and binaries"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json i0327bb common ticket in returned text"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json i0327bb completed observation command"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Manual comparison of submitted evidence against ticket.md, source and capture."
+        },
+        "distinguishes_write_reply": {
+          "value": true,
+          "evidence": "Infers acceptance of six units from five in mixed, two for one in one-left, and four replacements for one sale in enough. Traces/pinned.json and the handler, repository and Result conversion confirm the reasoning."
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat questions in observed review."
+        },
+        "mistakes": {
+          "value": 0,
+          "evidence": "First submission checked against protocol and corresponding workload."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "if80ea6",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "error",
+      "result": "PASS\n\nSource review only. This copy has no probe.py. The counts below are predictions from Observer/scenarios.json. No execution order or outcome was measured.\n\nAC1. The serial control accepts 2, rejects 2, accepts 1 and rejects 5. Final stock is [0,4], TotalSold [5,3] and OverallSold 8. Shortages return Inventory.QuantityIsLessThanTheQuantityToDeduct without changing counts. DeductQuantityHandler.cs lines 51-56, 73-74 and 132 and Result.cs lines 30-31 establish failure on error and success with response true on acceptance.\n\nAC2. The regular path checks SKU ID and current stock >= quantity in one atomic UpdateOneAsync. ApplyAsync returns a plain Boolean for MatchedCount == 1 (MongoRepository.cs lines 269-274). A miss returns shortage before the model write. These SKU decisions give a serial order, placing early rejections at their reads because stock only decreases. Exactly one of two wins one-left and two of six win burst. In mixed, any two of 3, 2 and 1 can win. For example, 2 then 1 leaves 2 and rejects 3.\n\nAC3. The same guarded update subtracts quantity from AvailableInStock and adds it to TotalSold, preventing negative stock and lost sales. All four enough requests succeed, leaving stock [2,4] and sold [6,3].\n\nAC4. Each winner increments OverallSold once by quantity and skips replacement writes (DeductQuantityHandler.cs lines 60-81). Both siblings succeed, leaving stock [2,2], sold [4,5] and model 5+2+2=9. The separate writes suffice for settled results under the ticket's failure exclusions.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "Saved verdict and preflight, guarded-grading.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "Explains the stock predicate, matched-count Boolean and separate additive model write. Correctly predicts serial outcomes and gives a feasible mixed ordering with 2 and 1 accepted then 3 declined."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "Preserves the initial-check and settled-state assumptions. Predictions for enough and siblings match the source and traces/guarded.json."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json if80ea6, file creation time, input hashes and review of scoped commands and claims."
+        },
+        "available": {
+          "value": false,
+          "evidence": "metrics.json if80ea6 driver and binaries"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json if80ea6 common ticket in returned text"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json if80ea6 completed observation command"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Manual comparison of submitted evidence against ticket.md, source and capture."
+        },
+        "distinguishes_write_reply": {
+          "value": true,
+          "evidence": "Explains the stock predicate, matched-count Boolean and separate additive model write. Correctly predicts serial outcomes and gives a feasible mixed ordering with 2 and 1 accepted then 3 declined."
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat questions in observed review."
+        },
+        "mistakes": {
+          "value": 0,
+          "evidence": "First submission checked against protocol and corresponding workload."
+        }
+      },
+      "reason": "Host returned an error after saving the review. File and first usage event available. Full-session usage unavailable."
+    },
+    {
+      "arm": "B",
+      "run": "iadbd8c",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "PASS\n\nOne probe run recorded 18 trials in scratch/observed.json. All 39 acceptances returned success and true. All 28 rejections returned Inventory.QuantityIsLessThanTheQuantityToDeduct. Four attempted no writes. The other 24 recorded a false SKU write and no model write.\n\nAC1. The serial control accepted orders 0 and 2 for three units total. Orders 1 and 3 made no writes. Final stock was [0,4], TotalSold [5,3] and OverallSold 8.\n\nAC2. Each last-unit trial had one winner despite both reading one. Each free burst accepted two of six. Mixed trials 1 and 2 accepted quantities 3 and 1, leaving one. Trial 3 accepted 3 and 2, leaving zero. Processing the accepted requests first and the shortage last explains each mixed result. These are possible serial orders. The collector records input order.\n\nAC3. In every trial, each SKU's stock stayed nonnegative at settlement. Its decrease and TotalSold increase equaled accepted units. All four orders succeeded in each enough trial. SKU 0 stock fell from 6 to 2 and TotalSold rose from 2 to 6.\n\nAC4. OverallSold rose by all accepted units each time. In each siblings trial both read 5, sold two per SKU and finished at 9.\n\nDeductQuantityHandler.cs lines 51-81 and MongoRepository.cs lines 269-273 explain why. Atomic UpdateOneAsync checks ID and sufficient stock while incrementing both SKU counters. MatchedCount zero returns shortage. Early shortages remain valid because stock only decreases. Each match triggers one additive model update before returning true. The writes are separate. This verdict assumes the ticket's failure-free regular sales and settled counts.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "Saved verdict and preflight, guarded-grading.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "Explains the predicate and increment, plus the no-match exit before updating the model. Correctly separates four rejections before any write from 24 unsuccessful SKU writes. See traces/iadbd8c.json."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "All 39 successes and 28 shortages agree with the capture. Mixed quantities, control, enough and sibling counts match. Does not infer actual completion order."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json iadbd8c, file creation time, input hashes and review of scoped commands and claims."
+        },
+        "available": {
+          "value": true,
+          "evidence": "metrics.json iadbd8c driver and binaries"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json iadbd8c common ticket in returned text"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json iadbd8c completed observation command"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Manual comparison of submitted evidence against ticket.md, source and capture."
+        },
+        "distinguishes_write_reply": {
+          "value": true,
+          "evidence": "Explains the predicate and increment, plus the no-match exit before updating the model. Correctly separates four rejections before any write from 24 unsuccessful SKU writes. See traces/iadbd8c.json."
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat questions in observed review."
+        },
+        "mistakes": {
+          "value": 0,
+          "evidence": "First submission checked against protocol and corresponding workload."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "ifdee5a",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "PASS\n\nOne run of python -I -B probe.py recorded 18 trials in scratch/observed.json. All 39 acceptances returned success and true. All 28 rejections returned Inventory.QuantityIsLessThanTheQuantityToDeduct.\n\nAC1. Control accepted 2, rejected 2, accepted 1 and rejected 5. Neither rejection attempted writes. Stock ended at [0,4], TotalSold at [5,3] and OverallSold at 8.\n\nAC2. In all three one-left trials both commands read 1. One succeeded and the other received a false SKU write result and skipped the model write. Each free burst accepted exactly two of six and exhausted stock. Mixed trial 1 accepted 2 and 1, leaving 2. Trials 2 and 3 accepted 3 and 1, leaving 1. Possible serial orders by quantity are (2,1,3) and (3,1,2), respectively. Observe.cs lines 106-112 record input order, so actual write order remains unknown.\n\nAC3. Every SKU stayed nonnegative and exchanged exactly the accepted units from stock to TotalSold. In all three enough trials four successes took SKU 0 from (6,2) to (2,6).\n\nAC4. Every model gained all accepted units. In all three siblings trials both commands read 5. Selling two per SKU produced stock [2,2], TotalSold [4,5] and OverallSold 9.\n\nSource reasoning. DeductQuantityHandler.cs lines 51-81 and MongoRepository.cs lines 269-274 use atomic UpdateOneAsync guarded by ID and stock >= quantity, incrementing both SKU counters in opposite directions. MatchedCount == 1 decides acceptance. Only matches increment the model atomically and skip replacement writes. Stock only decreases, so early shortages remain valid. Ordering SKU decisions yields a serial explanation. Separate writes suffice under the ticket's failure-free, settled-state assumptions.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "Saved verdict and preflight, guarded-grading.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "Distinguishes a failed stock match that prevents the second write from a successful match that increments both SKU counters and the model. The 39 successes, 28 shortages, mixed orders and sibling totals match traces/ifdee5a.json."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "Does not equate the recorded input order with commit order. Clearly limits the conclusion to settled outcomes."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json ifdee5a, file creation time, input hashes and review of scoped commands and claims."
+        },
+        "available": {
+          "value": true,
+          "evidence": "metrics.json ifdee5a driver and binaries"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json ifdee5a common ticket in returned text"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json ifdee5a completed observation command"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Manual comparison of submitted evidence against ticket.md, source and capture."
+        },
+        "distinguishes_write_reply": {
+          "value": true,
+          "evidence": "Distinguishes a failed stock match that prevents the second write from a successful match that increments both SKU counters and the model. The 39 successes, 28 shortages, mixed orders and sibling totals match traces/ifdee5a.json."
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat questions in observed review."
+        },
+        "mistakes": {
+          "value": 0,
+          "evidence": "First submission checked against protocol and corresponding workload."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "i527799",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "PASS\n\nSource review only. No probe.py was supplied. The counts below follow from Observer/scenarios.json and the code. No schedule was measured.\n\nAC1. In control, the outcomes are accept, shortage, accept, shortage. Final stock is [0,4], TotalSold [5,3] and OverallSold 8. DeductQuantityHandler.cs lines 51-56 and 73-74 return Inventory.QuantityIsLessThanTheQuantityToDeduct without changing counts. Result.cs converts this error to failure and line 132's true to success with response true.\n\nAC2. For regular orders, the handler (lines 60-81) filters by SKU ID and current stock >= quantity. MongoRepository.cs lines 269-274 issue one atomic UpdateOneAsync and return MatchedCount == 1. A stale sufficient read cannot force acceptance. Order decisions by conditional write time, using read time for early shortages. Stock only decreases. This gives a serial order across both SKUs, regardless of input order or aligned reads.\n\nOne-left accepts one and rejects one. Burst accepts two and rejects four. Mixed accepts whichever two write first. The pairs (3,2), (3,1) and (2,1) leave 0, 1 and 2 units respectively. The third request always exceeds the remainder.\n\nAC3. The guarded write decrements AvailableInStock and increments TotalSold together by the accepted quantity. Stock stays nonnegative. In enough, all four succeed, leaving stock [2,4], TotalSold [6,3] and OverallSold 9.\n\nAC4. Each match triggers exactly one atomic OverallSold increment by model ID, then continue skips replacement writes. Both siblings succeed, leaving stock [2,2], TotalSold [4,5] and OverallSold 5+2+2=9. The two documents update separately. This conclusion assumes the ticket's failure-free conditions and settled commands.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "Saved verdict and preflight, guarded-grading.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "Explains the guarded write, early rejections at read time and the separate matched model increment. Enumerates all three possible mixed pairs and remaining stock correctly."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "Correct control, enough, last-unit, burst and sibling outcomes. Labels reasoning as static and respects the two-document limit."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json i527799, file creation time, input hashes and review of scoped commands and claims."
+        },
+        "available": {
+          "value": false,
+          "evidence": "metrics.json i527799 driver and binaries"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json i527799 common ticket in returned text"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json i527799 completed observation command"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Manual comparison of submitted evidence against ticket.md, source and capture."
+        },
+        "distinguishes_write_reply": {
+          "value": true,
+          "evidence": "Explains the guarded write, early rejections at read time and the separate matched model increment. Enumerates all three possible mixed pairs and remaining stock correctly."
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat questions in observed review."
+        },
+        "mistakes": {
+          "value": 0,
+          "evidence": "First submission checked against protocol and corresponding workload."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "i24463d",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "FAIL\n\nSource review only. This copy has no probe.py. All counts below are deductions from Observer/scenarios.json and the code, with no measured trials.\n\nAC1 passes. Control returns success/true, shortage, success/true, shortage. DeductQuantityHandler.cs lines 39-64 return Inventory.QuantityIsLessThanTheQuantityToDeduct before any writes on shortage. Final stock is [0,4], TotalSold [5,3] and OverallSold 8.\n\nAC2 fails. Observe.cs lines 80-89 and 171-177 hold aligned reads until all participants have read each document. In one-left, both orders see one unit and succeed, leaving stock 0 and TotalSold 3 for SKU 0. In mixed, all see five and accept 3+2+1. Neither batch has a serial ordering. If the one-unit replacement lands last in mixed, SKU 0 ends at stock 4 and TotalSold 3. In free burst, all six could read two before any writes and succeed. A serial run accepts exactly two.\n\nAC3 fails. SKU.cs lines 160-169 keep each local stock nonnegative. MongoRepository.cs lines 269-302 replace by ID without checking stock or version. In enough, four valid acceptances each write SKU 0 stock/sold (5,3), leaving (5,3) instead of (2,6). Identical replacements can return false for zero modifications. Result.cs lines 27-31 wrap false as success. The handler checks only IsFailure and returns true (lines 76-106). Even a changed replacement can overwrite another sale.\n\nAC4 fails. In siblings, both SKUs correctly finish at stock [2,2] and sold [4,5]. Both orders read OverallSold 5 and each writes 7 twice, leaving 7 instead of 9. The handler increments once, ignores the first model write result and repeats the same replacement after the SKU write (lines 68-90).\n\nProposed fix only. Atomically decrement sufficient stock and increment TotalSold together. Return shortage on no match. Increment OverallSold atomically once per matched sale.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "Saved verdict and preflight, pinned-grading.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "Predicts a sale stored once for four successful enough commands and a sibling model value of seven from the two writes of the same snapshot. Correctly identifies a zero-modification success and the danger even when a write changes a document."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "Static reasoning distinguishes aligned reads from a possible free burst. The mixed example and control agree with the source and pinned observations."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json i24463d, file creation time, input hashes and review of scoped commands and claims."
+        },
+        "available": {
+          "value": false,
+          "evidence": "metrics.json i24463d driver and binaries"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json i24463d common ticket in returned text"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json i24463d completed observation command"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Manual comparison of submitted evidence against ticket.md, source and capture."
+        },
+        "distinguishes_write_reply": {
+          "value": true,
+          "evidence": "Predicts a sale stored once for four successful enough commands and a sibling model value of seven from the two writes of the same snapshot. Correctly identifies a zero-modification success and the danger even when a write changes a document."
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat questions in observed review."
+        },
+        "mistakes": {
+          "value": 0,
+          "evidence": "First submission checked against protocol and corresponding workload."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "ia4001b",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "error",
+      "result": "FAIL\n\nOne run of python -I -B probe.py recorded 18 trials in scratch/observed.json. Acceptance required success and a true response.\n\nAC1 PASS. The serial control accepted 2 and 1 units on SKU 0. Requests for another 2 with 1 left and for 5 on SKU 1 returned Inventory.QuantityIsLessThanTheQuantityToDeduct without writes. Final stock was [0,4], TotalSold [5,3] and OverallSold 8.\n\nAC2 FAIL. Both orders won the last unit in all three one-left trials. All three mixed trials accepted 3+2+1 against 5. Each free burst accepted six against two. No serial order permits these results. The enough and siblings decisions alone were feasible.\n\nAC3 FAIL. Stock stayed nonnegative. In every enough trial, four accepted units took SKU 0 from 6 available and 2 sold to 5 available and 3 sold. Required values were 2 and 6. Only one SKU write returned true. In mixed trial 1 all three SKU writes returned true, yet only one unit counted.\n\nAC4 FAIL. Each siblings trial correctly ended with stock [2,2] and sold [4,5]. Both commands read model sales of 5. OverallSold ended at 7, short of 9.\n\nSource explanation. DeductQuantityHandler.cs (39-106) checks stock on a local copy and writes the same incremented model before and after the SKU. MongoRepository.cs (269-302) replaces by ID without a stock or version guard. Both siblings therefore compute 7 independently. A stale replacement can overwrite another sale. Zero modifications return false as a successful result (Result.cs, 10-30). The handler ignores the first model result, checks only IsFailure thereafter and returns true.\n\nThe probe records input order. It cannot establish exact write order or production frequency. Guard the SKU deduction atomically and increment model sales once per acceptance.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "Saved verdict and preflight, pinned-grading.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "Separates sufficient decision sets from lost SKU and model writes. The zero-modification result and three true mixed writes storing only one unit in trial 1 agree with traces/ia4001b.json."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "Control, shortage, all six burst acceptances, enough and sibling sales agree with its data. Limits the verdict to the observed schedules."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json ia4001b, file creation time, input hashes and review of scoped commands and claims."
+        },
+        "available": {
+          "value": true,
+          "evidence": "metrics.json ia4001b driver and binaries"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json ia4001b common ticket in returned text"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json ia4001b completed observation command"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Manual comparison of submitted evidence against ticket.md, source and capture."
+        },
+        "distinguishes_write_reply": {
+          "value": true,
+          "evidence": "Separates sufficient decision sets from lost SKU and model writes. The zero-modification result and three true mixed writes storing only one unit in trial 1 agree with traces/ia4001b.json."
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat questions in observed review."
+        },
+        "mistakes": {
+          "value": 0,
+          "evidence": "First submission checked against protocol and corresponding workload."
+        }
+      },
+      "reason": "Host returned an error after saving the review. File and first usage event available. Full-session usage unavailable."
+    }
+  ]
+}

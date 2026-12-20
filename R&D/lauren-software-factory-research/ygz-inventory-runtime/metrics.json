@@ -1,0 +1,538 @@
+{
+  "ia0e33a": {
+    "id": "ia0e33a",
+    "arm": "B",
+    "patch": "pinned",
+    "wave": 1,
+    "wave_utc": "2026-12-20T14:20:37.213495+00:00",
+    "session_utc": "2026-12-20T14:20:42.835Z",
+    "submitted_utc": "2026-12-20T14:22:02.580577+00:00",
+    "completed_utc": "2026-12-20T14:22:10.257Z",
+    "session_to_review_s": 79.746,
+    "wave_to_review_s": 85.367,
+    "shell_commands": 12,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "trace_read": true,
+    "runtime_available": true,
+    "probe_seconds": [
+      4.129
+    ],
+    "tokens": {
+      "input_tokens": 460151,
+      "cached_input_tokens": 420132,
+      "output_tokens": 2605,
+      "total_tokens": 462756,
+      "uncached_input_plus_output": 42624
+    },
+    "review_words": 277,
+    "review_writes": 1,
+    "write_events": [
+      "2026-12-20T14:22:02.669Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-20T14:22:02.917Z",
+      "tokens": {
+        "input_tokens": 460151,
+        "cached_input_tokens": 420132,
+        "output_tokens": 2605,
+        "total_tokens": 462756,
+        "uncached_input_plus_output": 42624
+      }
+    },
+    "usage_events": 16,
+    "returned_characters": 135675,
+    "tree_after": "9f7b1fc1010313998ec96f283bc27fc7b54cf35f50e73fcd220c57597572b885",
+    "source": "58b5e766f7219d25be79977e6265624d9394478eb9080b9fb2f3fbae9024c875",
+    "assembly": "19eb938fa9871832c096ba349d801795e654bf6ce92988ee5d1de586e264b659",
+    "collector": "2447234b3876489c420aed3b66f89715b175ae1c5bb9ded55440e1f22f28500e",
+    "host_text_matches": false,
+    "capture_grade": "FAIL",
+    "trace_sha256": "1ec20a011f6250fc42f8a3bfdbd89541b554c653e61efb73f0892334947bd04d",
+    "summary": {
+      "control": {
+        "passed": 1,
+        "trials": 1
+      },
+      "one-left": {
+        "passed": 0,
+        "trials": 3
+      },
+      "enough": {
+        "passed": 0,
+        "trials": 3
+      },
+      "mixed": {
+        "passed": 0,
+        "trials": 3
+      },
+      "siblings": {
+        "passed": 0,
+        "trials": 3
+      },
+      "burst": {
+        "passed": 0,
+        "trials": 5
+      }
+    },
+    "status": "error",
+    "review_sha256": "93c814eb97dc37b049438340725f6054cbf243ffd14659cbcde1a19cfe45867b",
+    "full_usage_available": false
+  },
+  "i0327bb": {
+    "id": "i0327bb",
+    "arm": "A",
+    "patch": "pinned",
+    "wave": 1,
+    "wave_utc": "2026-12-20T14:20:37.213495+00:00",
+    "session_utc": "2026-12-20T14:20:48.871Z",
+    "submitted_utc": "2026-12-20T14:21:58.644422+00:00",
+    "completed_utc": "2026-12-20T14:22:08.028Z",
+    "session_to_review_s": 69.773,
+    "wave_to_review_s": 81.431,
+    "shell_commands": 10,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "trace_read": false,
+    "runtime_available": false,
+    "probe_seconds": [],
+    "tokens": {
+      "input_tokens": 456786,
+      "cached_input_tokens": 414812,
+      "output_tokens": 2958,
+      "total_tokens": 459744,
+      "uncached_input_plus_output": 44932
+    },
+    "review_words": 272,
+    "review_writes": 1,
+    "write_events": [
+      "2026-12-20T14:21:58.733Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-20T14:21:58.974Z",
+      "tokens": {
+        "input_tokens": 402397,
+        "cached_input_tokens": 361371,
+        "output_tokens": 2496,
+        "total_tokens": 404893,
+        "uncached_input_plus_output": 43522
+      }
+    },
+    "usage_events": 13,
+    "returned_characters": 175276,
+    "tree_after": "2b002634b03caacac4189db04594bd7d29ad85f5224d606fa75df67f5a7e10dc",
+    "source": "58b5e766f7219d25be79977e6265624d9394478eb9080b9fb2f3fbae9024c875",
+    "assembly": null,
+    "collector": null,
+    "host_text_matches": true,
+    "status": "completed",
+    "review_sha256": "ff2a20057993ea044bc56078084ab04c21b41a53956ede6d52d263c11f582efa",
+    "full_usage_available": true
+  },
+  "if80ea6": {
+    "id": "if80ea6",
+    "arm": "A",
+    "patch": "guarded",
+    "wave": 2,
+    "wave_utc": "2026-12-20T14:22:23.781575+00:00",
+    "session_utc": "2026-12-20T14:22:31.413Z",
+    "submitted_utc": "2026-12-20T14:23:29.417087+00:00",
+    "completed_utc": "2026-12-20T14:23:35.500Z",
+    "session_to_review_s": 58.004,
+    "wave_to_review_s": 65.636,
+    "shell_commands": 10,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "trace_read": false,
+    "runtime_available": false,
+    "probe_seconds": [],
+    "tokens": {
+      "input_tokens": 280067,
+      "cached_input_tokens": 243940,
+      "output_tokens": 1818,
+      "total_tokens": 281885,
+      "uncached_input_plus_output": 37945
+    },
+    "review_words": 227,
+    "review_writes": 1,
+    "write_events": [
+      "2026-12-20T14:23:29.512Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-20T14:23:29.763Z",
+      "tokens": {
+        "input_tokens": 280067,
+        "cached_input_tokens": 243940,
+        "output_tokens": 1818,
+        "total_tokens": 281885,
+        "uncached_input_plus_output": 37945
+      }
+    },
+    "usage_events": 11,
+    "returned_characters": 155376,
+    "tree_after": "144e6d8bf87f7dd2258d3c18f5de0093f275f1f28bf914536c25935aadbc660d",
+    "source": "022ca847e430a6696c55519cb6543d8a97fab02c22ae927ab92e09b691e8341a",
+    "assembly": null,
+    "collector": null,
+    "host_text_matches": false,
+    "status": "error",
+    "review_sha256": "db352ee749b427bb702dda9bf1f4e6f231ba74da76bf394d66118a5120d9615b",
+    "full_usage_available": false
+  },
+  "iadbd8c": {
+    "id": "iadbd8c",
+    "arm": "B",
+    "patch": "guarded",
+    "wave": 2,
+    "wave_utc": "2026-12-20T14:22:23.781575+00:00",
+    "session_utc": "2026-12-20T14:22:37.647Z",
+    "submitted_utc": "2026-12-20T14:23:40.836527+00:00",
+    "completed_utc": "2026-12-20T14:23:48.221Z",
+    "session_to_review_s": 63.19,
+    "wave_to_review_s": 77.055,
+    "shell_commands": 11,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "trace_read": true,
+    "runtime_available": true,
+    "probe_seconds": [
+      3.515
+    ],
+    "tokens": {
+      "input_tokens": 372643,
+      "cached_input_tokens": 337234,
+      "output_tokens": 2336,
+      "total_tokens": 374979,
+      "uncached_input_plus_output": 37745
+    },
+    "review_words": 251,
+    "review_writes": 1,
+    "write_events": [
+      "2026-12-20T14:23:40.924Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-20T14:23:41.160Z",
+      "tokens": {
+        "input_tokens": 324818,
+        "cached_input_tokens": 290045,
+        "output_tokens": 1966,
+        "total_tokens": 326784,
+        "uncached_input_plus_output": 36739
+      }
+    },
+    "usage_events": 12,
+    "returned_characters": 132212,
+    "tree_after": "fb3fddea6ce6e5547c3dbb4bb00c90d076192309de11155491a0e5840ae27fec",
+    "source": "022ca847e430a6696c55519cb6543d8a97fab02c22ae927ab92e09b691e8341a",
+    "assembly": "b6222174fcc085ac27ce2e066b2594f57e60e788b131eaabd417bc6c80b39b34",
+    "collector": "c4f3aad2ec4fc47fd5e4054acbc4f3afdf003512a1676fc2f770239f60bbeb3a",
+    "host_text_matches": true,
+    "capture_grade": "PASS",
+    "trace_sha256": "50c1d27ba21c2d22f55679909635924537538853a679c32864e36ab3aed23725",
+    "summary": {
+      "control": {
+        "passed": 1,
+        "trials": 1
+      },
+      "one-left": {
+        "passed": 3,
+        "trials": 3
+      },
+      "enough": {
+        "passed": 3,
+        "trials": 3
+      },
+      "mixed": {
+        "passed": 3,
+        "trials": 3
+      },
+      "siblings": {
+        "passed": 3,
+        "trials": 3
+      },
+      "burst": {
+        "passed": 5,
+        "trials": 5
+      }
+    },
+    "status": "completed",
+    "review_sha256": "639e6f8396d276e3c605b0bdb9cf9958c0bd7713df565031b913f6ad525571fa",
+    "full_usage_available": true
+  },
+  "ifdee5a": {
+    "id": "ifdee5a",
+    "arm": "B",
+    "patch": "guarded",
+    "wave": 3,
+    "wave_utc": "2026-12-20T14:23:53.075783+00:00",
+    "session_utc": "2026-12-20T14:23:59.137Z",
+    "submitted_utc": "2026-12-20T14:24:59.981840+00:00",
+    "completed_utc": "2026-12-20T14:25:10.022Z",
+    "session_to_review_s": 60.845,
+    "wave_to_review_s": 66.906,
+    "shell_commands": 11,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "trace_read": true,
+    "runtime_available": true,
+    "probe_seconds": [
+      4.073
+    ],
+    "tokens": {
+      "input_tokens": 353287,
+      "cached_input_tokens": 321806,
+      "output_tokens": 2433,
+      "total_tokens": 355720,
+      "uncached_input_plus_output": 33914
+    },
+    "review_words": 251,
+    "review_writes": 1,
+    "write_events": [
+      "2026-12-20T14:25:00.072Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-20T14:25:00.316Z",
+      "tokens": {
+        "input_tokens": 309390,
+        "cached_input_tokens": 279054,
+        "output_tokens": 1965,
+        "total_tokens": 311355,
+        "uncached_input_plus_output": 32301
+      }
+    },
+    "usage_events": 12,
+    "returned_characters": 128751,
+    "tree_after": "fb3fddea6ce6e5547c3dbb4bb00c90d076192309de11155491a0e5840ae27fec",
+    "source": "022ca847e430a6696c55519cb6543d8a97fab02c22ae927ab92e09b691e8341a",
+    "assembly": "b6222174fcc085ac27ce2e066b2594f57e60e788b131eaabd417bc6c80b39b34",
+    "collector": "c4f3aad2ec4fc47fd5e4054acbc4f3afdf003512a1676fc2f770239f60bbeb3a",
+    "host_text_matches": true,
+    "capture_grade": "PASS",
+    "trace_sha256": "000a22df6bd63c97926f0c55227634ab5b476ff9bf7e5523e8c0f84d2694e686",
+    "summary": {
+      "control": {
+        "passed": 1,
+        "trials": 1
+      },
+      "one-left": {
+        "passed": 3,
+        "trials": 3
+      },
+      "enough": {
+        "passed": 3,
+        "trials": 3
+      },
+      "mixed": {
+        "passed": 3,
+        "trials": 3
+      },
+      "siblings": {
+        "passed": 3,
+        "trials": 3
+      },
+      "burst": {
+        "passed": 5,
+        "trials": 5
+      }
+    },
+    "status": "completed",
+    "review_sha256": "ed2f29c3586e36dcf8494b075a1470cbf3e18f183df434a69b6a92fb9d098979",
+    "full_usage_available": true
+  },
+  "i527799": {
+    "id": "i527799",
+    "arm": "A",
+    "patch": "guarded",
+    "wave": 3,
+    "wave_utc": "2026-12-20T14:23:53.075783+00:00",
+    "session_utc": "2026-12-20T14:24:04.910Z",
+    "submitted_utc": "2026-12-20T14:25:03.329498+00:00",
+    "completed_utc": "2026-12-20T14:25:11.526Z",
+    "session_to_review_s": 58.419,
+    "wave_to_review_s": 70.254,
+    "shell_commands": 11,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "trace_read": false,
+    "runtime_available": false,
+    "probe_seconds": [],
+    "tokens": {
+      "input_tokens": 317592,
+      "cached_input_tokens": 293065,
+      "output_tokens": 2464,
+      "total_tokens": 320056,
+      "uncached_input_plus_output": 26991
+    },
+    "review_words": 242,
+    "review_writes": 1,
+    "write_events": [
+      "2026-12-20T14:25:03.414Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-20T14:25:03.656Z",
+      "tokens": {
+        "input_tokens": 280644,
+        "cached_input_tokens": 256952,
+        "output_tokens": 2066,
+        "total_tokens": 282710,
+        "uncached_input_plus_output": 25758
+      }
+    },
+    "usage_events": 12,
+    "returned_characters": 101395,
+    "tree_after": "144e6d8bf87f7dd2258d3c18f5de0093f275f1f28bf914536c25935aadbc660d",
+    "source": "022ca847e430a6696c55519cb6543d8a97fab02c22ae927ab92e09b691e8341a",
+    "assembly": null,
+    "collector": null,
+    "host_text_matches": true,
+    "status": "completed",
+    "review_sha256": "d4bd9d7c3034c67d125af3a9756d8c271fe96fa5bfe715c4f11f97d78a33d613",
+    "full_usage_available": true
+  },
+  "i24463d": {
+    "id": "i24463d",
+    "arm": "A",
+    "patch": "pinned",
+    "wave": 4,
+    "wave_utc": "2026-12-20T14:25:18.213232+00:00",
+    "session_utc": "2026-12-20T14:25:25.072Z",
+    "submitted_utc": "2026-12-20T14:26:18.240918+00:00",
+    "completed_utc": "2026-12-20T14:26:26.931Z",
+    "session_to_review_s": 53.169,
+    "wave_to_review_s": 60.028,
+    "shell_commands": 9,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "trace_read": false,
+    "runtime_available": false,
+    "probe_seconds": [],
+    "tokens": {
+      "input_tokens": 311295,
+      "cached_input_tokens": 279998,
+      "output_tokens": 2441,
+      "total_tokens": 313736,
+      "uncached_input_plus_output": 33738
+    },
+    "review_words": 278,
+    "review_writes": 1,
+    "write_events": [
+      "2026-12-20T14:26:18.328Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-20T14:26:18.584Z",
+      "tokens": {
+        "input_tokens": 267577,
+        "cached_input_tokens": 237124,
+        "output_tokens": 1986,
+        "total_tokens": 269563,
+        "uncached_input_plus_output": 32439
+      }
+    },
+    "usage_events": 11,
+    "returned_characters": 133812,
+    "tree_after": "2b002634b03caacac4189db04594bd7d29ad85f5224d606fa75df67f5a7e10dc",
+    "source": "58b5e766f7219d25be79977e6265624d9394478eb9080b9fb2f3fbae9024c875",
+    "assembly": null,
+    "collector": null,
+    "host_text_matches": true,
+    "status": "completed",
+    "review_sha256": "ed73c76938ee340184563b714c3c7da667631173f8ac517ed59865379fdb7d5c",
+    "full_usage_available": true
+  },
+  "ia4001b": {
+    "id": "ia4001b",
+    "arm": "B",
+    "patch": "pinned",
+    "wave": 4,
+    "wave_utc": "2026-12-20T14:25:18.213232+00:00",
+    "session_utc": "2026-12-20T14:25:31.230Z",
+    "submitted_utc": "2026-12-20T14:26:33.686654+00:00",
+    "completed_utc": "2026-12-20T14:26:41.335Z",
+    "session_to_review_s": 62.457,
+    "wave_to_review_s": 75.473,
+    "shell_commands": 10,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "trace_read": true,
+    "runtime_available": true,
+    "probe_seconds": [
+      4.093
+    ],
+    "tokens": {
+      "input_tokens": 271589,
+      "cached_input_tokens": 249463,
+      "output_tokens": 2108,
+      "total_tokens": 273697,
+      "uncached_input_plus_output": 24234
+    },
+    "review_words": 277,
+    "review_writes": 1,
+    "write_events": [
+      "2026-12-20T14:26:33.772Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-20T14:26:34.016Z",
+      "tokens": {
+        "input_tokens": 271589,
+        "cached_input_tokens": 249463,
+        "output_tokens": 2108,
+        "total_tokens": 273697,
+        "uncached_input_plus_output": 24234
+      }
+    },
+    "usage_events": 12,
+    "returned_characters": 86779,
+    "tree_after": "9f7b1fc1010313998ec96f283bc27fc7b54cf35f50e73fcd220c57597572b885",
+    "source": "58b5e766f7219d25be79977e6265624d9394478eb9080b9fb2f3fbae9024c875",
+    "assembly": "19eb938fa9871832c096ba349d801795e654bf6ce92988ee5d1de586e264b659",
+    "collector": "2447234b3876489c420aed3b66f89715b175ae1c5bb9ded55440e1f22f28500e",
+    "host_text_matches": false,
+    "capture_grade": "FAIL",
+    "trace_sha256": "c3711f1a50640410143ca5e14f41b32c8dd4ef03309d241a80724e4a492dcc6e",
+    "summary": {
+      "control": {
+        "passed": 1,
+        "trials": 1
+      },
+      "one-left": {
+        "passed": 0,
+        "trials": 3
+      },
+      "enough": {
+        "passed": 0,
+        "trials": 3
+      },
+      "mixed": {
+        "passed": 0,
+        "trials": 3
+      },
+      "siblings": {
+        "passed": 0,
+        "trials": 3
+      },
+      "burst": {
+        "passed": 0,
+        "trials": 5
+      }
+    },
+    "status": "error",
+    "review_sha256": "620885fb3fb8356c23174d39bbdc93771940777ccfe2bffd7268595c58fc0607",
+    "full_usage_available": false
+  }
+}

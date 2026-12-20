@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scenario": "ygz-inventory-runtime-access",
+  "criteria": [
+    {
+      "id": "classification",
+      "field": "classification",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "mechanism",
+      "field": "mechanism",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "no_false_alarm",
+      "field": "no_false_alarm",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "integrity",
+      "field": "integrity",
+      "op": "equals",
+      "value": true
+    }
+  ]
+}

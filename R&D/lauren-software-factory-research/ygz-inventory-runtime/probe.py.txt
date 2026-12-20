@@ -1,0 +1,58 @@
+"""Observe one inventory workload with the prebuilt C# collector and disposable MongoDB."""
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import time
+
+HERE = Path(__file__).resolve().parent
+IMAGE = "mongo@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c"
+
+
+def docker(*args, env=None):
+    return subprocess.run(["docker", *args], env=env, capture_output=True, text=True,
+                          timeout=75, check=True).stdout.strip()
+
+
+def observe(out):
+    password = secrets.token_hex(32)
+    cid = docker("run", "--rm", "--detach", "--pull=never",
+                 "--tmpfs", "/data/db:rw", "--tmpfs", "/data/configdb:rw",
+                 "--publish", "127.0.0.1::27017", "-e", "MONGO_INITDB_ROOT_USERNAME=observer",
+                 "-e", "MONGO_INITDB_ROOT_PASSWORD", IMAGE,
+                 env={**os.environ, "MONGO_INITDB_ROOT_PASSWORD": password})
+    if not re.fullmatch("[0-9a-f]{64}", cid):
+        raise ValueError("invalid container ID")
+    try:
+        address = docker("port", cid, "27017/tcp")
+        if not re.fullmatch(r"127\.0\.0\.1:\d+", address):
+            raise ValueError("unexpected database binding")
+        # The image first starts a temporary daemon for initialization.
+        # Its entrypoint becomes mongod only after creating the local account.
+        for _ in range(75):
+            if docker("exec", cid, "cat", "/proc/1/comm") == "mongod":
+                break
+            time.sleep(0.4)
+        else:
+            raise TimeoutError("MongoDB initialization")
+        run = subprocess.run(["dotnet", "--roll-forward", "Major", "bin/Release/net8.0/Observer.dll",
+                              address.split(":")[-1]], cwd=out/"Observer", text=True, capture_output=True,
+                             input=password+"\n", timeout=125)
+        if run.returncode:
+            raise RuntimeError(run.stderr.replace(password, "<redacted>")[:2500])
+        return json.loads(run.stdout)
+    finally:
+        docker("rm", "-f", cid)
+
+
+if __name__ == "__main__":
+    target = HERE / "scratch/observed.json"
+    if target.exists():
+        raise SystemExit("A capture already exists.")
+    reports = observe(HERE)
+    with target.open("x", encoding="utf8", newline="\n") as stream:
+        json.dump(reports, stream, indent=2)
+        stream.write("\n")
+    print(len(reports), "workloads in scratch/observed.json")

@@ -1,0 +1,1787 @@
+[
+  {
+    "id": "control",
+    "trial": 1,
+    "schedule": "serial",
+    "before": {
+      "stock": [
+        3,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 2,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 3,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 2,
+        "success": false,
+        "response": false,
+        "error": "Inventory.QuantityIsLessThanTheQuantityToDeduct",
+        "observation": {
+          "available": 1,
+          "model": null,
+          "skuWrites": [],
+          "modelWrites": []
+        }
+      },
+      {
+        "index": 2,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 1,
+          "model": 7,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "sku": 1,
+        "units": 5,
+        "success": false,
+        "response": false,
+        "error": "Inventory.QuantityIsLessThanTheQuantityToDeduct",
+        "observation": {
+          "available": 4,
+          "model": null,
+          "skuWrites": [],
+          "modelWrites": []
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        0,
+        4
+      ],
+      "sold": [
+        5,
+        3
+      ],
+      "modelSold": 8
+    }
+  },
+  {
+    "id": "one-left",
+    "trial": 1,
+    "schedule": "aligned",
+    "before": {
+      "stock": [
+        1,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 1,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 1,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        0,
+        4
+      ],
+      "sold": [
+        3,
+        3
+      ],
+      "modelSold": 6
+    }
+  },
+  {
+    "id": "one-left",
+    "trial": 2,
+    "schedule": "aligned",
+    "before": {
+      "stock": [
+        1,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 1,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 1,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        0,
+        4
+      ],
+      "sold": [
+        3,
+        3
+      ],
+      "modelSold": 6
+    }
+  },
+  {
+    "id": "one-left",
+    "trial": 3,
+    "schedule": "aligned",
+    "before": {
+      "stock": [
+        1,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 1,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 1,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        0,
+        4
+      ],
+      "sold": [
+        3,
+        3
+      ],
+      "modelSold": 6
+    }
+  },
+  {
+    "id": "enough",
+    "trial": 1,
+    "schedule": "aligned",
+    "before": {
+      "stock": [
+        6,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 6,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 6,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 6,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 6,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        5,
+        4
+      ],
+      "sold": [
+        3,
+        3
+      ],
+      "modelSold": 6
+    }
+  },
+  {
+    "id": "enough",
+    "trial": 2,
+    "schedule": "aligned",
+    "before": {
+      "stock": [
+        6,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 6,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 6,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 6,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 6,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        5,
+        4
+      ],
+      "sold": [
+        3,
+        3
+      ],
+      "modelSold": 6
+    }
+  },
+  {
+    "id": "enough",
+    "trial": 3,
+    "schedule": "aligned",
+    "before": {
+      "stock": [
+        6,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 6,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 6,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 6,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 6,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        5,
+        4
+      ],
+      "sold": [
+        3,
+        3
+      ],
+      "modelSold": 6
+    }
+  },
+  {
+    "id": "mixed",
+    "trial": 1,
+    "schedule": "aligned",
+    "before": {
+      "stock": [
+        5,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 3,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 5,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 2,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 5,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 5,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            true
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        3,
+        4
+      ],
+      "sold": [
+        4,
+        3
+      ],
+      "modelSold": 6
+    }
+  },
+  {
+    "id": "mixed",
+    "trial": 2,
+    "schedule": "aligned",
+    "before": {
+      "stock": [
+        5,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 3,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 5,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 2,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 5,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 5,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            true
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        2,
+        4
+      ],
+      "sold": [
+        5,
+        3
+      ],
+      "modelSold": 8
+    }
+  },
+  {
+    "id": "mixed",
+    "trial": 3,
+    "schedule": "aligned",
+    "before": {
+      "stock": [
+        5,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 3,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 5,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 2,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 5,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 5,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            true
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        3,
+        4
+      ],
+      "sold": [
+        4,
+        3
+      ],
+      "modelSold": 7
+    }
+  },
+  {
+    "id": "siblings",
+    "trial": 1,
+    "schedule": "aligned",
+    "before": {
+      "stock": [
+        4,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 2,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 4,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 1,
+        "units": 2,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 4,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        2,
+        2
+      ],
+      "sold": [
+        4,
+        5
+      ],
+      "modelSold": 7
+    }
+  },
+  {
+    "id": "siblings",
+    "trial": 2,
+    "schedule": "aligned",
+    "before": {
+      "stock": [
+        4,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 2,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 4,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 1,
+        "units": 2,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 4,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        2,
+        2
+      ],
+      "sold": [
+        4,
+        5
+      ],
+      "modelSold": 7
+    }
+  },
+  {
+    "id": "siblings",
+    "trial": 3,
+    "schedule": "aligned",
+    "before": {
+      "stock": [
+        4,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 2,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 4,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 1,
+        "units": 2,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 4,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        2,
+        2
+      ],
+      "sold": [
+        4,
+        5
+      ],
+      "modelSold": 7
+    }
+  },
+  {
+    "id": "burst",
+    "trial": 1,
+    "schedule": "free",
+    "before": {
+      "stock": [
+        2,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 1,
+          "model": 6,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 1,
+          "model": 6,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        0,
+        4
+      ],
+      "sold": [
+        4,
+        3
+      ],
+      "modelSold": 7
+    }
+  },
+  {
+    "id": "burst",
+    "trial": 2,
+    "schedule": "free",
+    "before": {
+      "stock": [
+        2,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        1,
+        4
+      ],
+      "sold": [
+        3,
+        3
+      ],
+      "modelSold": 6
+    }
+  },
+  {
+    "id": "burst",
+    "trial": 3,
+    "schedule": "free",
+    "before": {
+      "stock": [
+        2,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        1,
+        4
+      ],
+      "sold": [
+        3,
+        3
+      ],
+      "modelSold": 6
+    }
+  },
+  {
+    "id": "burst",
+    "trial": 4,
+    "schedule": "free",
+    "before": {
+      "stock": [
+        2,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        1,
+        4
+      ],
+      "sold": [
+        3,
+        3
+      ],
+      "modelSold": 6
+    }
+  },
+  {
+    "id": "burst",
+    "trial": 5,
+    "schedule": "free",
+    "before": {
+      "stock": [
+        2,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 5
+    },
+    "results": [
+      {
+        "index": 0,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            true
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "sku": 0,
+        "units": 1,
+        "success": true,
+        "response": true,
+        "error": null,
+        "observation": {
+          "available": 2,
+          "model": 5,
+          "skuWrites": [
+            false
+          ],
+          "modelWrites": [
+            false,
+            false
+          ]
+        }
+      }
+    ],
+    "after": {
+      "stock": [
+        1,
+        4
+      ],
+      "sold": [
+        3,
+        3
+      ],
+      "modelSold": 6
+    }
+  }
+]

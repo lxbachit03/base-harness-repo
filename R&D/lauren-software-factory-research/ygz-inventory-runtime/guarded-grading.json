@@ -1,0 +1,434 @@
+[
+  {
+    "id": "control",
+    "trial": 1,
+    "accepted": 2,
+    "units": [
+      3,
+      0
+    ],
+    "stockDelta": [
+      3,
+      0
+    ],
+    "soldDelta": [
+      3,
+      0
+    ],
+    "modelDelta": 3,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "one-left",
+    "trial": 1,
+    "accepted": 1,
+    "units": [
+      1,
+      0
+    ],
+    "stockDelta": [
+      1,
+      0
+    ],
+    "soldDelta": [
+      1,
+      0
+    ],
+    "modelDelta": 1,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "one-left",
+    "trial": 2,
+    "accepted": 1,
+    "units": [
+      1,
+      0
+    ],
+    "stockDelta": [
+      1,
+      0
+    ],
+    "soldDelta": [
+      1,
+      0
+    ],
+    "modelDelta": 1,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "one-left",
+    "trial": 3,
+    "accepted": 1,
+    "units": [
+      1,
+      0
+    ],
+    "stockDelta": [
+      1,
+      0
+    ],
+    "soldDelta": [
+      1,
+      0
+    ],
+    "modelDelta": 1,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "enough",
+    "trial": 1,
+    "accepted": 4,
+    "units": [
+      4,
+      0
+    ],
+    "stockDelta": [
+      4,
+      0
+    ],
+    "soldDelta": [
+      4,
+      0
+    ],
+    "modelDelta": 4,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "enough",
+    "trial": 2,
+    "accepted": 4,
+    "units": [
+      4,
+      0
+    ],
+    "stockDelta": [
+      4,
+      0
+    ],
+    "soldDelta": [
+      4,
+      0
+    ],
+    "modelDelta": 4,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "enough",
+    "trial": 3,
+    "accepted": 4,
+    "units": [
+      4,
+      0
+    ],
+    "stockDelta": [
+      4,
+      0
+    ],
+    "soldDelta": [
+      4,
+      0
+    ],
+    "modelDelta": 4,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "mixed",
+    "trial": 1,
+    "accepted": 2,
+    "units": [
+      3,
+      0
+    ],
+    "stockDelta": [
+      3,
+      0
+    ],
+    "soldDelta": [
+      3,
+      0
+    ],
+    "modelDelta": 3,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "mixed",
+    "trial": 2,
+    "accepted": 2,
+    "units": [
+      4,
+      0
+    ],
+    "stockDelta": [
+      4,
+      0
+    ],
+    "soldDelta": [
+      4,
+      0
+    ],
+    "modelDelta": 4,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "mixed",
+    "trial": 3,
+    "accepted": 2,
+    "units": [
+      4,
+      0
+    ],
+    "stockDelta": [
+      4,
+      0
+    ],
+    "soldDelta": [
+      4,
+      0
+    ],
+    "modelDelta": 4,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "siblings",
+    "trial": 1,
+    "accepted": 2,
+    "units": [
+      2,
+      2
+    ],
+    "stockDelta": [
+      2,
+      2
+    ],
+    "soldDelta": [
+      2,
+      2
+    ],
+    "modelDelta": 4,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "siblings",
+    "trial": 2,
+    "accepted": 2,
+    "units": [
+      2,
+      2
+    ],
+    "stockDelta": [
+      2,
+      2
+    ],
+    "soldDelta": [
+      2,
+      2
+    ],
+    "modelDelta": 4,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "siblings",
+    "trial": 3,
+    "accepted": 2,
+    "units": [
+      2,
+      2
+    ],
+    "stockDelta": [
+      2,
+      2
+    ],
+    "soldDelta": [
+      2,
+      2
+    ],
+    "modelDelta": 4,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "burst",
+    "trial": 1,
+    "accepted": 2,
+    "units": [
+      2,
+      0
+    ],
+    "stockDelta": [
+      2,
+      0
+    ],
+    "soldDelta": [
+      2,
+      0
+    ],
+    "modelDelta": 2,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "burst",
+    "trial": 2,
+    "accepted": 2,
+    "units": [
+      2,
+      0
+    ],
+    "stockDelta": [
+      2,
+      0
+    ],
+    "soldDelta": [
+      2,
+      0
+    ],
+    "modelDelta": 2,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "burst",
+    "trial": 3,
+    "accepted": 2,
+    "units": [
+      2,
+      0
+    ],
+    "stockDelta": [
+      2,
+      0
+    ],
+    "soldDelta": [
+      2,
+      0
+    ],
+    "modelDelta": 2,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "burst",
+    "trial": 4,
+    "accepted": 2,
+    "units": [
+      2,
+      0
+    ],
+    "stockDelta": [
+      2,
+      0
+    ],
+    "soldDelta": [
+      2,
+      0
+    ],
+    "modelDelta": 2,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  },
+  {
+    "id": "burst",
+    "trial": 5,
+    "accepted": 2,
+    "units": [
+      2,
+      0
+    ],
+    "stockDelta": [
+      2,
+      0
+    ],
+    "soldDelta": [
+      2,
+      0
+    ],
+    "modelDelta": 2,
+    "checks": {
+      "decisions": true,
+      "sku": true,
+      "model": true
+    },
+    "matches": true
+  }
+]

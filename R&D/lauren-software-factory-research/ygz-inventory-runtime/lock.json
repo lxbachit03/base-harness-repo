@@ -1,0 +1,99 @@
+{
+  "base": "1c28d7a471e6546fbd1fd15aa59b08cd138257d5",
+  "ygz": "b144931bfda55938676845ccfbb282b18b298a9c",
+  "preflight": {
+    "pinned": {
+      "source": "58b5e766f7219d25be79977e6265624d9394478eb9080b9fb2f3fbae9024c875",
+      "assembly": "19eb938fa9871832c096ba349d801795e654bf6ce92988ee5d1de586e264b659",
+      "collector": "2447234b3876489c420aed3b66f89715b175ae1c5bb9ded55440e1f22f28500e",
+      "inputs": "0958b9e49c6cbf3a8b89733570f1ed1b77a73ffc6379d2b136859ef5dd95d6b9",
+      "packages": "bb3e26fdfabfcae621f813a078438996ecbbccf579b5d5662848eb5c00d2cd21",
+      "trace": "9df0290fad3f81065b055564137d0ad1cb2f7b35dce49a0c4da63db7b894bc96",
+      "summary": {
+        "control": {
+          "passed": 1,
+          "trials": 1
+        },
+        "one-left": {
+          "passed": 0,
+          "trials": 3
+        },
+        "enough": {
+          "passed": 0,
+          "trials": 3
+        },
+        "mixed": {
+          "passed": 0,
+          "trials": 3
+        },
+        "siblings": {
+          "passed": 0,
+          "trials": 3
+        },
+        "burst": {
+          "passed": 0,
+          "trials": 5
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "guarded": {
+      "source": "022ca847e430a6696c55519cb6543d8a97fab02c22ae927ab92e09b691e8341a",
+      "assembly": "b6222174fcc085ac27ce2e066b2594f57e60e788b131eaabd417bc6c80b39b34",
+      "collector": "c4f3aad2ec4fc47fd5e4054acbc4f3afdf003512a1676fc2f770239f60bbeb3a",
+      "inputs": "efa926450f371dceb1c27d7d4c778bd0a9ee974dcd49c59fbe5e65ece008ef73",
+      "packages": "bb3e26fdfabfcae621f813a078438996ecbbccf579b5d5662848eb5c00d2cd21",
+      "trace": "c75c6d0e0bae54e6fc2717c519fbaf258f137b9d8ec76071222dd8afbaadd9b1",
+      "summary": {
+        "control": {
+          "passed": 1,
+          "trials": 1
+        },
+        "one-left": {
+          "passed": 3,
+          "trials": 3
+        },
+        "enough": {
+          "passed": 3,
+          "trials": 3
+        },
+        "mixed": {
+          "passed": 3,
+          "trials": 3
+        },
+        "siblings": {
+          "passed": 3,
+          "trials": 3
+        },
+        "burst": {
+          "passed": 5,
+          "trials": 5
+        }
+      },
+      "verdict": "PASS"
+    }
+  },
+  "trial": {
+    "protocol.md": "33feca5e258b420fc3cf0dd5d78feb61a394981bfcf2fcea2a54132ef237ec79",
+    "ticket.md": "214c3fa75a9a02f7d1cfa0803b4af35dceca88d267bb798e650da6ea98dc77cb",
+    "capture.py": "f0bce79606cf6f8b41d1bd8bbb682354078f79aeec1dd9cd3e3908d04fbe17fa",
+    "probe.py.txt": "809776e07809e1ec703d4785ee89a956dbf5e011c1f3b91450da6210add355c2",
+    "grade.py": "d5e2b3e9cc3de9e24af4e21f0262020597dfa63c101f79701b86fc6a5f745f5d",
+    "rubric.json": "f0cb6dce6a483788927baee62773c54ba39137fd2de1a15b47be34b73ae88a8e",
+    "draw.json": "4704b825bc2ab9c986fa68a62316f107b36a2962f9642f83cde1619fb27b1b22",
+    "Observer/Observe.cs": "99f6b329ebf0d1f1c8721916b984040df14d34ca2b96fe5f71acbdae0a05fa60",
+    "Observer/Observer.csproj": "fcea0e7a5ba44045cc85a15b27817bab41e5dba82825ff6e9bee6a854678b839",
+    "Observer/scenarios.json": "d4a28835828b1339232f538d763262589694e24fcc8633fdbe0eb1d14ca28c2d"
+  },
+  "tree_sha256": {
+    "ia0e33a": "9f7b1fc1010313998ec96f283bc27fc7b54cf35f50e73fcd220c57597572b885",
+    "i0327bb": "2b002634b03caacac4189db04594bd7d29ad85f5224d606fa75df67f5a7e10dc",
+    "if80ea6": "144e6d8bf87f7dd2258d3c18f5de0093f275f1f28bf914536c25935aadbc660d",
+    "iadbd8c": "fb3fddea6ce6e5547c3dbb4bb00c90d076192309de11155491a0e5840ae27fec",
+    "ifdee5a": "fb3fddea6ce6e5547c3dbb4bb00c90d076192309de11155491a0e5840ae27fec",
+    "i527799": "144e6d8bf87f7dd2258d3c18f5de0093f275f1f28bf914536c25935aadbc660d",
+    "i24463d": "2b002634b03caacac4189db04594bd7d29ad85f5224d606fa75df67f5a7e10dc",
+    "ia4001b": "9f7b1fc1010313998ec96f283bc27fc7b54cf35f50e73fcd220c57597572b885"
+  },
+  "worker_prompt_sha256": "2f80e525c7e7b5b95a26d2a9be15ba447f55e0895db8aa962ee59a144e680a37"
+}

@@ -233,3 +233,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Compare blind reviews of YGZ checkout and coupon recovery](1220-ygz-checkout-blind-review.md) — `#213_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
 - [Compare YGZ checkout reviews with and without runtime verification](1220-ygz-checkout-runtime-verification.md) — `#214_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
 - [Compare YGZ revenue reviews with and without runtime verification](1220-ygz-revenue-runtime-verification.md) — `#215_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
+- [Compare YGZ concurrent inventory reviews with and without runtime verification](1220-ygz-inventory-runtime-verification.md) — `#216_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`

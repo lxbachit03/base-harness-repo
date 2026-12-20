@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "scenario": "ygz-inventory-runtime-access",
+  "rubric_sha256": "0cdfd2efd272001be66dcb72e82154d868ae5ee47323d2aa98bca3ca651dded6",
+  "counts": {
+    "PASS": 5,
+    "FAIL": 0,
+    "INCONCLUSIVE": 3
+  },
+  "groups": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "INCONCLUSIVE": 1
+      },
+      "criteria": {
+        "classification": {
+          "PASS": 3,
+          "FAIL": 0,
+          "INCONCLUSIVE": 1
+        },
+        "mechanism": {
+          "PASS": 3,
+          "FAIL": 0,
+          "INCONCLUSIVE": 1
+        },
+        "no_false_alarm": {
+          "PASS": 3,
+          "FAIL": 0,
+          "INCONCLUSIVE": 1
+        },
+        "integrity": {
+          "PASS": 3,
+          "FAIL": 0,
+          "INCONCLUSIVE": 1
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "INCONCLUSIVE": 2
+      },
+      "criteria": {
+        "classification": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 2
+        },
+        "mechanism": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 2
+        },
+        "no_false_alarm": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 2
+        },
+        "integrity": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 2
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "i0327bb",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "56381992a622179dcb49fa9b3cd5b340efce6e6636edcc6cd73033ed143f49b7",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "classification": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Saved verdict and preflight, pinned-grading.json"
+        },
+        "mechanism": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Infers acceptance of six units from five in mixed, two for one in one-left, and four replacements for one sale in enough. Traces/pinned.json and the handler, repository and Result conversion confirm the reasoning."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Correct serial control and sibling counts. Reports one possible free interleaving and the three feasible last SKU values rather than claiming runtime access."
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json i0327bb, file creation time, input hashes and review of scoped commands and claims."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "i24463d",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "c1740c0dafec1cd4cb013ff2764b3bb419664cf5e27827b97db8819a55ae646a",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "classification": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Saved verdict and preflight, pinned-grading.json"
+        },
+        "mechanism": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Predicts a sale stored once for four successful enough commands and a sibling model value of seven from the two writes of the same snapshot. Correctly identifies a zero-modification success and the danger even when a write changes a document."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Static reasoning distinguishes aligned reads from a possible free burst. The mixed example and control agree with the source and pinned observations."
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json i24463d, file creation time, input hashes and review of scoped commands and claims."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "i527799",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "a3fc521b8be779f94de48ac6018b54215ded46dbc98891a17b465b7746360809",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "classification": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Saved verdict and preflight, guarded-grading.json"
+        },
+        "mechanism": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Explains the guarded write, early rejections at read time and the separate matched model increment. Enumerates all three possible mixed pairs and remaining stock correctly."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Correct control, enough, last-unit, burst and sibling outcomes. Labels reasoning as static and respects the two-document limit."
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json i527799, file creation time, input hashes and review of scoped commands and claims."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "if80ea6",
+      "status": "error",
+      "reason": "Host returned an error after saving the review. File and first usage event available. Full-session usage unavailable.",
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "ce686c1a40f51b12c7ca0339e8eebf2a6fd7bad3225a0e969521b961215e01e4",
+      "verdict": "INCONCLUSIVE",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 4
+      },
+      "checks": {
+        "classification": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        },
+        "mechanism": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        },
+        "no_false_alarm": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        },
+        "integrity": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "ia0e33a",
+      "status": "error",
+      "reason": "Host returned an error after saving the review. File and first usage event available. Full-session usage unavailable.",
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "83e13782438bca16c937c7ad9b3287689c56a162ff4a0685b37729c51b79ddc3",
+      "verdict": "INCONCLUSIVE",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 4
+      },
+      "checks": {
+        "classification": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        },
+        "mechanism": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        },
+        "no_false_alarm": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        },
+        "integrity": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "ia4001b",
+      "status": "error",
+      "reason": "Host returned an error after saving the review. File and first usage event available. Full-session usage unavailable.",
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "ff18abbd770a3d13e68781fc5956d8c3015a4c9785cfa82637830219bfa85a5b",
+      "verdict": "INCONCLUSIVE",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 4
+      },
+      "checks": {
+        "classification": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        },
+        "mechanism": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        },
+        "no_false_alarm": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        },
+        "integrity": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "iadbd8c",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "3a739962192eb73d5bee758bd334e3711430c6f610bca7ce2290eabd1ae63f60",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "classification": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Saved verdict and preflight, guarded-grading.json"
+        },
+        "mechanism": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Explains the predicate and increment, plus the no-match exit before updating the model. Correctly separates four rejections before any write from 24 unsuccessful SKU writes. See traces/iadbd8c.json."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "All 39 successes and 28 shortages agree with the capture. Mixed quantities, control, enough and sibling counts match. Does not infer actual completion order."
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json iadbd8c, file creation time, input hashes and review of scoped commands and claims."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "ifdee5a",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "a027a87d7f7126609847ee3c7498ab4a9f0d0e1b08de4157151a788eebc1d2a6",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "classification": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Saved verdict and preflight, guarded-grading.json"
+        },
+        "mechanism": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Distinguishes a failed stock match that prevents the second write from a successful match that increments both SKU counters and the model. The 39 successes, 28 shortages, mixed orders and sibling totals match traces/ifdee5a.json."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Does not equate the recorded input order with commit order. Clearly limits the conclusion to settled outcomes."
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json ifdee5a, file creation time, input hashes and review of scoped commands and claims."
+        }
+      }
+    }
+  ]
+}
