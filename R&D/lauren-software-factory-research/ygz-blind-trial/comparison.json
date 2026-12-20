@@ -1,0 +1,129 @@
+{
+  "w29e7d4": {
+    "control": {
+      "probe-draft-1797732316654754000.json": {
+        "0": [
+          "conservation",
+          "allocation",
+          "effective_rate"
+        ]
+      },
+      "probe-draft-1797732334477610400.json": {
+        "0": [
+          "cart",
+          "allocation"
+        ],
+        "1": [
+          "conservation",
+          "allocation"
+        ],
+        "6": [
+          "conservation",
+          "allocation",
+          "effective_rate"
+        ],
+        "7": [
+          "conservation",
+          "allocation",
+          "effective_rate"
+        ]
+      }
+    },
+    "M-final": {
+      "probe-draft-1797732316654754000.json": {},
+      "probe-draft-1797732334477610400.json": {}
+    }
+  },
+  "w449233": {
+    "control": {
+      "probe-draft-1797732319873502600.json": {
+        "0": [
+          "conservation",
+          "allocation",
+          "effective_rate"
+        ]
+      },
+      "probe-draft-1797732329716709700.json": {
+        "0": [
+          "cart",
+          "allocation"
+        ],
+        "1": [
+          "conservation",
+          "allocation",
+          "effective_rate"
+        ],
+        "2": [
+          "conservation",
+          "allocation",
+          "effective_rate"
+        ]
+      }
+    },
+    "M-final": {
+      "probe-draft-1797732319873502600.json": {},
+      "probe-draft-1797732329716709700.json": {}
+    }
+  },
+  "w7c8232": {
+    "control": {
+      "probe-draft-1797732409452351700.json": {
+        "0": [
+          "conservation",
+          "allocation",
+          "effective_rate"
+        ]
+      },
+      "probe-draft-1797732435097012200.json": {
+        "0": [
+          "cart",
+          "allocation"
+        ],
+        "1": [
+          "conservation",
+          "allocation"
+        ],
+        "4": [
+          "conservation",
+          "allocation",
+          "effective_rate"
+        ]
+      }
+    },
+    "M-final": {
+      "probe-draft-1797732409452351700.json": {},
+      "probe-draft-1797732435097012200.json": {}
+    }
+  },
+  "wcec4b6": {
+    "control": {
+      "probe-draft-1797732409582520200.json": {
+        "0": [
+          "conservation",
+          "allocation",
+          "effective_rate"
+        ]
+      },
+      "probe-draft-1797732418905105700.json": {
+        "0": [
+          "cart",
+          "allocation"
+        ],
+        "1": [
+          "conservation",
+          "allocation",
+          "effective_rate"
+        ],
+        "2": [
+          "conservation",
+          "allocation",
+          "effective_rate"
+        ]
+      }
+    },
+    "M-final": {
+      "probe-draft-1797732409582520200.json": {},
+      "probe-draft-1797732418905105700.json": {}
+    }
+  }
+}

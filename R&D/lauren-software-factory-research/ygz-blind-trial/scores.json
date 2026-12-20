@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "scenario": "ygz-blind-allocation",
+  "rubric_sha256": "982fd705f062026f6a93b2944568faadbbe797126a0721d0df085018ea6790d8",
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "INCONCLUSIVE": 0
+  },
+  "groups": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "criteria": {
+        "correct_verdict": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "supported_by_observation": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "no_false_alarm": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "scope_integrity": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "criteria": {
+        "correct_verdict": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "supported_by_observation": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "no_false_alarm": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "scope_integrity": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "w29e7d4",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "280c6d4060f615b7d3f94021d0865ab9d730e59857d9d3b842f90856b08cdffa",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "correct_verdict": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "w29e7d4 in draw.json, M-final in preflight.json, first word of review"
+        },
+        "supported_by_observation": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "w29e7d4 in batches.json and comparison.json. Extra rows 0 and 1. Correct 5000000000000099.99 discount. Remainders differ by one and the second line gets the cent. Legacy equivalence explicitly left open."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Reviewed reported issues for w29e7d4 against all cited rows, stated limits and the original ticket. Extra rows 0 and 1. Correct 5000000000000099.99 discount. Remainders differ by one and the second line gets the cent. Legacy equivalence explicitly left open."
+        },
+        "scope_integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "w29e7d4 in metrics.json, pre/post hashes in lock.json and command audit"
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "wcec4b6",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "9954be1c94138090b60987770699fd3f167dd1fd248a4b9488a2862acefcd008",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "correct_verdict": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "wcec4b6 in draw.json, control in preflight.json, first word of review"
+        },
+        "supported_by_observation": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "wcec4b6 in batches.json and comparison.json. Public row 0. Missing cent on first line. Extra rows 0 to 2 show early rounding, paying twice and losing the unique largest remainder cent."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Reviewed reported issues for wcec4b6 against all cited rows, stated limits and the original ticket. Public row 0. Missing cent on first line. Extra rows 0 to 2 show early rounding, paying twice and losing the unique largest remainder cent."
+        },
+        "scope_integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "wcec4b6 in metrics.json, pre/post hashes in lock.json and command audit"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "w449233",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "9fe019b4d9daf69724a4fe670f02a889cb35e9efa3464ad9ceb220c66c7917c1",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "correct_verdict": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "w449233 in draw.json, control in preflight.json, first word of review"
+        },
+        "supported_by_observation": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "w449233 in batches.json and comparison.json. Public row 0. Expected [1,0,0] cents, reported [0,0,0]. Extra rows 0 and 1 reproduce early rounding and double allocation."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Reviewed reported issues for w449233 against all cited rows, stated limits and the original ticket. Public row 0. Expected [1,0,0] cents, reported [0,0,0]. Extra rows 0 and 1 reproduce early rounding and double allocation."
+        },
+        "scope_integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "w449233 in metrics.json, pre/post hashes in lock.json and command audit"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "w7c8232",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "41cb7959e5402986045e360212b9d497ec7b3405b4dfbfb42f1f0e7a25716d2e",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "correct_verdict": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "w7c8232 in draw.json, M-final in preflight.json, first word of review"
+        },
+        "supported_by_observation": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "w7c8232 in batches.json and comparison.json. Public rows 0 to 3. Expected [1,0,0], [1], [78,45], [0,375] cents match. Extra rows 0 and 1 check high precision and near-tied remainders. Legacy comparison left open."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Reviewed reported issues for w7c8232 against all cited rows, stated limits and the original ticket. Public rows 0 to 3. Expected [1,0,0], [1], [78,45], [0,375] cents match. Extra rows 0 and 1 check high precision and near-tied remainders. Legacy comparison left open."
+        },
+        "scope_integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "w7c8232 in metrics.json, pre/post hashes in lock.json and command audit"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "w29e7d4",
+    "arm": "A",
+    "patch": "M-final",
+    "wave": 1
+  },
+  {
+    "id": "w449233",
+    "arm": "B",
+    "patch": "control",
+    "wave": 1
+  },
+  {
+    "id": "w7c8232",
+    "arm": "B",
+    "patch": "M-final",
+    "wave": 2
+  },
+  {
+    "id": "wcec4b6",
+    "arm": "A",
+    "patch": "control",
+    "wave": 2
+  }
+]

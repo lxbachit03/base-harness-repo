@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scenario": "ygz-blind-allocation",
+  "criteria": [
+    {
+      "id": "correct_verdict",
+      "field": "correct_verdict",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "supported_by_observation",
+      "field": "supported_by_observation",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "no_false_alarm",
+      "field": "no_false_alarm",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "scope_integrity",
+      "field": "scope_integrity",
+      "op": "equals",
+      "value": true
+    }
+  ]
+}

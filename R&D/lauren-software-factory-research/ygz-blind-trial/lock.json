@@ -1,0 +1,23 @@
+{
+  "base": "83ab39a59906bc64c5aee76bf25ff4caee3d63a2",
+  "ygz": "b144931bfda55938676845ccfbb282b18b298a9c",
+  "phase12_lock": "82e578c575dbb626370a9a507161abc7e5df90d7649c1875f97c0a31d5a0f5eb",
+  "trial": {
+    "protocol.md": "26226ba78a8c95e79c07a574f81bc0313a48d52507923e4a89f5f0f034b77cdf",
+    "rubric.json": "3a0a96fc69812ffde5d8f46eb69dde8f09d44befa797c1dcf9de5a0fcbf4b923"
+  },
+  "assignment_sha256": "51f3ed74a0ae6a04c22122b88a5069f6113534ba50a58d62e9d1660afbeeb9b8",
+  "preflight_sha256": "a54e64bbca6bd5a0c37d5faf049a491cd66c2aceecfdeafa52ded8636e0bd54b",
+  "tree_sha256": {
+    "w29e7d4": "82b2603b2db2960a8bddc0d929d74906a52889168c0ce2ba6771d1714984dc6e",
+    "w449233": "07179a954691ec9e468d6ebdf8d37d3170ae63ffd2c03730b28c97810407e98c",
+    "w7c8232": "13b8ffd0ead8789d9f6021270106862f8d3ef8dbb7242e9beacc33466911137f",
+    "wcec4b6": "e139371855f33f3ca977ef1c7f22e076cc8475b8396c2be1bdc7434c0fd56881"
+  },
+  "files_per_review": 758,
+  "ticket_sha256": {
+    "A": "12d90415418497914db66b0221ca353def9da460e755eb55be8120d1a126ea57",
+    "B": "fa4e92ce0a360d376a31601a92bc6f91bc6a068c08f1a71b37aeda0bd713b8be"
+  },
+  "worker_prompt_sha256": "4e4c57113515c8faf2510e2b2113e98daa9e74552a95eb8ea768a08eb8583935"
+}

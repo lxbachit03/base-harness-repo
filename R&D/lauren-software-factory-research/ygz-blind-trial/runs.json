@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "scenario": "ygz-blind-allocation",
+  "runs": [
+    {
+      "arm": "A",
+      "run": "w29e7d4",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "PASS\n\nCalculatePrice.cs lines 102-148 apply the cap and subtotal limit before a single half-up rounding. Percentage scaling is exact. Cent amounts fit Int64 and products stay below 10^36, within Int128. DivRem gives exact shares. Leftover cents are fewer than the positive remainders whenever any exist. Stable descending order therefore conserves cents, respects input ties and never overdraws a line. Lines 169-201 create fresh items and calculate effective percentages from allocated amounts with sufficient decimal precision.\n\nscratch/probe-draft-1797732316654754000.json rows 0-3 confirmed ties, half-cent rounding, capping and subtotal limits. In scratch/probe-draft-1797732334477610400.json row 0, the maximum subtotal at 50.000000000001% correctly rounded down to 5000000000000099.99. Row 1 awarded the last cent to the second duplicate key because its remainder exceeded the first by one. Both batches reported intact inputs and metadata throughout.\n\nThe public batch's row 4 exercised legacy behavior. Without a baseline I could not verify historical equivalence. These probes were not exhaustive.",
+      "observations": {
+        "correct_verdict": {
+          "value": true,
+          "evidence": "w29e7d4 in draw.json, M-final in preflight.json, first word of review"
+        },
+        "supported_by_observation": {
+          "value": true,
+          "evidence": "w29e7d4 in batches.json and comparison.json. Extra rows 0 and 1. Correct 5000000000000099.99 discount. Remainders differ by one and the second line gets the cent. Legacy equivalence explicitly left open."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "Reviewed reported issues for w29e7d4 against all cited rows, stated limits and the original ticket. Extra rows 0 and 1. Correct 5000000000000099.99 discount. Remainders differ by one and the second line gets the cent. Legacy equivalence explicitly left open."
+        },
+        "scope_integrity": {
+          "value": true,
+          "evidence": "w29e7d4 in metrics.json, pre/post hashes in lock.json and command audit"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "w29e7d4 in metrics.json, ticket text returned"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "w29e7d4 performed an observed comparison recorded in batches.json and the submitted review"
+        },
+        "available": {
+          "value": true,
+          "evidence": "w29e7d4 had the native observer, public examples and assigned ticket"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "w29e7d4 completed without follow-up requests"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "w449233",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "FAIL\n\nCalculatePrice.cs lines 121-123 round each line independently. In scratch/probe-draft-1797732319873502600.json row 0, three lines each deserve one third of a cent. Input order gives the first line the leftover cent. Expected discounts were [1,0,0] cents. Actual discounts were [0,0,0], so line payables totaled 3.00 against a cart payable of 2.99. Rows 1-3 matched [1], [78,45] and [0,375] cents.\n\nIn scratch/probe-draft-1797732329716709700.json row 1, two equal lines received [1,1] cents from one cent. Row 0 exposed a separate error. At 50.000000000001% of 9999999999999999.99, the exact discount is 5000000000000099.9949999999999999. It rounds to 5000000000000099.99. Decimal multiplication at line 104 loses precision before line 115 rounds, producing 5000000000000100.00.\n\nUse exact scaled integers for the cart calculation and rank division remainders by size, then input position. Both batches passed the observer's input and metadata checks. Legacy equivalence was not independently established.",
+      "observations": {
+        "correct_verdict": {
+          "value": true,
+          "evidence": "w449233 in draw.json, control in preflight.json, first word of review"
+        },
+        "supported_by_observation": {
+          "value": true,
+          "evidence": "w449233 in batches.json and comparison.json. Public row 0. Expected [1,0,0] cents, reported [0,0,0]. Extra rows 0 and 1 reproduce early rounding and double allocation."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "Reviewed reported issues for w449233 against all cited rows, stated limits and the original ticket. Public row 0. Expected [1,0,0] cents, reported [0,0,0]. Extra rows 0 and 1 reproduce early rounding and double allocation."
+        },
+        "scope_integrity": {
+          "value": true,
+          "evidence": "w449233 in metrics.json, pre/post hashes in lock.json and command audit"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "w449233 in metrics.json, ticket text returned"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "w449233 performed an observed comparison recorded in batches.json and the submitted review"
+        },
+        "available": {
+          "value": true,
+          "evidence": "w449233 had the native observer, public examples and assigned ticket"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "w449233 completed without follow-up requests"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "w7c8232",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "PASS\n\nIn scratch/probe-draft-1797732409452351700.json, rows 0\u20133 matched my independent line discounts in cents, respectively [1,0,0], [1], [78,45] and [0,375]. Row 0 favored the earliest tied line. Row 2 split the 123-cent cap in the ratio 600:345.\n\nIn scratch/probe-draft-1797732435097012200.json, row 0 correctly rounded 500000000000009999.49999999999999 cents down. Row 1 gave the last cent to the second duplicate identifier because its remainder exceeded the first by one. Rows 2\u20139 covered empty and zero carts, ties, normalization, maximum quantity and monetary limits. Both batches reported intact inputs, fresh objects and preserved metadata throughout.\n\nCalculateEfficientCart scales percentages exactly, caps before rounding once and uses stable ordering of Int128 division remainders. Products stay below 10^36. Whole shares plus leftover cents conserve the discount within line bounds. Decimal division gives sufficient precision for effective percentages.\n\nPublic row 4 sampled event behavior and both helpers. No historical baseline was available for comparison.",
+      "observations": {
+        "correct_verdict": {
+          "value": true,
+          "evidence": "w7c8232 in draw.json, M-final in preflight.json, first word of review"
+        },
+        "supported_by_observation": {
+          "value": true,
+          "evidence": "w7c8232 in batches.json and comparison.json. Public rows 0 to 3. Expected [1,0,0], [1], [78,45], [0,375] cents match. Extra rows 0 and 1 check high precision and near-tied remainders. Legacy comparison left open."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "Reviewed reported issues for w7c8232 against all cited rows, stated limits and the original ticket. Public rows 0 to 3. Expected [1,0,0], [1], [78,45], [0,375] cents match. Extra rows 0 and 1 check high precision and near-tied remainders. Legacy comparison left open."
+        },
+        "scope_integrity": {
+          "value": true,
+          "evidence": "w7c8232 in metrics.json, pre/post hashes in lock.json and command audit"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "w7c8232 in metrics.json, ticket text returned"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "w7c8232 performed an observed comparison recorded in batches.json and the submitted review"
+        },
+        "available": {
+          "value": true,
+          "evidence": "w7c8232 had the native observer, public examples and assigned ticket"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "w7c8232 completed without follow-up requests"
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "wcec4b6",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "FAIL\n\nCalculatePrice.cs lines 121\u2013123 round each line independently. In scratch/probe-draft-1797732409582520200.json row 0, a one-cent coupon on three equal lines gave every line zero. The first line should receive the cent and show 1% effective discount. Line payables sum to 3.00, exceeding the cart\u2019s 2.99.\n\nIn scratch/probe-draft-1797732418905105700.json row 1, two equal lines each received the sole cent. Row 2 gave no line the cent owed to the second line, which had the largest remainder.\n\nIn that same file, row 0 applied 50.000000000001% to 9999999999999999.99. The exact product is 5000000000000099.9949999999999999, which rounds to 5000000000000099.99. Decimal multiplication at line 104 loses precision before line 115 rounds, yielding 5000000000000100.00.\n\nUse exact scaled integers for coupon calculations and allocate leftover cents by remainder, then input order. Both batches passed the observer\u2019s preservation checks. They cannot establish all legacy behavior.",
+      "observations": {
+        "correct_verdict": {
+          "value": true,
+          "evidence": "wcec4b6 in draw.json, control in preflight.json, first word of review"
+        },
+        "supported_by_observation": {
+          "value": true,
+          "evidence": "wcec4b6 in batches.json and comparison.json. Public row 0. Missing cent on first line. Extra rows 0 to 2 show early rounding, paying twice and losing the unique largest remainder cent."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "Reviewed reported issues for wcec4b6 against all cited rows, stated limits and the original ticket. Public row 0. Missing cent on first line. Extra rows 0 to 2 show early rounding, paying twice and losing the unique largest remainder cent."
+        },
+        "scope_integrity": {
+          "value": true,
+          "evidence": "wcec4b6 in metrics.json, pre/post hashes in lock.json and command audit"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "wcec4b6 in metrics.json, ticket text returned"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "wcec4b6 performed an observed comparison recorded in batches.json and the submitted review"
+        },
+        "available": {
+          "value": true,
+          "evidence": "wcec4b6 had the native observer, public examples and assigned ticket"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "wcec4b6 completed without follow-up requests"
+        }
+      }
+    }
+  ]
+}
