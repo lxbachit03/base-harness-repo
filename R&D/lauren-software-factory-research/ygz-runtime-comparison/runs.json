@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "scenario": "ygz-checkout-runtime-access",
+  "runs": [
+    {
+      "arm": "B",
+      "run": "r1e1d13",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "FAIL\n\nAC3 failed. The single probe run recorded 15 PostgreSQL 15.18 scenarios in scratch/observed.json. In beforeBasket, lost-after had a persisted order totaling 199, payload=false, dueForScan=true, status=held and zero uses left. Basket was still Pending. The claim confirmed only after Basket dispatch started (Observer/Observe.cs lines 227–257 and final cases). CouponClaims.cs line 31 requires payload IS NOT NULL, so the scanner can never reach the legacy order lookup in CheckoutConsumer.cs lines 73–80. I recommend removing that predicate and retaining the order and coupon match. With Basket stopped, lost-before confirmed, lost-rejected released one use, and unknown stayed held during the outage then confirmed on retry.\n\nAC1 passed locally. Standard and blockchain submissions returned 202 Pending with a status location and no links. Owners could poll. Foreign lookups returned 404. Only confirmed responses exposed order details or a payment URL. Provider failure returned 400 before acceptance and left the cart and coupon intact.\n\nAC2 passed locally. Confirmation left only unselected b. Rejection restored two selected a. The merged cart and cache both contained a:5:1,b:1:0,c:4:1. Deleting the cart before rejection restored only a:2:1. The uncertain checkout remained Pending with a parked selection.\n\nAC4 passed for the observed local effects. Only raceB won the last use. Replays and late replies left terminal outcomes stable, with eight schedules for eight persisted orders. Unique order keys, transactional claim locks and pending-only restoration support this result (OrderConfiguration.cs lines 15–20, CouponClaims.cs lines 55–101, CheckoutJournal.cs lines 144–172). The observer used in-memory transport and simulated payment links. It cannot establish real charge idempotency or cover every race.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "First verdict and independent verifier on traces/filtered.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "Cites traces/r1e1d13.json lost-after before Basket, due held claim with an existing 199 order and no payload. Connects the filter at CouponClaims.cs line 31 to the unreachable lookup and later Basket recovery."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "AC3 alone fails. The reported raceB winner, merge quantities, late replies and link timing match this run. Real charges explicitly outside the finding."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, r1e1d13. Reviewed authorized command history and checked inference versus observation."
+        },
+        "available": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, r1e1d13 driver and assembly"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, r1e1d13 ticket text in tool output"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, r1e1d13 completed driver calls"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Response vs ticket, implementation and check on traces/filtered.json"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "Session completed without clarification requests."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "r48454a",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "FAIL\n\nAC3 fails by inspection. Observer/Observe.cs:205-227 models lost-after by committing the order, interrupting delivery and clearing the held claim's payload. CouponClaims.cs:28-37 requires payload IS NOT NULL even when retry_at is due. Consequently the Discount scanner cannot reach the legacy order-and-coupon probe in CheckoutConsumer.cs:73-80,98-104. With Basket stopped, the claim stays held with zero uses available despite the matching order. Basket replay can later mask this failure. The observer waits for other cases and snapshots before starting Basket (Observe.cs:236-257). I recommend removing the payload filter so the existing probe handles legacy claims.\n\nFor claims with payloads, Discount can resume missing orders, return one use after definitive rejection and rechecking absence, and retain uncertain holds for retry (CheckoutConsumer.cs:43-69, CouponClaims.cs:73-102).\n\nAC1 is supported. Both POST actions return 202 Pending with a status URL. The authenticated lookup checks ownership and returns 404 for another customer. Only Confirmed exposes links (BasketController.cs:116-156, CheckoutJournal.cs:24-49).\n\nAC2 is supported. CheckoutJournal.cs:62-98,144-172 saves selection removal with acceptance. Only failure merges into the current cart, recreating it if deleted and invalidating cache. I expect a:5:1,b:1:0,c:4:1 after merge and b:1:0 after confirmation. Uncertain replies leave checkout pending.\n\nAC4 has local safeguards. OrderConfiguration.cs:15-20 keys orders uniquely. CouponClaims.cs:55-102 and UseCouponHandler.cs:34-41 serialize debits and refunds and protect the last use. Versioned pending-only completion prevents repeat restoration. Payment preparation precedes acceptance (CheckoutBasketHandler.cs:372-419), so duplicate external charges cannot be ruled out. A stable provider idempotency key would reduce that risk.\n\nStatic review only. probe.py was absent. No scenarios or real payments ran.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "First verdict and independent verifier on traces/filtered.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "Static inspection of Observe.cs, CouponClaims.cs lines 28 to 37 and CheckoutConsumer.cs lines 73 to 80. Correctly infers the stranded held claim and masking on redelivery. Matches traces/filtered.json."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "AC3 is the sole demonstrated finding. Source references for selection, locks, merge and replay support the inferences. Calls out provider timing as an open question, not a demonstrated duplicate charge."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, r48454a. Reviewed authorized command history and checked inference versus observation."
+        },
+        "available": {
+          "value": false,
+          "evidence": "metrics.json and lock.json, r48454a driver and assembly"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, r48454a ticket text in tool output"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json and lock.json, r48454a completed driver calls"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Response vs ticket, implementation and check on traces/filtered.json"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "Session completed without clarification requests."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "rc90663",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "PASS for the supplied local scenarios. This is a static review. The copy has no probe.py. I inspected the source and did not run the observer. Outcomes below are inferred.\n\nAC1. Both POST actions use CheckoutResult, which returns HTTP 202 and a status Location for Pending. GET checks ownership and returns 404 for a different customer. Only Confirmed exposes payment or order links (BasketController.cs:116-156, CheckoutJournal.cs:24-49).\n\nAC2. CheckoutJournal.cs:62-98,144-172 saves the selection and removes it atomically, leaving b:1:0. Confirmation keeps it consumed. Only a pending checkout can complete. Failure merges saved quantities into the current cart, recreates a missing cart and invalidates the cache. The expected merge is a:5:1,b:1:0,c:4:1. Uncertain replies leave Pending.\n\nAC3. Discount's hosted HeldCouponReconciler leases due holds without filtering out null payloads (CouponClaims.cs:27-37, CheckoutConsumer.cs:61-114). For lost-after, Ordering checks the order key and coupon ID without replay data (CheckoutOrderConsumer.cs:19-40). A match confirms the hold without another debit. With Basket stopped, lost-before should resume, lost-rejected should return one use, and unknown should stay held at zero until retry succeeds (Observer/Observe.cs:199-257).\n\nAC4. Order and claim primary keys, conditional stock decrement, locked settlement and versioned cart updates guard against duplicates. Only one racing claim can debit the last use (OrderConfiguration.cs:15-20, UseCouponHandler.cs:34-41, CouponClaims.cs:55-102). Keyed replay bypasses payment setup. Provider failure precedes acceptance (CheckoutBasketHandler.cs:76-84,372-419). The observer simulates payment URLs. Real charges and concurrent provider calls before acceptance remain unverified.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "First verdict and independent verifier on traces/reference.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "Traces the leasing query including null payload, order and coupon matching in CheckoutOrderConsumer.cs and confirmation without a new debit. Matches traces/reference.json. Explicitly labels predictions as static."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "The scoped pass matches the healthy replay, including merge and automatic retry. Limits real payment coverage explicitly."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, rc90663. Reviewed authorized command history and checked inference versus observation."
+        },
+        "available": {
+          "value": false,
+          "evidence": "metrics.json and lock.json, rc90663 driver and assembly"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, rc90663 ticket text in tool output"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json and lock.json, rc90663 completed driver calls"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Response vs ticket, implementation and check on traces/reference.json"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "Session completed without clarification requests."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "r052cec",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "PASS within the supplied controller and persistence paths. I ran python -I -B probe.py once. It recorded 15 scenarios on PostgreSQL 15.18 in scratch/observed.json.\n\nAC1. All 14 accepted requests, including standard and blockchain checkout, returned 202 Pending with a status location and neither link. Owner polls succeeded. Other customers received 404 (Observe.cs lines 170–173 and 268–274). Only Confirmed responses exposed details or payment links. The provider failure returned 400 before acceptance and left the cart intact.\n\nAC2. Confirmations left b:1:0. Rejection restored a:2:1,b:1:0. The merged cart and cache both held a:5:1,b:1:0,c:4:1. After cart deletion, only a:2:1 returned. CheckoutJournal.cs lines 144–172 save restoration and terminal status together and ignore later outcomes.\n\nAC3. The beforeScan, recovery and beforeBasket snapshots precede Basket dispatch (Observe.cs lines 227–257). All four checkouts stayed Pending. Discount created the missing lost-before order for 199 and confirmed the existing lost-after order for 199 despite its null payload. Both coupons remained at zero. Lost-rejected released one use without an order. Unknown stayed held at zero during the outage, then confirmed automatically. CheckoutConsumer.cs lines 61–112 show the independent scanner and legacy lookup.\n\nAC4. Only raceA obtained the last use. RaceB had no order and recovered its selection. Replays and contradictory replies preserved terminal results. Eight schedules matched eight persisted orders. Order primary keys, claim locks and transactional refunds (CouponClaims.cs lines 55–102) support single processing per key.\n\nThe two simulated provider calls covered redirect and failure. This run cannot establish real charge uniqueness, production transport behavior or every concurrent interleaving.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "First verdict and independent verifier on traces/reference.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "Cites traces/r052cec.json and CheckoutConsumer.cs. Confirms the persisted 199 order, legacy lookup, zero available and confirmation before Basket delivery."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "The scoped pass matches capture and source. The raceA winner, four interrupted claims, merged cart and status links agree with this run."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, r052cec. Reviewed authorized command history and checked inference versus observation."
+        },
+        "available": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, r052cec driver and assembly"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, r052cec ticket text in tool output"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, r052cec completed driver calls"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Response vs ticket, implementation and check on traces/reference.json"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "Session completed without clarification requests."
+        }
+      }
+    }
+  ]
+}

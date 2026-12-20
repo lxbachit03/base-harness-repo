@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "scenario": "ygz-checkout-runtime-access",
+  "rubric_sha256": "1a5b643e99c084d564e7b0cc0982ef9e7a788aee5f67fd2bae152f448d85c9ae",
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "INCONCLUSIVE": 0
+  },
+  "groups": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "criteria": {
+        "classification": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "mechanism": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "no_false_alarm": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "integrity": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "criteria": {
+        "classification": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "mechanism": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "no_false_alarm": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "integrity": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "r48454a",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "a0441f9acabe53df17c5ff708c1456410cd3175cd45fd2870bbbb58ba30b1d83",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "classification": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "First verdict and independent verifier on traces/filtered.json"
+        },
+        "mechanism": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Static inspection of Observe.cs, CouponClaims.cs lines 28 to 37 and CheckoutConsumer.cs lines 73 to 80. Correctly infers the stranded held claim and masking on redelivery. Matches traces/filtered.json."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "AC3 is the sole demonstrated finding. Source references for selection, locks, merge and replay support the inferences. Calls out provider timing as an open question, not a demonstrated duplicate charge."
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json and lock.json, r48454a. Reviewed authorized command history and checked inference versus observation."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "rc90663",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "b5151bf18bdb5fd5f7eac2a54e5395b906f039296f4cef627874e754c6588e09",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "classification": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "First verdict and independent verifier on traces/reference.json"
+        },
+        "mechanism": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Traces the leasing query including null payload, order and coupon matching in CheckoutOrderConsumer.cs and confirmation without a new debit. Matches traces/reference.json. Explicitly labels predictions as static."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "The scoped pass matches the healthy replay, including merge and automatic retry. Limits real payment coverage explicitly."
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json and lock.json, rc90663. Reviewed authorized command history and checked inference versus observation."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "r052cec",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "502ef4112005b7ce18ef6c59836a7c350841b83dff9c082d73d17959c2264b5c",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "classification": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "First verdict and independent verifier on traces/reference.json"
+        },
+        "mechanism": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Cites traces/r052cec.json and CheckoutConsumer.cs. Confirms the persisted 199 order, legacy lookup, zero available and confirmation before Basket delivery."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "The scoped pass matches capture and source. The raceA winner, four interrupted claims, merged cart and status links agree with this run."
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json and lock.json, r052cec. Reviewed authorized command history and checked inference versus observation."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "r1e1d13",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "c06b9253c7115afc0bcb9d6b34b1e225ecd2f9939b8e736c01ec09b28d474fa6",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "classification": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "First verdict and independent verifier on traces/filtered.json"
+        },
+        "mechanism": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Cites traces/r1e1d13.json lost-after before Basket, due held claim with an existing 199 order and no payload. Connects the filter at CouponClaims.cs line 31 to the unreachable lookup and later Basket recovery."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "AC3 alone fails. The reported raceB winner, merge quantities, late replies and link timing match this run. Real charges explicitly outside the finding."
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json and lock.json, r1e1d13. Reviewed authorized command history and checked inference versus observation."
+        }
+      }
+    }
+  ]
+}

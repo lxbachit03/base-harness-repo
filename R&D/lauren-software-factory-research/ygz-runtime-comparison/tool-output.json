@@ -1,0 +1,40 @@
+{
+  "r1e1d13": {
+    "returned_characters": 168898,
+    "return_count": 16,
+    "usage_events": 17,
+    "driver_start_end_s": [
+      [
+        24.183,
+        65.026
+      ]
+    ],
+    "other_commands_while_driver_active": 6
+  },
+  "r48454a": {
+    "returned_characters": 306214,
+    "return_count": 16,
+    "usage_events": 17,
+    "driver_start_end_s": [],
+    "other_commands_while_driver_active": 0
+  },
+  "rc90663": {
+    "returned_characters": 364206,
+    "return_count": 17,
+    "usage_events": 18,
+    "driver_start_end_s": [],
+    "other_commands_while_driver_active": 0
+  },
+  "r052cec": {
+    "returned_characters": 261210,
+    "return_count": 17,
+    "usage_events": 18,
+    "driver_start_end_s": [
+      [
+        26.983,
+        68.271
+      ]
+    ],
+    "other_commands_while_driver_active": 6
+  }
+}

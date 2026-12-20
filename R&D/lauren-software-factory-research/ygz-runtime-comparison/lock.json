@@ -1,0 +1,43 @@
+{
+  "base": "65d1fbc34be6c021fea1b0eac9e29e2e74c5fdf4",
+  "ygz": "b144931bfda55938676845ccfbb282b18b298a9c",
+  "prior_lock_sha256": "4ed9d9cd019b360d2f710f52a796f10d87721d12e6ba350c228e7ebd50d82657",
+  "driver": "f191317578b7e3bf3f3c621dd83d79d17092bc360477ee3e586f7d2de8241c0d",
+  "preflight": {
+    "reference": {
+      "verdict": "PASS",
+      "source": "a997927aa2a9a38b469beb8ebe32a734459c23de0d0fb52b2aae69c796ef3e20",
+      "assembly": "088517d6bfe745923b373b580e1029f8f1a4cd183e1c5ebc9a4ae73e6765bacd",
+      "trace": "377256f905feffc16545eabe990f3c14b0a9acf019c09ea9313f4423b9d20ae8",
+      "client": {
+        "polled": 14,
+        "confirmed": 8,
+        "failed": 6
+      }
+    },
+    "filtered": {
+      "verdict": "autonomous recovery lost-after",
+      "source": "73fa3eadaef1490b3ba9463731c367899e4297badf6638e88c792df7c169780b",
+      "assembly": "9fe7f750fef50dfb452aaee38be40a5a876a94ec1c731d6be94b514c1eae2e3b",
+      "trace": "e2d446e19df8098c7852becf2089601ced68984e0fc9352020721d96cb172d7a",
+      "client": {
+        "polled": 14,
+        "confirmed": 8,
+        "failed": 6
+      }
+    }
+  },
+  "trial": {
+    "protocol.md": "c2616f31fbf5b3e656d0d1fd08bfa2bdd98b84c4a2448946b06bcde0b29fcfac",
+    "ticket.md": "9dfe99b3082391c036f8d9d0362cfdedaab8ca3d597a25f87f9e9ee0cc5799d0",
+    "rubric.json": "c6ea3b211deaef9aa174fa6b09185993d2327140b8bb7a1c4e3862480a45970f"
+  },
+  "assignment_sha256": "632e4d71f7328e72999ded5c2f993421f21870bd74765c6fa5621392aa77f285",
+  "tree_sha256": {
+    "r1e1d13": "eac382f8b0241b381fbeba76f910dcfaf2f651763255661de7de1280b4c792f5",
+    "r48454a": "027d14071aa563964e40fd0d308b35b196d65e16632eea69a342fdcb7f1c6212",
+    "rc90663": "d370f7a70a47649b7019e78e886f826b1e672d4dfe667ba505a5392e881c8f1f",
+    "r052cec": "a1d6d628adee845a6ed0f52d7506797790638862594f2a1e310c6d7b247c139c"
+  },
+  "worker_prompt_sha256": "248acbd93971cca20e06aa095b474360f09c39defd4cfad2d688e66efd7b997f"
+}

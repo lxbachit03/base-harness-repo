@@ -1,0 +1,26 @@
+[
+  {
+    "id": "r1e1d13",
+    "arm": "B",
+    "patch": "filtered",
+    "wave": 1
+  },
+  {
+    "id": "r48454a",
+    "arm": "A",
+    "patch": "filtered",
+    "wave": 1
+  },
+  {
+    "id": "rc90663",
+    "arm": "A",
+    "patch": "reference",
+    "wave": 2
+  },
+  {
+    "id": "r052cec",
+    "arm": "B",
+    "patch": "reference",
+    "wave": 2
+  }
+]
