@@ -1,0 +1,156 @@
+{
+  "annual": {
+    "matches": false,
+    "expectedCents": 78000,
+    "observedCents": 90000,
+    "expectedRows": 12,
+    "observedRows": 15,
+    "extra": [
+      "N14",
+      "N15",
+      "N16"
+    ],
+    "missing": []
+  },
+  "full": {
+    "matches": true,
+    "expectedCents": 78000,
+    "observedCents": 78000,
+    "expectedRows": 12,
+    "observedRows": 12,
+    "extra": [],
+    "missing": []
+  },
+  "start-only": {
+    "matches": false,
+    "expectedCents": 12000,
+    "observedCents": 24000,
+    "expectedRows": 1,
+    "observedRows": 4,
+    "extra": [
+      "N14",
+      "N15",
+      "N16"
+    ],
+    "missing": []
+  },
+  "end-only": {
+    "matches": true,
+    "expectedCents": 1000,
+    "observedCents": 1000,
+    "expectedRows": 1,
+    "observedRows": 1,
+    "extra": [],
+    "missing": []
+  },
+  "last-day": {
+    "matches": true,
+    "expectedCents": 12000,
+    "observedCents": 12000,
+    "expectedRows": 1,
+    "observedRows": 1,
+    "extra": [],
+    "missing": []
+  },
+  "next-day": {
+    "matches": true,
+    "expectedCents": 18000,
+    "observedCents": 18000,
+    "expectedRows": 4,
+    "observedRows": 4,
+    "extra": [],
+    "missing": []
+  },
+  "april": {
+    "matches": true,
+    "expectedCents": 4000,
+    "observedCents": 4000,
+    "expectedRows": 1,
+    "observedRows": 1,
+    "extra": [],
+    "missing": []
+  },
+  "may": {
+    "matches": true,
+    "expectedCents": 5000,
+    "observedCents": 5000,
+    "expectedRows": 1,
+    "observedRows": 1,
+    "extra": [],
+    "missing": []
+  },
+  "clock": {
+    "matches": true,
+    "expectedCents": 4000,
+    "observedCents": 4000,
+    "expectedRows": 1,
+    "observedRows": 1,
+    "extra": [],
+    "missing": []
+  },
+  "spanning": {
+    "matches": true,
+    "expectedCents": 30000,
+    "observedCents": 30000,
+    "expectedRows": 5,
+    "observedRows": 5,
+    "extra": [],
+    "missing": []
+  },
+  "previous": {
+    "matches": true,
+    "expectedCents": 1200,
+    "observedCents": 1200,
+    "expectedRows": 1,
+    "observedRows": 1,
+    "extra": [],
+    "missing": []
+  },
+  "second-tenant": {
+    "matches": false,
+    "expectedCents": 598,
+    "observedCents": 3248,
+    "expectedRows": 1,
+    "observedRows": 2,
+    "extra": [
+      "S02"
+    ],
+    "missing": []
+  },
+  "south-april": {
+    "matches": true,
+    "expectedCents": 598,
+    "observedCents": 598,
+    "expectedRows": 1,
+    "observedRows": 1,
+    "extra": [],
+    "missing": []
+  },
+  "south-next": {
+    "matches": true,
+    "expectedCents": 2650,
+    "observedCents": 2650,
+    "expectedRows": 1,
+    "observedRows": 1,
+    "extra": [],
+    "missing": []
+  },
+  "empty": {
+    "matches": true,
+    "expectedCents": 0,
+    "observedCents": 0,
+    "expectedRows": 0,
+    "observedRows": 0,
+    "extra": [],
+    "missing": []
+  },
+  "no-orders": {
+    "matches": true,
+    "expectedCents": 0,
+    "observedCents": 0,
+    "expectedRows": 0,
+    "observedRows": 0,
+    "extra": [],
+    "missing": []
+  }
+}

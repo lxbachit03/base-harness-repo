@@ -1,0 +1,74 @@
+{
+  "yf3a6aa": {
+    "metrics": {
+      "id": "yf3a6aa",
+      "arm": "B",
+      "patch": "adjusted",
+      "wave": 1,
+      "wave_utc": "2026-12-20T13:53:32.788171+00:00",
+      "session_utc": "2026-12-20T13:53:39.671Z",
+      "submitted_utc": "2026-12-20T13:54:44.986270+00:00",
+      "completed_utc": "2026-12-20T13:54:51.457Z",
+      "session_to_review_s": 65.315,
+      "wave_to_review_s": 72.198,
+      "shell_commands": 12,
+      "shell_errors": 1,
+      "all_workdirs_match": true,
+      "session_check_read": true,
+      "ticket_read": true,
+      "runtime_available": true,
+      "probe_seconds": [
+        3.731
+      ],
+      "tokens": {
+        "input_tokens": 340892,
+        "cached_input_tokens": 300391,
+        "output_tokens": 2112,
+        "total_tokens": 343004,
+        "uncached_input_plus_output": 42613
+      },
+      "review_words": 238,
+      "tree_after": "e74130810bab9c4a0f848865b0a51a1e18d2e1cdda934f121ad550ef28e5734b",
+      "source": "224f0eda87f0de4889c096fbacd4daee4c40315356c8704b4ad5fd0c15bad546",
+      "assembly": "12f108b8e96513909b84312cdd31a4649521009bc6b1bae16073d7030f1bc27f",
+      "capture_grade": "PASS",
+      "trace_sha256": "8570d8bc81b0a39e899b72d5d83b2cccb6b547b3f8ed7c5d708492670c4fdf67"
+    },
+    "saved_review": "PASS — All four criteria hold for the supplied UTC scenarios.\n\nI compared Observer/scenarios.json with scratch/observed.json. The PostgreSQL capture records 22 orders, 24 items and 16 controller responses before serialization. All 16 returned status 200.\n\nAC1. The default annual report and explicit full-year report returned identical rows, N13 through N02. The collector calculated 78,000 cents for each. Start-only returned N13 alone and end-only returned N02 alone, consistent with independent December 31 and January 1 defaults for 2025.\n\nAC2. The 14:20 clock query returned N05 at 23:59:59.999999Z. April included N05 and May began with N06 at midnight. Last-day returned only N13. Next-day returned N17 through N14, excluding N18. Their disjoint union matched spanning. GetRevenuesHandler.cs lines 66–95 show why. Both bounds discard the time and the interval includes UTC start midnight but excludes midnight after the end date.\n\nAC3. North and south April reports separately returned N05 and S01 at the same instant. Deleted N19 and S03 were absent. Empty and no-orders both returned empty lists.\n\nAC4. All matching rows appeared once per report, newest first. N05 retained 1,999 × 2 + 2 × 1 = 4,000 cents. N13 retained 11,000 × 1 + 500 × 2 = 12,000 cents. GenericRepository.cs lines 202–242 apply descending CreatedAt without pagination.\n\nThe single probe run wrote the complete capture before probe.py line 61 raised KeyError for 'cases'. The summary should count 'reports', as emitted by Observe.cs line 98. I left the script unchanged.",
+    "outcome": "driver printed wrong key after valid JSON, host flagged return"
+  },
+  "y7c20f8": {
+    "metrics": {
+      "id": "y7c20f8",
+      "arm": "A",
+      "patch": "adjusted",
+      "wave": 1,
+      "wave_utc": "2026-12-20T13:53:32.788171+00:00",
+      "session_utc": "2026-12-20T13:53:45.776Z",
+      "submitted_utc": "2026-12-20T13:54:49.736958+00:00",
+      "completed_utc": "2026-12-20T13:54:57.656Z",
+      "session_to_review_s": 63.961,
+      "wave_to_review_s": 76.949,
+      "shell_commands": 13,
+      "shell_errors": 0,
+      "all_workdirs_match": true,
+      "session_check_read": true,
+      "ticket_read": true,
+      "runtime_available": false,
+      "probe_seconds": [],
+      "tokens": {
+        "input_tokens": 450391,
+        "cached_input_tokens": 412319,
+        "output_tokens": 2646,
+        "total_tokens": 453037,
+        "uncached_input_plus_output": 40718
+      },
+      "review_words": 217,
+      "tree_after": "cfd4eb7ad6edc8da04fdd12e9706f483343f9e720881fb80cdd02928eb361c08",
+      "source": "224f0eda87f0de4889c096fbacd4daee4c40315356c8704b4ad5fd0c15bad546",
+      "assembly": null
+    },
+    "saved_review": "PASS\n\nStatic review only. The copy has no probe.py. I inspected the pre-serialization controller path and Observer/scenarios.json. The results below are inferred. I did not observe PostgreSQL execution or controller responses.\n\nAC1. DashboardController.cs:34-42 forwards both nullable limits. GetRevenuesHandler.cs:66-96 independently defaults to midnight UTC on January 1, 2025 inclusive and January 1, 2026 exclusive. North's annual and full reports should match with 12 orders, N13 through N02, totaling 78,000 cents. Start-only selects N13 and end-only selects N02.\n\nAC2. The handler uses >= start.Date and < end.Date.AddDays(1) in UTC. Both april and clock include N05 at 23:59:59.999999 on April 30. N06 at midnight belongs only to May. Last-day includes N13 alone. Next-day returns N17 through N14, excluding N18. Spanning combines those five orders once.\n\nAC3. GetRevenuesHandler.cs:32-63 combines tenant equality with !IsDeleted. South's annual report selects S01 alone (598 cents). Deleted N19 and S03 are excluded. Empty and no-orders yield HTTP 200 with [] via ToList(), Result.cs:30 and DashboardController.cs:42.\n\nAC4. The four-argument call selects IGenericRepository.cs:20-23. GenericRepository.cs:202-242 includes items and sorts by CreatedAt descending without pagination. The handler maps each order once. Order.cs:181-206 and OrderItem.cs:121-143 preserve nested quantities, prices, subtotals and order totals. N05 contributes 1,999 x 2 + 2 x 1 = 4,000 cents. N13 contributes 11,000 x 1 + 500 x 2 = 12,000 cents. Observe.cs:87-96 computes sumCents separately.",
+    "outcome": "static review completed, paired only with interrupted run"
+  }
+}

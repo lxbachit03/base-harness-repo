@@ -1,0 +1,40 @@
+{
+  "y49c6df": {
+    "returned_characters": 125209,
+    "return_count": 12,
+    "usage_events": 13,
+    "driver_start_end_s": [
+      [
+        31.843,
+        35.32
+      ]
+    ],
+    "other_commands_while_driver_active": 0
+  },
+  "y742993": {
+    "returned_characters": 148503,
+    "return_count": 14,
+    "usage_events": 15,
+    "driver_start_end_s": [],
+    "other_commands_while_driver_active": 0
+  },
+  "y09b3a9": {
+    "returned_characters": 159577,
+    "return_count": 10,
+    "usage_events": 11,
+    "driver_start_end_s": [],
+    "other_commands_while_driver_active": 0
+  },
+  "yb4f257": {
+    "returned_characters": 164935,
+    "return_count": 13,
+    "usage_events": 14,
+    "driver_start_end_s": [
+      [
+        33.956,
+        36.856
+      ]
+    ],
+    "other_commands_while_driver_active": 0
+  }
+}

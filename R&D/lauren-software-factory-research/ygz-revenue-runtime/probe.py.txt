@@ -1,0 +1,61 @@
+"""Observe one pinned YGZ ticket with real PostgreSQL in a fresh disposable database."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import shutil
+import subprocess
+import time
+
+HERE = Path(__file__).resolve().parent
+POSTGRES = "postgres@sha256:74e110c41804365e3915fcc09d5e7a1eff50161aaa94d5da0e58e0cd75ae509c"
+PIN = "b144931bfda55938676845ccfbb282b18b298a9c"
+
+
+def docker(*args, env=None, check=True):
+    return subprocess.run(["docker", *args], env=env, capture_output=True, text=True,
+                          timeout=60, check=check).stdout.strip()
+
+
+def observe(out):
+    password = secrets.token_hex(32)
+    cid = docker("run", "--rm", "--detach", "--pull=never",
+                 "--tmpfs", "/var/lib/postgresql/data:rw",
+                 "--publish", "127.0.0.1::5432",
+                 "-e", "POSTGRES_DB=coupon_lab", "-e", "POSTGRES_PASSWORD",
+                 POSTGRES, env={**os.environ, "POSTGRES_PASSWORD": password})
+    if not re.fullmatch("[0-9a-f]{64}", cid):
+        raise ValueError("unknown container identity")
+    try:
+        binding = docker("port", cid, "5432/tcp")
+        if not re.fullmatch(r"127\.0\.0\.1:\d+", binding):
+            raise ValueError("expected a local-only database")
+        for _ in range(45):
+            if "accepting connections" in docker("exec", cid, "pg_isready", "-h", "127.0.0.1",
+                                                  "-U", "postgres", "-d", "coupon_lab", check=False):
+                break
+            time.sleep(0.4)
+        else:
+            raise TimeoutError("database did not start")
+        proc = subprocess.run(["dotnet", "--roll-forward", "Major",
+                               "bin/Release/net8.0/Observer.dll", binding.split(":")[-1]],
+                              cwd=out/"Observer", capture_output=True, input=password+"\n",
+                              text=True, timeout=150)
+        if proc.returncode:
+            raise RuntimeError(proc.stderr.replace(password, "<redacted>")[:2500])
+        return json.loads(proc.stdout)
+    finally:
+        docker("rm", "-f", cid)
+
+
+if __name__ == "__main__":
+    out = HERE / "scratch/observed.json"
+    if out.exists():
+        raise SystemExit("This workspace already has a capture.")
+    result = observe(HERE)
+    with out.open("x", encoding="utf-8", newline="\n") as stream:
+        json.dump(result, stream, indent=2)
+        stream.write("\n")
+    print(len(result["reports"]), "queries in scratch/observed.json")

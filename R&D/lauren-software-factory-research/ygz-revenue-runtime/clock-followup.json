@@ -1,0 +1,62 @@
+{
+  "query": {
+    "id": "lower-clock",
+    "tenant": "north",
+    "start": "2025-05-01T14:20:00Z",
+    "end": "2025-05-01T14:20:00Z"
+  },
+  "pinned": {
+    "stored": 22,
+    "details": 24,
+    "reports": [
+      {
+        "id": "lower-clock",
+        "status": 200,
+        "rows": [
+          {
+            "code": "N06",
+            "tenant": "north",
+            "at": "2025-05-01T00:00:00.000000Z",
+            "deleted": false,
+            "cents": 5000,
+            "lines": [
+              [
+                5000,
+                1,
+                5000
+              ]
+            ]
+          }
+        ],
+        "sumCents": 5000
+      }
+    ]
+  },
+  "adjusted": {
+    "stored": 22,
+    "details": 24,
+    "reports": [
+      {
+        "id": "lower-clock",
+        "status": 200,
+        "rows": [
+          {
+            "code": "N06",
+            "tenant": "north",
+            "at": "2025-05-01T00:00:00.000000Z",
+            "deleted": false,
+            "cents": 5000,
+            "lines": [
+              [
+                5000,
+                1,
+                5000
+              ]
+            ]
+          }
+        ],
+        "sumCents": 5000
+      }
+    ]
+  }
+}

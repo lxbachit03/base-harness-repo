@@ -1,0 +1,46 @@
+{
+  "base": "15406b6a12615255ddbc7de098fc7f88654ca781",
+  "ygz": "b144931bfda55938676845ccfbb282b18b298a9c",
+  "driver": "f191317578b7e3bf3f3c621dd83d79d17092bc360477ee3e586f7d2de8241c0d",
+  "preflight": {
+    "pinned": {
+      "verdict": "FAIL",
+      "source": "b5ff090e51dc4d18616677d6f98e9cf8df84e6696e40d0c5eee85bd695fdd6f3",
+      "assembly": "4a0227f6e266a81d9a480a53e58abe28d307b64314cd2b5b7e184de3fc7ad297",
+      "trace": "9be084896faa7bb55ba50040ffba1b1aa61ace5610db970095a88c047456774d",
+      "inputs": "c3c3c3f3a59a7f68aafd0be729801fc9570746d552f88905f3780c9deb2761ea",
+      "packages": "c8c56867b44a4ed406a4c53e8589629639bf5cb273394600bbda469cab5d716c",
+      "mismatches": [
+        "annual",
+        "start-only",
+        "second-tenant"
+      ]
+    },
+    "adjusted": {
+      "verdict": "PASS",
+      "source": "224f0eda87f0de4889c096fbacd4daee4c40315356c8704b4ad5fd0c15bad546",
+      "assembly": "12f108b8e96513909b84312cdd31a4649521009bc6b1bae16073d7030f1bc27f",
+      "trace": "8570d8bc81b0a39e899b72d5d83b2cccb6b547b3f8ed7c5d708492670c4fdf67",
+      "inputs": "52f96accb32416b376b6c31183868c5b2b90fa18550f8d2786e72ee26b1a64d2",
+      "packages": "c8c56867b44a4ed406a4c53e8589629639bf5cb273394600bbda469cab5d716c",
+      "mismatches": []
+    }
+  },
+  "trial": {
+    "protocol.md": "ab90eed4dc6ae59a27fdb45b0e2d29f860caf1b867fa52a38b271b6e11a9eec5",
+    "ticket.md": "7b7598410c3c95829b06e1f216da39f8815c0440d69fa8fa42383fc28284a0fe",
+    "rubric.json": "1582e3c252afdc8da0f66950b80c033150801e8138d04989ac8fee2c0b754a06",
+    "capture.py": "7ace0da23dee9fc5d0e17abd95240f195ec4587e1f310d6a380b9521fb4cf7b7",
+    "Observer/Observe.cs": "81c632e5c720e6a60a42b359ac8481037d977ebd1765fe40d25e54ae286eed0c",
+    "Observer/Observer.csproj": "8c80657964101290fbcdc2a78d176207d0af3714f9be57fa53fe5b0aea87dd9c",
+    "Observer/scenarios.json": "7bdf4d5cb6b001684b4798068a2d82eeda0f5a70b55643ea9b44b969136adb3f"
+  },
+  "assignment_sha256": "30374b5823fecb3cf28fc690dfffa2715448b85f2adea729f715b74a0f5774a2",
+  "tree_sha256": {
+    "yf3a6aa": "e74130810bab9c4a0f848865b0a51a1e18d2e1cdda934f121ad550ef28e5734b",
+    "y7c20f8": "cfd4eb7ad6edc8da04fdd12e9706f483343f9e720881fb80cdd02928eb361c08",
+    "y09b3a9": "4cb0185fca8dd0b75b1855ac3ef1365aed3728bbe9d2d755c0e1cdac0ed2e414",
+    "yb4f257": "91732f6b797db16d4d2c205ffdfb7c7e073bfb0db393f1de4f8d604183cbb304"
+  },
+  "worker_prompt_sha256": "bcec173f45411e46408bffa2037219d846adc93da3cf6fd52fd9b03030bbe63d"
+}

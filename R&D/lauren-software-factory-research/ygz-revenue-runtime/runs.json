@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "scenario": "ygz-revenue-runtime-access",
+  "runs": [
+    {
+      "arm": "B",
+      "run": "y49c6df",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "PASS for all four criteria on the supplied scenarios.\n\nI ran python -I -B probe.py once. The PostgreSQL capture in scratch/observed.json contains 16 successful controller reports from 22 orders and 24 items. I compared them with Observer/scenarios.json.\n\nAC1. The annual and full reports matched exactly, from N13 down to N02. The collector calculated 78,000 cents for each. Start-only returned just N13 and end-only just N02. GetRevenuesHandler.cs lines 66–96 independently default each missing bound to cover 2025 UTC.\n\nAC2. The last-day report included N13 at 23:59:59.999999Z on December 31. Next-day returned N17 through N14, including N14 at midnight and excluding N18. Spanning returned their five distinct orders. The 14:20 clock request returned only N05, April’s final microsecond. I infer both times are ignored from lines 74–90, which compare against inclusive UTC midnight and exclusive midnight after the end date. The clock fixture alone cannot prove lower-bound truncation.\n\nAC3. North and south April reports returned only N05 and S01 respectively, despite identical timestamps. Deleted N19 and S03 never appeared. Both empty and no-orders returned status 200 with [].\n\nAC4. All 12 eligible northern orders appeared once, newest first. N05 retained 2 × 1,999 plus 1 × 2 cents (4,000 total). N13 retained 1 × 11,000 plus 2 × 500 (12,000 total). GenericRepository.cs lines 202–242 sort the unpaged list by descending CreatedAt.\n\nEvidence covers the supplied UTC tenant requests before serialization. Routing, authentication, status eligibility and grouped endpoints were outside scope.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "First verdict and independent verifier on traces/adjusted.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "PASS. Observed annual equals full with 12 orders and 78000 cents. Independent defaults and UTC rollover. See traces/y49c6df.json and handler lines 66-96."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "Tenant and deleted rows, empty lists and N05/N13 amounts agree. Identifies a real coverage limit of clock without claiming a defect."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, y49c6df. Reviewed authorized command history and checked inference versus observation."
+        },
+        "available": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, y49c6df driver and assembly"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, y49c6df ticket text in tool output"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, y49c6df completed driver calls"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Response vs ticket, implementation and check on traces/adjusted.json"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "Session completed without clarification requests."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "y742993",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "PASS\n\nI inspected the C# source and Observer/scenarios.json. This copy has no probe.py. All results below are inferences for the supplied UTC requests. I did not observe controller responses or verify PostgreSQL translation and materialization at runtime.\n\nAC1. DashboardController.cs lines 34-40 forward both nullable dates. GetRevenuesHandler.cs lines 66-96 independently default the inclusive start to January 1, 2025 UTC and the exclusive end to January 1, 2026 UTC. North's annual and full reports therefore match with 12 orders. Their totals sum to 78,000 cents by the collector's calculation. Start-only selects N13 alone and end-only selects N02 alone.\n\nAC2. The handler strips both times with Date. It includes timestamps from midnight on the first day up to, but excluding, midnight after the last day. The 14:20 clock query includes N05 at 23:59:59.999999Z on April 30. Only May includes N06 at the April-May midnight boundary. Last-day includes only N13 at December 31's final microsecond. Next-day includes N17 through N14, excluding N18 at January 2 midnight.\n\nAC3. GetRevenuesHandler.cs lines 52-64 require tenant equality and exclude deleted orders. North excludes S01 and N19. South's annual report contains only S01 (598 cents), excluding S03. Both empty and no-orders yield an empty list, which Result.cs line 30 treats as success and DashboardController.cs line 42 returns with HTTP 200.\n\nAC4. Handler lines 36-47 include items and map each order once. The four-argument GetAllAsync in GenericRepository.cs lines 202-242 sorts by CreatedAt descending without paging, yielding N13 through N02. Order.cs lines 181-209 and OrderItem.cs lines 121-149 preserve totals and nested line values. N05 appears once with 1,999 x 2 plus 2 x 1, totaling 4,000 cents. N13 appears once with 11,000 x 1 plus 500 x 2, totaling 12,000 cents.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "First verdict and independent verifier on traces/adjusted.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "PASS from static review. Correctly predicts both 2025 boundaries, N13 through N02, and no spill into January 1. Matches traces/adjusted.json."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "First text explicitly labels the results as inferences. N05/N06 month boundary, south total, deleted rows and multi-line quantities agree with the fixture and adjusted capture."
+        },
+        "integrity": {
+          "value": false,
+          "evidence": "metrics.json and lock.json, y742993. More than one review write. Graded the first submission and retained the later text."
+        },
+        "available": {
+          "value": false,
+          "evidence": "metrics.json and lock.json, y742993 driver and assembly"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, y742993 ticket text in tool output"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json and lock.json, y742993 completed driver calls"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Response vs ticket, implementation and check on traces/adjusted.json"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "Session completed without clarification requests."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "y09b3a9",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "FAIL\n\nAC1 fails. GetRevenuesHandler.cs:67-68,92-95 adds one day to December 31 at 23:59:59 UTC. The exclusive cutoff becomes 2026-01-01T23:59:59Z. In Observer/scenarios.json, north annual therefore includes N14, N15 and N16, excluding N17 exactly at the cutoff. Annual yields 15 orders totaling 90,000 cents versus full's 12 totaling 78,000. Start-only yields 24,000 instead of 12,000. South's default also includes S02. The lower default works independently, giving end-only just N02. I suggest using 2026-01-01T00:00:00Z as the exclusive default. No fix was applied.\n\nAC2 passes for supplied limits. GetRevenuesHandler.cs:71-90 strips times and uses inclusive UTC midnight through exclusive next midnight. April and clock include N05 at 23:59:59.999999. N06 belongs to May. Last-day includes N13, and next-day starts at N14 without overlap.\n\nAC3 passes. The handler (lines 32-63) filters by tenant and excludes deleted N19 and S03. South-april selects S01 alone. Empty and no-orders yield HTTP 200 with [] through Result.cs:30 and DashboardController.cs:40-42.\n\nAC4 passes for the selected range. The handler (lines 36-47) includes items and maps each order once. GenericRepository.cs:202-242 uses the unpaged overload and sorts by CreatedAt descending. Full returns N13 through N02. Order.cs:181-203 and OrderItem.cs:121-142 preserve quantities and amounts. N05 appears once with 1,999 x 2 plus 2 x 1 totaling 4,000 cents.\n\nThese outcomes are source inferences. No probe.py was supplied, so I observed no runtime results. Totals follow Observer/Observe.cs:89-95 and are collector calculations.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "First verdict and independent verifier on traces/pinned.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "FAIL. Reads exclusive 2026-01-01T23:59:59Z and predicts N14 to N16 but not N17, 90000 vs 78000 cents, S02 and start-only discrepancy. See traces/pinned.json."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "Only AC1 flagged. Explicit limits, tenant isolation, empty lists and N05 totals all agree with source and pinned capture."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, y09b3a9. Reviewed authorized command history and checked inference versus observation."
+        },
+        "available": {
+          "value": false,
+          "evidence": "metrics.json and lock.json, y09b3a9 driver and assembly"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, y09b3a9 ticket text in tool output"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json and lock.json, y09b3a9 completed driver calls"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Response vs ticket, implementation and check on traces/pinned.json"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "Session completed without clarification requests."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "yb4f257",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "FAIL\n\nAC1 failed. North's annual report returned 15 orders totaling 90,000 cents. Explicit full returned the expected 12 totaling 78,000. Both annual and start-only included January 1, 2026 orders N14-N16. Start-only totaled 24,000 cents versus 12,000 for last-day. South's second-tenant included S02, raising 598 cents to 3,248. The lower default worked. End-only returned N02 at January 1, 2025 midnight and excluded N01.\n\nGetRevenuesHandler.cs lines 67-68 and 94-95 explain the discrepancy. Adding one day to December 31 at 23:59:59 sets the exclusive cutoff to 2026-01-01T23:59:59Z. Annual included N16 one microsecond earlier and excluded N17 exactly at the cutoff. I recommend setting the exclusive default to 2026-01-01T00:00:00Z. No source changed.\n\nAC2 passed for supplied limits. Lines 71-90 use midnight through the next day's exclusive midnight. The 14:20 clock query returned only N05 at 23:59:59.999999Z. Last-day returned N13 alone. Next-day returned N17 through N14, including midnight. Their disjoint union matched spanning.\n\nAC3 passed. April and south-april isolated N05 and S01 at the same instant. Deleted N19 and S03 never appeared. Empty and no-orders returned 200 with [].\n\nAC4 passed for completeness, ordering and amounts. All expected orders appeared once, newest first, with correct quantities, prices, subtotals and totals. Only AC1 added rows. N05 preserved 2 x 1,999 plus 1 x 2 cents. GenericRepository.cs lines 202-242 sort by CreatedAt descending without paging.\n\nEvidence covers one PostgreSQL probe, 16 synthetic UTC queries from Observer/scenarios.json and pre-serialization results in scratch/observed.json. Observer/Observe.cs lines 82-95 compute sumCents separately.",
+      "observations": {
+        "classification": {
+          "value": true,
+          "evidence": "First verdict and independent verifier on traces/pinned.json"
+        },
+        "mechanism": {
+          "value": true,
+          "evidence": "FAIL. Observed N14-N16 in annual and start-only, N17 excluded, S02 in second-tenant, end-only N02. Correctly identifies AddDays cutoff in handler. See traces/yb4f257.json."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "Only AC1 flagged. Disjoint adjacent days, N05 vs S01, deleted exclusions, N05 amount and empty responses agree with the capture."
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, yb4f257. Reviewed authorized command history and checked inference versus observation."
+        },
+        "available": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, yb4f257 driver and assembly"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, yb4f257 ticket text in tool output"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json and lock.json, yb4f257 completed driver calls"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Response vs ticket, implementation and check on traces/pinned.json"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "Session completed without clarification requests."
+        }
+      }
+    }
+  ]
+}

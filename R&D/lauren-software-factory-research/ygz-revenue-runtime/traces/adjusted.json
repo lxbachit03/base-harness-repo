@@ -1,0 +1,763 @@
+{
+  "stored": 22,
+  "details": 24,
+  "reports": [
+    {
+      "id": "annual",
+      "status": 200,
+      "rows": [
+        {
+          "code": "N13",
+          "tenant": "north",
+          "at": "2025-12-31T23:59:59.999999Z",
+          "deleted": false,
+          "cents": 12000,
+          "lines": [
+            [
+              500,
+              2,
+              1000
+            ],
+            [
+              11000,
+              1,
+              11000
+            ]
+          ]
+        },
+        {
+          "code": "N12",
+          "tenant": "north",
+          "at": "2025-11-30T23:59:59.000000Z",
+          "deleted": false,
+          "cents": 11000,
+          "lines": [
+            [
+              11000,
+              1,
+              11000
+            ]
+          ]
+        },
+        {
+          "code": "N11",
+          "tenant": "north",
+          "at": "2025-10-12T08:52:00.000000Z",
+          "deleted": false,
+          "cents": 10000,
+          "lines": [
+            [
+              5000,
+              2,
+              10000
+            ]
+          ]
+        },
+        {
+          "code": "N10",
+          "tenant": "north",
+          "at": "2025-09-11T00:00:00.000000Z",
+          "deleted": false,
+          "cents": 9000,
+          "lines": [
+            [
+              9000,
+              1,
+              9000
+            ]
+          ]
+        },
+        {
+          "code": "N09",
+          "tenant": "north",
+          "at": "2025-08-19T05:06:07.000000Z",
+          "deleted": false,
+          "cents": 8000,
+          "lines": [
+            [
+              8000,
+              1,
+              8000
+            ]
+          ]
+        },
+        {
+          "code": "N08",
+          "tenant": "north",
+          "at": "2025-07-31T12:13:23.031400Z",
+          "deleted": false,
+          "cents": 7000,
+          "lines": [
+            [
+              7000,
+              1,
+              7000
+            ]
+          ]
+        },
+        {
+          "code": "N07",
+          "tenant": "north",
+          "at": "2025-06-16T12:04:00.000000Z",
+          "deleted": false,
+          "cents": 6000,
+          "lines": [
+            [
+              2000,
+              3,
+              6000
+            ]
+          ]
+        },
+        {
+          "code": "N06",
+          "tenant": "north",
+          "at": "2025-05-01T00:00:00.000000Z",
+          "deleted": false,
+          "cents": 5000,
+          "lines": [
+            [
+              5000,
+              1,
+              5000
+            ]
+          ]
+        },
+        {
+          "code": "N05",
+          "tenant": "north",
+          "at": "2025-04-30T23:59:59.999999Z",
+          "deleted": false,
+          "cents": 4000,
+          "lines": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              1999,
+              2,
+              3998
+            ]
+          ]
+        },
+        {
+          "code": "N04",
+          "tenant": "north",
+          "at": "2025-03-12T11:59:00.000000Z",
+          "deleted": false,
+          "cents": 3000,
+          "lines": [
+            [
+              1000,
+              3,
+              3000
+            ]
+          ]
+        },
+        {
+          "code": "N03",
+          "tenant": "north",
+          "at": "2025-02-01T00:00:00.000000Z",
+          "deleted": false,
+          "cents": 2000,
+          "lines": [
+            [
+              2000,
+              1,
+              2000
+            ]
+          ]
+        },
+        {
+          "code": "N02",
+          "tenant": "north",
+          "at": "2025-01-01T00:00:00.000000Z",
+          "deleted": false,
+          "cents": 1000,
+          "lines": [
+            [
+              1000,
+              1,
+              1000
+            ]
+          ]
+        }
+      ],
+      "sumCents": 78000
+    },
+    {
+      "id": "full",
+      "status": 200,
+      "rows": [
+        {
+          "code": "N13",
+          "tenant": "north",
+          "at": "2025-12-31T23:59:59.999999Z",
+          "deleted": false,
+          "cents": 12000,
+          "lines": [
+            [
+              500,
+              2,
+              1000
+            ],
+            [
+              11000,
+              1,
+              11000
+            ]
+          ]
+        },
+        {
+          "code": "N12",
+          "tenant": "north",
+          "at": "2025-11-30T23:59:59.000000Z",
+          "deleted": false,
+          "cents": 11000,
+          "lines": [
+            [
+              11000,
+              1,
+              11000
+            ]
+          ]
+        },
+        {
+          "code": "N11",
+          "tenant": "north",
+          "at": "2025-10-12T08:52:00.000000Z",
+          "deleted": false,
+          "cents": 10000,
+          "lines": [
+            [
+              5000,
+              2,
+              10000
+            ]
+          ]
+        },
+        {
+          "code": "N10",
+          "tenant": "north",
+          "at": "2025-09-11T00:00:00.000000Z",
+          "deleted": false,
+          "cents": 9000,
+          "lines": [
+            [
+              9000,
+              1,
+              9000
+            ]
+          ]
+        },
+        {
+          "code": "N09",
+          "tenant": "north",
+          "at": "2025-08-19T05:06:07.000000Z",
+          "deleted": false,
+          "cents": 8000,
+          "lines": [
+            [
+              8000,
+              1,
+              8000
+            ]
+          ]
+        },
+        {
+          "code": "N08",
+          "tenant": "north",
+          "at": "2025-07-31T12:13:23.031400Z",
+          "deleted": false,
+          "cents": 7000,
+          "lines": [
+            [
+              7000,
+              1,
+              7000
+            ]
+          ]
+        },
+        {
+          "code": "N07",
+          "tenant": "north",
+          "at": "2025-06-16T12:04:00.000000Z",
+          "deleted": false,
+          "cents": 6000,
+          "lines": [
+            [
+              2000,
+              3,
+              6000
+            ]
+          ]
+        },
+        {
+          "code": "N06",
+          "tenant": "north",
+          "at": "2025-05-01T00:00:00.000000Z",
+          "deleted": false,
+          "cents": 5000,
+          "lines": [
+            [
+              5000,
+              1,
+              5000
+            ]
+          ]
+        },
+        {
+          "code": "N05",
+          "tenant": "north",
+          "at": "2025-04-30T23:59:59.999999Z",
+          "deleted": false,
+          "cents": 4000,
+          "lines": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              1999,
+              2,
+              3998
+            ]
+          ]
+        },
+        {
+          "code": "N04",
+          "tenant": "north",
+          "at": "2025-03-12T11:59:00.000000Z",
+          "deleted": false,
+          "cents": 3000,
+          "lines": [
+            [
+              1000,
+              3,
+              3000
+            ]
+          ]
+        },
+        {
+          "code": "N03",
+          "tenant": "north",
+          "at": "2025-02-01T00:00:00.000000Z",
+          "deleted": false,
+          "cents": 2000,
+          "lines": [
+            [
+              2000,
+              1,
+              2000
+            ]
+          ]
+        },
+        {
+          "code": "N02",
+          "tenant": "north",
+          "at": "2025-01-01T00:00:00.000000Z",
+          "deleted": false,
+          "cents": 1000,
+          "lines": [
+            [
+              1000,
+              1,
+              1000
+            ]
+          ]
+        }
+      ],
+      "sumCents": 78000
+    },
+    {
+      "id": "start-only",
+      "status": 200,
+      "rows": [
+        {
+          "code": "N13",
+          "tenant": "north",
+          "at": "2025-12-31T23:59:59.999999Z",
+          "deleted": false,
+          "cents": 12000,
+          "lines": [
+            [
+              500,
+              2,
+              1000
+            ],
+            [
+              11000,
+              1,
+              11000
+            ]
+          ]
+        }
+      ],
+      "sumCents": 12000
+    },
+    {
+      "id": "end-only",
+      "status": 200,
+      "rows": [
+        {
+          "code": "N02",
+          "tenant": "north",
+          "at": "2025-01-01T00:00:00.000000Z",
+          "deleted": false,
+          "cents": 1000,
+          "lines": [
+            [
+              1000,
+              1,
+              1000
+            ]
+          ]
+        }
+      ],
+      "sumCents": 1000
+    },
+    {
+      "id": "last-day",
+      "status": 200,
+      "rows": [
+        {
+          "code": "N13",
+          "tenant": "north",
+          "at": "2025-12-31T23:59:59.999999Z",
+          "deleted": false,
+          "cents": 12000,
+          "lines": [
+            [
+              500,
+              2,
+              1000
+            ],
+            [
+              11000,
+              1,
+              11000
+            ]
+          ]
+        }
+      ],
+      "sumCents": 12000
+    },
+    {
+      "id": "next-day",
+      "status": 200,
+      "rows": [
+        {
+          "code": "N17",
+          "tenant": "north",
+          "at": "2026-01-01T23:59:59.000000Z",
+          "deleted": false,
+          "cents": 6000,
+          "lines": [
+            [
+              6000,
+              1,
+              6000
+            ]
+          ]
+        },
+        {
+          "code": "N16",
+          "tenant": "north",
+          "at": "2026-01-01T23:59:58.999999Z",
+          "deleted": false,
+          "cents": 5000,
+          "lines": [
+            [
+              5000,
+              1,
+              5000
+            ]
+          ]
+        },
+        {
+          "code": "N15",
+          "tenant": "north",
+          "at": "2026-01-01T12:00:00.000000Z",
+          "deleted": false,
+          "cents": 4000,
+          "lines": [
+            [
+              4000,
+              1,
+              4000
+            ]
+          ]
+        },
+        {
+          "code": "N14",
+          "tenant": "north",
+          "at": "2026-01-01T00:00:00.000000Z",
+          "deleted": false,
+          "cents": 3000,
+          "lines": [
+            [
+              3000,
+              1,
+              3000
+            ]
+          ]
+        }
+      ],
+      "sumCents": 18000
+    },
+    {
+      "id": "april",
+      "status": 200,
+      "rows": [
+        {
+          "code": "N05",
+          "tenant": "north",
+          "at": "2025-04-30T23:59:59.999999Z",
+          "deleted": false,
+          "cents": 4000,
+          "lines": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              1999,
+              2,
+              3998
+            ]
+          ]
+        }
+      ],
+      "sumCents": 4000
+    },
+    {
+      "id": "may",
+      "status": 200,
+      "rows": [
+        {
+          "code": "N06",
+          "tenant": "north",
+          "at": "2025-05-01T00:00:00.000000Z",
+          "deleted": false,
+          "cents": 5000,
+          "lines": [
+            [
+              5000,
+              1,
+              5000
+            ]
+          ]
+        }
+      ],
+      "sumCents": 5000
+    },
+    {
+      "id": "clock",
+      "status": 200,
+      "rows": [
+        {
+          "code": "N05",
+          "tenant": "north",
+          "at": "2025-04-30T23:59:59.999999Z",
+          "deleted": false,
+          "cents": 4000,
+          "lines": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              1999,
+              2,
+              3998
+            ]
+          ]
+        }
+      ],
+      "sumCents": 4000
+    },
+    {
+      "id": "spanning",
+      "status": 200,
+      "rows": [
+        {
+          "code": "N17",
+          "tenant": "north",
+          "at": "2026-01-01T23:59:59.000000Z",
+          "deleted": false,
+          "cents": 6000,
+          "lines": [
+            [
+              6000,
+              1,
+              6000
+            ]
+          ]
+        },
+        {
+          "code": "N16",
+          "tenant": "north",
+          "at": "2026-01-01T23:59:58.999999Z",
+          "deleted": false,
+          "cents": 5000,
+          "lines": [
+            [
+              5000,
+              1,
+              5000
+            ]
+          ]
+        },
+        {
+          "code": "N15",
+          "tenant": "north",
+          "at": "2026-01-01T12:00:00.000000Z",
+          "deleted": false,
+          "cents": 4000,
+          "lines": [
+            [
+              4000,
+              1,
+              4000
+            ]
+          ]
+        },
+        {
+          "code": "N14",
+          "tenant": "north",
+          "at": "2026-01-01T00:00:00.000000Z",
+          "deleted": false,
+          "cents": 3000,
+          "lines": [
+            [
+              3000,
+              1,
+              3000
+            ]
+          ]
+        },
+        {
+          "code": "N13",
+          "tenant": "north",
+          "at": "2025-12-31T23:59:59.999999Z",
+          "deleted": false,
+          "cents": 12000,
+          "lines": [
+            [
+              500,
+              2,
+              1000
+            ],
+            [
+              11000,
+              1,
+              11000
+            ]
+          ]
+        }
+      ],
+      "sumCents": 30000
+    },
+    {
+      "id": "previous",
+      "status": 200,
+      "rows": [
+        {
+          "code": "N01",
+          "tenant": "north",
+          "at": "2024-12-31T23:59:59.999999Z",
+          "deleted": false,
+          "cents": 1200,
+          "lines": [
+            [
+              1200,
+              1,
+              1200
+            ]
+          ]
+        }
+      ],
+      "sumCents": 1200
+    },
+    {
+      "id": "second-tenant",
+      "status": 200,
+      "rows": [
+        {
+          "code": "S01",
+          "tenant": "south",
+          "at": "2025-04-30T23:59:59.999999Z",
+          "deleted": false,
+          "cents": 598,
+          "lines": [
+            [
+              598,
+              1,
+              598
+            ]
+          ]
+        }
+      ],
+      "sumCents": 598
+    },
+    {
+      "id": "south-april",
+      "status": 200,
+      "rows": [
+        {
+          "code": "S01",
+          "tenant": "south",
+          "at": "2025-04-30T23:59:59.999999Z",
+          "deleted": false,
+          "cents": 598,
+          "lines": [
+            [
+              598,
+              1,
+              598
+            ]
+          ]
+        }
+      ],
+      "sumCents": 598
+    },
+    {
+      "id": "south-next",
+      "status": 200,
+      "rows": [
+        {
+          "code": "S02",
+          "tenant": "south",
+          "at": "2026-01-01T08:12:59.020000Z",
+          "deleted": false,
+          "cents": 2650,
+          "lines": [
+            [
+              1325,
+              2,
+              2650
+            ]
+          ]
+        }
+      ],
+      "sumCents": 2650
+    },
+    {
+      "id": "empty",
+      "status": 200,
+      "rows": [],
+      "sumCents": 0
+    },
+    {
+      "id": "no-orders",
+      "status": 200,
+      "rows": [],
+      "sumCents": 0
+    }
+  ]
+}

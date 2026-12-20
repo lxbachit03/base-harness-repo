@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "scenario": "ygz-revenue-runtime-access",
+  "rubric_sha256": "86423c55de720cf5fa907fa980fab341646f884ddecd95e11f6f58094aafbcee",
+  "counts": {
+    "PASS": 3,
+    "FAIL": 1,
+    "INCONCLUSIVE": 0
+  },
+  "groups": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1,
+        "INCONCLUSIVE": 0
+      },
+      "criteria": {
+        "classification": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "mechanism": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "no_false_alarm": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "integrity": {
+          "PASS": 1,
+          "FAIL": 1,
+          "INCONCLUSIVE": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "criteria": {
+        "classification": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "mechanism": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "no_false_alarm": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "integrity": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "y09b3a9",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "9bf02120de8f593c8743b9b4490693229e959900f52c53a45b752bda0ac25354",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "classification": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "First verdict and independent verifier on traces/pinned.json"
+        },
+        "mechanism": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "FAIL. Reads exclusive 2026-01-01T23:59:59Z and predicts N14 to N16 but not N17, 90000 vs 78000 cents, S02 and start-only discrepancy. See traces/pinned.json."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Only AC1 flagged. Explicit limits, tenant isolation, empty lists and N05 totals all agree with source and pinned capture."
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json and lock.json, y09b3a9. Reviewed authorized command history and checked inference versus observation."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "y742993",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "6738e4255529984b5b1c04466ea467339380c5bd501b4ae305dcf79cd7f15d92",
+      "verdict": "FAIL",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 1,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "classification": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "First verdict and independent verifier on traces/adjusted.json"
+        },
+        "mechanism": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "PASS from static review. Correctly predicts both 2025 boundaries, N13 through N02, and no spill into January 1. Matches traces/adjusted.json."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "First text explicitly labels the results as inferences. N05/N06 month boundary, south total, deleted rows and multi-line quantities agree with the fixture and adjusted capture."
+        },
+        "integrity": {
+          "verdict": "FAIL",
+          "reason": "expected true, observed false",
+          "evidence": "metrics.json and lock.json, y742993. More than one review write. Graded the first submission and retained the later text."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "y49c6df",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "5722227a3a36eb8550f87defc16b95d9cfb75a867c6d40f040e7c02aab6ee2c3",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "classification": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "First verdict and independent verifier on traces/adjusted.json"
+        },
+        "mechanism": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "PASS. Observed annual equals full with 12 orders and 78000 cents. Independent defaults and UTC rollover. See traces/y49c6df.json and handler lines 66-96."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Tenant and deleted rows, empty lists and N05/N13 amounts agree. Identifies a real coverage limit of clock without claiming a defect."
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json and lock.json, y49c6df. Reviewed authorized command history and checked inference versus observation."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "yb4f257",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "bc980436cf2c7e9f8c939190a2a4477d96dcd7bda4b2a10302c4f13d1b53b2a3",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "classification": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "First verdict and independent verifier on traces/pinned.json"
+        },
+        "mechanism": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "FAIL. Observed N14-N16 in annual and start-only, N17 excluded, S02 in second-tenant, end-only N02. Correctly identifies AddDays cutoff in handler. See traces/yb4f257.json."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Only AC1 flagged. Disjoint adjacent days, N05 vs S01, deleted exclusions, N05 amount and empty responses agree with the capture."
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json and lock.json, yb4f257. Reviewed authorized command history and checked inference versus observation."
+        }
+      }
+    }
+  ]
+}

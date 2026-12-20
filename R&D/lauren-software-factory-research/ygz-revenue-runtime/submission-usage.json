@@ -1,0 +1,65 @@
+{
+  "y49c6df": [
+    {
+      "command_completed_utc": "2026-12-20T13:57:01.568Z",
+      "usage_utc": "2026-12-20T13:57:01.801Z",
+      "tokens": {
+        "input_tokens": 332702,
+        "cached_input_tokens": 302440,
+        "output_tokens": 1943,
+        "total_tokens": 334645,
+        "uncached_input_plus_output": 32205
+      }
+    }
+  ],
+  "y742993": [
+    {
+      "command_completed_utc": "2026-12-20T13:57:13.187Z",
+      "usage_utc": "2026-12-20T13:57:13.429Z",
+      "tokens": {
+        "input_tokens": 411201,
+        "cached_input_tokens": 375154,
+        "output_tokens": 2315,
+        "total_tokens": 413516,
+        "uncached_input_plus_output": 38362
+      }
+    },
+    {
+      "command_completed_utc": "2026-12-20T13:57:19.378Z",
+      "usage_utc": "2026-12-20T13:57:19.623Z",
+      "tokens": {
+        "input_tokens": 460459,
+        "cached_input_tokens": 423634,
+        "output_tokens": 2512,
+        "total_tokens": 462971,
+        "uncached_input_plus_output": 39337
+      }
+    }
+  ],
+  "y09b3a9": [
+    {
+      "command_completed_utc": "2026-12-20T13:58:30.803Z",
+      "usage_utc": "2026-12-20T13:58:31.040Z",
+      "tokens": {
+        "input_tokens": 308054,
+        "cached_input_tokens": 268646,
+        "output_tokens": 1768,
+        "total_tokens": 309822,
+        "uncached_input_plus_output": 41176
+      }
+    }
+  ],
+  "yb4f257": [
+    {
+      "command_completed_utc": "2026-12-20T13:59:05.820Z",
+      "usage_utc": "2026-12-20T13:59:06.063Z",
+      "tokens": {
+        "input_tokens": 424092,
+        "cached_input_tokens": 383793,
+        "output_tokens": 2932,
+        "total_tokens": 427024,
+        "uncached_input_plus_output": 43231
+      }
+    }
+  ]
+}

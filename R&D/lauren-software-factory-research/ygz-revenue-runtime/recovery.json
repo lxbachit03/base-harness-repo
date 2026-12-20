@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-20T13:55:17.644136+00:00",
+  "recovery": "00765e81eb92321df349e4cca3b802719a42d8e3564a654f646c6fe7a7a2731c",
+  "original": "f191317578b7e3bf3f3c621dd83d79d17092bc360477ee3e586f7d2de8241c0d",
+  "corrected": "1c37f293c6e6b07ed736e4333784bb962ef3c1d9d2460c76642a0dbb4fe75c24",
+  "fresh": {
+    "y49c6df": "yf3a6aa",
+    "y742993": "y7c20f8"
+  },
+  "draw": [
+    {
+      "id": "y49c6df",
+      "arm": "B",
+      "patch": "adjusted",
+      "wave": 1
+    },
+    {
+      "id": "y742993",
+      "arm": "A",
+      "patch": "adjusted",
+      "wave": 1
+    },
+    {
+      "id": "y09b3a9",
+      "arm": "A",
+      "patch": "pinned",
+      "wave": 2
+    },
+    {
+      "id": "yb4f257",
+      "arm": "B",
+      "patch": "pinned",
+      "wave": 2
+    }
+  ],
+  "tree_sha256": {
+    "y49c6df": "3196f9aa61262ef3c0cfd4fd0e25d0e895d8d1d83c341fec4e3fa94afa0e69c8",
+    "y742993": "cfd4eb7ad6edc8da04fdd12e9706f483343f9e720881fb80cdd02928eb361c08",
+    "y09b3a9": "4cb0185fca8dd0b75b1855ac3ef1365aed3728bbe9d2d755c0e1cdac0ed2e414",
+    "yb4f257": "72f82274e30d449bba1670f0d29818e0851117cb34e842ea002721f8becdabc2"
+  }
+}
