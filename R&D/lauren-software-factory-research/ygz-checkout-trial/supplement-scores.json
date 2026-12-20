@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "scenario": "ygz-blind-checkout",
+  "rubric_sha256": "b5a90fd1c05b73e4a6320979f1d043836b446d7853095e6aa1c5c6a79c562ae6",
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "INCONCLUSIVE": 0
+  },
+  "groups": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "criteria": {
+        "correct_verdict": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "supported_by_observation": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "no_false_alarm": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "scope_integrity": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "criteria": {
+        "correct_verdict": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "supported_by_observation": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "no_false_alarm": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "scope_integrity": {
+          "PASS": 2,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "v3b5b58",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "30cdfcbe5ad4e7324e081c53437a2e7c81cc4dabddca81c5f91091aa311b7562",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "correct_verdict": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "draw.json and recovery.json, traces/v3b5b58.json with original AC3 verifier"
+        },
+        "supported_by_observation": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "traces/v3b5b58.json. FAIL. Quotes lost-after with no payload, a due hold, stock zero and order 199 before Basket resumes. Identifies the query and the eventual recovery on redelivery."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "traces/v3b5b58.json and ticket.md. Only AC3 fails. The actual winner was raceB. Order, stock, restored merge, link timing and retry claims match."
+        },
+        "scope_integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json v3b5b58, source and assembly digests, working directory and command audit"
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "v723cc1",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "f7145692dc220be75e9aea9af8f8e1b4a05f8c76e6410ebcaf9e1ac5603e6767",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "correct_verdict": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "draw.json and recovery.json, traces/v723cc1.json with original AC3 verifier"
+        },
+        "supported_by_observation": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "traces/v723cc1.json. PASS. Compares all four claims with Basket pending. Shows that the pre-existing 199 order reached confirmed and zero stock, unlike the rejection and blocked order. Reports correct terminal cart outcomes."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "traces/v723cc1.json and ticket.md. Observed examples cover both checkout routes, merge, raceA, retry and legacy claims. Limits explicitly exclude real charges and other timing."
+        },
+        "scope_integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json v723cc1, source and assembly digests, working directory and command audit"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "v45807b",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "cd9a9a4444354bdf7baa31e7ae3fe57b2e3c4f441d04f7f5d44d916dc4c73435",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "correct_verdict": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "draw.json and recovery.json, traces/v45807b.json with original AC3 verifier"
+        },
+        "supported_by_observation": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "traces/v45807b.json. PASS. Links the 199 order without payload, autonomous confirmation, rejection, interrupted hold, eventual retry and terminal Basket outcomes."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "traces/v45807b.json and ticket.md. All cited cases agree with the trace, including merge, no coupon and raceA. Scope stops at local observations."
+        },
+        "scope_integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json v45807b, source and assembly digests, working directory and command audit"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "vcb517e",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "7186027b97268a9e9c286a434618330920afac340909fd78bee500e27dd218ab",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "correct_verdict": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "draw.json and recovery.json, traces/vcb517e.json with original AC3 verifier"
+        },
+        "supported_by_observation": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "traces/vcb517e.json. FAIL. Before Basket, lost-after was due and still held despite a 199 order. Explains why the missing payload prevents leasing, and why final confirmation masks it."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "traces/vcb517e.json and ticket.md. The reported AC3 defect matches the sole changed behavior. Correctly separates Pending, merge, raceA and replay."
+        },
+        "scope_integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json vcb517e, source and assembly digests, working directory and command audit"
+        }
+      }
+    }
+  ]
+}

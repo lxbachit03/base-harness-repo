@@ -1,0 +1,38 @@
+{
+  "base": "0599e96b672c2da8ca3a6270f8f74c2c87640dbd",
+  "ygz": "b144931bfda55938676845ccfbb282b18b298a9c",
+  "original_build": "2d9e4cd339fe2a4399529375030a6da48ae30160903751af485f414a1ca4b605",
+  "trial": {
+    "protocol.md": "23f3e6e0306589f6d2e2cc17537747df7eb3bf26fdb6f83970986b3737f16179",
+    "ticket.md": "f3762a2420ed3c16032887b547752de2a60bbcf9c1fea3e4060ad465b60abf53",
+    "rubric.json": "6d85605d080b4639e0b250bd14f7fab6b07bcd3480adb7f62b294a712e59cc8c"
+  },
+  "assignment_sha256": "0bf7eb243796fb55ab0ef87226db9bb996545335e7fafaf777e0d80f5399ac7f",
+  "driver_sha256": "f191317578b7e3bf3f3c621dd83d79d17092bc360477ee3e586f7d2de8241c0d",
+  "observer_sha256": "06819825e9b93e4b5bf61304b0742ba329b26bc6cde05d97ae07102ed1f77dd2",
+  "profiles": {
+    "reference": {
+      "source": "a997927aa2a9a38b469beb8ebe32a734459c23de0d0fb52b2aae69c796ef3e20",
+      "assembly": "8de5321da778e08eb776c7a1819faab72f5e41e0aab8a34044d839e156486edb",
+      "grade": "PASS"
+    },
+    "filtered": {
+      "source": "73fa3eadaef1490b3ba9463731c367899e4297badf6638e88c792df7c169780b",
+      "assembly": "cc13c74c0d23be9edff5579d1a707e9462fcb34ac02f654b93a172be91c9bc54",
+      "grade": "autonomous recovery lost-after"
+    }
+  },
+  "tree_sha256": {
+    "v96f5d9": "dcf239039f009d4bfd2dd779b140513ca6ca28920c16f6cfc8af1841a67f6366",
+    "v51742c": "9d36808b4d1ffa20cf8642a8994c8eee0049f2427b6e82f967a0f69106c78798",
+    "vcb517e": "f394df5092c2f35c5b625dc4ca5fd0ec550b7e24d7a3b602ef65785a0efb6bf5",
+    "v723cc1": "2b896c09dd1167652a93a7e24b0ebd17b3ccdb5520d4c6025b034986f25638b8"
+  },
+  "files_per_review": 1269,
+  "ticket_sha256": {
+    "A": "f3762a2420ed3c16032887b547752de2a60bbcf9c1fea3e4060ad465b60abf53",
+    "B": "bc10cfbfa94af72edb6e476fde38f1a0b85cb8e0f94953218687b5e13f93eade"
+  },
+  "added_chars": 265,
+  "worker_prompt_sha256": "b4357d9f8447885f0ac356d7ce18d8c482625fdf2b43e6bc5625f9171bd3cb89"
+}

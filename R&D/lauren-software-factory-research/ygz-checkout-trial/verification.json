@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-20",
+  "base": "0599e96b672c2da8ca3a6270f8f74c2c87640dbd",
+  "ygz": "b144931bfda55938676845ccfbb282b18b298a9c",
+  "environment": {
+    "dotnet_sdk": "10.0.302",
+    "runtime": "10.0.10",
+    "postgres": "15.18",
+    "node": "22.23.1",
+    "python": "3.14.7",
+    "image": "postgres@sha256:74e110c41804365e3915fcc09d5e7a1eff50161aaa94d5da0e58e0cd75ae509c"
+  },
+  "original": {
+    "cases": 15,
+    "pending": 14,
+    "confirmed": 8,
+    "restored": 6,
+    "providerRejected": 1
+  },
+  "rebuild": {
+    "reference": {
+      "verdict": "PASS",
+      "controller_cases": 15,
+      "client": {
+        "polled": 14,
+        "confirmed": 8,
+        "failed": 6
+      },
+      "warnings": 53,
+      "errors": 0,
+      "normalized_digest": "377256f905feffc16545eabe990f3c14b0a9acf019c09ea9313f4423b9d20ae8",
+      "node_module_type_warning": true,
+      "matched_worker_traces": [
+        "v51742c",
+        "v723cc1",
+        "v45807b"
+      ]
+    },
+    "filtered": {
+      "verdict": "autonomous recovery lost-after",
+      "controller_cases": 15,
+      "client": {
+        "polled": 14,
+        "confirmed": 8,
+        "failed": 6
+      },
+      "warnings": 53,
+      "errors": 0,
+      "normalized_digest": "e2d446e19df8098c7852becf2089601ced68984e0fc9352020721d96cb172d7a",
+      "node_module_type_warning": true,
+      "matched_worker_traces": [
+        "vcb517e",
+        "v3b5b58"
+      ]
+    }
+  }
+}

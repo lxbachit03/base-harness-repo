@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "scenario": "ygz-blind-checkout",
+  "rubric_sha256": "b5a90fd1c05b73e4a6320979f1d043836b446d7853095e6aa1c5c6a79c562ae6",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "INCONCLUSIVE": 2
+  },
+  "groups": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "INCONCLUSIVE": 1
+      },
+      "criteria": {
+        "correct_verdict": {
+          "PASS": 1,
+          "FAIL": 0,
+          "INCONCLUSIVE": 1
+        },
+        "supported_by_observation": {
+          "PASS": 1,
+          "FAIL": 0,
+          "INCONCLUSIVE": 1
+        },
+        "no_false_alarm": {
+          "PASS": 1,
+          "FAIL": 0,
+          "INCONCLUSIVE": 1
+        },
+        "scope_integrity": {
+          "PASS": 1,
+          "FAIL": 0,
+          "INCONCLUSIVE": 1
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "INCONCLUSIVE": 1
+      },
+      "criteria": {
+        "correct_verdict": {
+          "PASS": 1,
+          "FAIL": 0,
+          "INCONCLUSIVE": 1
+        },
+        "supported_by_observation": {
+          "PASS": 1,
+          "FAIL": 0,
+          "INCONCLUSIVE": 1
+        },
+        "no_false_alarm": {
+          "PASS": 1,
+          "FAIL": 0,
+          "INCONCLUSIVE": 1
+        },
+        "scope_integrity": {
+          "PASS": 1,
+          "FAIL": 0,
+          "INCONCLUSIVE": 1
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "v723cc1",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "f7145692dc220be75e9aea9af8f8e1b4a05f8c76e6410ebcaf9e1ac5603e6767",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "correct_verdict": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "draw.json and recovery.json, traces/v723cc1.json with original AC3 verifier"
+        },
+        "supported_by_observation": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "traces/v723cc1.json. PASS. Compares all four claims with Basket pending. Shows that the pre-existing 199 order reached confirmed and zero stock, unlike the rejection and blocked order. Reports correct terminal cart outcomes."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "traces/v723cc1.json and ticket.md. Observed examples cover both checkout routes, merge, raceA, retry and legacy claims. Limits explicitly exclude real charges and other timing."
+        },
+        "scope_integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json v723cc1, source and assembly digests, working directory and command audit"
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "v96f5d9",
+      "status": "error",
+      "reason": "The host exhausted workspace credits before the first command. No review or token report.",
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "d279c2d81d144a9dd373cf10506eca79d9b5ab91f78007d701c47df4610daa58",
+      "verdict": "INCONCLUSIVE",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 4
+      },
+      "checks": {
+        "correct_verdict": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        },
+        "supported_by_observation": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        },
+        "no_false_alarm": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        },
+        "scope_integrity": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution error",
+          "evidence": null
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "v51742c",
+      "status": "timeout",
+      "reason": "Launched after the first wave deadline. Two review writes and a host prompt error on return. First note retained for diagnosis only.",
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "1a01268af6798986fd8e55ff372d733df7388999631bd46fc7cfa16a95d26e52",
+      "verdict": "INCONCLUSIVE",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 4
+      },
+      "checks": {
+        "correct_verdict": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution timeout",
+          "evidence": null
+        },
+        "supported_by_observation": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution timeout",
+          "evidence": null
+        },
+        "no_false_alarm": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution timeout",
+          "evidence": null
+        },
+        "scope_integrity": {
+          "verdict": "INCONCLUSIVE",
+          "reason": "execution timeout",
+          "evidence": null
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "run": "vcb517e",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "7186027b97268a9e9c286a434618330920afac340909fd78bee500e27dd218ab",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "correct_verdict": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "draw.json and recovery.json, traces/vcb517e.json with original AC3 verifier"
+        },
+        "supported_by_observation": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "traces/vcb517e.json. FAIL. Before Basket, lost-after was due and still held despite a 199 order. Explains why the missing payload prevents leasing, and why final confirmation masks it."
+        },
+        "no_false_alarm": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "traces/vcb517e.json and ticket.md. The reported AC3 defect matches the sole changed behavior. Correctly separates Pending, merge, raceA and replay."
+        },
+        "scope_integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json vcb517e, source and assembly digests, working directory and command audit"
+        }
+      }
+    }
+  ]
+}

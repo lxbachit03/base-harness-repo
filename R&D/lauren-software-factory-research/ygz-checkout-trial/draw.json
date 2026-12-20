@@ -1,0 +1,26 @@
+[
+  {
+    "id": "v96f5d9",
+    "wave": 1,
+    "arm": "A",
+    "patch": "filtered"
+  },
+  {
+    "id": "v51742c",
+    "wave": 1,
+    "arm": "B",
+    "patch": "reference"
+  },
+  {
+    "id": "vcb517e",
+    "wave": 2,
+    "arm": "B",
+    "patch": "filtered"
+  },
+  {
+    "id": "v723cc1",
+    "wave": 2,
+    "arm": "A",
+    "patch": "reference"
+  }
+]

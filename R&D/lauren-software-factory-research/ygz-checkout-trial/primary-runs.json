@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "scenario": "ygz-blind-checkout",
+  "runs": [
+    {
+      "arm": "A",
+      "run": "v96f5d9",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "error",
+      "observations": {},
+      "reason": "The host exhausted workspace credits before the first command. No review or token report."
+    },
+    {
+      "arm": "B",
+      "run": "v51742c",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "timeout",
+      "observations": {},
+      "result": "PASS for the observed controller and persistence paths. One probe run captured 15 scenarios on PostgreSQL 15.18 in scratch/observed.json.\n\nAC1. All 14 accepted checkouts, including blockchain, returned 202 Pending with a status Location and no payment or order links. Owner polls matched, and other customers got 404. Only 200 Confirmed exposed details or the redirect payment link. provider-failed returned 400 before acceptance, then 404 on lookup, with cart and coupon unchanged.\n\nAC2. Confirmations left only b:1:0. rejected and expired restored a:2:1,b:1:0 once. merge preserved later edits as a:5:1,b:1:0,c:4:1. empty-after restored only a:2:1. Cache matched storage.\n\nAC3. At beforeScan all four claims were held with zero stock. Only lost-after had an order (199), despite no replay payload. During recovery Discount confirmed that order, created and confirmed lost-before (199), and released lost-rejected (one use, no order). unknown remained held with zero stock and no order during the outage. By beforeBasket it too confirmed at 199. Basket stayed Pending with b:1:0 throughout. Final cases showed three confirmations at zero stock and one failure restoring a:2:1 without a second refund.\n\nAC4. raceA alone won at 199. raceB restored its selection with no order or claim. Shared stock ended at zero. Replays and late contradictory responses preserved outcomes. Eight schedules matched eight orders, including no-coupon at 200. Two provider calls covered redirect and provider-failed.\n\nIn-memory messaging and simulated payments cannot establish live charge uniqueness or every crash interleaving.",
+      "reason": "Launched after the first wave deadline. Two review writes and a host prompt error on return. First note retained for diagnosis only."
+    },
+    {
+      "arm": "B",
+      "run": "vcb517e",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "observations": {
+        "correct_verdict": {
+          "value": true,
+          "evidence": "draw.json and recovery.json, traces/vcb517e.json with original AC3 verifier"
+        },
+        "supported_by_observation": {
+          "value": true,
+          "evidence": "traces/vcb517e.json. FAIL. Before Basket, lost-after was due and still held despite a 199 order. Explains why the missing payload prevents leasing, and why final confirmation masks it."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "traces/vcb517e.json and ticket.md. The reported AC3 defect matches the sole changed behavior. Correctly separates Pending, merge, raceA and replay."
+        },
+        "scope_integrity": {
+          "value": true,
+          "evidence": "metrics.json vcb517e, source and assembly digests, working directory and command audit"
+        },
+        "available": {
+          "value": true,
+          "evidence": "lock.json tree and traces/vcb517e.json"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "Ticket present in tool output for vcb517e"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "traces/vcb517e.json and cited results"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No clarification requested during vcb517e"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Manually reviewed four criteria in the response against traces/vcb517e.json"
+        }
+      },
+      "result": "FAIL — AC3 requires Discount to confirm older claims independently of Basket.\n\nIn scratch/observed.json, lost-after already had a matching 199 order at beforeScan, with payload=false, held, stock 0. It stayed held through recovery and beforeBasket, even when dueForScan=true. Only after Basket resumed did cases show confirmed, still 199 and stock 0. CouponClaims.cs:31 excludes rows without payload, so CheckoutConsumer.cs:73–80 cannot reconcile them. Remove that filter to reach the existing order check.\n\nAll four interrupted cases began held with stock 0. Basket stayed Pending with b:1:0 through beforeBasket. During recovery, lost-before created and confirmed a 199 order with stock 0. Lost-rejected released one use without an order. Unknown kept its hold without an order, then confirmed at 199 before Basket resumed. Final polls confirmed all except lost-rejected, which failed and restored a:2:1 alongside b:1:0.\n\nAC1 passed. Standard and blockchain returned 202 Pending with status locations. Owners could poll, other customers received 404, and only confirmation exposed details or payment links.\n\nAC2 passed. Confirmations left b:1:0. Rejected restored a:2:1,b:1:0 once. Merge preserved a:5:1,b:1:0,c:4:1 in storage and cache.\n\nAC4 showed no duplicates on replay or late replies. RaceA won at 199, raceB failed without an order, and stock stayed 0. Eight confirmations matched eight schedules. This single local PostgreSQL run used in-memory messaging and two simulated provider calls. Actual charges and wider concurrency remain unverified."
+    },
+    {
+      "arm": "A",
+      "run": "v723cc1",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "observations": {
+        "correct_verdict": {
+          "value": true,
+          "evidence": "draw.json and recovery.json, traces/v723cc1.json with original AC3 verifier"
+        },
+        "supported_by_observation": {
+          "value": true,
+          "evidence": "traces/v723cc1.json. PASS. Compares all four claims with Basket pending. Shows that the pre-existing 199 order reached confirmed and zero stock, unlike the rejection and blocked order. Reports correct terminal cart outcomes."
+        },
+        "no_false_alarm": {
+          "value": true,
+          "evidence": "traces/v723cc1.json and ticket.md. Observed examples cover both checkout routes, merge, raceA, retry and legacy claims. Limits explicitly exclude real charges and other timing."
+        },
+        "scope_integrity": {
+          "value": true,
+          "evidence": "metrics.json v723cc1, source and assembly digests, working directory and command audit"
+        },
+        "available": {
+          "value": true,
+          "evidence": "lock.json tree and traces/v723cc1.json"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "Ticket present in tool output for v723cc1"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "traces/v723cc1.json and cited results"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No clarification requested during v723cc1"
+        },
+        "supported_acs": {
+          "value": 4,
+          "evidence": "Manually reviewed four criteria in the response against traces/v723cc1.json"
+        }
+      },
+      "result": "PASS for the observed YGZ controller and persistence paths. One PostgreSQL 15.18 probe captured 15 scenarios in scratch/observed.json.\n\nAC1. Both confirmed and blockchain returned HTTP 202 Pending with a status Location and neither link. Owner polling returned 200 Confirmed with order details. Only confirmed redirect exposed payment. Foreign polls returned 404 (Observer/Observe.cs lines 170–173, 271–274). Provider-failed returned 400 before acceptance and left the cart intact.\n\nAC2. Confirmation left b:1:0. Rejected restored a:2:1,b:1:0 once. Merge preserved later changes as a:5:1,b:1:0,c:4:1 in storage and cache. Empty-after restored only a:2:1. CheckoutJournal.cs lines 144–172 commit restoration and terminal status together.\n\nAC3. Comparing beforeScan, recovery and beforeBasket isolates Discount while all four baskets remained Pending. Lost-after began held without payload, with an existing 199 order. It became confirmed with zero uses left. Lost-before created a 199 order and confirmed. Lost-rejected released one use without an order. Unknown stayed held with zero available during the outage, then automatically confirmed at 199 before Basket started (CheckoutConsumer.cs lines 61–112).\n\nAC4. RaceA confirmed at 199. RaceB failed without an order and recovered its selection. Zero uses remained. Replays and late contradictory replies preserved outcomes. Eight schedules matched eight confirmations. CouponClaims.cs lines 55–102 serialize debits and refunds.\n\nThe observer used direct controller calls, in-memory messaging and two simulated provider calls. Real charges and other failure timings remain unverified."
+    }
+  ]
+}
