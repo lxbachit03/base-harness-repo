@@ -10,6 +10,7 @@ and the [Playwright CLI study](../R&D/playwright-cli-research/reports/Playwright
 
 | Host | Web page | Windows app |
 | :--- | :--- | :--- |
+| Codex on Windows | [Direct CLI](#codex-on-windows) for agent-desktop requests in a desktop browser. Otherwise follow the requested browser route. | [Direct CLI](#codex-on-windows) for agent-desktop tasks |
 | Claude, terminal `claude` with Code Mode on | Built-in browser; Claude in Chrome when the User asks (`utilizing-tools-claude`) | `agent-desktop` CLI through Bash, headless ([Claude route](#claude-route-agent-desktop-cli-in-code-mode)) |
 | Claude, any other session (desktop app, IDE, Code Mode off) | Same as above | Stop and tell the User that Windows-app control runs only in terminal `claude` with Code Mode; go on only as the User answers |
 | Antigravity (`agy`) | `playwright-cli` through `run_command`: the browser note in `utilizing-tools-agy` owns the steps | The global `agent-desktop` MCP entry ([agy route](#agy-route-global-agent-desktop-mcp-entry)) |
@@ -19,6 +20,36 @@ Code Mode is on when the first is `1` and the second is `cli` (interactive
 terminal) or `sdk-cli` (`claude -p`). The Claude desktop app reports
 `claude-desktop` and never runs Code Mode, even with the flag set. Any other
 value: ask the User.
+
+## Codex on Windows
+
+When the User selects agent-desktop (including “agent desktop”), call
+`agent-desktop` directly in PowerShell. Never substitute Computer Use, an
+embedded browser or MCP. An explicit [benchmark](../benchmarks/agent-desktop-vs-codex-computer-use/README.md)
+runs each named tool independently. Never credit one tool for another's work.
+
+1. Check `Get-Command agent-desktop` and `agent-desktop --version`. Read
+   `agent-desktop skills get desktop` and `agent-desktop skills get platform`
+   once per session. Stop on missing tooling or policy denial. Report the
+   error without installing, elevating or retrying with force.
+2. Identify the requested window with `agent-desktop list-windows --app brave.exe`
+   (adapt to the target). Inspect only that window with
+   `agent-desktop snapshot --window-id <id> -i --compact`. Parse JSON locally.
+   If private snapshot storage fails a DACL check, use a fresh state root
+   for this process only, preserving the same path across related commands:
+   `$env:AGENT_DESKTOP_HOME = Join-Path $env:TEMP ([guid]::NewGuid().ToString())`.
+   Stop if that fails. Never weaken existing permissions.
+3. Use a current ref with `agent-desktop click '@<snapshot_id>:eN'` and
+   refresh after actions. For a new tab, record tab count and existing matches
+   first. Use the named browser's New tab control and address bar. For a
+   public HTTPS URL when the requested browser is the verified default,
+   Windows can also dispatch the URL directly:
+   `agent-desktop launch "$env:WINDIR\System32\rundll32.exe" --arg 'url.dll,FileProtocolHandler' --arg 'https://vi.wikipedia.org/'`.
+4. Verify title and address in a fresh snapshot. For a new tab verify the
+   additional tab and preservation of prior matches. Check before retrying.
+   Verify foreground separately via `focus-window --window-id <id>` and
+   `list-windows`. A focus failure alone never warrants opening another tab.
+   Keep the requested result visible and report any unverified step.
 
 ## Claude route: agent-desktop CLI in Code Mode
 

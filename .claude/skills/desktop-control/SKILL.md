@@ -26,8 +26,9 @@ this skill runs that file's route for one task.
    action's own reply.
    - A refusal ends this step: keep its command and error for the report.
 
-4. **Clean up.** Close every app, window or browser session this run opened.
-   Done when a final window or session list shows none of them left.
+4. **Clean up.** Keep requested visible results open. Close only temporary
+   windows, tabs and sessions created for this task. Verify the remaining
+   windows or tabs against the request.
 
 5. **Report.** In a few lines: the result as observed, the tool and route used,
    each refusal or failed action, and anything left open.
