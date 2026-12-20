@@ -32,6 +32,6 @@ Bỏ trống effort để dùng mặc định của model. Danh sách lấy từ
 2. Ưu tiên chỉ định rõ trong yêu cầu hiện tại cho từng trường. Nếu thiếu model, dùng ô model duy nhất được chọn. Nếu không có ô nào hoặc chọn nhiều model, hỏi “Bạn muốn dùng model Codex nào cho lần Deep Research này?” Kèm các ID khả dụng và chờ trả lời. Chỉ chạy nhiều model khi người dùng yêu cầu so sánh rõ ràng.
 3. Đối chiếu model và effort với danh sách hiện hành của Codex (`list_agent_models` khi có). Nếu cấu hình không khả dụng hoặc nhiều effort được chọn mà chưa rõ ý định, hỏi lại trước khi chạy. Không tự thay model, không tự lưu câu trả lời. Khi không có effort, để host chọn mặc định của model.
 4. Nếu phiên hiện tại đã khớp cấu hình, thực hiện trực tiếp. Nếu cần đổi, giao cho một subagent Codex với model ID và effort đã chọn khi được phép. Giữ nguyên đề bài, quy trình BASE, phạm vi dữ liệu và quyền của tác vụ. Nếu không thể giao hoặc xác minh cấu hình, báo giới hạn và hỏi người dùng trước khi dùng phương án khác. Không giả lập việc đổi model.
-5. Kiểm tra nguồn và kết quả trước khi trả lời. Nêu model và effort thực dùng hoặc ghi rõ mặc định của host nếu không có thông tin. Không ghi vào repo nguồn khi nhận tác vụ qua BaleSBH.
+5. Kiểm tra nguồn và kết quả trước khi trả lời. Nêu model và effort thực dùng hoặc ghi rõ mặc định của host nếu không có thông tin. Điều phối viên lưu [kết quả và model thực dùng](../research-history/README.md), kể cả qua BaleSBH, trong phạm vi được phép.
 
 [Quay lại mục lục BASE](INDEX.md)

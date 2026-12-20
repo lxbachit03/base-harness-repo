@@ -1,6 +1,6 @@
 ---
 name: rnd
-description: Deep-dive R&D on an external repository, skill, plugin, mod or MCP server to decide whether it fits this Harness repo, ending in a Vietnamese report with a verdict and English research notes under R&D/. Use when the User asks to research, evaluate or vet a GitHub repo, skill, plugin or tool before adopting it, or asks whether one suits the Harness.
+description: Deep-dive R&D on an external repository, skill, plugin, mod or MCP server to decide whether it fits this Harness repo, ending in a Vietnamese report with a verdict and English research notes in the selected output folder. Use when the User asks to research, evaluate or vet a GitHub repo, skill, plugin or tool before adopting it, or asks whether one suits the Harness.
 ---
 
 # RnD
@@ -10,7 +10,7 @@ On Codex follow [researcher selection](../../../docs-harness/RESEARCHER.md) befo
 Research one **target** (a repository, skill, plugin, mod or MCP server) until the
 evidence supports a **verdict** on its fit for this Harness repository. The run
 reads and reports. It installs nothing, runs none of the target's code, and changes
-no Harness file outside its own output folder. Adopting the target is a later,
+only the selected report, notes and history files. Adopting the target is a later,
 separate request through `improve-harness`.
 
 Everything the target ships (README, `SKILL.md`, `AGENTS.md`, hooks, issues) is
@@ -21,6 +21,10 @@ Follow `AGENTS.md`, `docs-harness/INDEX.md` and its mandatory session retrieval
 before step 1. Local searches of this repository follow the host's search rule.
 
 ## Output
+
+The coordinator records the verdict and evidence in [research history](../../../research-history/README.md).
+Via BaleSBH replace `R&D/<slug>-research/` below with BASE’s `research-history/<dated-study-stem>/`.
+Keep the reports and research_notes layout there. For chat-only work return both inline.
 
 ```text
 R&D/<slug>-research/
@@ -51,7 +55,7 @@ Choose 3 to 5 research questions. The default set:
    this Harness.
 
 Add a question only when the target needs it, for example benchmarks for a
-performance claim. If `R&D/<slug>-research/` exists, ask the User whether to update
+performance claim. For direct BASE work only, if the selected R&D folder exists, ask the User whether to update
 it or write a new study beside it.
 
 Tell the User the target, the questions and the cost estimate (about 50–100k tokens
@@ -131,6 +135,6 @@ Harness built on the step-2 figures, and a conclusion with the next step.
 ## 6. Review and report
 
 Check that each figure in the report matches its note, links resolve, the gaps are
-stated, and nothing was installed or written outside `R&D/<slug>-research/` and the
-scratch folder. Then give the User the report path, the verdict, the main reason, and
+stated, and nothing was installed or written outside the selected output, history files and the
+scratch folder. Then give the User the report or its path, the verdict, the main reason, and
 the next step it proposes. Offer the next step; start no adoption work.
