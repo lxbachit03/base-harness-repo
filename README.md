@@ -1,4 +1,6 @@
-# Base Harness Repository version tag 2.0.0
+# Base Harness Repository 2.1.0
+
+Xem [thay đổi và lưu ý nâng cấp 2.1.0](CHANGELOG.md#210--2026-12-20).
 
 `docs-harness/` là context của repo dành cho AI agent: nguồn bằng chứng, quy tắc
 làm việc, kế hoạch, ticket và kiến thức domain. Bắt đầu từ
@@ -61,6 +63,11 @@ thành CONFIRMED vẫn thuộc User.
 routing hoặc dependency; không tự bootstrap tài liệu team.
 
 ## Skills và kiểm tra
+
+Để [đối chiếu báo cáo với PDF](.agents/skills/prd-research/references/pdf-evidence.md),
+chạy `prd_evidence.py` trong môi trường Python có `pypdf` và `pdfplumber`.
+MarkItDown là tùy chọn để tìm kiếm văn bản. Nếu thiếu thư viện, hãy kiểm tra
+thủ công trên PDF và ghi rõ phần chưa xác minh.
 
 Phiên chính mặc định là Bale, giữ model hiện tại và tự làm việc nhỏ. Worker
 có vai trò riêng từ lúc khởi chạy, thực hiện phạm vi được giao và trả bằng

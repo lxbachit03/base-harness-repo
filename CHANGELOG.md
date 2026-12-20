@@ -1,0 +1,48 @@
+# Lịch sử phát hành Base Harness
+
+## 2.1.0 — 2026-12-20
+
+Bản này giúp agent chọn đúng hướng dẫn theo nhiệm vụ và đối chiếu yêu cầu
+với tài liệu nguồn. Vẫn có 39 skill và định dạng JSON phiên bản 1.
+
+### Thay đổi
+
+- **#202 · Nghiên cứu PRD và xử lý ticket.** [Công cụ PDF](.agents/skills/prd-research/references/pdf-evidence.md)
+  kiểm tra SHA-256, trang và trích dẫn. Với báo cáo còn hiệu lực, dùng
+  `--ac` để lấy các tiêu chí nghiệm thu cùng câu hỏi liên quan.
+  Kiểm tra trực quan các trang có hình, bảng hoặc dấu gạch bỏ.
+- **#203–#206 · Truy xuất bằng chứng.** [Top-Down và Bottom-Up](docs/PHILOSOPHY.md)
+  hướng dẫn khi nào cần tìm thêm nguồn. Danh sách đầu phiên có thêm
+  `REFERENCES` của plan. Khi worker tìm kiếm gặp lỗi, Claude chỉ đề xuất
+  phương án phù hợp với quyền và trạng thái hook.
+- **#207–#208 · Đầu phiên.** [Harness Check](.agents/skills/harness-check/references/json-output.md)
+  hỗ trợ `--intent coding` và `--intent prd-research`. Có thể dùng cả hai.
+  Hướng dẫn trò chuyện được trả ngay tại bước 3, gồm cả quy tắc kế thừa.
+- **#209 · Điều hướng hai chiều.** Kiểm tra nhanh và đầy đủ có thêm
+  `guide-routes` cho [hướng dẫn dùng chung không có ID](docs-harness/templates/README.md#routing-and-proof).
+  Kiểm tra liên kết tới hook không kích hoạt hook.
+- **#210–#211 · Khởi tạo và tài liệu.** [Scaffold mới](.agents/skills/init-harness-repo/SKILL.md)
+  tách hướng dẫn dùng chung khỏi `layers/layer-1/agents/`. Chỉ chọn
+  hướng dẫn riêng khớp model và mức effort hiện tại. Tài liệu đã cập nhật
+  cách đọc lịch sử, đối chiếu nguồn và xử lý sai lệch.
+
+### Nâng cấp từ 2.0.0
+
+1. Dùng tag `2.1.0` làm nguồn. [Xem trước đồng bộ](.agents/skills/harness-retro/LOOP.md#preview-a-sync)
+   dựa trên mốc đã cài của Consumer. Sao lưu trước khi ghi, giữ tùy chỉnh
+   cục bộ, ticket, cấu hình host và dữ liệu kiểm chứng cá nhân.
+2. Đồng bộ công cụ và hướng dẫn cùng phiên bản. Kiểm tra lại các liên kết
+   hai chiều sau khi gộp. Các bản cài cũ có thể xuất hiện cảnh báo mới
+   nếu chỉ cập nhật checker. Với JSON, đọc cả `note` của bước 3 và
+   `path` khi cần tra cứu thủ công.
+3. Đối chiếu kết quả kiểm tra trước và sau bằng cùng checker. Chỉ cập
+   nhật `docs-harness/.base-revision` khi đã kiểm tra xong phạm vi nâng cấp.
+
+Chỉ bước kiểm chứng PDF bằng Python cần `pypdf` và `pdfplumber`.
+MarkItDown là tùy chọn. Giữ bản PDF gốc để kiểm tra bố cục và ngữ nghĩa.
+
+## 2.0.0 — 2026-12-16
+
+Mốc phát hành đầu tiên, tại commit `dee69db`. Bao gồm quy trình ticket
+và DoD, quản lý kiến thức Domain, lập kế hoạch đồng bộ Consumer,
+kiểm tra Harness dạng JSON và Registry kết nối TLA+, Z3, Lean và Rocq.
