@@ -230,3 +230,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Select exact model add-ons in newly scaffolded Harness layers](1218-scaffold-model-specific-layers.md) — `#210_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
 - [Align the retrieval guides with the current Harness workflow](1218-align-retrieval-documentation.md) — `#211_IMPROVE_HARNESS_1218`, `PRIORITY: [MEDIUM]`
 - [Codex desktop routing and comparative benchmarks](1220-codex-desktop-benchmarks.md) — `#212_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
+- [Visual Explainer and Codex research selection](1220-visual-explainer-researcher.md) — `#213_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`

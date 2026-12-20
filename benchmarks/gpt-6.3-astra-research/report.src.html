@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi" data-register="instrument">
+<head>
+<meta charset="utf-8">
+<title>GPT-6.3 Astra · So sánh Low, Medium và High</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+:root{--accent:#006960;--ink:#102d36;--line:#c9d8d7;--muted:#49646b;--wash:#e3eeec;color-scheme:light}
+html,body{background:#f7f8f4;color:var(--ink);font-family:"Segoe UI",Tahoma,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(980px,91%);margin:auto;padding:36px 0 90px}
+main h1,main h2,main h3,main strong,main b,main p,main summary,main th,main td{color:var(--ink);font-family:inherit}
+main h1{font-size:clamp(36px,5.1vw,65px);line-height:1.1;letter-spacing:-.045em;max-width:24ch;margin:28px 0 16px}
+main h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;line-height:1.2;margin:0 0 22px}
+main a{color:var(--accent);text-decoration:underline}
+.mast,.ctrl,.stats,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mast,.label,.meta1{font:600 12px/1.6 Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.mast{padding-bottom:15px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.mast strong{color:var(--accent);font-family:Consolas,monospace}
+main .intro{max-width:65ch;font-size:19px;line-height:1.55;color:var(--muted)}
+.stats{margin:32px 0;gap:0;border-block:1px solid var(--line);align-items:stretch}
+.stats div{width:33.33%;padding:17px 0}
+.stats div+div{border-left:1px solid var(--line);padding-left:4%}
+.stats b{display:block;font-size:clamp(24px,4vw,42px);letter-spacing:-.04em;line-height:1.25}
+.stats small{color:var(--muted);font-size:14px}
+.stats .pick b{color:var(--accent)}
+main figure{margin:26px 0;background:transparent;border:0;padding:0}
+.ctrl{flex-wrap:wrap;margin-bottom:24px}
+main header{margin-bottom:0;padding-bottom:0}main header+figure{margin-top:28px}#metric{margin:0;font-size:23px}
+.controls{display:flex;padding:4px;background:var(--wash);border-radius:12px}
+.controls button{font:600 14px "Segoe UI",sans-serif;border:0;padding:8px 16px;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+.controls button[aria-pressed=true]{background:var(--ink);color:white}
+.line{margin:16px 0;font-weight:600}
+.line>span{width:83px}
+.line b{width:80px;text-align:right}
+.track{flex:1;background:var(--wash);height:22px;border-radius:3px;overflow:hidden}
+.track div{height:100%;width:var(--score);background:#547581;transition:width .35s ease}
+.line.mid .track div{background:var(--accent)}
+.line.hi .track div{background:#183945}
+#bars.time .track div{width:var(--time)}
+main figcaption{display:block;color:var(--muted);font:15px/1.55 "Segoe UI",sans-serif;margin:18px 0 0}
+main section{border-top:1px solid var(--line);padding-top:32px;margin-top:42px}
+main table{width:100%;font-size:16px;border-collapse:collapse;background:transparent}
+main td,main th{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;background:transparent}
+main td:first-child,main th:first-child{text-align:left;padding-left:0}
+main tr:last-child td{font-weight:700}
+main td.best{background:#d9ece5;color:#005349;font-weight:700}
+main details{border:0;border-bottom:1px solid var(--line);padding:16px 0;background:transparent}
+main summary{cursor:pointer;font-weight:650;font-size:17px}
+main details p,main section p{line-height:1.65;margin:12px 0;max-width:76ch}
+main .note{font-size:14px;color:var(--muted)}
+@media(max-width:580px){main{padding-top:18px}.mast{gap:2px}.stats small{font-size:12px}.stats div+div{padding-left:2%}.line{gap:7px;font-size:14px}.line>span{width:61px}.line b{width:62px}main table{font-size:13px}main td,main th{padding:9px 4px}.meta1{font-size:11px}main .intro{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.track div{transition:none}}
+</style></head>
+<body><main>
+<header>
+<div class="mast"><strong>BASE / Deep Research</strong><span>GPT-6.3 Astra · 20.12.2026</span></div>
+<h1>Medium đạt 93 điểm trong 85 giây</h1>
+<p class="intro">Với cùng đề nghiên cứu Visual Explainer, Medium hơn Low 6 điểm và mất thêm 19 giây. High cần thêm 68 giây để đạt 98 điểm và phát hiện rủi ro trong lệnh cài đặt.</p>
+<div class="stats">
+<div><span class="meta1">Low</span><b>66 giây</b><small>87 điểm · nhanh nhất</small></div>
+<div class="pick"><span class="meta1">Medium</span><b>85 giây</b><small>93 điểm · cân bằng</small></div>
+<div><span class="meta1">High</span><b>153 giây</b><small>98 điểm · cao nhất</small></div>
+</div></header>
+<figure>
+<div class="ctrl"><strong id="metric">Điểm chất lượng</strong><div class="controls" role="group" aria-label="Chọn chỉ số"><button type="button" aria-pressed="true">Điểm</button><button type="button" aria-pressed="false">Thời gian</button></div></div>
+<div id="bars" aria-live="polite">
+<div class="line"><span>Low</span><div class="track"><div style="--score:87%;--time:36.667%"></div></div><b>87/100</b></div>
+<div class="line mid"><span>Medium</span><div class="track"><div style="--score:93%;--time:47.222%"></div></div><b>93/100</b></div>
+<div class="line hi"><span>High</span><div class="track"><div style="--score:98%;--time:85%"></div></div><b>98/100</b></div>
+</div>
+<figcaption id="caption">High hơn Low 11 điểm trên thang 100. Mỗi mức chỉ có một lượt, cùng giới hạn 750 từ.</figcaption>
+</figure>
+<section><h2>Điểm khác biệt nằm ở đâu?</h2>
+<table><thead><tr><th>Tiêu chí</th><th>Low</th><th>Medium</th><th>High</th></tr></thead><tbody>
+<tr><td>Độ chính xác</td><td>19</td><td>18</td><td class="best">20</td></tr>
+<tr><td>Bằng chứng</td><td>18</td><td>19</td><td class="best">20</td></tr>
+<tr><td>Chiều sâu</td><td>16</td><td>19</td><td class="best">20</td></tr>
+<tr><td>Phân tích rủi ro</td><td>16</td><td class="best">19</td><td class="best">19</td></tr>
+<tr><td>Ứng dụng</td><td>18</td><td>18</td><td class="best">19</td></tr>
+<tr><td>Tổng / 100</td><td>87</td><td>93</td><td class="best">98</td></tr>
+</tbody></table>
+<p class="note">Mỗi tiêu chí tối đa 20 điểm. Ô xanh đánh dấu điểm cao nhất từng hàng. Trợ lý chấm khi đã biết mức effort.</p>
+</section>
+<section><h2>Ba phát hiện đáng kiểm tra</h2>
+<details open><summary>Low · Trang HTML có thể tải phông chữ ngoài</summary><p>Low nhận ra liên kết Google Fonts. Medium mô tả phông chữ được nhúng, nên mất điểm chính xác. High cũng phát hiện liên kết này. <a href="https://github.com/nicobailon/visual-explainer/blob/916b21212eac7ed002d00ef5dd12695099775521/plugins/visual-explainer/kit/render.mjs#L178-L180">Xem bộ dựng gốc</a>.</p></details>
+<details><summary>Medium · Mô hình trạng thái có thể chạy mã Node.js</summary><p>Giới hạn 10 giây và 2.000 trạng thái không cô lập quyền thực thi. Medium còn chỉ ra bước kiểm chứng nhận định trong báo cáo thay đổi. <a href="https://github.com/nicobailon/visual-explainer/blob/916b21212eac7ed002d00ef5dd12695099775521/plugins/visual-explainer/kit/machine.mjs#L36-L51">Kiểm tra giới hạn</a> · <a href="https://github.com/nicobailon/visual-explainer/blob/916b21212eac7ed002d00ef5dd12695099775521/plugins/visual-explainer/commands/fact-check.md">Đọc quy trình kiểm chứng</a>.</p></details>
+<details><summary>High · Cài đặt có thể ghi đè prompt</summary><p>Đoạn PowerShell sao chép prompt với tùy chọn ghi đè. High cũng phát hiện bộ dựng chạy trước khi kiểm tra cờ <code>--lint</code>. <a href="https://github.com/nicobailon/visual-explainer/blob/916b21212eac7ed002d00ef5dd12695099775521/README.md#L276-L291">Xem PowerShell</a> · <a href="https://github.com/nicobailon/visual-explainer/blob/916b21212eac7ed002d00ef5dd12695099775521/plugins/visual-explainer/kit/render.mjs#L261-L272">Xem thứ tự xử lý</a>.</p></details>
+<p>Trong ba lượt này, Low phù hợp để khảo sát, Medium để nghiên cứu thường ngày và High để đánh giá trước khi tích hợp. Đây là gợi ý cho lần thử tiếp theo. Bạn vẫn quyết định model mặc định.</p>
+</section>
+<section><h2>Cách đọc số liệu</h2>
+<p>Ba subagent độc lập cùng đọc <a href="https://github.com/nicobailon/visual-explainer/blob/916b21212eac7ed002d00ef5dd12695099775521/README.md">Visual Explainer ở commit 916b212</a> qua BASE d887f75. Đề bài yêu cầu phân tích kiến trúc, khả năng dùng với Codex, rủi ro và kế hoạch thử nghiệm. Các lượt chỉ đọc mã nguồn.</p>
+<p>Đồng hồ tính từ lúc bắt đầu đến trước khi viết câu trả lời. Low và Medium chạy song song, High chạy riêng. Chưa đo token, chi phí hoặc độ biến thiên qua nhiều lần chạy.</p>
+<p class="note">Nguồn · Ba báo cáo trong phiên Codex ngày 20/12/2026 và bảng chấm ban đầu. <a href="runs.csv">Tải dữ liệu CSV</a></p>
+</section>
+</main>
+<script>
+const buttons=document.querySelectorAll('.controls button');
+buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ document.getElementById('bars').classList.toggle('time',!!i);
+ document.getElementById('metric').textContent=i?'Thời gian nghiên cứu':'Điểm chất lượng';
+ document.querySelectorAll('#bars b').forEach((b,j)=>b.textContent=i?[66,85,153][j]+' giây':[87,93,98][j]+'/100');
+ document.getElementById('caption').textContent=i?'Thang 0–180 giây. High mất 2,32 lần thời gian của Low. Chưa tính thời gian viết báo cáo.':'High hơn Low 11 điểm trên thang 100. Mỗi mức chỉ có một lượt, cùng giới hạn 750 từ.';
+}));
+</script></body></html>

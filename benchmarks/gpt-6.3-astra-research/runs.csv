@@ -1,0 +1,4 @@
+model,effort,start_utc,end_before_answer_utc,seconds,accuracy,evidence,depth,risk,utility,total,tokens
+gpt-6.3-astra,low,2026-12-20T15:10:12Z,2026-12-20T15:11:18Z,66,19,18,16,16,18,87,
+gpt-6.3-astra,medium,2026-12-20T15:10:18Z,2026-12-20T15:11:43Z,85,18,19,19,19,18,93,
+gpt-6.3-astra,high,2026-12-20T15:20:30Z,2026-12-20T15:23:03Z,153,20,20,20,19,19,98,

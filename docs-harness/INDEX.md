@@ -38,6 +38,10 @@ or a User-reported change to a loaded file. Then repeat retrieval.
 7. Read only metadata for `plans/active/` (ID, title, status, priority,
    references) and nested `tickets/active/**/ticket.md` (identity, status).
 
+For Codex deep research, including repository studies routed by BaleSBH,
+apply [researcher selection](RESEARCHER.md) before source collection.
+For requested HTML reports use [Visual Explainer](../.agents/skills/visual-explainer/SKILL.md).
+
 Load bodies as needed, including proposals with their ticket or plan.
 Read completed history only by request or dependency. Before resuming
 an experiment, check its scope and decision. Current policy governs.

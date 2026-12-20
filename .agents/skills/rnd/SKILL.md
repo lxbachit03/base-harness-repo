@@ -5,6 +5,8 @@ description: Deep-dive R&D on an external repository, skill, plugin, mod or MCP 
 
 # RnD
 
+On Codex follow [researcher selection](../../../docs-harness/RESEARCHER.md) before deep research.
+
 Research one **target** (a repository, skill, plugin, mod or MCP server) until the
 evidence supports a **verdict** on its fit for this Harness repository. The run
 reads and reports. It installs nothing, runs none of the target's code, and changes
