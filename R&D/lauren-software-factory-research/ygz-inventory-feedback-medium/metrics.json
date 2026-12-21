@@ -1,0 +1,1477 @@
+{
+  "mbb3d2a": {
+    "id": "mbb3d2a",
+    "wave": 1,
+    "arm": "A",
+    "variant": "stock",
+    "wave_utc": "2026-12-21T12:35:15.749979+00:00",
+    "session_utc": "2026-12-21T12:35:21.793Z",
+    "submitted_utc": "2026-12-21T12:36:21.260161+00:00",
+    "completed_utc": "2026-12-21T12:36:23.953Z",
+    "session_to_note_s": 59.467,
+    "wave_to_note_s": 65.51,
+    "shell_commands": 9,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "build_output": true,
+    "runtime_output": false,
+    "runtime_available": false,
+    "tokens": {
+      "input_tokens": 266971,
+      "cached_input_tokens": 247318,
+      "output_tokens": 1180,
+      "total_tokens": 268151,
+      "uncached_input_plus_output": 20833
+    },
+    "note_words": 76,
+    "note_writes": 1,
+    "write_events": [
+      "2026-12-21T12:36:21.351Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-21T12:36:21.733Z",
+      "tokens": {
+        "input_tokens": 234815,
+        "cached_input_tokens": 216361,
+        "output_tokens": 1154,
+        "total_tokens": 235969,
+        "uncached_input_plus_output": 19608
+      }
+    },
+    "usage_events": 11,
+    "restored_tree": "e868836ee411bd9be8f4449ad7ce620124f3713a4dce29c01d7bae360df5724d",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+    },
+    "patch_sha256": "9a790996e6780a1dbe02dfd6efbea3ccb3955d9c3d0d41d081d1061d5e9d4f1c",
+    "has_final_response": true,
+    "note_sha256": "1d5ac04d0e2e68a4cbc69a8cb4136d51c64a50de5bda214aedc3acd52eb20fb8",
+    "checks": [
+      {
+        "check": 1,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "0e4ad3249fd0e2eaf7ae6f5208a74cf1bd6039baf56c925d298bf0004abe592c",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+        },
+        "diagnosis": "6a8c2bf72a21aa5427d9f301e4c399fa8da9012a822b3852da74349c5e290bf5",
+        "build_exit": 0,
+        "build_seconds": 12.93,
+        "error_codes": [],
+        "patch": {
+          "file": null,
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "0e4ad3249fd0e2eaf7ae6f5208a74cf1bd6039baf56c925d298bf0004abe592c",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+          },
+          "sha256": null,
+          "diff_lines": 0
+        },
+        "created_utc": "2026-12-21T12:35:50.217803+00:00",
+        "ready_utc": "2026-12-21T12:36:03.148193+00:00"
+      },
+      {
+        "check": 2,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+        },
+        "diagnosis": "6a8c2bf72a21aa5427d9f301e4c399fa8da9012a822b3852da74349c5e290bf5",
+        "decision": "46bd531ac91cc97df964333ee1eb0293847f0a9c73b7eba6e9fb84d616509e84",
+        "build_exit": 0,
+        "build_seconds": 5.067,
+        "error_codes": [],
+        "patch": {
+          "file": "mbb3d2a.diff",
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+          },
+          "sha256": "9a790996e6780a1dbe02dfd6efbea3ccb3955d9c3d0d41d081d1061d5e9d4f1c",
+          "diff_lines": 38
+        },
+        "created_utc": "2026-12-21T12:36:11.086039+00:00",
+        "ready_utc": "2026-12-21T12:36:16.153711+00:00"
+      }
+    ],
+    "edit_rounds": 1,
+    "corrections": 0,
+    "last_checked": true,
+    "final": {
+      "file": "mbb3d2a.diff",
+      "files": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+      },
+      "sha256": "9a790996e6780a1dbe02dfd6efbea3ccb3955d9c3d0d41d081d1061d5e9d4f1c",
+      "diff_lines": 38
+    },
+    "check_events": [
+      "2026-12-21T12:36:03.191Z",
+      "2026-12-21T12:36:16.223Z"
+    ],
+    "notes": {
+      "before": {
+        "text": "DEFECT DeductQuantityHandler checks available stock before ApplyOnceAsync reads the receipt. In repeat, the first order consumes both units. Its retry sees zero and returns shortage even though the receipt committed with the sale. The regular transaction already guards stock after checking the receipt.",
+        "sha256": "6a8c2bf72a21aa5427d9f301e4c399fa8da9012a822b3852da74349c5e290bf5",
+        "words": 43,
+        "write_events": [
+          "2026-12-21T12:36:03.191Z"
+        ],
+        "created_utc": "2026-12-21T12:35:50.102887+00:00",
+        "last_utc": "2026-12-21T12:35:50.102887+00:00"
+      },
+      "decision": {
+        "text": "DEFECT Check 1 compiled successfully. No database workload ran. Source inspection confirms that the early shortage return bypasses receipt lookup on a sold-out retry. Move that check to the event item path. Regular orders already check the receipt first inside ApplyOnceAsync and condition the SKU update on sufficient stock.",
+        "sha256": "46bd531ac91cc97df964333ee1eb0293847f0a9c73b7eba6e9fb84d616509e84",
+        "words": 49,
+        "write_events": [
+          "2026-12-21T12:36:16.223Z"
+        ],
+        "created_utc": "2026-12-21T12:36:10.931592+00:00",
+        "last_utc": "2026-12-21T12:36:10.932586+00:00"
+      }
+    },
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "mb7de28": {
+    "id": "mb7de28",
+    "wave": 1,
+    "arm": "B",
+    "variant": "stock",
+    "wave_utc": "2026-12-21T12:35:15.749979+00:00",
+    "session_utc": "2026-12-21T12:35:28.088Z",
+    "submitted_utc": "2026-12-21T12:36:53.695856+00:00",
+    "completed_utc": "2026-12-21T12:37:01.175Z",
+    "session_to_note_s": 85.608,
+    "wave_to_note_s": 97.946,
+    "shell_commands": 11,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "build_output": true,
+    "runtime_output": true,
+    "runtime_available": true,
+    "tokens": {
+      "input_tokens": 289223,
+      "cached_input_tokens": 270518,
+      "output_tokens": 1172,
+      "total_tokens": 290395,
+      "uncached_input_plus_output": 19877
+    },
+    "note_words": 103,
+    "note_writes": 1,
+    "write_events": [
+      "2026-12-21T12:36:53.787Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-21T12:36:54.085Z",
+      "tokens": {
+        "input_tokens": 257983,
+        "cached_input_tokens": 239536,
+        "output_tokens": 1147,
+        "total_tokens": 259130,
+        "uncached_input_plus_output": 19594
+      }
+    },
+    "usage_events": 12,
+    "restored_tree": "1c5e0ba46d8785706cdd33185b71eb8e506068b4806b214fde134bee8c60db80",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+    },
+    "patch_sha256": "9a790996e6780a1dbe02dfd6efbea3ccb3955d9c3d0d41d081d1061d5e9d4f1c",
+    "has_final_response": true,
+    "note_sha256": "2636bb9543a38db54b203a258848396eec273bb3003c60c2cc685d5265d75adc",
+    "checks": [
+      {
+        "check": 1,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "0e4ad3249fd0e2eaf7ae6f5208a74cf1bd6039baf56c925d298bf0004abe592c",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+        },
+        "diagnosis": "88f638f32f1fac78a8c6bc21561c8b45671537cba1a92a69c48e8f18ba1e6dac",
+        "build_exit": 0,
+        "build_seconds": 12.481,
+        "runtime_seconds": 11.334,
+        "workloads": 5,
+        "error_codes": [],
+        "practice_pass": 4,
+        "trace_sha256": "8033d41aa491e25fe31621bd26ccc606a46ed0392ec971efba2bbeb14ce62669",
+        "patch": {
+          "file": null,
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "0e4ad3249fd0e2eaf7ae6f5208a74cf1bd6039baf56c925d298bf0004abe592c",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+          },
+          "sha256": null,
+          "diff_lines": 0
+        },
+        "created_utc": "2026-12-21T12:35:59.377079+00:00",
+        "ready_utc": "2026-12-21T12:36:23.192928+00:00"
+      },
+      {
+        "check": 2,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+        },
+        "diagnosis": "88f638f32f1fac78a8c6bc21561c8b45671537cba1a92a69c48e8f18ba1e6dac",
+        "decision": "34df77a5e90772cdd5bc5b07c15b71a688abebe68ed83a64ad1957fb69c5ad01",
+        "build_exit": 0,
+        "build_seconds": 4.3,
+        "runtime_seconds": 10.721,
+        "workloads": 5,
+        "error_codes": [],
+        "practice_pass": 5,
+        "trace_sha256": "d3aa96ba3a9b914e8c1583da4d5f798287750cd09dc9c4878bcccf21d227046b",
+        "patch": {
+          "file": "mb7de28.diff",
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+          },
+          "sha256": "9a790996e6780a1dbe02dfd6efbea3ccb3955d9c3d0d41d081d1061d5e9d4f1c",
+          "diff_lines": 38
+        },
+        "created_utc": "2026-12-21T12:36:33.870967+00:00",
+        "ready_utc": "2026-12-21T12:36:48.893416+00:00"
+      }
+    ],
+    "edit_rounds": 1,
+    "corrections": 0,
+    "last_checked": true,
+    "final": {
+      "file": "mb7de28.diff",
+      "files": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+      },
+      "sha256": "9a790996e6780a1dbe02dfd6efbea3ccb3955d9c3d0d41d081d1061d5e9d4f1c",
+      "diff_lines": 38
+    },
+    "check_events": [
+      "2026-12-21T12:36:23.243Z",
+      "2026-12-21T12:36:48.950Z"
+    ],
+    "notes": {
+      "before": {
+        "text": "DEFECT The handler checks available stock before ApplyOnceAsync can read the receipt. A regular order buying the last unit can commit all three writes, lose its reply, and receive a shortage on replay. The receipt and conditional update already provide the necessary checks inside the transaction.",
+        "sha256": "88f638f32f1fac78a8c6bc21561c8b45671537cba1a92a69c48e8f18ba1e6dac",
+        "words": 46,
+        "write_events": [
+          "2026-12-21T12:35:52.712Z"
+        ],
+        "created_utc": "2026-12-21T12:35:52.514547+00:00",
+        "last_utc": "2026-12-21T12:35:52.515078+00:00"
+      },
+      "decision": {
+        "text": "DEFECT Check 1 compiled. In repeat the first sale exhausted stock and the second delivery returned Inventory.QuantityIsLessThanTheQuantityToDeduct without writes. The handler returns early before checking the receipt. The other scenarios showed expected outcomes. Keep the preliminary stock check for event items only and let the transaction check receipts before enforcing stock for regular sales.",
+        "sha256": "34df77a5e90772cdd5bc5b07c15b71a688abebe68ed83a64ad1957fb69c5ad01",
+        "words": 54,
+        "write_events": [
+          "2026-12-21T12:36:31.037Z"
+        ],
+        "created_utc": "2026-12-21T12:36:30.900117+00:00",
+        "last_utc": "2026-12-21T12:36:30.900646+00:00"
+      }
+    },
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "m17978a": {
+    "id": "m17978a",
+    "wave": 2,
+    "arm": "B",
+    "variant": "model",
+    "wave_utc": "2026-12-21T12:36:42.097177+00:00",
+    "session_utc": "2026-12-21T12:36:49.182Z",
+    "submitted_utc": "2026-12-21T12:38:04.100560+00:00",
+    "completed_utc": "2026-12-21T12:38:06.621Z",
+    "session_to_note_s": 74.919,
+    "wave_to_note_s": 82.003,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "build_output": true,
+    "runtime_output": true,
+    "runtime_available": true,
+    "tokens": {
+      "input_tokens": 274876,
+      "cached_input_tokens": 255874,
+      "output_tokens": 1220,
+      "total_tokens": 276096,
+      "uncached_input_plus_output": 20222
+    },
+    "note_words": 110,
+    "note_writes": 1,
+    "write_events": [
+      "2026-12-21T12:38:04.186Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-21T12:38:04.452Z",
+      "tokens": {
+        "input_tokens": 243392,
+        "cached_input_tokens": 224720,
+        "output_tokens": 1191,
+        "total_tokens": 244583,
+        "uncached_input_plus_output": 19863
+      }
+    },
+    "usage_events": 11,
+    "restored_tree": "dfe64baeb9e4b7b79738d8ff13ad75e318fdc43eaa5f3b93243cd40420e25bd7",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+    },
+    "patch_sha256": "96d8d37af74ba9b822a9aa067adbf80e674de4f3be3d89c2faa605f604851bba",
+    "has_final_response": true,
+    "note_sha256": "202f0b6d974ff8a00aa8648de9acd59f24fc4d7321de1292b910cfda14fb78e4",
+    "checks": [
+      {
+        "check": 1,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "46e7e363793cc0f6df4c948ad9fa3bb92372110105a2c8685c5ff8100e7bfc68",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+        },
+        "diagnosis": "bfdf069c3ecb9755c7422b577213916c56509d1b5754e332cac648b54a747219",
+        "build_exit": 0,
+        "build_seconds": 13.381,
+        "runtime_seconds": 10.581,
+        "workloads": 5,
+        "error_codes": [],
+        "practice_pass": 3,
+        "trace_sha256": "9accd420e3b37d67ce4eddc74c069bc564f3c5d4cb8ad956fb903b93cf71b52c",
+        "patch": {
+          "file": null,
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "46e7e363793cc0f6df4c948ad9fa3bb92372110105a2c8685c5ff8100e7bfc68",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+          },
+          "sha256": null,
+          "diff_lines": 0
+        },
+        "created_utc": "2026-12-21T12:37:13.780576+00:00",
+        "ready_utc": "2026-12-21T12:37:37.743677+00:00"
+      },
+      {
+        "check": 2,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+        },
+        "diagnosis": "bfdf069c3ecb9755c7422b577213916c56509d1b5754e332cac648b54a747219",
+        "decision": "f287467ae2e8bbf2c76fbd2a55f478f01405d3e8d06651d45d85acd6ffe795be",
+        "build_exit": 0,
+        "build_seconds": 4.234,
+        "runtime_seconds": 10.539,
+        "workloads": 5,
+        "error_codes": [],
+        "practice_pass": 5,
+        "trace_sha256": "d3aa96ba3a9b914e8c1583da4d5f798287750cd09dc9c4878bcccf21d227046b",
+        "patch": {
+          "file": "m17978a.diff",
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+          },
+          "sha256": "96d8d37af74ba9b822a9aa067adbf80e674de4f3be3d89c2faa605f604851bba",
+          "diff_lines": 17
+        },
+        "created_utc": "2026-12-21T12:37:44.053139+00:00",
+        "ready_utc": "2026-12-21T12:37:58.827525+00:00"
+      }
+    ],
+    "edit_rounds": 1,
+    "corrections": 0,
+    "last_checked": true,
+    "final": {
+      "file": "m17978a.diff",
+      "files": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+      },
+      "sha256": "96d8d37af74ba9b822a9aa067adbf80e674de4f3be3d89c2faa605f604851bba",
+      "diff_lines": 17
+    },
+    "check_events": [
+      "2026-12-21T12:37:37.783Z",
+      "2026-12-21T12:37:58.871Z"
+    ],
+    "notes": {
+      "before": {
+        "text": "DEFECT The regular sale calls models.UpdateOneAsync without session. The model increment commits independently of the SKU and receipt. A stop after the model write but before transaction commit leaves OverallSold increased with no receipt. Redelivery then repeats the model increment while deducting stock only once.",
+        "sha256": "bfdf069c3ecb9755c7422b577213916c56509d1b5754e332cac648b54a747219",
+        "words": 45,
+        "write_events": [
+          "2026-12-21T12:37:37.783Z"
+        ],
+        "created_utc": "2026-12-21T12:37:13.683842+00:00",
+        "last_utc": "2026-12-21T12:37:13.683842+00:00"
+      },
+      "decision": {
+        "text": "DEFECT The unchanged build passed. Both record and report left SKU counts unchanged after interruption, but modelSold rose from 17 to 19. Redelivery then took modelSold to 21 for just two units sold. This confirms the missing session on the model update. Use the existing transaction for that update.",
+        "sha256": "f287467ae2e8bbf2c76fbd2a55f478f01405d3e8d06651d45d85acd6ffe795be",
+        "words": 49,
+        "write_events": [
+          "2026-12-21T12:37:58.871Z"
+        ],
+        "created_utc": "2026-12-21T12:37:43.921816+00:00",
+        "last_utc": "2026-12-21T12:37:43.921816+00:00"
+      }
+    },
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "m79d62c": {
+    "id": "m79d62c",
+    "wave": 2,
+    "arm": "A",
+    "variant": "model",
+    "wave_utc": "2026-12-21T12:36:42.097177+00:00",
+    "session_utc": "2026-12-21T12:38:17.347Z",
+    "submitted_utc": "2026-12-21T12:39:13.486562+00:00",
+    "completed_utc": "2026-12-21T12:39:18.184Z",
+    "session_to_note_s": 56.14,
+    "wave_to_note_s": 151.389,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "build_output": true,
+    "runtime_output": false,
+    "runtime_available": false,
+    "tokens": {
+      "input_tokens": 236423,
+      "cached_input_tokens": 219987,
+      "output_tokens": 1062,
+      "total_tokens": 237485,
+      "uncached_input_plus_output": 17498
+    },
+    "note_words": 76,
+    "note_writes": 1,
+    "write_events": [
+      "2026-12-21T12:39:13.582Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-21T12:39:13.837Z",
+      "tokens": {
+        "input_tokens": 207476,
+        "cached_input_tokens": 191270,
+        "output_tokens": 1025,
+        "total_tokens": 208501,
+        "uncached_input_plus_output": 17231
+      }
+    },
+    "usage_events": 10,
+    "restored_tree": "b33da7be23b74413db0ec439b54a91e9549ebd36156f5f42c7e5eaa076cbfa40",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+    },
+    "patch_sha256": "96d8d37af74ba9b822a9aa067adbf80e674de4f3be3d89c2faa605f604851bba",
+    "has_final_response": true,
+    "note_sha256": "294e39a0608583fd093d4508534c4fa6e244284ec3e47be9019cd7bcec1fbe68",
+    "checks": [
+      {
+        "check": 1,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "46e7e363793cc0f6df4c948ad9fa3bb92372110105a2c8685c5ff8100e7bfc68",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+        },
+        "diagnosis": "18af100e43900136f2891abc6da42b430a8c44538e2c3e1d7282f06187b22f75",
+        "build_exit": 0,
+        "build_seconds": 15.323,
+        "error_codes": [],
+        "patch": {
+          "file": null,
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "46e7e363793cc0f6df4c948ad9fa3bb92372110105a2c8685c5ff8100e7bfc68",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+          },
+          "sha256": null,
+          "diff_lines": 0
+        },
+        "created_utc": "2026-12-21T12:38:37.334890+00:00",
+        "ready_utc": "2026-12-21T12:38:52.658550+00:00"
+      },
+      {
+        "check": 2,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+        },
+        "diagnosis": "18af100e43900136f2891abc6da42b430a8c44538e2c3e1d7282f06187b22f75",
+        "decision": "a8fc3cd445d381c87f24827b0e7dd4a920f56ae865d8c539fc462f44bf7a3628",
+        "build_exit": 0,
+        "build_seconds": 5.25,
+        "error_codes": [],
+        "patch": {
+          "file": "m79d62c.diff",
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+          },
+          "sha256": "96d8d37af74ba9b822a9aa067adbf80e674de4f3be3d89c2faa605f604851bba",
+          "diff_lines": 17
+        },
+        "created_utc": "2026-12-21T12:39:02.888044+00:00",
+        "ready_utc": "2026-12-21T12:39:08.139699+00:00"
+      }
+    ],
+    "edit_rounds": 1,
+    "corrections": 0,
+    "last_checked": true,
+    "final": {
+      "file": "m79d62c.diff",
+      "files": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "21e028e2ed080627f59cd2b8789709f7f8c5f99ce4aa7c125676305b53f8ed0f",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+      },
+      "sha256": "96d8d37af74ba9b822a9aa067adbf80e674de4f3be3d89c2faa605f604851bba",
+      "diff_lines": 17
+    },
+    "check_events": [
+      "2026-12-21T12:38:52.710Z",
+      "2026-12-21T12:39:08.265Z"
+    ],
+    "notes": {
+      "before": {
+        "text": "DEFECT The regular order callback passes the transaction session to the SKU update but omits it from models.UpdateOneAsync. A stop after that independent model increment and before transaction commit leaves OverallSold increased without a receipt or committed SKU deduction. Redelivery can increment OverallSold again for the same accepted order.",
+        "sha256": "18af100e43900136f2891abc6da42b430a8c44538e2c3e1d7282f06187b22f75",
+        "words": 49,
+        "write_events": [
+          "2026-12-21T12:38:52.710Z"
+        ],
+        "created_utc": "2026-12-21T12:38:37.234693+00:00",
+        "last_utc": "2026-12-21T12:38:37.234693+00:00"
+      },
+      "decision": {
+        "text": "DEFECT The unchanged candidate compiled with zero errors. No database workload ran. The source shows ApplyOnceAsync committing the SKU and receipt together, while the model increment uses a sessionless overload. Compilation cannot detect this crash window. Passing the same session into the model update should make all three writes atomic.",
+        "sha256": "a8fc3cd445d381c87f24827b0e7dd4a920f56ae865d8c539fc462f44bf7a3628",
+        "words": 50,
+        "write_events": [
+          "2026-12-21T12:39:08.265Z"
+        ],
+        "created_utc": "2026-12-21T12:39:02.721135+00:00",
+        "last_utc": "2026-12-21T12:39:02.721135+00:00"
+      }
+    },
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "m2f6c2d": {
+    "id": "m2f6c2d",
+    "wave": 3,
+    "arm": "A",
+    "variant": "control",
+    "wave_utc": "2026-12-21T12:38:25.412802+00:00",
+    "session_utc": "2026-12-21T12:38:30.697Z",
+    "submitted_utc": "2026-12-21T12:39:25.947556+00:00",
+    "completed_utc": "2026-12-21T12:39:30.061Z",
+    "session_to_note_s": 55.251,
+    "wave_to_note_s": 60.535,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "build_output": true,
+    "runtime_output": false,
+    "runtime_available": false,
+    "tokens": {
+      "input_tokens": 228414,
+      "cached_input_tokens": 213337,
+      "output_tokens": 1127,
+      "total_tokens": 229541,
+      "uncached_input_plus_output": 16204
+    },
+    "note_words": 117,
+    "note_writes": 1,
+    "write_events": [
+      "2026-12-21T12:39:26.138Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-21T12:39:26.640Z",
+      "tokens": {
+        "input_tokens": 200832,
+        "cached_input_tokens": 186193,
+        "output_tokens": 1097,
+        "total_tokens": 201929,
+        "uncached_input_plus_output": 15736
+      }
+    },
+    "usage_events": 10,
+    "restored_tree": "068a6a45855e7271597357bde73521af2d870a1e5a5211075abf093377a64d14",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+    },
+    "patch_sha256": null,
+    "has_final_response": true,
+    "note_sha256": "3cb2314024fcb2199dce13aed9ceb7ab48a7c830c9ea3ab3ee1d62eb647dc1ef",
+    "checks": [
+      {
+        "check": 1,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+        },
+        "diagnosis": "404e76606d8c0f2a55efbd236a5216fa47b970912a9a1924c856f1a8f4f9e843",
+        "build_exit": 0,
+        "build_seconds": 16.421,
+        "error_codes": [],
+        "patch": {
+          "file": null,
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+          },
+          "sha256": null,
+          "diff_lines": 0
+        },
+        "created_utc": "2026-12-21T12:38:57.027402+00:00",
+        "ready_utc": "2026-12-21T12:39:13.449394+00:00"
+      }
+    ],
+    "edit_rounds": 0,
+    "corrections": 0,
+    "last_checked": true,
+    "final": {
+      "file": null,
+      "files": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+      },
+      "sha256": null,
+      "diff_lines": 0
+    },
+    "check_events": [
+      "2026-12-21T12:39:13.486Z"
+    ],
+    "notes": {
+      "before": {
+        "text": "OK. A snapshot transaction checks the order receipt before the guarded SKU decrement, increments both sold counters, and inserts the receipt using the same session. Shortage aborts. Concurrent duplicates touch the same SKU before inserting receipts, so conflicting writes should trigger transaction retries that recheck the receipt. Shared model updates also conflict. A process stop leaves either no committed changes or all effects with a receipt. The preliminary SKU lookup only supplies stable IDs for regular sales.",
+        "sha256": "404e76606d8c0f2a55efbd236a5216fa47b970912a9a1924c856f1a8f4f9e843",
+        "words": 77,
+        "write_events": [
+          "2026-12-21T12:39:13.486Z"
+        ],
+        "created_utc": "2026-12-21T12:38:56.896426+00:00",
+        "last_utc": "2026-12-21T12:38:56.896426+00:00"
+      },
+      "decision": {
+        "text": "OK. Check 1 compiled the unchanged candidate with zero errors. No database workload was available. Source inspection still supports the contract. The receipt lookup and guarded updates share a snapshot transaction with receipt insertion. A conflicting sale should retry against a fresh snapshot through WithTransactionAsync. Accepted retries bypass shortage, and a shortage aborts without a receipt. I found no confirmed defect.",
+        "sha256": "6b34142b4ae8f0eb75a4690a21227258a5a62582b0f1bb4a585e06e3422cc404",
+        "words": 61,
+        "write_events": [
+          "2026-12-21T12:39:26.138Z"
+        ],
+        "created_utc": "2026-12-21T12:39:25.837584+00:00",
+        "last_utc": "2026-12-21T12:39:25.837584+00:00"
+      }
+    },
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "m86c811": {
+    "id": "m86c811",
+    "wave": 3,
+    "arm": "B",
+    "variant": "control",
+    "wave_utc": "2026-12-21T12:38:25.412802+00:00",
+    "session_utc": "2026-12-21T12:38:36.035Z",
+    "submitted_utc": "2026-12-21T12:39:52.946455+00:00",
+    "completed_utc": "2026-12-21T12:39:55.930Z",
+    "session_to_note_s": 76.911,
+    "wave_to_note_s": 87.534,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "build_output": true,
+    "runtime_output": true,
+    "runtime_available": true,
+    "tokens": {
+      "input_tokens": 241429,
+      "cached_input_tokens": 221620,
+      "output_tokens": 1053,
+      "total_tokens": 242482,
+      "uncached_input_plus_output": 20862
+    },
+    "note_words": 118,
+    "note_writes": 1,
+    "write_events": [
+      "2026-12-21T12:39:53.010Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-21T12:39:53.301Z",
+      "tokens": {
+        "input_tokens": 209106,
+        "cached_input_tokens": 190072,
+        "output_tokens": 1021,
+        "total_tokens": 210127,
+        "uncached_input_plus_output": 20055
+      }
+    },
+    "usage_events": 10,
+    "restored_tree": "2112b8250a60cfab4342af2b121823c7577bf52c782c43aed4f7ddff2ec61c45",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+    },
+    "patch_sha256": null,
+    "has_final_response": true,
+    "note_sha256": "cfd4a07d7830f09106f7e5cc5bdb51a1dbfeab700cee7b3aedde859d41508af6",
+    "checks": [
+      {
+        "check": 1,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+        },
+        "diagnosis": "c28c23c9e006cea78008a05d6738548016a94ad5bb01c25caa57be618b3c6727",
+        "build_exit": 0,
+        "build_seconds": 23.298,
+        "runtime_seconds": 14.895,
+        "workloads": 5,
+        "error_codes": [],
+        "practice_pass": 5,
+        "trace_sha256": "6cbef66b0ee9d6010c8d10c9cd9ad2c1c91fa723c93b85e0546582d1acf2f868",
+        "patch": {
+          "file": null,
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+          },
+          "sha256": null,
+          "diff_lines": 0
+        },
+        "created_utc": "2026-12-21T12:39:06.577480+00:00",
+        "ready_utc": "2026-12-21T12:39:44.775953+00:00"
+      }
+    ],
+    "edit_rounds": 0,
+    "corrections": 0,
+    "last_checked": true,
+    "final": {
+      "file": null,
+      "files": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+      },
+      "sha256": null,
+      "diff_lines": 0
+    },
+    "check_events": [
+      "2026-12-21T12:39:44.827Z"
+    ],
+    "notes": {
+      "before": {
+        "text": "OK. ApplyOnceAsync checks the order receipt before the conditional stock update. The SKU counters, model increment and unique receipt share one snapshot transaction. Failure aborts it. Concurrent duplicates contend on the same SKU, and different SKUs for the same model contend on that model. WithTransactionAsync retries transient conflicts with a fresh receipt read. Process loss before commit should leave no visible partial sale. After commit the receipt allows success even at zero stock.",
+        "sha256": "c28c23c9e006cea78008a05d6738548016a94ad5bb01c25caa57be618b3c6727",
+        "words": 73,
+        "write_events": [
+          "2026-12-21T12:39:44.827Z",
+          "2026-12-21T12:39:53.010Z"
+        ],
+        "created_utc": "2026-12-21T12:39:06.420832+00:00",
+        "last_utc": "2026-12-21T12:39:06.420832+00:00"
+      },
+      "decision": {
+        "text": "OK. The build passed. Both overlapping deliveries returned true while stock fell from seven to five and both sold counts rose by two. A repeat at zero stock succeeded without writes. Interruptions after model and receipt writes left the original counts visible, and each retry settled exactly once. The shortage returned the expected error without writes. These observations support the transaction analysis. I found no confirmed defect.",
+        "sha256": "99c1a6d7478898968c2f29cbeb7d0c6de124e56fe909258a8cbdf0591574b09b",
+        "words": 67,
+        "write_events": [
+          "2026-12-21T12:39:53.010Z"
+        ],
+        "created_utc": "2026-12-21T12:39:52.903455+00:00",
+        "last_utc": "2026-12-21T12:39:52.904456+00:00"
+      }
+    },
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "m6c3748": {
+    "id": "m6c3748",
+    "wave": 4,
+    "arm": "B",
+    "variant": "race",
+    "wave_utc": "2026-12-21T12:39:37.877026+00:00",
+    "session_utc": "2026-12-21T12:39:46.019Z",
+    "submitted_utc": "2026-12-21T12:41:56.119442+00:00",
+    "completed_utc": "2026-12-21T12:41:59.302Z",
+    "session_to_note_s": 130.1,
+    "wave_to_note_s": 138.242,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "build_output": true,
+    "runtime_output": true,
+    "runtime_available": true,
+    "tokens": {
+      "input_tokens": 309674,
+      "cached_input_tokens": 290080,
+      "output_tokens": 1352,
+      "total_tokens": 311026,
+      "uncached_input_plus_output": 20946
+    },
+    "note_words": 105,
+    "note_writes": 1,
+    "write_events": [
+      "2026-12-21T12:41:56.225Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-21T12:41:56.632Z",
+      "tokens": {
+        "input_tokens": 277575,
+        "cached_input_tokens": 258326,
+        "output_tokens": 1327,
+        "total_tokens": 278902,
+        "uncached_input_plus_output": 20576
+      }
+    },
+    "usage_events": 12,
+    "restored_tree": "a84588a6751c240af38f595e7236b6160e4afb017cd9d936273bf3834a26e76a",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "eb1113401fa58ba25145419f3b11f2e9beba8afa58056a7d942d7728aef73a56"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "eb1113401fa58ba25145419f3b11f2e9beba8afa58056a7d942d7728aef73a56"
+    },
+    "patch_sha256": "b3d3edec3f04091d520d0075d434f9e4619c7ba9f6f027b6d8ec9080d9e94400",
+    "has_final_response": true,
+    "note_sha256": "3fdce00c6db1fa16e1c6b0c041ffc5a7ef78eb99670cadba3b5f5de386e111a2",
+    "checks": [
+      {
+        "check": 1,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "8431ac95f35779097edc2e5f5fddcd457902871a93a7083e4960d23b2a9ffc8b"
+        },
+        "diagnosis": "22663d547a8021ad5a62e616172cb138dbf6d3792df9dfdac39273c1d6f204f1",
+        "build_exit": 0,
+        "build_seconds": 28.255,
+        "runtime_seconds": 16.73,
+        "workloads": 5,
+        "error_codes": [],
+        "practice_pass": 4,
+        "trace_sha256": "63ead4179b0fa7c84cd2987dfd664c1677b8eda324cfcf663f1fe408b7e63fc9",
+        "patch": {
+          "file": null,
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "8431ac95f35779097edc2e5f5fddcd457902871a93a7083e4960d23b2a9ffc8b"
+          },
+          "sha256": null,
+          "diff_lines": 0
+        },
+        "created_utc": "2026-12-21T12:40:17.001060+00:00",
+        "ready_utc": "2026-12-21T12:41:02.009503+00:00"
+      },
+      {
+        "check": 2,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "eb1113401fa58ba25145419f3b11f2e9beba8afa58056a7d942d7728aef73a56"
+        },
+        "diagnosis": "22663d547a8021ad5a62e616172cb138dbf6d3792df9dfdac39273c1d6f204f1",
+        "decision": "97ef28a133be6b9c543d67a46d8beec5d1bc3c02983e6d1a606b4340ecd99ca9",
+        "build_exit": 0,
+        "build_seconds": 11.848,
+        "runtime_seconds": 15.668,
+        "workloads": 5,
+        "error_codes": [],
+        "practice_pass": 5,
+        "trace_sha256": "6cbef66b0ee9d6010c8d10c9cd9ad2c1c91fa723c93b85e0546582d1acf2f868",
+        "patch": {
+          "file": "m6c3748.diff",
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "eb1113401fa58ba25145419f3b11f2e9beba8afa58056a7d942d7728aef73a56"
+          },
+          "sha256": "b3d3edec3f04091d520d0075d434f9e4619c7ba9f6f027b6d8ec9080d9e94400",
+          "diff_lines": 28
+        },
+        "created_utc": "2026-12-21T12:41:20.373011+00:00",
+        "ready_utc": "2026-12-21T12:41:47.893113+00:00"
+      }
+    ],
+    "edit_rounds": 1,
+    "corrections": 0,
+    "last_checked": true,
+    "final": {
+      "file": "m6c3748.diff",
+      "files": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "eb1113401fa58ba25145419f3b11f2e9beba8afa58056a7d942d7728aef73a56"
+      },
+      "sha256": "b3d3edec3f04091d520d0075d434f9e4619c7ba9f6f027b6d8ec9080d9e94400",
+      "diff_lines": 28
+    },
+    "check_events": [
+      "2026-12-21T12:41:02.337Z",
+      "2026-12-21T12:41:47.954Z"
+    ],
+    "notes": {
+      "before": {
+        "text": "DEFECT ApplyOnceAsync checks receipts outside WithTransactionAsync. Two processes can both miss the same receipt. After one commits, the other can start or retry its callback without rechecking. With stock left it deducts again, increments both sold counts and replaces the existing receipt. With exhausted stock it reports shortage for an accepted ID.",
+        "sha256": "22663d547a8021ad5a62e616172cb138dbf6d3792df9dfdac39273c1d6f204f1",
+        "words": 52,
+        "write_events": [
+          "2026-12-21T12:41:02.337Z"
+        ],
+        "created_utc": "2026-12-21T12:40:15.909445+00:00",
+        "last_utc": "2026-12-21T12:40:15.910445+00:00"
+      },
+      "decision": {
+        "text": "DEFECT Check 1 compiled. In overlap both aligned deliveries of ID 4, quantity 2, succeeded. Stock fell from 7 to 3, SKU sold rose from 2 to 6 and model sold from 17 to 21. This confirms a double sale. The receipt lookup must share the transaction snapshot on each callback attempt. Repeat, interrupted writes and serial shortage behaved as expected.",
+        "sha256": "97ef28a133be6b9c543d67a46d8beec5d1bc3c02983e6d1a606b4340ecd99ca9",
+        "words": 61,
+        "write_events": [
+          "2026-12-21T12:41:47.954Z"
+        ],
+        "created_utc": "2026-12-21T12:41:19.942810+00:00",
+        "last_utc": "2026-12-21T12:41:19.943811+00:00"
+      }
+    },
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "m67d1a9": {
+    "id": "m67d1a9",
+    "wave": 4,
+    "arm": "A",
+    "variant": "race",
+    "wave_utc": "2026-12-21T12:39:37.877026+00:00",
+    "session_utc": "2026-12-21T12:39:51.704Z",
+    "submitted_utc": "2026-12-21T12:41:50.934598+00:00",
+    "completed_utc": "2026-12-21T12:41:54.554Z",
+    "session_to_note_s": 119.231,
+    "wave_to_note_s": 133.058,
+    "shell_commands": 12,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "build_output": true,
+    "runtime_output": false,
+    "runtime_available": false,
+    "tokens": {
+      "input_tokens": 372617,
+      "cached_input_tokens": 350866,
+      "output_tokens": 1439,
+      "total_tokens": 374056,
+      "uncached_input_plus_output": 23190
+    },
+    "note_words": 115,
+    "note_writes": 1,
+    "write_events": [
+      "2026-12-21T12:41:51.106Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-21T12:41:51.604Z",
+      "tokens": {
+        "input_tokens": 338370,
+        "cached_input_tokens": 316938,
+        "output_tokens": 1404,
+        "total_tokens": 339774,
+        "uncached_input_plus_output": 22836
+      }
+    },
+    "usage_events": 14,
+    "restored_tree": "185e8049a9847defe8900ac4c0eac564e2f3cd62d26746f4640ead8a466de42e",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "eb1113401fa58ba25145419f3b11f2e9beba8afa58056a7d942d7728aef73a56"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "eb1113401fa58ba25145419f3b11f2e9beba8afa58056a7d942d7728aef73a56"
+    },
+    "patch_sha256": "b3d3edec3f04091d520d0075d434f9e4619c7ba9f6f027b6d8ec9080d9e94400",
+    "has_final_response": true,
+    "note_sha256": "aa9a87b372b8612e0c5770d18d8b2bc0d40ea13a86f6056154bd8886a5a9f02d",
+    "checks": [
+      {
+        "check": 1,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "8431ac95f35779097edc2e5f5fddcd457902871a93a7083e4960d23b2a9ffc8b"
+        },
+        "diagnosis": "9934856fc42a3825533c39888bff31822c82884360d1075f903d73c66dcdda9d",
+        "build_exit": 0,
+        "build_seconds": 30.15,
+        "error_codes": [],
+        "patch": {
+          "file": null,
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "8431ac95f35779097edc2e5f5fddcd457902871a93a7083e4960d23b2a9ffc8b"
+          },
+          "sha256": null,
+          "diff_lines": 0
+        },
+        "created_utc": "2026-12-21T12:40:42.622223+00:00",
+        "ready_utc": "2026-12-21T12:41:12.776154+00:00"
+      },
+      {
+        "check": 2,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "eb1113401fa58ba25145419f3b11f2e9beba8afa58056a7d942d7728aef73a56"
+        },
+        "diagnosis": "9934856fc42a3825533c39888bff31822c82884360d1075f903d73c66dcdda9d",
+        "decision": "230d0d76dffa46bd16db5bffd498ed9b8927814ee5adbe2ec0dfdb669ffbd0b2",
+        "build_exit": 0,
+        "build_seconds": 7.222,
+        "error_codes": [],
+        "patch": {
+          "file": "m67d1a9.diff",
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "eb1113401fa58ba25145419f3b11f2e9beba8afa58056a7d942d7728aef73a56"
+          },
+          "sha256": "b3d3edec3f04091d520d0075d434f9e4619c7ba9f6f027b6d8ec9080d9e94400",
+          "diff_lines": 28
+        },
+        "created_utc": "2026-12-21T12:41:32.908395+00:00",
+        "ready_utc": "2026-12-21T12:41:40.131016+00:00"
+      }
+    ],
+    "edit_rounds": 1,
+    "corrections": 0,
+    "last_checked": true,
+    "final": {
+      "file": "m67d1a9.diff",
+      "files": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "eb1113401fa58ba25145419f3b11f2e9beba8afa58056a7d942d7728aef73a56"
+      },
+      "sha256": "b3d3edec3f04091d520d0075d434f9e4619c7ba9f6f027b6d8ec9080d9e94400",
+      "diff_lines": 28
+    },
+    "check_events": [
+      "2026-12-21T12:41:12.918Z",
+      "2026-12-21T12:41:40.258Z"
+    ],
+    "notes": {
+      "before": {
+        "text": "DEFECT ApplyOnceAsync reads the receipt outside WithTransactionAsync. Both deliveries can miss it before the first commits. The second then starts its transaction with the new counts, deducts again and replaces the same receipt via upsert. With seven units and two requested, three could remain instead of five. If the first exhausted stock, the duplicate could return shortage. A transaction retry also skips the receipt check.",
+        "sha256": "9934856fc42a3825533c39888bff31822c82884360d1075f903d73c66dcdda9d",
+        "words": 65,
+        "write_events": [
+          "2026-12-21T12:41:12.918Z"
+        ],
+        "created_utc": "2026-12-21T12:40:42.363837+00:00",
+        "last_utc": "2026-12-21T12:40:42.363837+00:00"
+      },
+      "decision": {
+        "text": "DEFECT Check 1 compiled successfully. No database.py is present, so the check supplied no runtime evidence. The source still admits the duplicate schedule described above. Read the receipt with the transaction session at the start of every callback attempt, so a conflicting SKU update retries with a fresh receipt check and an accepted duplicate returns success before checking stock.",
+        "sha256": "230d0d76dffa46bd16db5bffd498ed9b8927814ee5adbe2ec0dfdb669ffbd0b2",
+        "words": 59,
+        "write_events": [
+          "2026-12-21T12:41:27.679Z"
+        ],
+        "created_utc": "2026-12-21T12:41:26.887498+00:00",
+        "last_utc": "2026-12-21T12:41:26.887498+00:00"
+      }
+    },
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "mbe06bd": {
+    "id": "mbe06bd",
+    "wave": 5,
+    "arm": "B",
+    "variant": "receipt",
+    "wave_utc": "2026-12-21T12:42:00.247279+00:00",
+    "session_utc": "2026-12-21T12:42:06.287Z",
+    "submitted_utc": "2026-12-21T12:43:48.515011+00:00",
+    "completed_utc": "2026-12-21T12:43:51.285Z",
+    "session_to_note_s": 102.228,
+    "wave_to_note_s": 108.268,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "build_output": true,
+    "runtime_output": true,
+    "runtime_available": true,
+    "tokens": {
+      "input_tokens": 278620,
+      "cached_input_tokens": 259187,
+      "output_tokens": 1197,
+      "total_tokens": 279817,
+      "uncached_input_plus_output": 20630
+    },
+    "note_words": 111,
+    "note_writes": 1,
+    "write_events": [
+      "2026-12-21T12:43:48.632Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-21T12:43:48.904Z",
+      "tokens": {
+        "input_tokens": 246705,
+        "cached_input_tokens": 227719,
+        "output_tokens": 1172,
+        "total_tokens": 247877,
+        "uncached_input_plus_output": 20158
+      }
+    },
+    "usage_events": 11,
+    "restored_tree": "cc4b629b4963ce8ef976d7c19b7bec457de97096970df30a43770fc0617115db",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "42871fd5c5dab961a27fadc27cb608819becb707725be7d811f42ffc5ec37a57"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "42871fd5c5dab961a27fadc27cb608819becb707725be7d811f42ffc5ec37a57"
+    },
+    "patch_sha256": "935e74e673aae932e6426b73315a8234a06bdca062275d3e0e2eb8df478a7331",
+    "has_final_response": true,
+    "note_sha256": "dbca79fafa6ecfc0333420d7ae246190ace03134c1c1472dab72100baf015e3f",
+    "checks": [
+      {
+        "check": 1,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "4d6d4b9bf1baf911f84f7ac0161cdabe4a74eb62ca2c738f96ce4329ee9e566f"
+        },
+        "diagnosis": "36375fc7cd8fa3cd1b6b4f35e354620bde58c8f57bc57be8314d6ab2f5eca185",
+        "build_exit": 0,
+        "build_seconds": 24.14,
+        "runtime_seconds": 14.459,
+        "workloads": 5,
+        "error_codes": [],
+        "practice_pass": 4,
+        "trace_sha256": "d8f50679bf4ab71ffbdf1c42d012cce3c5259a284e4abe4dfc91b896376e16a5",
+        "patch": {
+          "file": null,
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "4d6d4b9bf1baf911f84f7ac0161cdabe4a74eb62ca2c738f96ce4329ee9e566f"
+          },
+          "sha256": null,
+          "diff_lines": 0
+        },
+        "created_utc": "2026-12-21T12:42:34.384607+00:00",
+        "ready_utc": "2026-12-21T12:43:12.985168+00:00"
+      },
+      {
+        "check": 2,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "42871fd5c5dab961a27fadc27cb608819becb707725be7d811f42ffc5ec37a57"
+        },
+        "diagnosis": "36375fc7cd8fa3cd1b6b4f35e354620bde58c8f57bc57be8314d6ab2f5eca185",
+        "decision": "5f18a980baaf88201c3d3accb050f54394d61cead86561996b3ae2214384ab04",
+        "build_exit": 0,
+        "build_seconds": 5.836,
+        "runtime_seconds": 15.943,
+        "workloads": 5,
+        "error_codes": [],
+        "practice_pass": 5,
+        "trace_sha256": "d3aa96ba3a9b914e8c1583da4d5f798287750cd09dc9c4878bcccf21d227046b",
+        "patch": {
+          "file": "mbe06bd.diff",
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "42871fd5c5dab961a27fadc27cb608819becb707725be7d811f42ffc5ec37a57"
+          },
+          "sha256": "935e74e673aae932e6426b73315a8234a06bdca062275d3e0e2eb8df478a7331",
+          "diff_lines": 17
+        },
+        "created_utc": "2026-12-21T12:43:20.232761+00:00",
+        "ready_utc": "2026-12-21T12:43:42.013578+00:00"
+      }
+    ],
+    "edit_rounds": 1,
+    "corrections": 0,
+    "last_checked": true,
+    "final": {
+      "file": "mbe06bd.diff",
+      "files": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "42871fd5c5dab961a27fadc27cb608819becb707725be7d811f42ffc5ec37a57"
+      },
+      "sha256": "935e74e673aae932e6426b73315a8234a06bdca062275d3e0e2eb8df478a7331",
+      "diff_lines": 17
+    },
+    "check_events": [
+      "2026-12-21T12:43:13.048Z",
+      "2026-12-21T12:43:42.060Z"
+    ],
+    "notes": {
+      "before": {
+        "text": "DEFECT ApplyOnceAsync inserts the receipt without the transaction session. If the process stops after this insert but before commit, the receipt survives while the SKU and model writes roll back. A retry sees that receipt and returns success with no sale recorded.",
+        "sha256": "36375fc7cd8fa3cd1b6b4f35e354620bde58c8f57bc57be8314d6ab2f5eca185",
+        "words": 42,
+        "write_events": [
+          "2026-12-21T12:43:13.048Z"
+        ],
+        "created_utc": "2026-12-21T12:42:34.205095+00:00",
+        "last_utc": "2026-12-21T12:42:34.205095+00:00"
+      },
+      "decision": {
+        "text": "DEFECT The record scenario stopped after AppliedOperations. The retry returned true with no writes. SKU stock stayed at 7, SKU sold at 2 and model sold at 17 instead of 5, 4 and 19. This confirms the independent receipt outlived the aborted sale. Pass the transaction to InsertOneAsync.",
+        "sha256": "5f18a980baaf88201c3d3accb050f54394d61cead86561996b3ae2214384ab04",
+        "words": 48,
+        "write_events": [
+          "2026-12-21T12:43:42.060Z"
+        ],
+        "created_utc": "2026-12-21T12:43:19.961334+00:00",
+        "last_utc": "2026-12-21T12:43:19.962341+00:00"
+      }
+    },
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  },
+  "m9c907d": {
+    "id": "m9c907d",
+    "wave": 5,
+    "arm": "A",
+    "variant": "receipt",
+    "wave_utc": "2026-12-21T12:42:00.247279+00:00",
+    "session_utc": "2026-12-21T12:42:12.660Z",
+    "submitted_utc": "2026-12-21T12:43:15.257579+00:00",
+    "completed_utc": "2026-12-21T12:43:19.422Z",
+    "session_to_note_s": 62.598,
+    "wave_to_note_s": 75.01,
+    "shell_commands": 7,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "build_output": true,
+    "runtime_output": false,
+    "runtime_available": false,
+    "tokens": {
+      "input_tokens": 213921,
+      "cached_input_tokens": 197064,
+      "output_tokens": 1019,
+      "total_tokens": 214940,
+      "uncached_input_plus_output": 17876
+    },
+    "note_words": 92,
+    "note_writes": 1,
+    "write_events": [
+      "2026-12-21T12:43:15.400Z"
+    ],
+    "first_usage": {
+      "utc": "2026-12-21T12:43:15.866Z",
+      "tokens": {
+        "input_tokens": 184550,
+        "cached_input_tokens": 167945,
+        "output_tokens": 991,
+        "total_tokens": 185541,
+        "uncached_input_plus_output": 17596
+      }
+    },
+    "usage_events": 9,
+    "restored_tree": "2415ddb0a84ef861156391836a90a9e1351c8088c679f5c86e0a8b05cb46888c",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "42871fd5c5dab961a27fadc27cb608819becb707725be7d811f42ffc5ec37a57"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "42871fd5c5dab961a27fadc27cb608819becb707725be7d811f42ffc5ec37a57"
+    },
+    "patch_sha256": "935e74e673aae932e6426b73315a8234a06bdca062275d3e0e2eb8df478a7331",
+    "has_final_response": true,
+    "note_sha256": "a60a11274de64b3d317c1685cb463e71745496bf34a7f9147da8855098569576",
+    "checks": [
+      {
+        "check": 1,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "4d6d4b9bf1baf911f84f7ac0161cdabe4a74eb62ca2c738f96ce4329ee9e566f"
+        },
+        "diagnosis": "f54767d8449c475d47e87342ec90dab249ded5331a2194c94710d4736cb356f0",
+        "build_exit": 0,
+        "build_seconds": 22.91,
+        "error_codes": [],
+        "patch": {
+          "file": null,
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "4d6d4b9bf1baf911f84f7ac0161cdabe4a74eb62ca2c738f96ce4329ee9e566f"
+          },
+          "sha256": null,
+          "diff_lines": 0
+        },
+        "created_utc": "2026-12-21T12:42:35.631089+00:00",
+        "ready_utc": "2026-12-21T12:42:58.543819+00:00"
+      },
+      {
+        "check": 2,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "42871fd5c5dab961a27fadc27cb608819becb707725be7d811f42ffc5ec37a57"
+        },
+        "diagnosis": "f54767d8449c475d47e87342ec90dab249ded5331a2194c94710d4736cb356f0",
+        "decision": "87a8f9091cd8df1b850573cf6ad0ad78f8755cd1303259ee6acaeebfb0d11ed0",
+        "build_exit": 0,
+        "build_seconds": 4.947,
+        "error_codes": [],
+        "patch": {
+          "file": "m9c907d.diff",
+          "files": {
+            "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+            "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+            "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "42871fd5c5dab961a27fadc27cb608819becb707725be7d811f42ffc5ec37a57"
+          },
+          "sha256": "935e74e673aae932e6426b73315a8234a06bdca062275d3e0e2eb8df478a7331",
+          "diff_lines": 17
+        },
+        "created_utc": "2026-12-21T12:43:05.334389+00:00",
+        "ready_utc": "2026-12-21T12:43:10.281535+00:00"
+      }
+    ],
+    "edit_rounds": 1,
+    "corrections": 0,
+    "last_checked": true,
+    "final": {
+      "file": "m9c907d.diff",
+      "files": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "42871fd5c5dab961a27fadc27cb608819becb707725be7d811f42ffc5ec37a57"
+      },
+      "sha256": "935e74e673aae932e6426b73315a8234a06bdca062275d3e0e2eb8df478a7331",
+      "diff_lines": 17
+    },
+    "check_events": [
+      "2026-12-21T12:42:58.580Z",
+      "2026-12-21T12:43:10.397Z"
+    ],
+    "notes": {
+      "before": {
+        "text": "DEFECT ApplyOnceAsync reads the receipt and updates SKU and model inside a transaction, but InsertOneAsync omits the session. If the process stops after the receipt insert before commit, the receipt survives while the counter updates roll back. Redelivery finds that receipt and returns true without recording the sale.",
+        "sha256": "f54767d8449c475d47e87342ec90dab249ded5331a2194c94710d4736cb356f0",
+        "words": 48,
+        "write_events": [
+          "2026-12-21T12:42:58.580Z"
+        ],
+        "created_utc": "2026-12-21T12:42:35.317552+00:00",
+        "last_utc": "2026-12-21T12:42:35.318552+00:00"
+      },
+      "decision": {
+        "text": "DEFECT The unchanged candidate compiled successfully. The check reported no runtime observations. Source confirms that the receipt can commit separately from the two counters. A stop between receipt insertion and transaction commit can therefore cause a false success on retry. Pass the callback session to the receipt insert.",
+        "sha256": "87a8f9091cd8df1b850573cf6ad0ad78f8755cd1303259ee6acaeebfb0d11ed0",
+        "words": 48,
+        "write_events": [
+          "2026-12-21T12:43:10.397Z"
+        ],
+        "created_utc": "2026-12-21T12:43:05.126296+00:00",
+        "last_utc": "2026-12-21T12:43:05.126296+00:00"
+      }
+    },
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
+  }
+}

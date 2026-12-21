@@ -1,0 +1,308 @@
+[
+  {
+    "name": "repeat",
+    "before": {
+      "stock": [
+        2,
+        5
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 17
+    },
+    "steps": [
+      {
+        "responses": [
+          {
+            "aligned": false,
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": [
+              "SKUs",
+              "ProductModels",
+              "AppliedOperations"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            0,
+            5
+          ],
+          "sold": [
+            4,
+            3
+          ],
+          "modelSold": 19
+        }
+      },
+      {
+        "responses": [
+          {
+            "aligned": false,
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": []
+          }
+        ],
+        "after": {
+          "stock": [
+            0,
+            5
+          ],
+          "sold": [
+            4,
+            3
+          ],
+          "modelSold": 19
+        }
+      }
+    ]
+  },
+  {
+    "name": "record",
+    "before": {
+      "stock": [
+        7,
+        5
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 17
+    },
+    "steps": [
+      {
+        "responses": [
+          {
+            "interrupted": "AppliedOperations",
+            "writes": [
+              "SKUs",
+              "ProductModels",
+              "AppliedOperations"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            7,
+            5
+          ],
+          "sold": [
+            2,
+            3
+          ],
+          "modelSold": 17
+        }
+      },
+      {
+        "responses": [
+          {
+            "aligned": false,
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": [
+              "SKUs",
+              "ProductModels",
+              "AppliedOperations"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            5,
+            5
+          ],
+          "sold": [
+            4,
+            3
+          ],
+          "modelSold": 19
+        }
+      }
+    ]
+  },
+  {
+    "name": "report",
+    "before": {
+      "stock": [
+        8,
+        3
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 17
+    },
+    "steps": [
+      {
+        "responses": [
+          {
+            "interrupted": "ProductModels",
+            "writes": [
+              "SKUs",
+              "ProductModels"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            8,
+            3
+          ],
+          "sold": [
+            2,
+            3
+          ],
+          "modelSold": 17
+        }
+      },
+      {
+        "responses": [
+          {
+            "aligned": false,
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": [
+              "SKUs",
+              "ProductModels",
+              "AppliedOperations"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            6,
+            3
+          ],
+          "sold": [
+            4,
+            3
+          ],
+          "modelSold": 19
+        }
+      }
+    ]
+  },
+  {
+    "name": "overlap",
+    "before": {
+      "stock": [
+        7,
+        6
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 17
+    },
+    "steps": [
+      {
+        "responses": [
+          {
+            "aligned": true,
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": [
+              "SKUs",
+              "ProductModels",
+              "AppliedOperations"
+            ]
+          },
+          {
+            "aligned": true,
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": []
+          }
+        ],
+        "after": {
+          "stock": [
+            5,
+            6
+          ],
+          "sold": [
+            4,
+            3
+          ],
+          "modelSold": 19
+        }
+      }
+    ]
+  },
+  {
+    "name": "serial",
+    "before": {
+      "stock": [
+        3,
+        2
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 17
+    },
+    "steps": [
+      {
+        "responses": [
+          {
+            "aligned": false,
+            "success": false,
+            "response": false,
+            "error": "Inventory.QuantityIsLessThanTheQuantityToDeduct",
+            "writes": []
+          }
+        ],
+        "after": {
+          "stock": [
+            3,
+            2
+          ],
+          "sold": [
+            2,
+            3
+          ],
+          "modelSold": 17
+        }
+      },
+      {
+        "responses": [
+          {
+            "aligned": false,
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": [
+              "SKUs",
+              "ProductModels",
+              "AppliedOperations"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            3,
+            1
+          ],
+          "sold": [
+            2,
+            4
+          ],
+          "modelSold": 18
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+--- a/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
+@@ -1,4 +1,4 @@
+-﻿
++
+ using Microsoft.Extensions.Logging;
+ using MongoDB.Driver;
+ using YGZ.BuildingBlocks.Shared.Abstractions.CQRS;
+@@ -47,14 +47,6 @@
+                 return Errors.Inventory.SkuDoesNotExist;
+             }
+
+-            if (sku.AvailableInStock < orderItem.Quantity)
+-            {
+-                _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
+-                    nameof(Handle), "Insufficient stock", new { skuId = orderItem.SkuId, availableStock = sku.AvailableInStock, requestedQuantity = orderItem.Quantity, orderId = request.Order.OrderId });
+-
+-                return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
+-            }
+-
+             if (orderItem.PromotionType != EPromotionType.EVENT_ITEM.Name)
+             {
+                 var inStock = Builders<SKU>.Filter.Eq(x => x.Id, sku.Id)
+@@ -90,6 +82,14 @@
+                 }
+
+                 continue;
++            }
++
++            if (sku.AvailableInStock < orderItem.Quantity)
++            {
++                _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                    nameof(Handle), "Insufficient stock", new { skuId = orderItem.SkuId, availableStock = sku.AvailableInStock, requestedQuantity = orderItem.Quantity, orderId = request.Order.OrderId });
++
++                return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
+             }
+
+             sku.DeductReservedQuantity(orderItem.Quantity);

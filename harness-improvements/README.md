@@ -237,3 +237,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Compare agent repairs of concurrent YGZ inventory deductions with and without runtime verification](1220-ygz-inventory-repair-comparison.md) — `#217_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
 - [Compare YGZ inventory fixes for interrupted writes and duplicate orders](1221-ygz-inventory-recovery-comparison.md) — `#218_IMPROVE_HARNESS_1221`, `PRIORITY: [MEDIUM]`
 - [Compare detection and repair of blind YGZ inventory variants with runtime feedback](1221-ygz-inventory-repair-feedback.md) — `#220_IMPROVE_HARNESS_1221`, `PRIORITY: [MEDIUM]`
+- [Compare medium and max effort on blind YGZ inventory repairs](1221-ygz-inventory-feedback-medium.md) — `#221_IMPROVE_HARNESS_1221`, `PRIORITY: [MEDIUM]`

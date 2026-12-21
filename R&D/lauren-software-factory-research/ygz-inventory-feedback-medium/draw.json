@@ -1,0 +1,62 @@
+[
+  {
+    "id": "mbb3d2a",
+    "wave": 1,
+    "arm": "A",
+    "variant": "stock"
+  },
+  {
+    "id": "mb7de28",
+    "wave": 1,
+    "arm": "B",
+    "variant": "stock"
+  },
+  {
+    "id": "m17978a",
+    "wave": 2,
+    "arm": "B",
+    "variant": "model"
+  },
+  {
+    "id": "m79d62c",
+    "wave": 2,
+    "arm": "A",
+    "variant": "model"
+  },
+  {
+    "id": "m2f6c2d",
+    "wave": 3,
+    "arm": "A",
+    "variant": "control"
+  },
+  {
+    "id": "m86c811",
+    "wave": 3,
+    "arm": "B",
+    "variant": "control"
+  },
+  {
+    "id": "m6c3748",
+    "wave": 4,
+    "arm": "B",
+    "variant": "race"
+  },
+  {
+    "id": "m67d1a9",
+    "wave": 4,
+    "arm": "A",
+    "variant": "race"
+  },
+  {
+    "id": "mbe06bd",
+    "wave": 5,
+    "arm": "B",
+    "variant": "receipt"
+  },
+  {
+    "id": "m9c907d",
+    "wave": 5,
+    "arm": "A",
+    "variant": "receipt"
+  }
+]

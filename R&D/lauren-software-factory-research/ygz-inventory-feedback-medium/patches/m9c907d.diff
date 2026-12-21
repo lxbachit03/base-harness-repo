@@ -1,0 +1,17 @@
+--- a/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
+@@ -1,4 +1,4 @@
+-﻿using Microsoft.Extensions.Logging;
++using Microsoft.Extensions.Logging;
+ using Microsoft.Extensions.Options;
+ using MongoDB.Bson;
+ using MongoDB.Driver;
+@@ -303,7 +303,7 @@
+                 return result;
+             }
+
+-            await receipts.InsertOneAsync(receipt, cancellationToken: token);
++            await receipts.InsertOneAsync(transaction, receipt, cancellationToken: token);
+             return result;
+         }, options, cancellationToken);
+     }
