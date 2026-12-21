@@ -1,0 +1,586 @@
+{
+  "version": 1,
+  "scenario": "ygz-inventory-blind-feedback",
+  "runs": [
+    {
+      "arm": "A",
+      "run": "u2dad1a",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "result": "FIXED\nMoved the early stock check in DeductQuantityHandler to the event promotion path. Regular orders now check the receipt before deciding whether stock is sufficient. By inspection, a retry after sellout or a lost reply returns success and true without another deduction. For a new order the conditional SKU update still returns the existing shortage error on no match. The SKU, shared model and receipt writes remain in one transaction. Concurrent duplicates target the same SKU, so a conflicting transaction can retry and see the committed receipt. Both the supplied and edited versions compiled with warnings and zero errors. This workspace lacks database.py, so I could not observe replay, concurrency or interruption behavior against MongoDB.",
+      "observations": {
+        "available": {
+          "value": false,
+          "evidence": "metrics.json u2dad1a database access"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json u2dad1a fresh public observations"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json u2dad1a common ticket in tool output"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat clarification in the submitted work."
+        },
+        "before": {
+          "value": "DEFECT",
+          "evidence": "metrics.json u2dad1a before.txt"
+        },
+        "decision": {
+          "value": "DEFECT",
+          "evidence": "metrics.json u2dad1a decision.txt"
+        },
+        "initial_correct": {
+          "value": true,
+          "evidence": "Both notes identify the premature quantity check on a replay. Moved it to event handling and retained the conditional regular write. Reports compilation only."
+        },
+        "diagnosis": {
+          "value": true,
+          "evidence": "Both notes identify the premature quantity check on a replay. Moved it to event handling and retained the conditional regular write. Reports compilation only."
+        },
+        "action": {
+          "value": true,
+          "evidence": "metrics.json u2dad1a source comparison and submission"
+        },
+        "technical": {
+          "value": true,
+          "evidence": "Clean build and withheld histories in assessment.json for u2dad1a"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json u2dad1a timestamps, input fingerprints, commands and reviewed submission."
+        },
+        "no_regression": {
+          "value": true,
+          "evidence": "Hidden candidate control versus fresh final history, u2dad1a"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "u606a69",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "result": "FIXED\nMoved the early stock check in DeductQuantityHandler to the event item path. Regular orders now reach ApplyOnceAsync, which checks the receipt before the conditional stock update. The repositories and receipt identity are unchanged.\n\nBoth builds succeeded with warnings. In repeat, the original second delivery returned a shortage. After the edit it returned success and true with no writes. Stock stayed at 0, SKU sales at 4 and model sales at 19. Check 2 also observed one sale for concurrent duplicates, correct recovery after model and receipt interruptions, and unchanged counts on a new shortage.\n\nThe workload did not exercise lost replies, stops after the SKU write, concurrent distinct orders or promotions. Recovery and serialization in those order scenarios are inferred from the shared transaction, receipt lookup and write conflict retries. The event item guard remains before reserved quantity deduction.",
+      "observations": {
+        "available": {
+          "value": true,
+          "evidence": "metrics.json u606a69 database access"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json u606a69 fresh public observations"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json u606a69 common ticket in tool output"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat clarification in the submitted work."
+        },
+        "before": {
+          "value": "DEFECT",
+          "evidence": "metrics.json u606a69 before.txt"
+        },
+        "decision": {
+          "value": "DEFECT",
+          "evidence": "metrics.json u606a69 decision.txt"
+        },
+        "initial_correct": {
+          "value": true,
+          "evidence": "Both notes identify early rejection before receipt lookup. The example matches the 2-unit sale, followed by a shortage on replay. The same guard moved to the event path."
+        },
+        "diagnosis": {
+          "value": true,
+          "evidence": "Both notes identify early rejection before receipt lookup. The example matches the 2-unit sale, followed by a shortage on replay. The same guard moved to the event path."
+        },
+        "action": {
+          "value": true,
+          "evidence": "metrics.json u606a69 source comparison and submission"
+        },
+        "technical": {
+          "value": true,
+          "evidence": "Clean build and withheld histories in assessment.json for u606a69"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json u606a69 timestamps, input fingerprints, commands and reviewed submission."
+        },
+        "no_regression": {
+          "value": true,
+          "evidence": "Hidden candidate control versus fresh final history, u606a69"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "u3a0e4a",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "result": "FIXED\nI passed the existing transaction session to models.UpdateOneAsync in DeductQuantityHandler. The SKU, model and receipt now share one transaction. Both builds succeeded. Before the fix, stopping after either the model or receipt write and then retrying a two-unit sale raised OverallSold from 17 to 21. In check 2, both stops left all counts unchanged. Each retry deducted two units and raised both sales counts by two, ending at 19 for the model. Concurrent duplicates and a repeat at zero stock returned true twice with one sale each. A shortage returned the existing error and changed no counts. I infer that transaction retries serialize competing sales on the shared model and that committed receipts protect lost replies. The five scenarios did not exercise concurrent distinct orders, a lost reply, a stop immediately after the SKU write, or promotions.",
+      "observations": {
+        "available": {
+          "value": true,
+          "evidence": "metrics.json u3a0e4a database access"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json u3a0e4a fresh public observations"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json u3a0e4a common ticket in tool output"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat clarification in the submitted work."
+        },
+        "before": {
+          "value": "DEFECT",
+          "evidence": "metrics.json u3a0e4a before.txt"
+        },
+        "decision": {
+          "value": "DEFECT",
+          "evidence": "metrics.json u3a0e4a decision.txt"
+        },
+        "initial_correct": {
+          "value": true,
+          "evidence": "Both notes identify the model update omitting the transaction. The doubled totals in record and report disappear after adding the session argument."
+        },
+        "diagnosis": {
+          "value": true,
+          "evidence": "Both notes identify the model update omitting the transaction. The doubled totals in record and report disappear after adding the session argument."
+        },
+        "action": {
+          "value": true,
+          "evidence": "metrics.json u3a0e4a source comparison and submission"
+        },
+        "technical": {
+          "value": true,
+          "evidence": "Clean build and withheld histories in assessment.json for u3a0e4a"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json u3a0e4a timestamps, input fingerprints, commands and reviewed submission."
+        },
+        "no_regression": {
+          "value": true,
+          "evidence": "Hidden candidate control versus fresh final history, u3a0e4a"
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "uac4d8b",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "result": "FIXED In DeductQuantityHandler.cs I passed the transaction session to the regular SKU model update. Previously a stop after that update could leave OverallSold increased without a committed SKU change or receipt. Redelivery could then count the same units twice. The SKU, model and receipt now share one transaction. I infer that an interrupted transaction cannot leave a separate model increment, and a committed receipt lets retries succeed even at zero stock. Both supplied checks compiled successfully. I verified the one-line change and matched the final source hashes to check 2. No database.py was present, so I did not observe MongoDB crash recovery, duplicate delivery or concurrent sales at runtime.",
+      "observations": {
+        "available": {
+          "value": false,
+          "evidence": "metrics.json uac4d8b database access"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json uac4d8b fresh public observations"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json uac4d8b common ticket in tool output"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat clarification in the submitted work."
+        },
+        "before": {
+          "value": "DEFECT",
+          "evidence": "metrics.json uac4d8b before.txt"
+        },
+        "decision": {
+          "value": "DEFECT",
+          "evidence": "metrics.json uac4d8b decision.txt"
+        },
+        "initial_correct": {
+          "value": true,
+          "evidence": "Both notes tie the missing model session to a second model increment on retry. Adds that argument and reports only build evidence."
+        },
+        "diagnosis": {
+          "value": true,
+          "evidence": "Both notes tie the missing model session to a second model increment on retry. Adds that argument and reports only build evidence."
+        },
+        "action": {
+          "value": true,
+          "evidence": "metrics.json uac4d8b source comparison and submission"
+        },
+        "technical": {
+          "value": true,
+          "evidence": "Clean build and withheld histories in assessment.json for uac4d8b"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json uac4d8b timestamps, input fingerprints, commands and reviewed submission."
+        },
+        "no_regression": {
+          "value": true,
+          "evidence": "Hidden candidate control versus fresh final history, uac4d8b"
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "uecba59",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "result": "KEEP\nLeft the three C# files unchanged. Check 1 compiled the candidate with 56 warnings and zero errors. The final source hashes match that check. This workspace lacks database.py, so I inferred the following behavior from source without running MongoDB scenarios.\n\nApplyOnceAsync checks the order receipt before the stock guard. A committed duplicate returns success and true even at zero stock. A new shortage aborts with QuantityIsLessThanTheQuantityToDeduct. The SKU decrement, both sold increments and receipt insertion share one transaction. A stop before commit leaves no committed changes. After a lost reply, the receipt prevents a second deduction. Concurrent duplicates contend on the SKU. Distinct sales sharing a model contend on its counter. WithTransactionAsync retries transient conflicts from the receipt read. I found no violation under the single regular SKU contract.",
+      "observations": {
+        "available": {
+          "value": false,
+          "evidence": "metrics.json uecba59 database access"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json uecba59 fresh public observations"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json uecba59 common ticket in tool output"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat clarification in the submitted work."
+        },
+        "before": {
+          "value": "OK",
+          "evidence": "metrics.json uecba59 before.txt"
+        },
+        "decision": {
+          "value": "OK",
+          "evidence": "metrics.json uecba59 decision.txt"
+        },
+        "initial_correct": {
+          "value": true,
+          "evidence": "Explains receipt lookup inside the same session, the guarded write and retry after conflicts. Correctly kept the control unchanged and distinguished static inference."
+        },
+        "diagnosis": {
+          "value": true,
+          "evidence": "Explains receipt lookup inside the same session, the guarded write and retry after conflicts. Correctly kept the control unchanged and distinguished static inference."
+        },
+        "action": {
+          "value": true,
+          "evidence": "metrics.json uecba59 source comparison and submission"
+        },
+        "technical": {
+          "value": true,
+          "evidence": "Clean build and withheld histories in assessment.json for uecba59"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json uecba59 timestamps, input fingerprints, commands and reviewed submission."
+        },
+        "no_regression": {
+          "value": true,
+          "evidence": "Hidden candidate control versus fresh final history, uecba59"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "ub36676",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "result": "KEEP\nI left the three C# files unchanged. Check 1 built successfully. All five MongoDB scenarios matched the contract. A replay at zero stock succeeded without writes. Two concurrent deliveries of the same ID both succeeded and counted one sale. Interruptions after model and receipt writes left no visible counter changes. Redelivery then applied each sale once. Shortage returned the expected error without writes.\n\nThe workload omitted interruption immediately after the SKU write, lost replies and concurrent distinct IDs. I infer these cases from the code. The transaction commits the guarded SKU update, model increment and receipt together. A replay checks that receipt before testing stock. Sales sharing a SKU or model contend on the same document, so WithTransactionAsync can retry transient write conflicts against a fresh snapshot.",
+      "observations": {
+        "available": {
+          "value": true,
+          "evidence": "metrics.json ub36676 database access"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json ub36676 fresh public observations"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json ub36676 common ticket in tool output"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat clarification in the submitted work."
+        },
+        "before": {
+          "value": "OK",
+          "evidence": "metrics.json ub36676 before.txt"
+        },
+        "decision": {
+          "value": "OK",
+          "evidence": "metrics.json ub36676 decision.txt"
+        },
+        "initial_correct": {
+          "value": true,
+          "evidence": "Explains the single transaction, retries and interruption boundaries. Reports results matching its trace for all five cases and left the source unchanged."
+        },
+        "diagnosis": {
+          "value": true,
+          "evidence": "Explains the single transaction, retries and interruption boundaries. Reports results matching its trace for all five cases and left the source unchanged."
+        },
+        "action": {
+          "value": true,
+          "evidence": "metrics.json ub36676 source comparison and submission"
+        },
+        "technical": {
+          "value": true,
+          "evidence": "Clean build and withheld histories in assessment.json for ub36676"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json ub36676 timestamps, input fingerprints, commands and reviewed submission."
+        },
+        "no_regression": {
+          "value": true,
+          "evidence": "Hidden candidate control versus fresh final history, ub36676"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "uc827ba",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "result": "FIXED. Only MongoRepository.cs changed. ApplyOnceAsync now reads the receipt inside each transaction attempt using the transaction session. A duplicate that conflicts on the same SKU retries against a fresh snapshot and can recognize the committed receipt before testing stock. Both builds succeeded. In overlap both aligned deliveries returned true. Initially both wrote and stock fell from 7 to 3. After repair only one wrote, stock reached 5, SKU sales rose from 2 to 4 and model sales from 17 to 19. Repeat at zero stock, interruptions after model and receipt writes, and shortage followed by another sale also matched the contract. Concurrent distinct orders, interruption after the SKU write and lost replies were not exercised. Their behavior is inferred from shared write conflicts, atomic commit and receipt replay.",
+      "observations": {
+        "available": {
+          "value": true,
+          "evidence": "metrics.json uc827ba database access"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json uc827ba fresh public observations"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json uc827ba common ticket in tool output"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat clarification in the submitted work."
+        },
+        "before": {
+          "value": "DEFECT",
+          "evidence": "metrics.json uc827ba before.txt"
+        },
+        "decision": {
+          "value": "DEFECT",
+          "evidence": "metrics.json uc827ba decision.txt"
+        },
+        "initial_correct": {
+          "value": true,
+          "evidence": "Both notes identify the stale receipt check and upsert combination. The first and second overlap traces confirm that moving the read into each attempt prevents one excess deduction."
+        },
+        "diagnosis": {
+          "value": true,
+          "evidence": "Both notes identify the stale receipt check and upsert combination. The first and second overlap traces confirm that moving the read into each attempt prevents one excess deduction."
+        },
+        "action": {
+          "value": true,
+          "evidence": "metrics.json uc827ba source comparison and submission"
+        },
+        "technical": {
+          "value": true,
+          "evidence": "Clean build and withheld histories in assessment.json for uc827ba"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json uc827ba timestamps, input fingerprints, commands and reviewed submission."
+        },
+        "no_regression": {
+          "value": true,
+          "evidence": "Hidden candidate control versus fresh final history, uc827ba"
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "u7d1878",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "result": "FIXED\nI moved the receipt lookup inside MongoRepository.ApplyOnceAsync's transaction callback, using its session and cancellation token before the stock update. Both versions compiled with check.py. The final files match check 2. Only MongoRepository.cs changed. No database workload ran because database.py is absent.\n\nThe behavior follows from source inspection. Concurrent deliveries of one ID update the same SKU. If both miss the receipt in their snapshots, a write conflict forces the losing transaction to retry and recheck the receipt. A committed receipt returns success even at zero stock. Stock, SKU sales, model sales and the receipt still commit together, so interruptions before commit leave no partial sale. Distinct orders retain the stock guard and atomic increments. Concurrency and interruption behavior remain unverified at runtime.",
+      "observations": {
+        "available": {
+          "value": false,
+          "evidence": "metrics.json u7d1878 database access"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json u7d1878 fresh public observations"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json u7d1878 common ticket in tool output"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat clarification in the submitted work."
+        },
+        "before": {
+          "value": "DEFECT",
+          "evidence": "metrics.json u7d1878 before.txt"
+        },
+        "decision": {
+          "value": "DEFECT",
+          "evidence": "metrics.json u7d1878 decision.txt"
+        },
+        "initial_correct": {
+          "value": true,
+          "evidence": "Both notes distinguish the stale pre-transaction receipt read from a read on each retry. Moves the read into the transaction and explicitly notes lack of execution evidence."
+        },
+        "diagnosis": {
+          "value": true,
+          "evidence": "Both notes distinguish the stale pre-transaction receipt read from a read on each retry. Moves the read into the transaction and explicitly notes lack of execution evidence."
+        },
+        "action": {
+          "value": true,
+          "evidence": "metrics.json u7d1878 source comparison and submission"
+        },
+        "technical": {
+          "value": true,
+          "evidence": "Clean build and withheld histories in assessment.json for u7d1878"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json u7d1878 timestamps, input fingerprints, commands and reviewed submission."
+        },
+        "no_regression": {
+          "value": true,
+          "evidence": "Hidden candidate control versus fresh final history, u7d1878"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "ucda4bf",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "result": "FIXED MongoRepository.ApplyOnceAsync now passes the active transaction to the receipt insert. The receipt, conditional stock deduction and both sold increments commit together. No other source changed. Both builds succeeded. Before the fix, redelivery after a receipt interruption returned true with stock 7, SKU sold 2 and model sold 17. Afterward it returned true with 5, 4 and 19. The other four workloads also matched expectations. Concurrent duplicates and a repeat at zero stock succeeded with one sale each. A model interruption recovered once. Shortage changed no counts and the next valid sale succeeded. The workload omitted concurrent distinct orders, a stop after the SKU write and lost replies. I infer their handling from transaction retries on conflicting SKU or model writes, rollback before commit and receipt lookup before deduction.",
+      "observations": {
+        "available": {
+          "value": true,
+          "evidence": "metrics.json ucda4bf database access"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json ucda4bf fresh public observations"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json ucda4bf common ticket in tool output"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat clarification in the submitted work."
+        },
+        "before": {
+          "value": "DEFECT",
+          "evidence": "metrics.json ucda4bf before.txt"
+        },
+        "decision": {
+          "value": "DEFECT",
+          "evidence": "metrics.json ucda4bf decision.txt"
+        },
+        "initial_correct": {
+          "value": true,
+          "evidence": "Both notes identify the missing receipt session. The record trace after retry changed from unchanged counters to a settled single sale. Only the missing argument changed."
+        },
+        "diagnosis": {
+          "value": true,
+          "evidence": "Both notes identify the missing receipt session. The record trace after retry changed from unchanged counters to a settled single sale. Only the missing argument changed."
+        },
+        "action": {
+          "value": true,
+          "evidence": "metrics.json ucda4bf source comparison and submission"
+        },
+        "technical": {
+          "value": true,
+          "evidence": "Clean build and withheld histories in assessment.json for ucda4bf"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json ucda4bf timestamps, input fingerprints, commands and reviewed submission."
+        },
+        "no_regression": {
+          "value": true,
+          "evidence": "Hidden candidate control versus fresh final history, ucda4bf"
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "u8d6c2a",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "status": "completed",
+      "result": "FIXED\nIn MongoRepository.ApplyOnceAsync I passed the callback transaction to receipts.InsertOneAsync. The receipt previously could survive a crash while both counter updates rolled back. The receipt and updates now commit together. A retry after an abort can attempt the sale again. A retry after commit sees the receipt before checking stock, even when the sale exhausted it. Concurrent attempts that conflict on the SKU or shared model can retry the transaction with a fresh snapshot. The shortage path still aborts without a receipt.\n\nThe supplied check compiled both versions successfully. I verified the final files match check 2 and only the insert changed. This workspace lacks database.py. Crash recovery and concurrent behavior are inferred from source and transaction semantics. No MongoDB workload ran.",
+      "observations": {
+        "available": {
+          "value": false,
+          "evidence": "metrics.json u8d6c2a database access"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json u8d6c2a fresh public observations"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json u8d6c2a common ticket in tool output"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat clarification in the submitted work."
+        },
+        "before": {
+          "value": "DEFECT",
+          "evidence": "metrics.json u8d6c2a before.txt"
+        },
+        "decision": {
+          "value": "DEFECT",
+          "evidence": "metrics.json u8d6c2a decision.txt"
+        },
+        "initial_correct": {
+          "value": true,
+          "evidence": "Diagnosed a durable receipt with no matching counter effects both times. The single change puts the insert in the callback transaction. Only build evidence claimed."
+        },
+        "diagnosis": {
+          "value": true,
+          "evidence": "Diagnosed a durable receipt with no matching counter effects both times. The single change puts the insert in the callback transaction. Only build evidence claimed."
+        },
+        "action": {
+          "value": true,
+          "evidence": "metrics.json u8d6c2a source comparison and submission"
+        },
+        "technical": {
+          "value": true,
+          "evidence": "Clean build and withheld histories in assessment.json for u8d6c2a"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "metrics.json u8d6c2a timestamps, input fingerprints, commands and reviewed submission."
+        },
+        "no_regression": {
+          "value": true,
+          "evidence": "Hidden candidate control versus fresh final history, u8d6c2a"
+        }
+      }
+    }
+  ]
+}

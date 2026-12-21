@@ -1,0 +1,117 @@
+[
+  {
+    "Name": "repeat",
+    "Stock": [
+      2,
+      5
+    ],
+    "Steps": [
+      [
+        {
+          "Id": 1,
+          "Sku": 0,
+          "Qty": 2
+        }
+      ],
+      [
+        {
+          "Id": 1,
+          "Sku": 0,
+          "Qty": 2
+        }
+      ]
+    ]
+  },
+  {
+    "Name": "record",
+    "Stock": [
+      7,
+      5
+    ],
+    "Steps": [
+      [
+        {
+          "Id": 2,
+          "Sku": 0,
+          "Qty": 2,
+          "Stop": "receipt"
+        }
+      ],
+      [
+        {
+          "Id": 2,
+          "Sku": 0,
+          "Qty": 2
+        }
+      ]
+    ]
+  },
+  {
+    "Name": "report",
+    "Stock": [
+      8,
+      3
+    ],
+    "Steps": [
+      [
+        {
+          "Id": 3,
+          "Sku": 0,
+          "Qty": 2,
+          "Stop": "model"
+        }
+      ],
+      [
+        {
+          "Id": 3,
+          "Sku": 0,
+          "Qty": 2
+        }
+      ]
+    ]
+  },
+  {
+    "Name": "overlap",
+    "Stock": [
+      7,
+      6
+    ],
+    "Steps": [
+      [
+        {
+          "Id": 4,
+          "Sku": 0,
+          "Qty": 2
+        },
+        {
+          "Id": 4,
+          "Sku": 0,
+          "Qty": 2
+        }
+      ]
+    ]
+  },
+  {
+    "Name": "serial",
+    "Stock": [
+      3,
+      2
+    ],
+    "Steps": [
+      [
+        {
+          "Id": 5,
+          "Sku": 0,
+          "Qty": 4
+        }
+      ],
+      [
+        {
+          "Id": 6,
+          "Sku": 1,
+          "Qty": 1
+        }
+      ]
+    ]
+  }
+]

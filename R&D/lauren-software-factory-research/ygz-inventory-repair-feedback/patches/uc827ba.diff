@@ -1,0 +1,23 @@
+--- a/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
+@@ -288,14 +288,15 @@
+         }
+
+         using var session = await _mongoClient.StartSessionAsync(cancellationToken: cancellationToken);
+-        if (await receipts.Find(receipt).AnyAsync(cancellationToken))
+-        {
+-            return true;
+-        }
+-
+         var options = new TransactionOptions(readConcern: ReadConcern.Snapshot, writeConcern: WriteConcern.WMajority);
+         return await session.WithTransactionAsync<Result<bool>>(async (transaction, token) =>
+         {
++            // A concurrent delivery may have committed the receipt before this retry.
++            if (await receipts.Find(transaction, receipt).AnyAsync(token))
++            {
++                return true;
++            }
++
+             var result = await apply(transaction, _collection, related, token);
+             if (result.IsFailure)
+             {

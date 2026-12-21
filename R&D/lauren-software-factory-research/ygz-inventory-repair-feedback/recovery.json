@@ -1,0 +1,70 @@
+{
+  "at": "2026-12-21T12:21:57.449685+00:00",
+  "decision": "b7d35fe699e1328a5ff401118e03f81abfbd278c1e85d6d36a507187faaf49b0",
+  "draw": [
+    {
+      "id": "u2dad1a",
+      "wave": 1,
+      "arm": "A",
+      "variant": "stock"
+    },
+    {
+      "id": "u606a69",
+      "wave": 1,
+      "arm": "B",
+      "variant": "stock"
+    },
+    {
+      "id": "u3a0e4a",
+      "wave": 2,
+      "arm": "B",
+      "variant": "model"
+    },
+    {
+      "id": "uac4d8b",
+      "wave": 2,
+      "arm": "A",
+      "variant": "model"
+    },
+    {
+      "id": "uecba59",
+      "wave": 3,
+      "arm": "A",
+      "variant": "control"
+    },
+    {
+      "id": "ub36676",
+      "wave": 3,
+      "arm": "B",
+      "variant": "control"
+    },
+    {
+      "id": "uc827ba",
+      "wave": 4,
+      "arm": "B",
+      "variant": "race"
+    },
+    {
+      "id": "u7d1878",
+      "wave": 4,
+      "arm": "A",
+      "variant": "race"
+    },
+    {
+      "id": "ucda4bf",
+      "wave": 5,
+      "arm": "B",
+      "variant": "receipt"
+    },
+    {
+      "id": "u8d6c2a",
+      "wave": 5,
+      "arm": "A",
+      "variant": "receipt"
+    }
+  ],
+  "replacement": {
+    "ucda4bf": "u83972d",
+    "u8d6c2a": "ude0805"
+  }
+}

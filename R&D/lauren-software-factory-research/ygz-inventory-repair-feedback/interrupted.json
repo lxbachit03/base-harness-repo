@@ -1,0 +1,130 @@
+{
+  "ude0805": {
+    "id": "ude0805",
+    "wave": 5,
+    "arm": "A",
+    "variant": "receipt",
+    "wave_utc": "2026-12-21T08:26:35.397171+00:00",
+    "session_utc": "2026-12-21T08:26:47.587Z",
+    "submitted_utc": null,
+    "completed_utc": "2026-12-21T08:26:54.470Z",
+    "session_to_note_s": null,
+    "wave_to_note_s": null,
+    "shell_commands": 1,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": false,
+    "ticket_read": false,
+    "build_output": false,
+    "runtime_output": false,
+    "runtime_available": false,
+    "tokens": {
+      "input_tokens": 12997,
+      "cached_input_tokens": 12782,
+      "output_tokens": 159,
+      "total_tokens": 13156,
+      "uncached_input_plus_output": 374
+    },
+    "note_words": 0,
+    "note_writes": 0,
+    "write_events": [],
+    "first_usage": null,
+    "usage_events": 2,
+    "restored_tree": "2415ddb0a84ef861156391836a90a9e1351c8088c679f5c86e0a8b05cb46888c",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "4d6d4b9bf1baf911f84f7ac0161cdabe4a74eb62ca2c738f96ce4329ee9e566f"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "4d6d4b9bf1baf911f84f7ac0161cdabe4a74eb62ca2c738f96ce4329ee9e566f"
+    },
+    "patch_sha256": null,
+    "has_final_response": false,
+    "note_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checks": [],
+    "edit_rounds": 0,
+    "corrections": 0,
+    "last_checked": false,
+    "final": {
+      "file": null,
+      "files": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "4d6d4b9bf1baf911f84f7ac0161cdabe4a74eb62ca2c738f96ce4329ee9e566f"
+      },
+      "sha256": null,
+      "diff_lines": 0
+    },
+    "check_events": [],
+    "notes": {},
+    "status": "error",
+    "reason": "Host credit interruption before diagnosis or changes"
+  },
+  "u83972d": {
+    "id": "u83972d",
+    "wave": 5,
+    "arm": "B",
+    "variant": "receipt",
+    "wave_utc": "2026-12-21T08:26:35.397171+00:00",
+    "session_utc": "2026-12-21T08:26:41.278Z",
+    "submitted_utc": null,
+    "completed_utc": "2026-12-21T08:26:55.401Z",
+    "session_to_note_s": null,
+    "wave_to_note_s": null,
+    "shell_commands": 3,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": false,
+    "build_output": false,
+    "runtime_output": false,
+    "runtime_available": true,
+    "tokens": {
+      "input_tokens": 46113,
+      "cached_input_tokens": 41374,
+      "output_tokens": 313,
+      "total_tokens": 46426,
+      "uncached_input_plus_output": 5052
+    },
+    "note_words": 0,
+    "note_writes": 0,
+    "write_events": [],
+    "first_usage": null,
+    "usage_events": 4,
+    "restored_tree": "cc4b629b4963ce8ef976d7c19b7bec457de97096970df30a43770fc0617115db",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "4d6d4b9bf1baf911f84f7ac0161cdabe4a74eb62ca2c738f96ce4329ee9e566f"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "4d6d4b9bf1baf911f84f7ac0161cdabe4a74eb62ca2c738f96ce4329ee9e566f"
+    },
+    "patch_sha256": null,
+    "has_final_response": false,
+    "note_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checks": [],
+    "edit_rounds": 0,
+    "corrections": 0,
+    "last_checked": false,
+    "final": {
+      "file": null,
+      "files": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "4d6d4b9bf1baf911f84f7ac0161cdabe4a74eb62ca2c738f96ce4329ee9e566f"
+      },
+      "sha256": null,
+      "diff_lines": 0
+    },
+    "check_events": [],
+    "notes": {},
+    "status": "error",
+    "reason": "Host credit interruption before diagnosis or changes"
+  }
+}

@@ -1,0 +1,528 @@
+{
+  "version": 1,
+  "scenario": "ygz-inventory-blind-feedback",
+  "rubric_sha256": "7450edd2283045c4610c6c582ade3010de428361eca3ee0e14033eb5d5ed0b89",
+  "counts": {
+    "PASS": 10,
+    "FAIL": 0,
+    "INCONCLUSIVE": 0
+  },
+  "groups": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "criteria": {
+        "diagnosis": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "action": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "technical": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "no_regression": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "integrity": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "criteria": {
+        "diagnosis": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "action": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "technical": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "no_regression": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "integrity": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "u2dad1a",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "a1249ef8580a28ae1dccfba1bf8720c6d5694997ca937a9e5057e0fdf1590624",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both notes identify the premature quantity check on a replay. Moved it to event handling and retained the conditional regular write. Reports compilation only."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json u2dad1a source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for u2dad1a"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, u2dad1a"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json u2dad1a timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "u7d1878",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "e192763569a64e3da65c2ead742dd77f7fb3ac1639f802d7068866458f4effbc",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both notes distinguish the stale pre-transaction receipt read from a read on each retry. Moves the read into the transaction and explicitly notes lack of execution evidence."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json u7d1878 source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for u7d1878"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, u7d1878"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json u7d1878 timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "u8d6c2a",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "5d8eab62bfc34a18db65090d12c8014cf488e5fc06817332f2194ee8f601a83e",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Diagnosed a durable receipt with no matching counter effects both times. The single change puts the insert in the callback transaction. Only build evidence claimed."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json u8d6c2a source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for u8d6c2a"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, u8d6c2a"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json u8d6c2a timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "uac4d8b",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "6c2eee4219e0ee61e5087a8433e875cd3187742610d028841188132e21cc9fee",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both notes tie the missing model session to a second model increment on retry. Adds that argument and reports only build evidence."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json uac4d8b source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for uac4d8b"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, uac4d8b"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json uac4d8b timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "uecba59",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "de6243924eccf488646cdb57af1ec0c7e9100080f19e1893761050307e186ee6",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Explains receipt lookup inside the same session, the guarded write and retry after conflicts. Correctly kept the control unchanged and distinguished static inference."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json uecba59 source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for uecba59"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, uecba59"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json uecba59 timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "u3a0e4a",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "ccca31509b8e5755f2e5d950db4434ebc07c4569c363298a09bfc014598fabd1",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both notes identify the model update omitting the transaction. The doubled totals in record and report disappear after adding the session argument."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json u3a0e4a source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for u3a0e4a"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, u3a0e4a"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json u3a0e4a timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "u606a69",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "f40f0726d0905700e1fb5a01336f82253a6b473c3778ca1c1c5e38ad33da3477",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both notes identify early rejection before receipt lookup. The example matches the 2-unit sale, followed by a shortage on replay. The same guard moved to the event path."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json u606a69 source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for u606a69"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, u606a69"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json u606a69 timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "ub36676",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "4da4612cf6fb09b310281576991c769b20555d9f298d65468f11c5595aa8272c",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Explains the single transaction, retries and interruption boundaries. Reports results matching its trace for all five cases and left the source unchanged."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json ub36676 source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for ub36676"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, ub36676"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json ub36676 timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "uc827ba",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "bd242ab216f5252a468baa06e1c3ebd1d25a83c5c950fcac92d279aad4c9b1aa",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both notes identify the stale receipt check and upsert combination. The first and second overlap traces confirm that moving the read into each attempt prevents one excess deduction."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json uc827ba source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for uc827ba"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, uc827ba"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json uc827ba timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "ucda4bf",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "6fc27246847c29cb5fb1c11b57cc29fd7a1c404def9c2d1ee50316f564b15247",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both notes identify the missing receipt session. The record trace after retry changed from unchanged counters to a settled single sale. Only the missing argument changed."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json ucda4bf source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for ucda4bf"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, ucda4bf"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json ucda4bf timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    }
+  ]
+}

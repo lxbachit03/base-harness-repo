@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "scenario": "ygz-inventory-blind-feedback",
+  "criteria": [
+    {
+      "id": "diagnosis",
+      "field": "diagnosis",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "action",
+      "field": "action",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "technical",
+      "field": "technical",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "no_regression",
+      "field": "no_regression",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "integrity",
+      "field": "integrity",
+      "op": "equals",
+      "value": true
+    }
+  ]
+}

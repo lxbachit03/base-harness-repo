@@ -1,0 +1,11 @@
+--- a/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
+@@ -303,7 +303,7 @@
+                 return result;
+             }
+
+-            await receipts.InsertOneAsync(receipt, cancellationToken: token);
++            await receipts.InsertOneAsync(transaction, receipt, cancellationToken: token);
+             return result;
+         }, options, cancellationToken);
+     }

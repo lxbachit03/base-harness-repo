@@ -1,0 +1,11 @@
+--- a/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
+@@ -67,7 +67,7 @@
+                             return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
+                         }
+
+-                        var sold = await models.UpdateOneAsync(modelFilter, sale, cancellationToken: token);
++                        var sold = await models.UpdateOneAsync(session, modelFilter, sale, cancellationToken: token);
+                         if (sold.MatchedCount == 0)
+                         {
+                             return Errors.ProductModel.DoesNotExist;
