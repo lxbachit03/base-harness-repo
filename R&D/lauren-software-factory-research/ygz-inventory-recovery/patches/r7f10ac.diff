@@ -1,0 +1,194 @@
+--- a/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
+@@ -1,4 +1,4 @@
+-﻿
++
+ using Microsoft.Extensions.Logging;
+ using MongoDB.Driver;
+ using YGZ.BuildingBlocks.Shared.Abstractions.CQRS;
+@@ -47,36 +47,23 @@
+                 return Errors.Inventory.SkuDoesNotExist;
+             }
+
++            if (orderItem.PromotionType != EPromotionType.EVENT_ITEM.Name)
++            {
++                var result = await DeductRegularAsync(request.Order.OrderId, sku, orderItem.Quantity, cancellationToken);
++                if (result.IsFailure)
++                {
++                    return result.Error;
++                }
++
++                continue;
++            }
++
+             if (sku.AvailableInStock < orderItem.Quantity)
+             {
+                 _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
+                     nameof(Handle), "Insufficient stock", new { skuId = orderItem.SkuId, availableStock = sku.AvailableInStock, requestedQuantity = orderItem.Quantity, orderId = request.Order.OrderId });
+
+                 return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
+-            }
+-
+-            if (orderItem.PromotionType != EPromotionType.EVENT_ITEM.Name)
+-            {
+-                // Another order can consume stock after the read. Check again in the same write as both increments.
+-                var inStock = Builders<SKU>.Filter.Eq(x => x.Id, sku.Id)
+-                    & Builders<SKU>.Filter.Gte(x => x.AvailableInStock, orderItem.Quantity);
+-                var deduction = Builders<SKU>.Update
+-                    .Inc(x => x.AvailableInStock, -orderItem.Quantity)
+-                    .Inc(x => x.TotalSold, orderItem.Quantity);
+-
+-                if (!await _skuRepository.TryUpdateOneAsync(inStock, deduction, cancellationToken))
+-                {
+-                    return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
+-                }
+-
+-                var modelFilter = Builders<ProductModel>.Filter.Eq(x => x.Id, sku.ModelId);
+-                var sale = Builders<ProductModel>.Update.Inc(x => x.OverallSold, orderItem.Quantity);
+-                if (!await _productModelRepository.TryUpdateOneAsync(modelFilter, sale, cancellationToken))
+-                {
+-                    return Errors.ProductModel.DoesNotExist;
+-                }
+-
+-                continue;
+             }
+
+             sku.DeductReservedQuantity(orderItem.Quantity);
+@@ -122,4 +109,56 @@
+
+         return true;
+     }
++
++    private async Task<Result<bool>> DeductRegularAsync(string orderId, SKU sku, int quantity, CancellationToken cancellationToken)
++    {
++        while (true)
++        {
++            // Read the model first. Its total advances only after the previous SKU update.
++            var model = await _productModelRepository.GetByIdAsync(sku.ModelId.Value!, cancellationToken);
++            if (model is null)
++            {
++                return Errors.ProductModel.DoesNotExist;
++            }
++
++            var currentSku = await _skuRepository.GetByIdAsync(sku.Id.Value!, cancellationToken);
++            var sale = await _skuRepository.GetInventoryDeductionAsync(orderId, cancellationToken);
++            // An advanced model total certifies that both writes already happened.
++            if (sale is not null && model.OverallSold > sale.OverallSoldBefore)
++            {
++                return true;
++            }
++
++            if (sale is null)
++            {
++                if (currentSku.AvailableInStock < quantity)
++                {
++                    return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
++                }
++
++                var proposal = new InventoryDeduction(orderId, sku.Id, model.Id, quantity,
++                    currentSku.AvailableInStock, model.OverallSold);
++                sale = await _skuRepository.ClaimInventoryDeductionAsync(proposal, cancellationToken);
++            }
++
++            // Complete the winning order, even if its process stopped. Under positive sales
++            // without restocks, each before-value can match only once. A miss is a replay.
++            var inStock = Builders<SKU>.Filter.Eq(x => x.Id, sale.SkuId)
++                & Builders<SKU>.Filter.Eq(x => x.AvailableInStock, sale.StockBefore);
++            var deduction = Builders<SKU>.Update
++                .Inc(x => x.AvailableInStock, -sale.Quantity)
++                .Inc(x => x.TotalSold, sale.Quantity);
++            await _skuRepository.TryUpdateOneAsync(inStock, deduction, cancellationToken);
++
++            var atPosition = Builders<ProductModel>.Filter.Eq(x => x.Id, sale.ModelId)
++                & Builders<ProductModel>.Filter.Eq(x => x.OverallSold, sale.OverallSoldBefore);
++            var increase = Builders<ProductModel>.Update.Inc(x => x.OverallSold, sale.Quantity);
++            await _productModelRepository.TryUpdateOneAsync(atPosition, increase, cancellationToken);
++
++            if (sale.OrderId == orderId)
++            {
++                return true;
++            }
++        }
++    }
+ }
+--- a/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs
+@@ -1,10 +1,21 @@
+-﻿
+
++
++using MongoDB.Bson.Serialization.Attributes;
+ using MongoDB.Driver;
+ using YGZ.BuildingBlocks.Shared.Abstractions.Result;
+ using YGZ.Catalog.Domain.Core.Primitives;
++using YGZ.Catalog.Domain.Products.Common.ValueObjects;
++using YGZ.Catalog.Domain.Tenants.ValueObjects;
+
+ namespace YGZ.Catalog.Application.Abstractions.Data;
++
++public sealed record InventoryDeduction(
++    [property: BsonId] string OrderId,
++    SkuId SkuId,
++    ModelId ModelId,
++    int Quantity,
++    int StockBefore,
++    int OverallSoldBefore);
+
+ public interface IMongoRepository<TEntity, TId> where TEntity : Entity<TId> where TId : ValueObject
+ {
+@@ -26,6 +37,8 @@
+     IClientSessionHandle? GetCurrentSession();
+     Task<Result<bool>> InsertOneAsync(TEntity document, IClientSessionHandle? session = null);
+     Task<Result<bool>> InsertManyAsync(IEnumerable<TEntity> documents);
++    Task<InventoryDeduction?> GetInventoryDeductionAsync(string orderId, CancellationToken cancellationToken);
++    Task<InventoryDeduction> ClaimInventoryDeductionAsync(InventoryDeduction deduction, CancellationToken cancellationToken);
+     Task<bool> TryUpdateOneAsync(FilterDefinition<TEntity> filter, UpdateDefinition<TEntity> update, CancellationToken cancellationToken, bool ignoreBaseFilter = true);
+     Task<Result<bool>> UpdateAsync(string id, TEntity document, IClientSessionHandle? session = null, bool ignoreBaseFilter = true);
+     Task<Result<bool>> DeleteAsync(string id, TEntity document, CancellationToken? cancellationToken, bool ignoreBaseFilter = true);
+--- a/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
+@@ -1,4 +1,4 @@
+-﻿using Microsoft.Extensions.Logging;
++using Microsoft.Extensions.Logging;
+ using Microsoft.Extensions.Options;
+ using MongoDB.Bson;
+ using MongoDB.Driver;
+@@ -266,6 +266,38 @@
+         }
+     }
+
++    private IMongoCollection<InventoryDeduction> InventoryDeductions =>
++        _collection.Database.GetCollection<InventoryDeduction>("InventoryDeductions");
++
++    public async Task<InventoryDeduction?> GetInventoryDeductionAsync(string orderId, CancellationToken cancellationToken)
++    {
++        return await InventoryDeductions.Find(x => x.OrderId == orderId).FirstOrDefaultAsync(cancellationToken);
++    }
++
++    public async Task<InventoryDeduction> ClaimInventoryDeductionAsync(InventoryDeduction deduction, CancellationToken cancellationToken)
++    {
++        // The order ID is the primary key. Only one order can advance a given model total.
++        var receipts = InventoryDeductions;
++        var position = Builders<InventoryDeduction>.IndexKeys
++            .Ascending(x => x.ModelId).Ascending(x => x.OverallSoldBefore);
++        await receipts.Indexes.CreateOneAsync(
++            new CreateIndexModel<InventoryDeduction>(position, new CreateIndexOptions { Unique = true }),
++            cancellationToken: cancellationToken);
++
++        try
++        {
++            await receipts.InsertOneAsync(deduction, cancellationToken: cancellationToken);
++            return deduction;
++        }
++        catch (MongoWriteException ex) when (ex.WriteError.Category == ServerErrorCategory.DuplicateKey)
++        {
++            // A concurrent delivery won this position. Its immutable receipt also survives a crash.
++            var winner = Builders<InventoryDeduction>.Filter.Eq(x => x.ModelId, deduction.ModelId)
++                & Builders<InventoryDeduction>.Filter.Eq(x => x.OverallSoldBefore, deduction.OverallSoldBefore);
++            return await receipts.Find(winner).SingleAsync(cancellationToken);
++        }
++    }
++
+     public async Task<bool> TryUpdateOneAsync(FilterDefinition<TEntity> filter, UpdateDefinition<TEntity> update, CancellationToken cancellationToken, bool ignoreBaseFilter = true)
+     {
+         var combinedFilter = ApplyTenantFilter(filter, ignoreBaseFilter);

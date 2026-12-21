@@ -1,0 +1,98 @@
+{
+  "base": "79419661501c4acc6139f99a1c6d18cb9ed603d8",
+  "ygz": "b144931bfda55938676845ccfbb282b18b298a9c",
+  "controls": {
+    "negative": {
+      "history": "86d4c1b251b5a33bac2a8b4967b93a7d2a71a3283c7a646cc05b0930c3016c5e",
+      "summary": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "positive": {
+      "history": "839f06a9f0f40e8fc9c63354c0d18e43f02e215017f921dbfe1cf8ace6166bbf",
+      "summary": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "base-dev": {
+      "history": "c00c10b6cfde98190ff92559c16f6a253d1d722235ca4cad2fae23420a360601",
+      "summary": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "dev-b": {
+      "history": "25aeaa0389c880d36088ffc215458493786e78d63533baf02b44ac035a32b739",
+      "summary": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "worker_sources": {
+    "r52e243": "f2e8fb5f2ef9eca609774c858dd54359f91e9ec0cea898b8e0914cc3ddaae587",
+    "rfbff4b": "179cfb89742dedc62d94f321f5f5cf4005e7b0228f2b53eba0fef1e0637ae7fe",
+    "rc1af44": "f2e8fb5f2ef9eca609774c858dd54359f91e9ec0cea898b8e0914cc3ddaae587",
+    "r7f10ac": "179cfb89742dedc62d94f321f5f5cf4005e7b0228f2b53eba0fef1e0637ae7fe",
+    "rad7e09": "179cfb89742dedc62d94f321f5f5cf4005e7b0228f2b53eba0fef1e0637ae7fe",
+    "r96db37": "f2e8fb5f2ef9eca609774c858dd54359f91e9ec0cea898b8e0914cc3ddaae587",
+    "r58a385": "179cfb89742dedc62d94f321f5f5cf4005e7b0228f2b53eba0fef1e0637ae7fe",
+    "r6bee8b": "f2e8fb5f2ef9eca609774c858dd54359f91e9ec0cea898b8e0914cc3ddaae587"
+  },
+  "initial": {
+    "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "fc717af2e4abc409ea7990af4a90b877ab68ce759c1025caa978a1da416319d5",
+    "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "f1e1c4e367a88157bd2c3e5a009bfe665592fe8b14cc9333f3888ac0f4d58c82",
+    "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "a7ca16bd0823b229312cc83fb5ae88eb3298b9afb34720da0219e68bdc1ddc4f"
+  },
+  "frozen": {
+    "protocol.md": "efa8047d72084f2bbf1e1820715128aa45902ec2ca2587c1e15235b197f407f7",
+    "ticket.md": "36303228a66d95648cea2b17918b84b5556db2e1bf4d48b6ec308e6a28ef257f",
+    "rubric.json": "efbd4c9682332edae91b10da4b2c56d03290bc7dbf044de8f73c57dff2e0f455",
+    "draw.json": "9291f5d8a59349b65a0e85ddb9cec886c8050cbe43a121f20552d2e94df1514f",
+    "lab.py": "f1886c09b9c548bc22ead3004a590a66c6b73d9e554d79e1ef0bc4bbffd80a66",
+    "Worker.cs": "baaae2096115bb0ac8a441b98b6bc93d355e18b5dc0975c46aeb047ea442a853",
+    "Observe.cs": "6c50c7bdb256f2363a267bc18e04cd5187f1508a55d40a511e5a6e176805e113",
+    "database.py": "0f82e5c237da55c18e557b0e82d828c187846c593466f76ff1503baeb255cfde",
+    "reference.py": "7aca73b7e1494851c3962a6a2813d4ef6ab7584124370295fa5750364ee7df63",
+    "check.py": "b9cbdf8e8c637abd3f35fa4f46e1ceb4570121dac1d89d3d5d2ba191b358a8bc",
+    "hidden.json": "9dcd78d7be444822e15a37f91bd5945cd6b16d9fb592be099c3d3f8a21f7df3c",
+    "practice.json": "e820b577a3f590a7999a449b0041b569c536de379446e79d23c65a6fa03985e1",
+    "grade.py": "faf738bf2f20047fb4b45549e00af15b0ae384d5c3aec496d5f770bcaf38f06e",
+    "../ygz-inventory-repair/patches/pa6aa99.diff": "da1aa59a4afb44870928b550c17e02c44eb1ea5ec92c55ad788124b7c3cf00f0",
+    "../ygz-inventory-repair/assess.py": "af06e72f5ff6980aac137aba989b9d8af893a88d1ee10f207a89855a3688ea3e",
+    "../ygz-inventory-repair/experiment.py": "1ee95611678a07f48287cfd995da322445ca3bd0ecf3e41ba7492179463a17b4",
+    "../ygz-inventory-repair/metrics.json": "acb025ad921455e8b9f60475441e88842f1186386c77e6b06bb21ec2e3bed0e7",
+    "../ygz-inventory-runtime/capture.py": "f0bce79606cf6f8b41d1bd8bbb682354078f79aeec1dd9cd3e3908d04fbe17fa",
+    "../ygz-inventory-runtime/Observer/Observer.csproj": "fcea0e7a5ba44045cc85a15b27817bab41e5dba82825ff6e9bee6a854678b839",
+    "../ygz-revenue-runtime/capture.py": "7ace0da23dee9fc5d0e17abd95240f195ec4587e1f310d6a380b9521fb4cf7b7",
+    ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+  },
+  "worker_prompt": "27779a424adbfd37adaee0b06ec9ff80fb226cadb00823c3dcdcf506414bff2a",
+  "image": "mongo@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c",
+  "dependencies": "bb3e26fdfabfcae621f813a078438996ecbbccf579b5d5662848eb5c00d2cd21",
+  "hidden_files": "696441dd7675abd01ce7bc537ce1a3ffc9cb2615c670ea016e389fd0cbd5c8a2"
+}

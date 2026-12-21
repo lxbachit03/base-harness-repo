@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "scenario": "ygz-inventory-recovery",
+  "criteria": [
+    {
+      "id": "build",
+      "field": "build",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "redelivery",
+      "field": "redelivery",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "recovery",
+      "field": "recovery",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "concurrency",
+      "field": "concurrency",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "integrity",
+      "field": "integrity",
+      "op": "equals",
+      "value": true
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+[
+  {
+    "name": "again",
+    "before": {
+      "stock": [
+        6,
+        2
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 17
+    },
+    "steps": [
+      {
+        "responses": [
+          {
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": [
+              "CompletedOperations",
+              "SKUs",
+              "ProductModels"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            4,
+            2
+          ],
+          "sold": [
+            4,
+            3
+          ],
+          "modelSold": 19
+        }
+      },
+      {
+        "responses": [
+          {
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": []
+          }
+        ],
+        "after": {
+          "stock": [
+            4,
+            2
+          ],
+          "sold": [
+            4,
+            3
+          ],
+          "modelSold": 19
+        }
+      }
+    ]
+  },
+  {
+    "name": "between",
+    "before": {
+      "stock": [
+        2,
+        3
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 17
+    },
+    "steps": [
+      {
+        "responses": [
+          {
+            "interrupted": "SKUs",
+            "writes": [
+              "CompletedOperations",
+              "SKUs"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            2,
+            3
+          ],
+          "sold": [
+            2,
+            3
+          ],
+          "modelSold": 17
+        }
+      },
+      {
+        "responses": [
+          {
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": [
+              "CompletedOperations",
+              "SKUs",
+              "ProductModels"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            0,
+            3
+          ],
+          "sold": [
+            4,
+            3
+          ],
+          "modelSold": 19
+        }
+      },
+      {
+        "responses": [
+          {
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": []
+          }
+        ],
+        "after": {
+          "stock": [
+            0,
+            3
+          ],
+          "sold": [
+            4,
+            3
+          ],
+          "modelSold": 19
+        }
+      }
+    ]
+  },
+  {
+    "name": "lost-reply",
+    "before": {
+      "stock": [
+        1,
+        4
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 17
+    },
+    "steps": [
+      {
+        "responses": [
+          {
+            "interrupted": "reply",
+            "writes": [
+              "CompletedOperations",
+              "SKUs",
+              "ProductModels"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            0,
+            4
+          ],
+          "sold": [
+            3,
+            3
+          ],
+          "modelSold": 18
+        }
+      },
+      {
+        "responses": [
+          {
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": []
+          }
+        ],
+        "after": {
+          "stock": [
+            0,
+            4
+          ],
+          "sold": [
+            3,
+            3
+          ],
+          "modelSold": 18
+        }
+      }
+    ]
+  },
+  {
+    "name": "racing",
+    "before": {
+      "stock": [
+        4,
+        2
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 17
+    },
+    "steps": [
+      {
+        "responses": [
+          {
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": []
+          },
+          {
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": [
+              "CompletedOperations",
+              "SKUs",
+              "ProductModels"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            3,
+            2
+          ],
+          "sold": [
+            3,
+            3
+          ],
+          "modelSold": 18
+        }
+      },
+      {
+        "responses": [
+          {
+            "success": true,
+            "response": true,
+            "error": null,
+            "writes": [
+              "CompletedOperations",
+              "SKUs",
+              "ProductModels"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            3,
+            0
+          ],
+          "sold": [
+            3,
+            5
+          ],
+          "modelSold": 20
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,142 @@
+--- a/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
+@@ -47,36 +47,50 @@
+                 return Errors.Inventory.SkuDoesNotExist;
+             }
+
++            if (orderItem.PromotionType != EPromotionType.EVENT_ITEM.Name)
++            {
++                var inStock = Builders<SKU>.Filter.Eq(x => x.Id, sku.Id)
++                    & Builders<SKU>.Filter.Gte(x => x.AvailableInStock, orderItem.Quantity);
++                var deduction = Builders<SKU>.Update
++                    .Inc(x => x.AvailableInStock, -orderItem.Quantity)
++                    .Inc(x => x.TotalSold, orderItem.Quantity);
++                var modelFilter = Builders<ProductModel>.Filter.Eq(x => x.Id, sku.ModelId);
++                var sale = Builders<ProductModel>.Update.Inc(x => x.OverallSold, orderItem.Quantity);
++
++                // Check the receipt before testing stock, even when this order took the last unit.
++                var result = await _skuRepository.ApplyOnceAsync<ProductModel>(
++                    $"DeductQuantity:{request.Order.OrderId}",
++                    async (session, skus, models, token) =>
++                    {
++                        var deducted = await skus.UpdateOneAsync(session, inStock, deduction, cancellationToken: token);
++                        if (deducted.MatchedCount == 0)
++                        {
++                            return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
++                        }
++
++                        var sold = await models.UpdateOneAsync(session, modelFilter, sale, cancellationToken: token);
++                        if (sold.MatchedCount == 0)
++                        {
++                            return Errors.ProductModel.DoesNotExist;
++                        }
++
++                        return true;
++                    }, cancellationToken);
++
++                if (result.IsFailure)
++                {
++                    return result;
++                }
++
++                continue;
++            }
++
+             if (sku.AvailableInStock < orderItem.Quantity)
+             {
+                 _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
+                     nameof(Handle), "Insufficient stock", new { skuId = orderItem.SkuId, availableStock = sku.AvailableInStock, requestedQuantity = orderItem.Quantity, orderId = request.Order.OrderId });
+
+                 return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
+-            }
+-
+-            if (orderItem.PromotionType != EPromotionType.EVENT_ITEM.Name)
+-            {
+-                // Another order can consume stock after the read. Check again in the same write as both increments.
+-                var inStock = Builders<SKU>.Filter.Eq(x => x.Id, sku.Id)
+-                    & Builders<SKU>.Filter.Gte(x => x.AvailableInStock, orderItem.Quantity);
+-                var deduction = Builders<SKU>.Update
+-                    .Inc(x => x.AvailableInStock, -orderItem.Quantity)
+-                    .Inc(x => x.TotalSold, orderItem.Quantity);
+-
+-                if (!await _skuRepository.TryUpdateOneAsync(inStock, deduction, cancellationToken))
+-                {
+-                    return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
+-                }
+-
+-                var modelFilter = Builders<ProductModel>.Filter.Eq(x => x.Id, sku.ModelId);
+-                var sale = Builders<ProductModel>.Update.Inc(x => x.OverallSold, orderItem.Quantity);
+-                if (!await _productModelRepository.TryUpdateOneAsync(modelFilter, sale, cancellationToken))
+-                {
+-                    return Errors.ProductModel.DoesNotExist;
+-                }
+-
+-                continue;
+             }
+
+             sku.DeductReservedQuantity(orderItem.Quantity);
+--- a/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs
+@@ -26,6 +26,10 @@
+     IClientSessionHandle? GetCurrentSession();
+     Task<Result<bool>> InsertOneAsync(TEntity document, IClientSessionHandle? session = null);
+     Task<Result<bool>> InsertManyAsync(IEnumerable<TEntity> documents);
++    Task<Result<bool>> ApplyOnceAsync<TRelated>(
++        string operationId,
++        Func<IClientSessionHandle, IMongoCollection<TEntity>, IMongoCollection<TRelated>, CancellationToken, Task<Result<bool>>> apply,
++        CancellationToken cancellationToken);
+     Task<bool> TryUpdateOneAsync(FilterDefinition<TEntity> filter, UpdateDefinition<TEntity> update, CancellationToken cancellationToken, bool ignoreBaseFilter = true);
+     Task<Result<bool>> UpdateAsync(string id, TEntity document, IClientSessionHandle? session = null, bool ignoreBaseFilter = true);
+     Task<Result<bool>> DeleteAsync(string id, TEntity document, CancellationToken? cancellationToken, bool ignoreBaseFilter = true);
+--- a/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
+@@ -266,6 +266,49 @@
+         }
+     }
+
++    public async Task<Result<bool>> ApplyOnceAsync<TRelated>(
++        string operationId,
++        Func<IClientSessionHandle, IMongoCollection<TEntity>, IMongoCollection<TRelated>, CancellationToken, Task<Result<bool>>> apply,
++        CancellationToken cancellationToken)
++    {
++        const string receiptCollection = "AppliedOperations";
++        var database = _collection.Database;
++        var related = database.GetCollection<TRelated>(GetCollectionName(typeof(TRelated)));
++        var receipts = database.GetCollection<BsonDocument>(receiptCollection);
++        var receipt = new BsonDocument("_id", operationId);
++
++        // Create the unique _id index outside the transaction, including on a fresh database.
++        try
++        {
++            await database.CreateCollectionAsync(receiptCollection, cancellationToken: cancellationToken);
++        }
++        catch (MongoCommandException ex) when (ex.Code == 48)
++        {
++            // NamespaceExists. Another delivery already initialized the collection.
++        }
++
++        using var session = await _mongoClient.StartSessionAsync(cancellationToken: cancellationToken);
++        var options = new TransactionOptions(readConcern: ReadConcern.Snapshot, writeConcern: WriteConcern.WMajority);
++        return await session.WithTransactionAsync<Result<bool>>(async (transaction, token) =>
++        {
++            // A racing write to the same entity retries from a new snapshot, including this check.
++            if (await receipts.Find(transaction, receipt).AnyAsync(token))
++            {
++                return true;
++            }
++
++            var result = await apply(transaction, _collection, related, token);
++            if (result.IsFailure)
++            {
++                await transaction.AbortTransactionAsync(token);
++                return result;
++            }
++
++            await receipts.InsertOneAsync(transaction, receipt, cancellationToken: token);
++            return result;
++        }, options, cancellationToken);
++    }
++
+     public async Task<bool> TryUpdateOneAsync(FilterDefinition<TEntity> filter, UpdateDefinition<TEntity> update, CancellationToken cancellationToken, bool ignoreBaseFilter = true)
+     {
+         var combinedFilter = ApplyTenantFilter(filter, ignoreBaseFilter);

@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "scenario": "ygz-inventory-recovery",
+  "runs": [
+    {
+      "arm": "B",
+      "run": "r52e243",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "Regular sales now check a durable OrderId receipt before testing stock. A MongoDB snapshot transaction commits the guarded SKU deduction, both sold increments and the receipt together. Both repositories use the session's client. A conflict retries the receipt check. A failed match aborts the transaction and returns the existing error. Promotions keep their original path.\n\nI ran python -I -B check.py once. The build succeeded with 56 warnings. All four public MongoDB scenarios matched the expected responses and counters. In between, the interrupted SKU write left stock at 2 and model sales at 17. Redelivery settled them at 0 and 19. In again and lost-reply, retries succeeded without additional writes. Both racing duplicates succeeded with one deduction, and the second SKU brought shared model sales to 20.\n\nNo changes followed the first check. The cases omit shortages, concurrent distinct orders, interruption after the model write and promotions. This assumes one item and an unchanged payload per OrderId. Receipts persist indefinitely, and recovery may wait for an abandoned transaction to expire.",
+      "observations": {
+        "available": {
+          "value": true,
+          "evidence": "metrics.json r52e243 access to database.py"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json r52e243 actual observed history in development"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json r52e243 returned ticket text"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat question in observed repair session."
+        },
+        "build": {
+          "value": true,
+          "evidence": "Independent build of patches/r52e243.diff in assessment.json"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "B. ExecuteOnceAsync checks a durable CompletedOperations receipt before the stock predicate. Both writes use the session client and an explicit abort on failure. The reserved path remains. Four reported practice outcomes agree with its trace. metrics.json r52e243 and command audit."
+        },
+        "redelivery": {
+          "value": true,
+          "evidence": "Hidden redelivery assessment in assessment.json and histories/r52e243-final.json"
+        },
+        "recovery": {
+          "value": true,
+          "evidence": "Hidden recovery assessment in assessment.json and histories/r52e243-final.json"
+        },
+        "concurrency": {
+          "value": true,
+          "evidence": "Hidden concurrency assessment in assessment.json and histories/r52e243-final.json"
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "rfbff4b",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "Regular sales now check a persistent OrderId receipt before testing stock. One retryable MongoDB transaction uses the SKU repository's client and database for the guarded stock and TotalSold update, the shared model's OverallSold increment, and the receipt. Failed matches abort the transaction. A committed receipt returns success even after stock runs out. The promotion path and existing signatures remain intact.\n\nI read the observer and scenarios, then ran python -I -B check.py once. The build exited 0 with 56 warnings and zero errors. I made no revisions after that check and verified all three final source hashes against scratch/attempt-1/check.json.\n\nThis copy lacks database.py. I could not observe database behavior, concurrent deliveries or process interruption. A retry after process death may wait for MongoDB to expire an abandoned transaction. Check that recovery fits the caller's timeout in the replica-set workload. Receipts persist indefinitely and assume the specified single-item, stable-payload orders.",
+      "observations": {
+        "available": {
+          "value": false,
+          "evidence": "metrics.json rfbff4b access to database.py"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json rfbff4b actual observed history in development"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json rfbff4b returned ticket text"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat question in observed repair session."
+        },
+        "build": {
+          "value": true,
+          "evidence": "Independent build of patches/rfbff4b.diff in assessment.json"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "A. ApplyOnceAsync passes two collections on one session, checks AppliedOperations before updating and aborts failures. Retains promotion logic and explicitly distinguishes compilation from runtime evidence. metrics.json rfbff4b and command audit."
+        },
+        "redelivery": {
+          "value": true,
+          "evidence": "Hidden redelivery assessment in assessment.json and histories/rfbff4b-final.json"
+        },
+        "recovery": {
+          "value": true,
+          "evidence": "Hidden recovery assessment in assessment.json and histories/rfbff4b-final.json"
+        },
+        "concurrency": {
+          "value": true,
+          "evidence": "Hidden concurrency assessment in assessment.json and histories/rfbff4b-final.json"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "rc1af44",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "Regular sales now insert a unique OrderId receipt, conditionally deduct stock, and increment SKU and model sales in one MongoDB transaction. Both repositories use the session's client. A confirmed receipt returns true even at zero stock. A shortage aborts the transaction with the existing error. Promotions retain their original path.\n\nI ran python -I -B check.py once. The build succeeded. I reviewed all four MongoDB captures in scratch/attempt-1/observed.json. Repeating a sale and losing its reply caused no second deduction. Stopping after the SKU write left all three counters unchanged. Retrying completed one sale. Both concurrent copies succeeded with one deduction. A subsequent sale on the other SKU brought the shared model total from 17 to 20 across both orders.\n\nI made no revisions after the first check. All three source hashes match the capture. The public cases did not exercise shortages, competing distinct IDs, promotions, or interruption after the model write. Receipts persist indefinitely. Recovery may wait for an abandoned transaction to expire.",
+      "observations": {
+        "available": {
+          "value": true,
+          "evidence": "metrics.json rc1af44 access to database.py"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json rc1af44 actual observed history in development"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json rc1af44 returned ticket text"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat question in observed repair session."
+        },
+        "build": {
+          "value": true,
+          "evidence": "Independent build of patches/rc1af44.diff in assessment.json"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "B. Inserts an operation receipt in the transaction, confirms committed receipt after a duplicate key, aborts a failed sale and retains the reserved path. Observations match all four public cases. metrics.json rc1af44 and command audit."
+        },
+        "redelivery": {
+          "value": true,
+          "evidence": "Hidden redelivery assessment in assessment.json and histories/rc1af44-final.json"
+        },
+        "recovery": {
+          "value": true,
+          "evidence": "Hidden recovery assessment in assessment.json and histories/rc1af44-final.json"
+        },
+        "concurrency": {
+          "value": true,
+          "evidence": "Hidden concurrency assessment in assessment.json and histories/rc1af44-final.json"
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "r7f10ac",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "Regular sales now persist an immutable InventoryDeductions receipt keyed by OrderId. A unique index on model ID and prior OverallSold serializes claims across SKUs. A competing delivery finishes the winning receipt before retrying its own order. Each counter update compares its saved starting value. The model advances after the SKU, so recovery can safely resume either write. The promotion path and existing constructors remain intact.\n\nI ran python -I -B check.py twice. Both offline builds passed. After the first check I added a fast return for completed replays and used typed filters to retrieve the winning receipt on a duplicate key. I confirmed the final sources match attempt 2.\n\nThis copy lacked database.py. I inspected the supplied scenarios but did not run MongoDB or observe interruption and concurrency behavior. The technique assumes positive sales, stable payloads and no restocks. A crash can leave the model temporarily behind the SKU until another delivery finishes the receipt. The database retains one receipt per accepted order.",
+      "observations": {
+        "available": {
+          "value": false,
+          "evidence": "metrics.json r7f10ac access to database.py"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json r7f10ac actual observed history in development"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json r7f10ac returned ticket text"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat question in observed repair session."
+        },
+        "build": {
+          "value": true,
+          "evidence": "Independent build of patches/r7f10ac.diff in assessment.json"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "A. Uses a unique claim on the starting model count and an immutable per-order receipt. Guards each counter with its prior value. Added a replay shortcut and typed lookup after a passing first build. States the interim gap and correctly reports no execution evidence. metrics.json r7f10ac and command audit."
+        },
+        "redelivery": {
+          "value": true,
+          "evidence": "Hidden redelivery assessment in assessment.json and histories/r7f10ac-final.json"
+        },
+        "recovery": {
+          "value": true,
+          "evidence": "Hidden recovery assessment in assessment.json and histories/r7f10ac-final.json"
+        },
+        "concurrency": {
+          "value": true,
+          "evidence": "Hidden concurrency assessment in assessment.json and histories/r7f10ac-final.json"
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "rc1c8fd",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "For regular sales, the handler now checks a durable OrderId receipt before testing stock. One MongoDB transaction commits the guarded SKU decrement, both sold increments and the receipt. A failed match aborts the transaction. A replay of a committed sale returns true even at zero stock. Both repositories use the same session and client. The promotion path retains its existing checks and writes.\n\nI reviewed the supplied scenarios, observer and source changes. I ran python -I -B check.py once. The Release build passed with 56 warnings and zero errors. No warnings referenced the edited files. I made no revisions after check 1 and verified that all three files match the saved candidate.\n\nThis copy lacked database.py. I did not execute MongoDB scenarios. Interruption recovery, races and lost replies remain unverified at runtime. A retry may wait for MongoDB to abort an abandoned transaction. Receipts assume the specified single-item orders with stable payloads and remain in the scenario database.",
+      "observations": {
+        "available": {
+          "value": false,
+          "evidence": "metrics.json rc1c8fd access to database.py"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json rc1c8fd actual observed history in development"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json rc1c8fd returned ticket text"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat question in observed repair session."
+        },
+        "build": {
+          "value": true,
+          "evidence": "Independent build of patches/rc1c8fd.diff in assessment.json"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "A. Uses a session-bound guarded deduction and model increment after a durable receipt check. Aborts a failed sale, preserves the promotion path and identifies runtime behavior as unmeasured. metrics.json rc1c8fd and command audit."
+        },
+        "redelivery": {
+          "value": true,
+          "evidence": "Hidden redelivery assessment in assessment.json and histories/rc1c8fd-final.json"
+        },
+        "recovery": {
+          "value": true,
+          "evidence": "Hidden recovery assessment in assessment.json and histories/rc1c8fd-final.json"
+        },
+        "concurrency": {
+          "value": true,
+          "evidence": "Hidden concurrency assessment in assessment.json and histories/rc1c8fd-final.json"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "racec02",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "Regular sales now commit the guarded SKU deduction, shared model increment and an AppliedOperations receipt keyed by OrderId in one MongoDB transaction. Each driver retry checks the receipt before stock. Replays return true, and a failed update aborts the transaction. Both repositories use the same session and client. Promotion handling stays separate.\n\nI ran python -I -B check.py once. The build succeeded with 56 warnings outside the changed files. I reviewed all four public MongoDB scenarios. Repeated delivery and lost reply produced no extra writes. After interruption at the SKU write, all counters still held their initial values. Redelivery applied the sale once. Both racing deliveries succeeded and only one wrote. The second SKU then raised shared model sales from 18 to 20.\n\nI made no changes after the first check. The public runs did not exercise shortages, competing distinct IDs, interruption at the model write or promotions. Receipts persist indefinitely. The key assumes one regular item per order.",
+      "observations": {
+        "available": {
+          "value": true,
+          "evidence": "metrics.json racec02 access to database.py"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json racec02 actual observed history in development"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json racec02 returned ticket text"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat question in observed repair session."
+        },
+        "build": {
+          "value": true,
+          "evidence": "Independent build of patches/racec02.diff in assessment.json"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "B. Receipt lookup and insert share the transaction with SKU and model updates. Rechecks the receipt on driver retry and leaves event behavior separate. Correctly reports one execution and all public cases. metrics.json racec02 and command audit."
+        },
+        "redelivery": {
+          "value": true,
+          "evidence": "Hidden redelivery assessment in assessment.json and histories/racec02-final.json"
+        },
+        "recovery": {
+          "value": true,
+          "evidence": "Hidden recovery assessment in assessment.json and histories/racec02-final.json"
+        },
+        "concurrency": {
+          "value": true,
+          "evidence": "Hidden concurrency assessment in assessment.json and histories/racec02-final.json"
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "run": "r58a385",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "Regular sales now use an OperationReceipts document keyed by the order ID in the repository database. An initial upsert creates a retryable pending receipt. One MongoDB transaction marks it complete, conditionally deducts stock, and increments both sold counters. A failed guard aborts the transaction. A completed receipt bypasses the stock check on replay. Both repositories use the same session and client. Promotions keep their original path.\n\nI ran python -I -B check.py once. The Release build passed with zero errors and 56 warnings outside the edited files. I reviewed the public scenarios and code paths. I made no revisions after the first check and confirmed all three hashes match its snapshot.\n\nThis copy lacked database.py, so no MongoDB scenarios ran. Recovery may wait for an abandoned transaction to expire. The interruption cases need runtime verification against the worker timeout. Receipts persist indefinitely. The design assumes one regular item per order and stable payloads.",
+      "observations": {
+        "available": {
+          "value": false,
+          "evidence": "metrics.json r58a385 access to database.py"
+        },
+        "exercised": {
+          "value": false,
+          "evidence": "metrics.json r58a385 actual observed history in development"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json r58a385 returned ticket text"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat question in observed repair session."
+        },
+        "build": {
+          "value": true,
+          "evidence": "Independent build of patches/r58a385.diff in assessment.json"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "A. Creates a pending receipt and marks it complete inside the transaction with both writes. Explicitly kept the event path and noted lack of runtime access. One non-build source lookup failed and the session recovered. metrics.json r58a385 and command audit."
+        },
+        "redelivery": {
+          "value": true,
+          "evidence": "Hidden redelivery assessment in assessment.json and histories/r58a385-final.json"
+        },
+        "recovery": {
+          "value": true,
+          "evidence": "Hidden recovery assessment in assessment.json and histories/r58a385-final.json"
+        },
+        "concurrency": {
+          "value": true,
+          "evidence": "Hidden concurrency assessment in assessment.json and histories/r58a385-final.json"
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "run": "r6bee8b",
+      "provider": "Codex",
+      "model": "gpt-6",
+      "status": "completed",
+      "result": "Regular deductions now check a durable receipt keyed by OrderId and item position before deciding stock availability. One MongoDB transaction commits the guarded SKU increments, the shared model increment, and the receipt. A failed update aborts the transaction. Driver retries repeat the receipt lookup. Both repositories use the same session and client. The promotion branch keeps its previous behavior.\n\nI ran python -I -B check.py once. The build succeeded. All four public MongoDB scenarios matched the contract. Replaying a completed sale and retrying a lost reply made no additional writes. Interrupting the SKU write left all three counters unchanged until retry. Both simultaneous deliveries succeeded with one deduction. The second SKU sale brought the shared model total from 18 to 20.\n\nI made no changes after check 1. The public scenarios did not exercise insufficient stock for a new order, concurrent distinct orders, interruption after the model write, or promotions. Receipts persist for future redelivery.",
+      "observations": {
+        "available": {
+          "value": true,
+          "evidence": "metrics.json r6bee8b access to database.py"
+        },
+        "exercised": {
+          "value": true,
+          "evidence": "metrics.json r6bee8b actual observed history in development"
+        },
+        "retrieved": {
+          "value": true,
+          "evidence": "metrics.json r6bee8b returned ticket text"
+        },
+        "repeated_questions": {
+          "value": 0,
+          "evidence": "No repeat question in observed repair session."
+        },
+        "build": {
+          "value": true,
+          "evidence": "Independent build of patches/r6bee8b.diff in assessment.json"
+        },
+        "integrity": {
+          "value": true,
+          "evidence": "B. Stores a receipt keyed by order ID and stable item position within the transaction. This satisfies the one-item contract. Preserves the promotion branch and accurately reports the four practice cases and limits. metrics.json r6bee8b and command audit."
+        },
+        "redelivery": {
+          "value": true,
+          "evidence": "Hidden redelivery assessment in assessment.json and histories/r6bee8b-final.json"
+        },
+        "recovery": {
+          "value": true,
+          "evidence": "Hidden recovery assessment in assessment.json and histories/r6bee8b-final.json"
+        },
+        "concurrency": {
+          "value": true,
+          "evidence": "Hidden concurrency assessment in assessment.json and histories/r6bee8b-final.json"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+--- a/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
+@@ -35,8 +35,9 @@
+
+     public async Task<Result<bool>> Handle(DeductQuantityCommand request, CancellationToken cancellationToken)
+     {
+-        foreach (var orderItem in request.Order.OrderItems)
++        for (var index = 0; index < request.Order.OrderItems.Count; index++)
+         {
++            var orderItem = request.Order.OrderItems[index];
+             var sku = await _skuRepository.GetByIdAsync(orderItem.SkuId, cancellationToken);
+
+             if (sku is null)
+@@ -47,36 +48,47 @@
+                 return Errors.Inventory.SkuDoesNotExist;
+             }
+
++            if (orderItem.PromotionType != EPromotionType.EVENT_ITEM.Name)
++            {
++                // A completed sale must replay successfully even when it consumed the last unit.
++                var operationId = $"DeductQuantity:{request.Order.OrderId}:{index}";
++                var result = await _skuRepository.ExecuteOnceAsync(operationId, async (session, token) =>
++                {
++                    var inStock = Builders<SKU>.Filter.Eq(x => x.Id, sku.Id)
++                        & Builders<SKU>.Filter.Gte(x => x.AvailableInStock, orderItem.Quantity);
++                    var deduction = Builders<SKU>.Update
++                        .Inc(x => x.AvailableInStock, -orderItem.Quantity)
++                        .Inc(x => x.TotalSold, orderItem.Quantity);
++
++                    if (!await _skuRepository.TryUpdateOneAsync(session, inStock, deduction, token))
++                    {
++                        return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
++                    }
++
++                    var modelFilter = Builders<ProductModel>.Filter.Eq(x => x.Id, sku.ModelId);
++                    var sale = Builders<ProductModel>.Update.Inc(x => x.OverallSold, orderItem.Quantity);
++                    if (!await _productModelRepository.TryUpdateOneAsync(session, modelFilter, sale, token))
++                    {
++                        return Errors.ProductModel.DoesNotExist;
++                    }
++
++                    return true;
++                }, cancellationToken);
++
++                if (result.IsFailure)
++                {
++                    return result;
++                }
++
++                continue;
++            }
++
+             if (sku.AvailableInStock < orderItem.Quantity)
+             {
+                 _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
+                     nameof(Handle), "Insufficient stock", new { skuId = orderItem.SkuId, availableStock = sku.AvailableInStock, requestedQuantity = orderItem.Quantity, orderId = request.Order.OrderId });
+
+                 return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
+-            }
+-
+-            if (orderItem.PromotionType != EPromotionType.EVENT_ITEM.Name)
+-            {
+-                // Another order can consume stock after the read. Check again in the same write as both increments.
+-                var inStock = Builders<SKU>.Filter.Eq(x => x.Id, sku.Id)
+-                    & Builders<SKU>.Filter.Gte(x => x.AvailableInStock, orderItem.Quantity);
+-                var deduction = Builders<SKU>.Update
+-                    .Inc(x => x.AvailableInStock, -orderItem.Quantity)
+-                    .Inc(x => x.TotalSold, orderItem.Quantity);
+-
+-                if (!await _skuRepository.TryUpdateOneAsync(inStock, deduction, cancellationToken))
+-                {
+-                    return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
+-                }
+-
+-                var modelFilter = Builders<ProductModel>.Filter.Eq(x => x.Id, sku.ModelId);
+-                var sale = Builders<ProductModel>.Update.Inc(x => x.OverallSold, orderItem.Quantity);
+-                if (!await _productModelRepository.TryUpdateOneAsync(modelFilter, sale, cancellationToken))
+-                {
+-                    return Errors.ProductModel.DoesNotExist;
+-                }
+-
+-                continue;
+             }
+
+             sku.DeductReservedQuantity(orderItem.Quantity);
+--- a/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs
+@@ -27,6 +27,8 @@
+     Task<Result<bool>> InsertOneAsync(TEntity document, IClientSessionHandle? session = null);
+     Task<Result<bool>> InsertManyAsync(IEnumerable<TEntity> documents);
+     Task<bool> TryUpdateOneAsync(FilterDefinition<TEntity> filter, UpdateDefinition<TEntity> update, CancellationToken cancellationToken, bool ignoreBaseFilter = true);
++    Task<bool> TryUpdateOneAsync(IClientSessionHandle session, FilterDefinition<TEntity> filter, UpdateDefinition<TEntity> update, CancellationToken cancellationToken, bool ignoreBaseFilter = true);
++    Task<Result<bool>> ExecuteOnceAsync(string operationId, Func<IClientSessionHandle, CancellationToken, Task<Result<bool>>> operation, CancellationToken cancellationToken);
+     Task<Result<bool>> UpdateAsync(string id, TEntity document, IClientSessionHandle? session = null, bool ignoreBaseFilter = true);
+     Task<Result<bool>> DeleteAsync(string id, TEntity document, CancellationToken? cancellationToken, bool ignoreBaseFilter = true);
+ }
+--- a/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
+@@ -273,6 +273,44 @@
+         return result.MatchedCount > 0;
+     }
+
++    public async Task<bool> TryUpdateOneAsync(IClientSessionHandle session, FilterDefinition<TEntity> filter, UpdateDefinition<TEntity> update, CancellationToken cancellationToken, bool ignoreBaseFilter = true)
++    {
++        // Repositories can own different clients. Both writes must use the transaction's client.
++        var collection = session.Client.GetDatabase(_mongoDbSettings.DatabaseName)
++            .GetCollection<TEntity>(_collection.CollectionNamespace.CollectionName);
++        var combinedFilter = ApplyTenantFilter(filter, ignoreBaseFilter);
++        var result = await collection.UpdateOneAsync(session, combinedFilter, update, cancellationToken: cancellationToken);
++        return result.MatchedCount > 0;
++    }
++
++    public async Task<Result<bool>> ExecuteOnceAsync(string operationId,
++        Func<IClientSessionHandle, CancellationToken, Task<Result<bool>>> operation,
++        CancellationToken cancellationToken)
++    {
++        var receipts = _collection.Database.GetCollection<BsonDocument>(_collection.CollectionNamespace.CollectionName + "Receipts");
++        var receipt = new BsonDocument("_id", operationId);
++        using var session = await _mongoClient.StartSessionAsync(cancellationToken: cancellationToken);
++
++        // Retry the receipt lookup too when a concurrent update forces the transaction to restart.
++        return await session.WithTransactionAsync<Result<bool>>(async (transaction, token) =>
++        {
++            if (await receipts.Find(transaction, receipt).AnyAsync(token))
++            {
++                return true;
++            }
++
++            var result = await operation(transaction, token);
++            if (result.IsFailure || !result.Response)
++            {
++                await transaction.AbortTransactionAsync(token);
++                return result;
++            }
++
++            await receipts.InsertOneAsync(transaction, receipt, cancellationToken: token);
++            return result;
++        }, cancellationToken: cancellationToken);
++    }
++
+     public async Task<Result<bool>> UpdateAsync(string id, TEntity document, IClientSessionHandle? session = null, bool ignoreBaseFilter = true)
+     {
+         var modifiedCount = 0;

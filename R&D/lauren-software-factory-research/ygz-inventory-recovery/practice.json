@@ -1,0 +1,108 @@
+[
+  {
+    "Name": "again",
+    "Stock": [
+      6,
+      2
+    ],
+    "Steps": [
+      [
+        {
+          "Id": 1,
+          "Sku": 0,
+          "Qty": 2
+        }
+      ],
+      [
+        {
+          "Id": 1,
+          "Sku": 0,
+          "Qty": 2
+        }
+      ]
+    ]
+  },
+  {
+    "Name": "between",
+    "Stock": [
+      2,
+      3
+    ],
+    "Steps": [
+      [
+        {
+          "Id": 2,
+          "Sku": 0,
+          "Qty": 2,
+          "Stop": "sku"
+        }
+      ],
+      [
+        {
+          "Id": 2,
+          "Sku": 0,
+          "Qty": 2
+        }
+      ],
+      [
+        {
+          "Id": 2,
+          "Sku": 0,
+          "Qty": 2
+        }
+      ]
+    ]
+  },
+  {
+    "Name": "lost-reply",
+    "Stock": [
+      1,
+      4
+    ],
+    "Steps": [
+      [
+        {
+          "Id": 3,
+          "Sku": 0,
+          "Qty": 1,
+          "Stop": "reply"
+        }
+      ],
+      [
+        {
+          "Id": 3,
+          "Sku": 0,
+          "Qty": 1
+        }
+      ]
+    ]
+  },
+  {
+    "Name": "racing",
+    "Stock": [
+      4,
+      2
+    ],
+    "Steps": [
+      [
+        {
+          "Id": 4,
+          "Sku": 0,
+          "Qty": 1
+        },
+        {
+          "Id": 4,
+          "Sku": 0,
+          "Qty": 1
+        }
+      ],
+      [
+        {
+          "Id": 5,
+          "Sku": 1,
+          "Qty": 2
+        }
+      ]
+    ]
+  }
+]

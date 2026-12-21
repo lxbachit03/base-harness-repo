@@ -1,0 +1,50 @@
+{
+  "decision_sha256": "9ef96042766603949492c37416ff33eb1351cc205ab4c16968ca30fa124633d5",
+  "replacement": {
+    "rc1c8fd": "rad7e09",
+    "racec02": "r96db37"
+  },
+  "draw": [
+    {
+      "wave": 1,
+      "id": "r52e243",
+      "arm": "B"
+    },
+    {
+      "wave": 1,
+      "id": "rfbff4b",
+      "arm": "A"
+    },
+    {
+      "wave": 2,
+      "id": "rc1af44",
+      "arm": "B"
+    },
+    {
+      "wave": 2,
+      "id": "r7f10ac",
+      "arm": "A"
+    },
+    {
+      "wave": 3,
+      "id": "rc1c8fd",
+      "arm": "A"
+    },
+    {
+      "wave": 3,
+      "id": "racec02",
+      "arm": "B"
+    },
+    {
+      "wave": 4,
+      "id": "r58a385",
+      "arm": "A"
+    },
+    {
+      "wave": 4,
+      "id": "r6bee8b",
+      "arm": "B"
+    }
+  ],
+  "locked_utc": "2026-12-21T06:13:45.023696+00:00"
+}
