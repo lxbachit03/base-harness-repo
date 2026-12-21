@@ -1,0 +1,50 @@
+{
+  "decision_sha256": "290e24777ce2baf8f5820f81e60061d54057d89e68d14eb604ad5159869b9790",
+  "replacement": {
+    "pa6aa99": "p794292",
+    "p6e1dc9": "pe282a7"
+  },
+  "draw": [
+    {
+      "wave": 1,
+      "id": "pa6aa99",
+      "arm": "A"
+    },
+    {
+      "wave": 1,
+      "id": "p6e1dc9",
+      "arm": "B"
+    },
+    {
+      "wave": 2,
+      "id": "pa5917d",
+      "arm": "A"
+    },
+    {
+      "wave": 2,
+      "id": "pcb7a2e",
+      "arm": "B"
+    },
+    {
+      "wave": 3,
+      "id": "p59de2b",
+      "arm": "B"
+    },
+    {
+      "wave": 3,
+      "id": "p68a195",
+      "arm": "A"
+    },
+    {
+      "wave": 4,
+      "id": "pb43f46",
+      "arm": "B"
+    },
+    {
+      "wave": 4,
+      "id": "pd322fe",
+      "arm": "A"
+    }
+  ],
+  "locked_utc": "2026-12-21T01:03:57.122871+00:00"
+}

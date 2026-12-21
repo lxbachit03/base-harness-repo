@@ -1,0 +1,42 @@
+[
+  {
+    "wave": 1,
+    "id": "p794292",
+    "arm": "A"
+  },
+  {
+    "wave": 1,
+    "id": "pe282a7",
+    "arm": "B"
+  },
+  {
+    "wave": 2,
+    "id": "pa5917d",
+    "arm": "A"
+  },
+  {
+    "wave": 2,
+    "id": "pcb7a2e",
+    "arm": "B"
+  },
+  {
+    "wave": 3,
+    "id": "p59de2b",
+    "arm": "B"
+  },
+  {
+    "wave": 3,
+    "id": "p68a195",
+    "arm": "A"
+  },
+  {
+    "wave": 4,
+    "id": "pb43f46",
+    "arm": "B"
+  },
+  {
+    "wave": 4,
+    "id": "pd322fe",
+    "arm": "A"
+  }
+]

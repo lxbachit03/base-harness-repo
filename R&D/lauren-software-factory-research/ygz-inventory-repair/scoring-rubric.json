@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "scenario": "ygz-inventory-agent-repair",
+  "criteria": [
+    {
+      "id": "build",
+      "field": "build",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "decisions",
+      "field": "decisions",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "sku",
+      "field": "sku",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "model",
+      "field": "model_sales",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "integrity",
+      "field": "integrity",
+      "op": "equals",
+      "value": true
+    }
+  ]
+}

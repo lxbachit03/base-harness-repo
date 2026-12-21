@@ -1,0 +1,73 @@
+--- a/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
+@@ -1,5 +1,6 @@
+ ﻿
+ using Microsoft.Extensions.Logging;
++using MongoDB.Driver;
+ using YGZ.BuildingBlocks.Shared.Abstractions.CQRS;
+ using YGZ.BuildingBlocks.Shared.Abstractions.Result;
+ using YGZ.BuildingBlocks.Shared.Enums;
+@@ -54,15 +55,32 @@
+                 return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
+             }
+
++            if (orderItem.PromotionType != EPromotionType.EVENT_ITEM.Name)
++            {
++                var quantity = orderItem.Quantity;
++                var filter = Builders<SKU>.Filter;
++                // The earlier read can be stale. Decide acceptance in the same write as both counters.
++                var deducted = await _skuRepository.TryUpdateOneAsync(
++                    filter.Eq(x => x.Id, sku.Id) & filter.Gte(x => x.AvailableInStock, quantity),
++                    Builders<SKU>.Update.Inc(x => x.AvailableInStock, -quantity).Inc(x => x.TotalSold, quantity),
++                    cancellationToken);
+
+-            if (orderItem.PromotionType == EPromotionType.EVENT_ITEM.Name)
+-            {
+-                sku.DeductReservedQuantity(orderItem.Quantity);
++                if (!deducted)
++                {
++                    _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                        nameof(Handle), "Insufficient stock at deduction", new { skuId = orderItem.SkuId, requestedQuantity = quantity, orderId = request.Order.OrderId });
++
++                    return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
++                }
++
++                await _productModelRepository.TryUpdateOneAsync(
++                    Builders<ProductModel>.Filter.Eq(x => x.Id, sku.ModelId),
++                    Builders<ProductModel>.Update.Inc(x => x.OverallSold, quantity),
++                    cancellationToken);
++                continue;
+             }
+-            else
+-            {
+-                sku.DeductQuantity(orderItem.Quantity);
+-            }
++
++            sku.DeductReservedQuantity(orderItem.Quantity);
+
+             // increase sold quantity in product model
+             var productModel = await _productModelRepository.GetByIdAsync(sku.ModelId.Value!, cancellationToken);
+--- a/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs
+@@ -27,5 +27,6 @@
+     Task<Result<bool>> InsertOneAsync(TEntity document, IClientSessionHandle? session = null);
+     Task<Result<bool>> InsertManyAsync(IEnumerable<TEntity> documents);
+     Task<Result<bool>> UpdateAsync(string id, TEntity document, IClientSessionHandle? session = null, bool ignoreBaseFilter = true);
++    Task<bool> TryUpdateOneAsync(FilterDefinition<TEntity> filter, UpdateDefinition<TEntity> update, CancellationToken cancellationToken);
+     Task<Result<bool>> DeleteAsync(string id, TEntity document, CancellationToken? cancellationToken, bool ignoreBaseFilter = true);
+ }
+--- a/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
+@@ -310,6 +310,12 @@
+         }
+     }
+
++    public async Task<bool> TryUpdateOneAsync(FilterDefinition<TEntity> filter, UpdateDefinition<TEntity> update, CancellationToken cancellationToken)
++    {
++        var result = await _collection.UpdateOneAsync(filter, update, cancellationToken: cancellationToken);
++        return result.MatchedCount == 1;
++    }
++
+     public async Task<Result<bool>> DeleteAsync(string id, TEntity document, CancellationToken? cancellationToken, bool ignoreBaseFilter = true)
+     {
+         var deletedCount = 0;

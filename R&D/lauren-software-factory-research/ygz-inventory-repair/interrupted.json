@@ -1,0 +1,120 @@
+{
+  "p794292": {
+    "wave": 1,
+    "id": "p794292",
+    "arm": "A",
+    "wave_utc": "2026-12-20T14:48:58.513146+00:00",
+    "session_utc": "2026-12-20T14:49:04.121Z",
+    "submitted_utc": null,
+    "completed_utc": "2026-12-20T14:50:29.468Z",
+    "session_to_note_s": null,
+    "wave_to_note_s": null,
+    "shell_commands": 13,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "build_output": false,
+    "runtime_output": false,
+    "runtime_available": false,
+    "tokens": {
+      "input_tokens": 329830,
+      "cached_input_tokens": 292979,
+      "output_tokens": 3742,
+      "total_tokens": 333572,
+      "uncached_input_plus_output": 40593
+    },
+    "note_words": 0,
+    "note_writes": 0,
+    "write_events": [],
+    "first_usage": null,
+    "usage_events": 12,
+    "restored_tree": "45fc39517640dd04b34107a2b641cfd171a1efdc85b3b4649df507bff468b7f0",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "f50463394a654ae3a9646af2233364ab309a0420df21f249f53838fc57dad361",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "0c4b7a8418d1d7a3292a96d410d4cf2b43299136060b68c45e38c3620ef8978b",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "10b3cbfca8f7e5a16939d85465e4d46918c3573514a066aa5d5b57f9398ceece"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "f50463394a654ae3a9646af2233364ab309a0420df21f249f53838fc57dad361",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "0c4b7a8418d1d7a3292a96d410d4cf2b43299136060b68c45e38c3620ef8978b",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "10b3cbfca8f7e5a16939d85465e4d46918c3573514a066aa5d5b57f9398ceece"
+    },
+    "patch_sha256": "7f602f9b5ea477ce2a91cc46ede36fcd09e531e9894f094e00d3aa2a54ddd4a2",
+    "has_final_response": false,
+    "note_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checks": [],
+    "edit_rounds": 1,
+    "corrections": 0,
+    "last_checked": false,
+    "status": "error",
+    "reason": "Host reported out of credits before submission. Partial edit only."
+  },
+  "pe282a7": {
+    "wave": 1,
+    "id": "pe282a7",
+    "arm": "B",
+    "wave_utc": "2026-12-20T14:48:58.513146+00:00",
+    "session_utc": "2026-12-20T14:49:09.583Z",
+    "submitted_utc": null,
+    "completed_utc": "2026-12-20T14:50:42.560Z",
+    "session_to_note_s": null,
+    "wave_to_note_s": null,
+    "shell_commands": 13,
+    "shell_errors": 0,
+    "all_workdirs_match": true,
+    "session_check_read": true,
+    "ticket_read": true,
+    "build_output": true,
+    "runtime_output": true,
+    "runtime_available": true,
+    "tokens": {
+      "input_tokens": 417865,
+      "cached_input_tokens": 379883,
+      "output_tokens": 3021,
+      "total_tokens": 420886,
+      "uncached_input_plus_output": 41003
+    },
+    "note_words": 0,
+    "note_writes": 0,
+    "write_events": [],
+    "first_usage": null,
+    "usage_events": 14,
+    "restored_tree": "c04f2678bb513bf96be13ee84281cc75911d92f8fc12dad85a23c3472cdf60fe",
+    "raw": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "3189e572eba8db969f3b89641bf19cca0aaa76e3dfd399e39b200304a824b47a",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "09a29a6e39134cf20baa5957a83acd7e6244ed770488c9974de22098caf45516",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "03e237a851399bc4cef345a3b2897853b634b8dd4a03dde6dde8c8d62875cc95"
+    },
+    "submitted": {
+      "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "3189e572eba8db969f3b89641bf19cca0aaa76e3dfd399e39b200304a824b47a",
+      "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "09a29a6e39134cf20baa5957a83acd7e6244ed770488c9974de22098caf45516",
+      "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "03e237a851399bc4cef345a3b2897853b634b8dd4a03dde6dde8c8d62875cc95"
+    },
+    "patch_sha256": "2c8cffb3a6838f8ab1988b427037b77dc64377c8868fb8b5006be150b0e131ae",
+    "has_final_response": false,
+    "note_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checks": [
+      {
+        "check": 1,
+        "files": {
+          "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "3189e572eba8db969f3b89641bf19cca0aaa76e3dfd399e39b200304a824b47a",
+          "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "09a29a6e39134cf20baa5957a83acd7e6244ed770488c9974de22098caf45516",
+          "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "03e237a851399bc4cef345a3b2897853b634b8dd4a03dde6dde8c8d62875cc95"
+        },
+        "build_exit": 0,
+        "build_seconds": 10.737,
+        "runtime_seconds": 3.855,
+        "workloads": 7,
+        "error_codes": [],
+        "practice_pass": 7,
+        "trace_sha256": "9eca992e5c80829252bb3c2162b4814460f7fc398e50430e6f30f8d88028f969"
+      }
+    ],
+    "edit_rounds": 1,
+    "corrections": 0,
+    "last_checked": true,
+    "status": "error",
+    "reason": "Host reported out of credits before submission. Partial edit only."
+  }
+}

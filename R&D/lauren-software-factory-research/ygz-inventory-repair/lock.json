@@ -1,0 +1,120 @@
+{
+  "base": "e8ee85764bbc321a32091771e1bf013665672677",
+  "ygz": "b144931bfda55938676845ccfbb282b18b298a9c",
+  "controls": {
+    "pinned": {
+      "history": "8592c18a364adbf501dd4e035ec084f2d10d45e1c5fd1da64b1b24339df1bd80",
+      "files": "8de2ad9b3357abeeb8ddd96c72cc059da0b4ef63d2a9dfd3f3c625dcceb68fc0",
+      "packages": "bb3e26fdfabfcae621f813a078438996ecbbccf579b5d5662848eb5c00d2cd21",
+      "summary": {
+        "drain": {
+          "passed": 1,
+          "trials": 1
+        },
+        "empty": {
+          "passed": 1,
+          "trials": 1
+        },
+        "single": {
+          "passed": 0,
+          "trials": 3
+        },
+        "exact": {
+          "passed": 0,
+          "trials": 3
+        },
+        "model": {
+          "passed": 0,
+          "trials": 3
+        },
+        "vary": {
+          "passed": 0,
+          "trials": 3
+        },
+        "paired": {
+          "passed": 0,
+          "trials": 3
+        },
+        "rush": {
+          "passed": 0,
+          "trials": 5
+        }
+      }
+    },
+    "guarded": {
+      "history": "feedad6742dfcf902678666686d87dbe3cbbc97078ce6d4a122c7a020b42c22b",
+      "files": "7c37d33c8dffd571d6b39762a1e41ec6ed9eae24045bb061e8a347205fc06c27",
+      "packages": "bb3e26fdfabfcae621f813a078438996ecbbccf579b5d5662848eb5c00d2cd21",
+      "summary": {
+        "drain": {
+          "passed": 1,
+          "trials": 1
+        },
+        "empty": {
+          "passed": 1,
+          "trials": 1
+        },
+        "single": {
+          "passed": 3,
+          "trials": 3
+        },
+        "exact": {
+          "passed": 3,
+          "trials": 3
+        },
+        "model": {
+          "passed": 3,
+          "trials": 3
+        },
+        "vary": {
+          "passed": 3,
+          "trials": 3
+        },
+        "paired": {
+          "passed": 3,
+          "trials": 3
+        },
+        "rush": {
+          "passed": 5,
+          "trials": 5
+        }
+      }
+    }
+  },
+  "worker_sources": {
+    "p794292": "45fc39517640dd04b34107a2b641cfd171a1efdc85b3b4649df507bff468b7f0",
+    "pe282a7": "c04f2678bb513bf96be13ee84281cc75911d92f8fc12dad85a23c3472cdf60fe",
+    "pa5917d": "45fc39517640dd04b34107a2b641cfd171a1efdc85b3b4649df507bff468b7f0",
+    "pcb7a2e": "c04f2678bb513bf96be13ee84281cc75911d92f8fc12dad85a23c3472cdf60fe",
+    "p59de2b": "c04f2678bb513bf96be13ee84281cc75911d92f8fc12dad85a23c3472cdf60fe",
+    "p68a195": "45fc39517640dd04b34107a2b641cfd171a1efdc85b3b4649df507bff468b7f0",
+    "pb43f46": "c04f2678bb513bf96be13ee84281cc75911d92f8fc12dad85a23c3472cdf60fe",
+    "pd322fe": "45fc39517640dd04b34107a2b641cfd171a1efdc85b3b4649df507bff468b7f0"
+  },
+  "initial": {
+    "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "58b5e766f7219d25be79977e6265624d9394478eb9080b9fb2f3fbae9024c875",
+    "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "4a004c0654561f9a29008076113d7b5750af753d393dabb1c933649bfc23025d",
+    "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "1e479b67ef1ab4323cba8056bef785cb948ed46f975a35e6f760a83cfe5df506"
+  },
+  "frozen": {
+    "protocol.md": "7f3ee5fb9f872ca1503d0ad9c63b86f6581fee4679cfea1f7f7bbbfbf3a1b4ae",
+    "ticket.md": "71cf3d2926b6266fa8b6f84369c6393c6a9a8f260f38914a9db320e66ce4c2f6",
+    "rubric.json": "c62938ba832ca87196042f0f6b38c353916259c9b050c3a4dbb5cdad2805ca69",
+    "draw.json": "6a982eebae9826f32813ccf85f88e05d002de18993e2d5e94969bf083e431e0e",
+    "experiment.py": "1ee95611678a07f48287cfd995da322445ca3bd0ecf3e41ba7492179463a17b4",
+    "Bridge.cs": "463742da3c07c1e4f53005dd7e8a4176e3f25f13a789937160fd0d05f296f6e1",
+    "check.py": "82287a70e54f87ad2994d98cd185e116ff6bfb13defa82d1d9dbb47f802557a8",
+    "hidden.json": "26886db2f08dc745b554fc79ded60243dc971b48f3d2c4f39e2c38b09c3ad267",
+    "practice.json": "437ce07111806d667369d5f34ab67e0cb6e0c7c5284de240bb15b7eb1a28cdf8",
+    "controls/practice.json": "c11b5035cd65df2efa2d457c8e792ba08797c6797297eb722b29a35c7198bcf0",
+    "../ygz-inventory-runtime/capture.py": "f0bce79606cf6f8b41d1bd8bbb682354078f79aeec1dd9cd3e3908d04fbe17fa",
+    "../ygz-inventory-runtime/grade.py": "d5e2b3e9cc3de9e24af4e21f0262020597dfa63c101f79701b86fc6a5f745f5d",
+    "../ygz-inventory-runtime/probe.py.txt": "809776e07809e1ec703d4785ee89a956dbf5e011c1f3b91450da6210add355c2",
+    "../ygz-inventory-runtime/Observer/Observe.cs": "99f6b329ebf0d1f1c8721916b984040df14d34ca2b96fe5f71acbdae0a05fa60",
+    "../ygz-inventory-runtime/Observer/Observer.csproj": "fcea0e7a5ba44045cc85a15b27817bab41e5dba82825ff6e9bee6a854678b839",
+    "../ygz-revenue-runtime/capture.py": "7ace0da23dee9fc5d0e17abd95240f195ec4587e1f310d6a380b9521fb4cf7b7",
+    ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+  },
+  "worker_prompt": "e4953df04fcc3d4702eaf35a0d616ca98ee40272a7b6ef519412c04e9994c920",
+  "image": "mongo@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c"
+}

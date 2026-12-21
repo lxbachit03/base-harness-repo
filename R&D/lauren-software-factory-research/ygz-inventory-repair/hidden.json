@@ -1,0 +1,14 @@
+{
+  "sold": [7, 11],
+  "modelSold": 23,
+  "cases": [
+    {"id":"drain","schedule":"serial","stock":[9,3],"orders":[[0,10],[1,3],[0,4],[0,5],[1,1],[0,1]],"repeat":1},
+    {"id":"empty","schedule":"serial","stock":[0,0],"orders":[[1,2],[0,1]],"repeat":1},
+    {"id":"single","schedule":"synced","stock":[4,2],"orders":[[1,2],[1,2],[1,2],[1,2]],"repeat":3},
+    {"id":"exact","schedule":"synced","stock":[10,6],"orders":[[0,1],[0,4],[0,2],[0,3]],"repeat":3},
+    {"id":"model","schedule":"synced","stock":[8,5],"orders":[[1,3],[0,6]],"repeat":3},
+    {"id":"vary","schedule":"synced","stock":[7,6],"orders":[[0,5],[0,3],[0,1],[0,4]],"repeat":3},
+    {"id":"paired","schedule":"synced","stock":[6,7],"orders":[[0,3],[1,3],[1,4],[0,4],[0,1],[1,2]],"repeat":3},
+    {"id":"rush","schedule":"free","stock":[5,9],"orders":[[1,2],[0,3],[1,4],[1,5],[0,3],[0,1]],"repeat":5}
+  ]
+}

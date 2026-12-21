@@ -1,0 +1,75 @@
+--- a/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
+@@ -1,5 +1,6 @@
+ ﻿
+ using Microsoft.Extensions.Logging;
++using MongoDB.Driver;
+ using YGZ.BuildingBlocks.Shared.Abstractions.CQRS;
+ using YGZ.BuildingBlocks.Shared.Abstractions.Result;
+ using YGZ.BuildingBlocks.Shared.Enums;
+@@ -54,15 +55,32 @@
+                 return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
+             }
+
++            if (orderItem.PromotionType != EPromotionType.EVENT_ITEM.Name)
++            {
++                // Other orders can consume stock after the read. Check it again in the same write as both increments.
++                var quantity = orderItem.Quantity;
++                var stockFilter = Builders<SKU>.Filter.Eq(s => s.Id, sku.Id)
++                                & Builders<SKU>.Filter.Gte(s => s.AvailableInStock, quantity);
++                var sale = Builders<SKU>.Update
++                    .Inc(s => s.AvailableInStock, -quantity)
++                    .Inc(s => s.TotalSold, quantity);
+
+-            if (orderItem.PromotionType == EPromotionType.EVENT_ITEM.Name)
+-            {
+-                sku.DeductReservedQuantity(orderItem.Quantity);
++                if (!await _skuRepository.TryUpdateOneAsync(stockFilter, sale, cancellationToken))
++                {
++                    return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
++                }
++
++                var modelFilter = Builders<ProductModel>.Filter.Eq(m => m.Id, sku.ModelId);
++                var increaseSold = Builders<ProductModel>.Update.Inc(m => m.OverallSold, quantity);
++                if (!await _productModelRepository.TryUpdateOneAsync(modelFilter, increaseSold, cancellationToken))
++                {
++                    return Errors.ProductModel.DoesNotExist;
++                }
++
++                continue;
+             }
+-            else
+-            {
+-                sku.DeductQuantity(orderItem.Quantity);
+-            }
++
++            sku.DeductReservedQuantity(orderItem.Quantity);
+
+             // increase sold quantity in product model
+             var productModel = await _productModelRepository.GetByIdAsync(sku.ModelId.Value!, cancellationToken);
+--- a/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs
+@@ -26,6 +26,7 @@
+     IClientSessionHandle? GetCurrentSession();
+     Task<Result<bool>> InsertOneAsync(TEntity document, IClientSessionHandle? session = null);
+     Task<Result<bool>> InsertManyAsync(IEnumerable<TEntity> documents);
++    Task<bool> TryUpdateOneAsync(FilterDefinition<TEntity> filter, UpdateDefinition<TEntity> update, CancellationToken cancellationToken, bool ignoreBaseFilter = true);
+     Task<Result<bool>> UpdateAsync(string id, TEntity document, IClientSessionHandle? session = null, bool ignoreBaseFilter = true);
+     Task<Result<bool>> DeleteAsync(string id, TEntity document, CancellationToken? cancellationToken, bool ignoreBaseFilter = true);
+ }
+--- a/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
+@@ -266,6 +266,13 @@
+         }
+     }
+
++    public async Task<bool> TryUpdateOneAsync(FilterDefinition<TEntity> filter, UpdateDefinition<TEntity> update, CancellationToken cancellationToken, bool ignoreBaseFilter = true)
++    {
++        var combinedFilter = ApplyTenantFilter(filter, ignoreBaseFilter);
++        var result = await _collection.UpdateOneAsync(combinedFilter, update, cancellationToken: cancellationToken);
++        return result.MatchedCount == 1;
++    }
++
+     public async Task<Result<bool>> UpdateAsync(string id, TEntity document, IClientSessionHandle? session = null, bool ignoreBaseFilter = true)
+     {
+         var modifiedCount = 0;

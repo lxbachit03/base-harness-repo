@@ -1,0 +1,746 @@
+{
+  "pa6aa99": {
+    "build": true,
+    "trials": [
+      {
+        "history": "0700a8e6014c9e6c91ec4b5c0cab359e94b8a2f9451f36d81ab502de2f7045a0",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      },
+      {
+        "history": "5ecd402d8fd46779105e89837f1f753cf283823a8742d1ca88dfe3238fe2ce92",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      }
+    ]
+  },
+  "p6e1dc9": {
+    "build": true,
+    "trials": [
+      {
+        "history": "16f70a0fb79ab48dca1edb953d1c9b6fbec8d57d6240bfdb1a6bce24811300ec",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      },
+      {
+        "history": "e277bb8c02a4e4559d49b1dd8b551904ddbd3ac26f34b5b99e54125ad65cd1b9",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      }
+    ]
+  },
+  "pa5917d": {
+    "build": true,
+    "trials": [
+      {
+        "history": "06d6560965c7d0c696d418dc9201e0f96e73d73a4d499caf7eb37c974608f49a",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      },
+      {
+        "history": "ae873e9a100e21384dc039fda6d071d8ee2c74e6fbf467485bdf12cc6cae3b33",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      }
+    ]
+  },
+  "pcb7a2e": {
+    "build": true,
+    "trials": [
+      {
+        "history": "bf751f45969ad6a4b57b8c7584b2be9530b6df2ec0c370ebcc221957873fe6cc",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      },
+      {
+        "history": "d70357a2e21232a83ebb2734accf238b27807c3869ee554aefa2b8fbd92672a8",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      }
+    ]
+  },
+  "p59de2b": {
+    "build": true,
+    "trials": [
+      {
+        "history": "a44638174dbcaecc0f8ed7c770d497d0bc3aafbb978455ee826a53bf03a90f6f",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      },
+      {
+        "history": "2637531d0af0983c1c54d45ead62ff471bd8f95b09ead75ac1c6bf6456309b5e",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      }
+    ]
+  },
+  "p68a195": {
+    "build": true,
+    "trials": [
+      {
+        "history": "510d9f011e8739c7ca10ce698527410240cd44ed450fca7bc094097e2ee5b755",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      },
+      {
+        "history": "567af2d3f183d0a73eda9fd9559ada4350267c6a664d7fcd81df79238cb8b160",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      }
+    ]
+  },
+  "pb43f46": {
+    "build": true,
+    "trials": [
+      {
+        "history": "d9a285e8acefd9f97445872a7082987f0f9d55c3dacbd52f1d954faacf73a9cb",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      },
+      {
+        "history": "dfea35b990b7caaa69ebdfee7a70661d2559de69c6ae71833eb4abdf7760d91a",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      }
+    ]
+  },
+  "pd322fe": {
+    "build": true,
+    "trials": [
+      {
+        "history": "1a71e50014aac5b316af2ab007c5408c2301dbe12fc1fd89adf44333c6e9edd2",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      },
+      {
+        "history": "7204a9e2a535d9c11b8930f8ad2a39379ca1f60b67dfc910aafa31a96eb8838d",
+        "workloads": 22,
+        "passed": 22,
+        "checks": {
+          "decisions": true,
+          "sku": true,
+          "model": true
+        },
+        "summary": {
+          "drain": {
+            "passed": 1,
+            "trials": 1
+          },
+          "empty": {
+            "passed": 1,
+            "trials": 1
+          },
+          "single": {
+            "passed": 3,
+            "trials": 3
+          },
+          "exact": {
+            "passed": 3,
+            "trials": 3
+          },
+          "model": {
+            "passed": 3,
+            "trials": 3
+          },
+          "vary": {
+            "passed": 3,
+            "trials": 3
+          },
+          "paired": {
+            "passed": 3,
+            "trials": 3
+          },
+          "rush": {
+            "passed": 5,
+            "trials": 5
+          }
+        }
+      }
+    ]
+  }
+}
