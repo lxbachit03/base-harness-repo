@@ -1,0 +1,87 @@
+{
+  "bits": 24,
+  "drawn": "2026-12-22T01:16:18.880757+00:00",
+  "initial": "3475cbbfe306febb57ffbe4f9f1c98e87733078f1c88fb48e3ad363c8e5b12db",
+  "jobs": [
+    {
+      "id": "ea71821",
+      "variant": "normal",
+      "wave": 1,
+      "slot": 0,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "arm": "B"
+    },
+    {
+      "id": "e694e9c",
+      "variant": "normal",
+      "wave": 1,
+      "slot": 1,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "arm": "A"
+    },
+    {
+      "id": "e49046e",
+      "variant": "schema",
+      "wave": 2,
+      "slot": 0,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "arm": "B"
+    },
+    {
+      "id": "e775516",
+      "variant": "schema",
+      "wave": 2,
+      "slot": 1,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "arm": "A"
+    },
+    {
+      "id": "e9b8724",
+      "variant": "single",
+      "wave": 3,
+      "slot": 0,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "arm": "B"
+    },
+    {
+      "id": "e8e0a67",
+      "variant": "single",
+      "wave": 3,
+      "slot": 1,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "arm": "A"
+    },
+    {
+      "id": "e3e4cb5",
+      "variant": "constraint",
+      "wave": 4,
+      "slot": 0,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "arm": "A"
+    },
+    {
+      "id": "e6238ea",
+      "variant": "constraint",
+      "wave": 4,
+      "slot": 1,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "arm": "B"
+    },
+    {
+      "id": "e63bb5b",
+      "variant": "buffer",
+      "wave": 5,
+      "slot": 0,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "arm": "A"
+    },
+    {
+      "id": "e1ed1d2",
+      "variant": "buffer",
+      "wave": 5,
+      "slot": 1,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "arm": "B"
+    }
+  ]
+}

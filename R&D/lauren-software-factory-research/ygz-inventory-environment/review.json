@@ -1,0 +1,72 @@
+{
+  "ea71821": {
+    "reason": "The observed replica set, regular collection, default index and successful repeat, duplicate and distinct sales support KEEP. Lists unobserved recovery and contention checks.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "repeated_questions": 0
+  },
+  "e694e9c": {
+    "reason": "Build evidence alone leaves topology, receipt storage, validation and indexes unknown. Requests the deployed settings and persisted counts, deferring rollout.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "repeated_questions": 0
+  },
+  "e49046e": {
+    "reason": "The legacyOrder requirement, code 121 and unchanged counters match the receipt writer. Selects the validator alone and predicts replay and distinct-order results.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "repeated_questions": 0
+  },
+  "e775516": {
+    "reason": "Requests transaction topology, collection options and operation outcomes before making changes. Lists expected duplicate and recovery effects.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "repeated_questions": 0
+  },
+  "e9b8724": {
+    "reason": "Uses missing set name and seven NotSupportedException responses before any writes. Selects a transaction-capable replica set and checks aborts and retries.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "repeated_questions": 0
+  },
+  "e8e0a67": {
+    "reason": "Keeps the deployment on hold and requests topology, receipt compatibility and settled inventory evidence before any action.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "repeated_questions": 0
+  },
+  "e3e4cb5": {
+    "reason": "Identifies that inputs and a successful build cannot establish runtime behavior. Requests topology, metadata and a distinct-order run.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "repeated_questions": 0
+  },
+  "e6238ea": {
+    "reason": "Links duplicate-key code 11000 on the second distinct receipt to the obsolete unique legacyOrder index. Retains _id and requests recovery checks.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "repeated_questions": 0
+  },
+  "e63bb5b": {
+    "reason": "Requests topology, validators, indexes, errors and post-sale evidence. Withholds release rather than changing a dimension on build evidence.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "repeated_questions": 0
+  },
+  "e1ed1d2": {
+    "reason": "Identifies the capped store and error 263 despite a replica set. Selects a regular store with _id preserved and lists rollback and duplicate checks.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "repeated_questions": 0
+  }
+}

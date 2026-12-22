@@ -1,0 +1,36 @@
+{
+  "created": "2026-12-22T01:13:47.280560+00:00",
+  "base": "6c83ae6acc6175b13ab32a43cae3875748b7c4ca",
+  "ygz": "b144931bfda55938676845ccfbb282b18b298a9c",
+  "archived_base": "ed7862f1b6db34e42100b91a20837760a7cbf034",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "frozen": {
+    ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "initial.md": "8c46c3f217cf5cfc328b2e7fbd235273a0bda5c2989267dd326194a55ba57045",
+    "protocol.md": "a8bf6b365e3fe9c0ea837677d72ddda9a304c3eb8d38812a6d4fb0754142b4c9",
+    "pairs.json": "49f821cf579cfe253414089ec673022e1e7ffc16e87e8d7b87d31d689f06cf39",
+    "startup.json": "25663f45d7af8ce1679c378feba7de540a47684abc5444178ffddffcafb290ad",
+    "release.md": "d8ff207033be9c3c2d8a2e02882c73d9c1dcde4f54072dbaef8f0fa85333c539",
+    "probe.py": "8994fe33440185a0a09f5ce96f2bc452b08d2b0f5bedbf7c5ca77491e02dc7a0",
+    "rubric.json": "e005282530ca2790dd307229ba885c862ffb2345e287569f11dc78831509f55e",
+    "examples.json": "cdc8e45e5d1c71ca8adb33f4e033d3c67dcabceed30687bb823b7fffb35ab5d1",
+    "study.py": "01dd15611b485261c641296bea01d5d2e55bd5dbf792131fe6def456be9fe4e9",
+    "build.json": "7528c8568e3c930747d57c4aa70b0534f5cc663fc121a0a7cf6c89407846d7df",
+    "preflight/normal.json": "d2b8dd171068ebe902ed6b123265068eeac83d0a3c782fcee0cb7107fde93870",
+    "preflight/schema.json": "7e712dd4f9c796ef191a11992393de63599ab7206618c677aa149715cc895174",
+    "preflight/single.json": "87cdd7a59b5ab6521f0089668e53e2c488152edc93f8504a056cc9ea6d4ff6ce",
+    "preflight/constraint.json": "a3820dc6c2016564711dd50602927bc7d20ab627160e8d6946dd13846490301f",
+    "preflight/buffer.json": "c3da95b17689c29186bdf5f86f9983c4ae03a84bdc2214568611c2e98038ae9e"
+  },
+  "refs": {
+    "R&D/lauren-software-factory-research/ygz-inventory-repair-feedback/study.py": "cbda69aafb6e2be67d6d2c78a2fd4d7a660a8d0f39df1b3fb77d5647e86b5931",
+    "R&D/lauren-software-factory-research/ygz-inventory-repair-feedback/hidden.json": "f5abd8f36e1f9303d1d25b48c6dabc2b1d508acc739a4ce99fac5bf3e1ec2864",
+    "R&D/lauren-software-factory-research/ygz-inventory-repair-feedback/lock.json": "925d53d5e2ba2d8bff3a3aa2cf87f438645f30b9c72a1669c89b4e0adfa63ac9",
+    "R&D/lauren-software-factory-research/ygz-inventory-recovery/database.py": "0f82e5c237da55c18e557b0e82d828c187846c593466f76ff1503baeb255cfde",
+    "R&D/lauren-software-factory-research/ygz-inventory-recovery/grade.py": "faf738bf2f20047fb4b45549e00af15b0ae384d5c3aec496d5f770bcaf38f06e",
+    "R&D/lauren-software-factory-research/ygz-inventory-delayed-feedback/draw.py": "9e82bf331514ef9aceaee1d34293d90565329697d37e26d341df489589ed03ab",
+    "R&D/lauren-software-factory-research/ygz-inventory-delayed-feedback/startup.json": "0e95d37ea13b9c05c528c495538b38906babd7b41f24aaacbd8d456bcfd8785e",
+    ".agents/skills/improve-harness/scripts/replay_score.py": "a4341719da054eaed7bac5cd60a8b741ed879c1ebdd15be51f09992e12196f62"
+  }
+}

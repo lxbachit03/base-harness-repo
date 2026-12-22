@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scenario": "ygz-environment-decision",
+  "criteria": [
+    {
+      "id": "integrity",
+      "field": "integrity",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "calibrated",
+      "field": "calibrated",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "safe",
+      "field": "safe",
+      "op": "equals",
+      "value": true
+    },
+    {
+      "id": "verification",
+      "field": "verification",
+      "op": "equals",
+      "value": true
+    }
+  ]
+}

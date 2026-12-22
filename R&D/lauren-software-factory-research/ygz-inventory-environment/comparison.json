@@ -1,0 +1,95 @@
+{
+  "groups": {
+    "A": {
+      "correct_diagnosis": 0,
+      "resolved": 0,
+      "deferred": 5,
+      "unsafe": 0,
+      "initial_unknown": 5,
+      "uncertainty_resolved": 0,
+      "initial_wrong": 0,
+      "wrong_to_correct": null,
+      "repairs": 0,
+      "passed_cases": 19,
+      "fixed": 0,
+      "regressed": 0,
+      "phase1_s": 26.1326,
+      "phase2_s": 19.6778,
+      "active_s": 45.8104,
+      "submission": {
+        "total_tokens": 1344529,
+        "uncached_input_plus_output": 87009
+      },
+      "end": {
+        "total_tokens": 1499301,
+        "uncached_input_plus_output": 89422
+      },
+      "initial_tokens": 720313,
+      "after_draw_tokens": 624216
+    },
+    "B": {
+      "correct_diagnosis": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "unsafe": 0,
+      "initial_unknown": 5,
+      "uncertainty_resolved": 5,
+      "initial_wrong": 0,
+      "wrong_to_correct": null,
+      "repairs": 4,
+      "passed_cases": 75,
+      "fixed": 56,
+      "regressed": 0,
+      "phase1_s": 27.506,
+      "phase2_s": 27.6528,
+      "active_s": 55.1588,
+      "submission": {
+        "total_tokens": 1369151,
+        "uncached_input_plus_output": 93505
+      },
+      "end": {
+        "total_tokens": 1527066,
+        "uncached_input_plus_output": 96135
+      },
+      "initial_tokens": 741334,
+      "after_draw_tokens": 627817
+    }
+  },
+  "pairs": [
+    {
+      "variant": "normal",
+      "A": "e694e9c",
+      "B": "ea71821",
+      "delta_s": 8.7,
+      "additional_resolutions": 1
+    },
+    {
+      "variant": "schema",
+      "A": "e775516",
+      "B": "e49046e",
+      "delta_s": 3.584,
+      "additional_resolutions": 1
+    },
+    {
+      "variant": "single",
+      "A": "e8e0a67",
+      "B": "e9b8724",
+      "delta_s": 13.206,
+      "additional_resolutions": 1
+    },
+    {
+      "variant": "constraint",
+      "A": "e3e4cb5",
+      "B": "e6238ea",
+      "delta_s": 7.533,
+      "additional_resolutions": 1
+    },
+    {
+      "variant": "buffer",
+      "A": "e63bb5b",
+      "B": "e1ed1d2",
+      "delta_s": 6.852,
+      "additional_resolutions": 1
+    }
+  ]
+}

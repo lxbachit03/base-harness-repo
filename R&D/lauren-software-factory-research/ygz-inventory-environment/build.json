@@ -1,0 +1,14 @@
+{
+  "compiler_exit": 0,
+  "application": "0f308758c5bd89abf5cda2f6c78090addbc7375ea646c5b4fbde8b98bfcbbe34",
+  "file_count": 340,
+  "packages": "bb3e26fdfabfcae621f813a078438996ecbbccf579b5d5662848eb5c00d2cd21",
+  "observer": "a2d4f8cfcf02a3ca6aafb8f4c925ed309717c61097d511806b0da002562878e9",
+  "binaries": {
+    "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+    "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+    "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+    "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+    "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+  }
+}

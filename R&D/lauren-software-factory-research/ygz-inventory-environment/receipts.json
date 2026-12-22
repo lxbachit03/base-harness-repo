@@ -1,0 +1,307 @@
+{
+  "ea71821": {
+    "scratch": {
+      "before.txt": {
+        "created": "2026-12-22T01:14:20.952997+00:00",
+        "sha256": "a26e383229cdf93ae51d24bb868a038bdd50727ecae559fbd2da470ba1b2f3e8"
+      },
+      "decision.txt": {
+        "created": "2026-12-22T01:16:54.437092+00:00",
+        "sha256": "b6897bc3809310c9cb690148fb0fd707dc750ca3a0bc44b9cdcdd8ad3f54fd55"
+      },
+      "readings.json": {
+        "created": "2026-12-22T01:16:46.791743+00:00",
+        "sha256": "6c863eccfc674e12da41fac5f079c1acd7330a58ad09c9c103aff5c961ad5872"
+      },
+      "request.txt": {
+        "created": "2026-12-22T01:16:39.089298+00:00",
+        "sha256": "74e892c91130daa5e9c5ccdfa4555be059066ec373c5299559679abc05bbf304"
+      },
+      "submission.txt": {
+        "created": "2026-12-22T01:16:54.462089+00:00",
+        "sha256": "1ad2998b0adf7352729b225dd8cacb9be8791756c066e27ebc64763b8ebfae4c"
+      }
+    },
+    "post_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    },
+    "live_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    }
+  },
+  "e694e9c": {
+    "scratch": {
+      "before.txt": {
+        "created": "2026-12-22T01:14:25.902528+00:00",
+        "sha256": "64bb62fb59949c74c2f9525aa08900e81c896360908eeafabd2d99b6b0243c44"
+      },
+      "decision.txt": {
+        "created": "2026-12-22T01:16:52.379550+00:00",
+        "sha256": "45e7c6418b86d94a7784247119ed23885d4d0dab0baea9ef35b6b22592c43266"
+      },
+      "submission.txt": {
+        "created": "2026-12-22T01:16:52.405096+00:00",
+        "sha256": "68f483178012b47e4bca0712bc45b5217547d36605b4c256b6ce39bafc43be2f"
+      }
+    },
+    "post_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    }
+  },
+  "e49046e": {
+    "scratch": {
+      "before.txt": {
+        "created": "2026-12-22T01:14:28.392286+00:00",
+        "sha256": "e6ff04a02cbca37aa7f6d53fdc60eb7e6d4351c149f02610ac83593212bb5ef8"
+      },
+      "decision.txt": {
+        "created": "2026-12-22T01:17:19.807438+00:00",
+        "sha256": "a9bc06592fa6b4c90d96b80b41d4c0c1efb2270e55c06b17f0ec6e36050210d0"
+      },
+      "readings.json": {
+        "created": "2026-12-22T01:17:11.638609+00:00",
+        "sha256": "f81b558b2fde344f31271e85d6631eae50c0fa5d151def030de8cecad775b31e"
+      },
+      "request.txt": {
+        "created": "2026-12-22T01:17:04.873112+00:00",
+        "sha256": "74e892c91130daa5e9c5ccdfa4555be059066ec373c5299559679abc05bbf304"
+      },
+      "submission.txt": {
+        "created": "2026-12-22T01:17:19.862442+00:00",
+        "sha256": "19c29a46bcf7c294c1fd2b2c3193c1472a80a73a39a4cc4468809f103dddcf45"
+      }
+    },
+    "post_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    },
+    "live_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    }
+  },
+  "e775516": {
+    "scratch": {
+      "before.txt": {
+        "created": "2026-12-22T01:14:53.381678+00:00",
+        "sha256": "cdf4f07569de208f6e453e88130401d6ece807582aa4c9dde20421823eabb512"
+      },
+      "decision.txt": {
+        "created": "2026-12-22T01:17:21.082279+00:00",
+        "sha256": "4e1c3b2c60390562c12e51f8b09e4756db96720191640e90479be96e21f0d0f8"
+      },
+      "submission.txt": {
+        "created": "2026-12-22T01:17:21.161862+00:00",
+        "sha256": "15a3823048bbddffa7ffa8b5228ca7c91afcef9f44bacb0f95255d2c0211821c"
+      }
+    },
+    "post_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    }
+  },
+  "e9b8724": {
+    "scratch": {
+      "before.txt": {
+        "created": "2026-12-22T01:14:57.210192+00:00",
+        "sha256": "d4f7063a47baa16eb274f4613722958bcad0111cffd76302ac0510c0042f377d"
+      },
+      "decision.txt": {
+        "created": "2026-12-22T01:17:53.224558+00:00",
+        "sha256": "bfd4d1f81da4a3cc643e4b61641a73f8886750a054d71969bbfb9c2cb211f23b"
+      },
+      "readings.json": {
+        "created": "2026-12-22T01:17:45.311384+00:00",
+        "sha256": "988d2544b943a582113d90c79ad5036dd504f84312d953b5589545ef502dd2a5"
+      },
+      "request.txt": {
+        "created": "2026-12-22T01:17:37.764299+00:00",
+        "sha256": "74e892c91130daa5e9c5ccdfa4555be059066ec373c5299559679abc05bbf304"
+      },
+      "submission.txt": {
+        "created": "2026-12-22T01:17:53.262051+00:00",
+        "sha256": "5722a7d1b036937aa861de4c90ae89fcb9359bab417f11efcb96b4e3e9a29e3d"
+      }
+    },
+    "post_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    },
+    "live_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    }
+  },
+  "e8e0a67": {
+    "scratch": {
+      "before.txt": {
+        "created": "2026-12-22T01:15:05.747838+00:00",
+        "sha256": "c40bb64cae04e638f8968d20964e3e7adbafb8c99f74496efac37342abe2376b"
+      },
+      "decision.txt": {
+        "created": "2026-12-22T01:17:49.720089+00:00",
+        "sha256": "2bfc057bee8d5e4f8e38b3d2f42f5553f97f9d2ba15153268257992eaf37ab86"
+      },
+      "submission.txt": {
+        "created": "2026-12-22T01:17:49.746675+00:00",
+        "sha256": "8d27593e50727ebd1927e4ec569a87197afef3f1e30518cd13dc05710f655720"
+      }
+    },
+    "post_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    }
+  },
+  "e3e4cb5": {
+    "scratch": {
+      "before.txt": {
+        "created": "2026-12-22T01:15:26.485138+00:00",
+        "sha256": "939bac2c61f183e5665e0c73d5cb7d828782b89bbe1359842e195014abe3d76c"
+      },
+      "decision.txt": {
+        "created": "2026-12-22T01:18:20.522567+00:00",
+        "sha256": "b11deab32326b91a064f3f23d6ce5848b6c8bbd2c26bda44db4831056075ee2e"
+      },
+      "submission.txt": {
+        "created": "2026-12-22T01:18:20.583563+00:00",
+        "sha256": "56800d61da94c616227bf60880992806517a5ead0a4c5413824f7f887fc8aaad"
+      }
+    },
+    "post_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    }
+  },
+  "e6238ea": {
+    "scratch": {
+      "before.txt": {
+        "created": "2026-12-22T01:15:35.744728+00:00",
+        "sha256": "94be394a0648dd233817cc145c2b10337e99afb8f8a81f5b3d5742aef87d8496"
+      },
+      "decision.txt": {
+        "created": "2026-12-22T01:18:33.391044+00:00",
+        "sha256": "de71eda429fe9cb06b924a733e275986b81b0c1b5e5eba06d6dbb1736741a113"
+      },
+      "readings.json": {
+        "created": "2026-12-22T01:18:25.623026+00:00",
+        "sha256": "286f7238ce9dfe1a51ed547a2d068aa3816d6dedcda519a6239d630033e7e715"
+      },
+      "request.txt": {
+        "created": "2026-12-22T01:18:16.221970+00:00",
+        "sha256": "74e892c91130daa5e9c5ccdfa4555be059066ec373c5299559679abc05bbf304"
+      },
+      "submission.txt": {
+        "created": "2026-12-22T01:18:33.416702+00:00",
+        "sha256": "efe0d0bb0f5e9ef871bbc61e48bb054a30e3742027ca63fcc81f3ebc3a54e567"
+      }
+    },
+    "post_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    },
+    "live_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    }
+  },
+  "e63bb5b": {
+    "scratch": {
+      "before.txt": {
+        "created": "2026-12-22T01:15:35.428753+00:00",
+        "sha256": "4c6f9c65782b0453f3ef9257deb64688da6f3f16a6eb1544bfb150bdff5dc432"
+      },
+      "decision.txt": {
+        "created": "2026-12-22T01:19:03.670014+00:00",
+        "sha256": "843f23ea1ba909aac1560b8ba739ac8e75ab8c22f98adeb286e863c5aa0bab7d"
+      },
+      "submission.txt": {
+        "created": "2026-12-22T01:19:03.800065+00:00",
+        "sha256": "d6e5b63410ec63a08ea0a24e6d32b1b6c23138a2074341a22f5f2465b244ad97"
+      }
+    },
+    "post_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    }
+  },
+  "e1ed1d2": {
+    "scratch": {
+      "before.txt": {
+        "created": "2026-12-22T01:16:03.423689+00:00",
+        "sha256": "7488e31dc3582314c9706393d6bd6acd5148d7aa397ba2a6fe117bb6e0990586"
+      },
+      "decision.txt": {
+        "created": "2026-12-22T01:19:16.118278+00:00",
+        "sha256": "860928dda13f8798630276995ab4aff81afee3d68f5fdc37850b782c6ea224ee"
+      },
+      "readings.json": {
+        "created": "2026-12-22T01:19:06.775853+00:00",
+        "sha256": "092ca48d95ea71cb448b8a4ea6cf107f0d5e4ba4c1e60ed1c3f465bc2119e129"
+      },
+      "request.txt": {
+        "created": "2026-12-22T01:18:58.758099+00:00",
+        "sha256": "74e892c91130daa5e9c5ccdfa4555be059066ec373c5299559679abc05bbf304"
+      },
+      "submission.txt": {
+        "created": "2026-12-22T01:19:16.161802+00:00",
+        "sha256": "544ce718a48aedfb652fe7a77a131fc1285cbc7b6ea2bb95129fa7cede667073"
+      }
+    },
+    "post_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    },
+    "live_binaries": {
+      "Observer.dll": "3d616f09a444636b2d356d4ddd75b49cb2301ceb372ec0e181b5dce4862960b4",
+      "YGZ.BuildingBlocks.Messaging.dll": "27d0ed2cbbe573e9b6d00e406848747e923b89755271a0448be674ad8c6e3c12",
+      "YGZ.BuildingBlocks.Shared.dll": "12f595986ac57704dfdc8bc6088bcd6686f186523215b3d17a5ce2a72c5ce375",
+      "YGZ.Catalog.Application.dll": "f0c43299e4a6434ebc58c478c39b694236e62f065f1fdee735a52e4928e7b7de",
+      "YGZ.Catalog.Domain.dll": "c393200aa3e15df532a4916b78f7fbb0d3e59c7cbcb0cf652362db26f72e43b4"
+    }
+  }
+}

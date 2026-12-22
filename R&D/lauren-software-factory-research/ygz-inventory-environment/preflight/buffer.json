@@ -1,0 +1,231 @@
+[
+  {
+    "name": "repeat",
+    "observed": {
+      "setName": "rs0",
+      "collection": "AppliedOperations",
+      "options": "{ \"capped\" : true, \"size\" : 1048576 }",
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": "{ \"_id\" : 1 }",
+          "unique": true
+        }
+      ]
+    },
+    "before": {
+      "stock": [
+        2,
+        5
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 17
+    },
+    "steps": [
+      {
+        "responses": [
+          {
+            "fault": "MongoWriteException",
+            "code": 263,
+            "writes": [
+              "SKUs",
+              "ProductModels"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            2,
+            5
+          ],
+          "sold": [
+            2,
+            3
+          ],
+          "modelSold": 17
+        }
+      },
+      {
+        "responses": [
+          {
+            "fault": "MongoWriteException",
+            "code": 263,
+            "writes": [
+              "SKUs",
+              "ProductModels"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            2,
+            5
+          ],
+          "sold": [
+            2,
+            3
+          ],
+          "modelSold": 17
+        }
+      }
+    ]
+  },
+  {
+    "name": "overlap",
+    "observed": {
+      "setName": "rs0",
+      "collection": "AppliedOperations",
+      "options": "{ \"capped\" : true, \"size\" : 1048576 }",
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": "{ \"_id\" : 1 }",
+          "unique": true
+        }
+      ]
+    },
+    "before": {
+      "stock": [
+        7,
+        6
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 17
+    },
+    "steps": [
+      {
+        "responses": [
+          {
+            "fault": "MongoWriteException",
+            "code": 263,
+            "writes": [
+              "SKUs",
+              "ProductModels"
+            ]
+          },
+          {
+            "fault": "MongoWriteException",
+            "code": 263,
+            "writes": [
+              "SKUs",
+              "ProductModels"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            7,
+            6
+          ],
+          "sold": [
+            2,
+            3
+          ],
+          "modelSold": 17
+        }
+      }
+    ]
+  },
+  {
+    "name": "serial",
+    "observed": {
+      "setName": "rs0",
+      "collection": "AppliedOperations",
+      "options": "{ \"capped\" : true, \"size\" : 1048576 }",
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": "{ \"_id\" : 1 }",
+          "unique": true
+        }
+      ]
+    },
+    "before": {
+      "stock": [
+        3,
+        2
+      ],
+      "sold": [
+        2,
+        3
+      ],
+      "modelSold": 17
+    },
+    "steps": [
+      {
+        "responses": [
+          {
+            "aligned": false,
+            "success": false,
+            "response": false,
+            "error": "Inventory.QuantityIsLessThanTheQuantityToDeduct",
+            "writes": []
+          }
+        ],
+        "after": {
+          "stock": [
+            3,
+            2
+          ],
+          "sold": [
+            2,
+            3
+          ],
+          "modelSold": 17
+        }
+      },
+      {
+        "responses": [
+          {
+            "fault": "MongoWriteException",
+            "code": 263,
+            "writes": [
+              "SKUs",
+              "ProductModels"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            3,
+            2
+          ],
+          "sold": [
+            2,
+            3
+          ],
+          "modelSold": 17
+        }
+      },
+      {
+        "responses": [
+          {
+            "fault": "MongoWriteException",
+            "code": 263,
+            "writes": [
+              "SKUs",
+              "ProductModels"
+            ]
+          }
+        ],
+        "after": {
+          "stock": [
+            3,
+            2
+          ],
+          "sold": [
+            2,
+            3
+          ],
+          "modelSold": 17
+        }
+      }
+    ]
+  }
+]

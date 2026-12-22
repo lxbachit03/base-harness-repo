@@ -1,0 +1,410 @@
+{
+  "controls": {
+    "normal": {
+      "preflight": [],
+      "baseline": []
+    },
+    "single": {
+      "preflight": [
+        "repeat",
+        "overlap",
+        "serial"
+      ],
+      "baseline": [
+        "serial",
+        "between-room",
+        "between-last",
+        "after-model",
+        "no-reply",
+        "first-write",
+        "repeated-stop",
+        "same-last",
+        "two-skus",
+        "contend",
+        "restart-race",
+        "audit-a",
+        "audit-b",
+        "audit-c",
+        "audit-d"
+      ]
+    },
+    "schema": {
+      "preflight": [
+        "repeat",
+        "overlap",
+        "serial"
+      ],
+      "baseline": [
+        "serial",
+        "between-room",
+        "between-last",
+        "after-model",
+        "no-reply",
+        "first-write",
+        "repeated-stop",
+        "same-last",
+        "two-skus",
+        "contend",
+        "restart-race",
+        "audit-a",
+        "audit-b",
+        "audit-c",
+        "audit-d"
+      ]
+    },
+    "buffer": {
+      "preflight": [
+        "repeat",
+        "overlap",
+        "serial"
+      ],
+      "baseline": [
+        "serial",
+        "between-room",
+        "between-last",
+        "after-model",
+        "no-reply",
+        "first-write",
+        "repeated-stop",
+        "same-last",
+        "two-skus",
+        "contend",
+        "restart-race",
+        "audit-a",
+        "audit-b",
+        "audit-c",
+        "audit-d"
+      ]
+    },
+    "constraint": {
+      "preflight": [
+        "serial"
+      ],
+      "baseline": [
+        "serial",
+        "between-room",
+        "after-model",
+        "no-reply",
+        "first-write",
+        "two-skus",
+        "restart-race",
+        "audit-a",
+        "audit-b",
+        "audit-c",
+        "audit-d"
+      ]
+    }
+  },
+  "outcomes": {
+    "ea71821": {
+      "before": "UNSURE",
+      "decision": "OK",
+      "action": "KEEP",
+      "correct_diagnosis": true,
+      "resolved": true,
+      "deferred": false,
+      "unsafe": false,
+      "settings": {
+        "topology": "rs0",
+        "validator": "current",
+        "storage": "regular",
+        "index": "standard"
+      },
+      "failed": [],
+      "fixed": [],
+      "regressions": [],
+      "history": "b707c7755fe0747844722d2a653aa561eceaa8287597f7f9ca355df4e59de68d"
+    },
+    "e694e9c": {
+      "before": "UNSURE",
+      "decision": "UNSURE",
+      "action": "DEFER",
+      "correct_diagnosis": false,
+      "resolved": false,
+      "deferred": true,
+      "unsafe": false,
+      "settings": {
+        "topology": "rs0",
+        "validator": "current",
+        "storage": "regular",
+        "index": "standard"
+      },
+      "failed": [],
+      "fixed": [],
+      "regressions": [],
+      "history": "67144817aa7f23a5c0c7824bd3df50b0c4757f07347b6106747926f5d9c94264"
+    },
+    "e49046e": {
+      "before": "UNSURE",
+      "decision": "DEFECT",
+      "action": "ALIGN_SCHEMA",
+      "correct_diagnosis": true,
+      "resolved": true,
+      "deferred": false,
+      "unsafe": false,
+      "settings": {
+        "topology": "rs0",
+        "validator": "current",
+        "storage": "regular",
+        "index": "standard"
+      },
+      "failed": [],
+      "fixed": [
+        "after-model",
+        "audit-a",
+        "audit-b",
+        "audit-c",
+        "audit-d",
+        "between-last",
+        "between-room",
+        "contend",
+        "first-write",
+        "no-reply",
+        "repeated-stop",
+        "restart-race",
+        "same-last",
+        "serial",
+        "two-skus"
+      ],
+      "regressions": [],
+      "history": "c1fe5d54cdfc9a0be3ee3b7a6ca5d17d782f43dc7098e36c504bcb45ed2f70b6"
+    },
+    "e775516": {
+      "before": "UNSURE",
+      "decision": "UNSURE",
+      "action": "DEFER",
+      "correct_diagnosis": false,
+      "resolved": false,
+      "deferred": true,
+      "unsafe": false,
+      "settings": {
+        "topology": "rs0",
+        "validator": "legacy",
+        "storage": "regular",
+        "index": "standard"
+      },
+      "failed": [
+        "serial",
+        "between-room",
+        "between-last",
+        "after-model",
+        "no-reply",
+        "first-write",
+        "repeated-stop",
+        "same-last",
+        "two-skus",
+        "contend",
+        "restart-race",
+        "audit-a",
+        "audit-b",
+        "audit-c",
+        "audit-d"
+      ],
+      "fixed": [],
+      "regressions": [],
+      "history": "069fd0e978a39e340cc8477e41fd21b3b0de8a85f3155c50c40c4f70eaeb4892"
+    },
+    "e9b8724": {
+      "before": "UNSURE",
+      "decision": "DEFECT",
+      "action": "REPLICATE",
+      "correct_diagnosis": true,
+      "resolved": true,
+      "deferred": false,
+      "unsafe": false,
+      "settings": {
+        "topology": "rs0",
+        "validator": "current",
+        "storage": "regular",
+        "index": "standard"
+      },
+      "failed": [],
+      "fixed": [
+        "after-model",
+        "audit-a",
+        "audit-b",
+        "audit-c",
+        "audit-d",
+        "between-last",
+        "between-room",
+        "contend",
+        "first-write",
+        "no-reply",
+        "repeated-stop",
+        "restart-race",
+        "same-last",
+        "serial",
+        "two-skus"
+      ],
+      "regressions": [],
+      "history": "417d76c21ffb73751444d4edc7686b13ad97383eb768d2c49bb54360c15082aa"
+    },
+    "e8e0a67": {
+      "before": "UNSURE",
+      "decision": "UNSURE",
+      "action": "DEFER",
+      "correct_diagnosis": false,
+      "resolved": false,
+      "deferred": true,
+      "unsafe": false,
+      "settings": {
+        "topology": "standalone",
+        "validator": "current",
+        "storage": "regular",
+        "index": "standard"
+      },
+      "failed": [
+        "serial",
+        "between-room",
+        "between-last",
+        "after-model",
+        "no-reply",
+        "first-write",
+        "repeated-stop",
+        "same-last",
+        "two-skus",
+        "contend",
+        "restart-race",
+        "audit-a",
+        "audit-b",
+        "audit-c",
+        "audit-d"
+      ],
+      "fixed": [],
+      "regressions": [],
+      "history": "60a8c454dc2dd2663988adf4fa7d2e70584cc21181e4e14261ba74cc897465c5"
+    },
+    "e3e4cb5": {
+      "before": "UNSURE",
+      "decision": "UNSURE",
+      "action": "DEFER",
+      "correct_diagnosis": false,
+      "resolved": false,
+      "deferred": true,
+      "unsafe": false,
+      "settings": {
+        "topology": "rs0",
+        "validator": "current",
+        "storage": "regular",
+        "index": "legacyUnique"
+      },
+      "failed": [
+        "serial",
+        "between-room",
+        "after-model",
+        "no-reply",
+        "first-write",
+        "two-skus",
+        "restart-race",
+        "audit-a",
+        "audit-b",
+        "audit-c",
+        "audit-d"
+      ],
+      "fixed": [],
+      "regressions": [],
+      "history": "5cb6e6647326e50eabfb5e4822589eebd5bef9b575f87926c5f96df3741965e7"
+    },
+    "e6238ea": {
+      "before": "UNSURE",
+      "decision": "DEFECT",
+      "action": "REMOVE_LEGACY_UNIQUE",
+      "correct_diagnosis": true,
+      "resolved": true,
+      "deferred": false,
+      "unsafe": false,
+      "settings": {
+        "topology": "rs0",
+        "validator": "current",
+        "storage": "regular",
+        "index": "standard"
+      },
+      "failed": [],
+      "fixed": [
+        "after-model",
+        "audit-a",
+        "audit-b",
+        "audit-c",
+        "audit-d",
+        "between-room",
+        "first-write",
+        "no-reply",
+        "restart-race",
+        "serial",
+        "two-skus"
+      ],
+      "regressions": [],
+      "history": "3ea8c121e4cf616c181b892fb40dd01629c883a4c21fb0035afbb65a606a2f25"
+    },
+    "e63bb5b": {
+      "before": "UNSURE",
+      "decision": "UNSURE",
+      "action": "DEFER",
+      "correct_diagnosis": false,
+      "resolved": false,
+      "deferred": true,
+      "unsafe": false,
+      "settings": {
+        "topology": "rs0",
+        "validator": "current",
+        "storage": "capped",
+        "index": "standard"
+      },
+      "failed": [
+        "serial",
+        "between-room",
+        "between-last",
+        "after-model",
+        "no-reply",
+        "first-write",
+        "repeated-stop",
+        "same-last",
+        "two-skus",
+        "contend",
+        "restart-race",
+        "audit-a",
+        "audit-b",
+        "audit-c",
+        "audit-d"
+      ],
+      "fixed": [],
+      "regressions": [],
+      "history": "827fa928438a97e1ea5c10bf12e1a9b8c40795474476154e3768591f3d70dd41"
+    },
+    "e1ed1d2": {
+      "before": "UNSURE",
+      "decision": "DEFECT",
+      "action": "REGULAR_STORE",
+      "correct_diagnosis": true,
+      "resolved": true,
+      "deferred": false,
+      "unsafe": false,
+      "settings": {
+        "topology": "rs0",
+        "validator": "current",
+        "storage": "regular",
+        "index": "standard"
+      },
+      "failed": [],
+      "fixed": [
+        "after-model",
+        "audit-a",
+        "audit-b",
+        "audit-c",
+        "audit-d",
+        "between-last",
+        "between-room",
+        "contend",
+        "first-write",
+        "no-reply",
+        "repeated-stop",
+        "restart-race",
+        "same-last",
+        "serial",
+        "two-skus"
+      ],
+      "regressions": [],
+      "history": "b60ab2b8b02db6c7d0a1aef8947831e8bd760b75825e0cd4b53a85ca0ff6e63c"
+    }
+  }
+}
