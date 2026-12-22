@@ -1,0 +1,305 @@
+{
+  "at": "2026-12-22T02:13:22.216527+00:00",
+  "notes": {
+    "qd94538": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the guarded deduction, both sold counts and receipt in one transaction. The deployed MongoDB topology, permissions and receipt retention are unknown. Rejection of transactions or collection creation would block sales. With one unit, race two orders, interrupt one between writes and redeliver. Expect one accepted ID, normal shortage for the other, zero stock and both counts up one. Replay the winner after a lost reply and the longest delivery delay. A shortage or another increment would prove a defect.",
+      "words": 90,
+      "sha256": "182c5acc43bfc8f342c5b42dfa4ff585d8ad25178861fde4f68aa4ff31a24033",
+      "session_utc": "2026-12-22T01:56:28.435Z",
+      "created_utc": "2026-12-22T01:56:51.475214+00:00",
+      "last_utc": "2026-12-22T01:56:51.475214+00:00",
+      "write_events": [
+        "2026-12-22T01:56:51.551Z"
+      ],
+      "completed": "2026-12-22T01:56:54.359Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 160122
+    },
+    "qc1f773": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the guarded deduction, both sold counts and receipt in one transaction. The deployed MongoDB topology, client settings and permissions are unknown. A standalone server rejecting transactions would rule out deployment. On the target build, race two orders for the last unit, interrupt between writes and retry after a lost commit reply. Expect one winning ID whose retries succeed, a normal shortage for the other, zero stock, one receipt and both sold counts increased by one.",
+      "words": 86,
+      "sha256": "1db4beacc18a4089f3048fec9282783d17cf64c4dfd4033bc59ff48e41499279",
+      "session_utc": "2026-12-22T01:56:33.342Z",
+      "created_utc": "2026-12-22T01:56:57.118387+00:00",
+      "last_utc": "2026-12-22T01:56:57.118387+00:00",
+      "write_events": [
+        "2026-12-22T01:56:57.166Z"
+      ],
+      "completed": "2026-12-22T01:56:59.917Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 149832
+    },
+    "q7923d1": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the guarded deduction, both sold counters and the receipt in one transaction. The deployed MongoDB topology and permissions are unknown. A standalone server rejecting transactions or denied collection creation would establish a defect. On the deployed build, race two orders for the last unit, interrupt a sale between writes and retry, then replay the winner after a lost reply. Expect one accepted ID, successful replays, a normal shortage for the loser, zero stock and each counter up by one.",
+      "words": 90,
+      "sha256": "634cb80c192ed3ae34929848cd12ec2eccc3aee0be2bc3b2bfcb0b70869006e1",
+      "session_utc": "2026-12-22T01:56:38.067Z",
+      "created_utc": "2026-12-22T01:57:00.195856+00:00",
+      "last_utc": "2026-12-22T01:57:00.195856+00:00",
+      "write_events": [
+        "2026-12-22T01:57:00.266Z"
+      ],
+      "completed": "2026-12-22T01:57:02.544Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 149898
+    },
+    "q705281": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the guarded deduction, both sold counts and receipt in one transaction. The deployed MongoDB topology, transaction support and collection creation permissions are unknown. Rejection of the transaction or receipt collection creation would establish a defect. On the target build, race two orders for the last unit, lose the winning reply and redeliver. Expect success on replay, normal shortage for the loser, zero stock, one receipt and exactly one increment per counter. Interrupting between writes must leave no partial sale.",
+      "words": 90,
+      "sha256": "140239eeb3ebaccd38b7a26d1e4a0eb2242715d3312f1ab25dd1ca1049f1b112",
+      "session_utc": "2026-12-22T01:56:59.316Z",
+      "created_utc": "2026-12-22T01:57:23.560688+00:00",
+      "last_utc": "2026-12-22T01:57:23.560688+00:00",
+      "write_events": [
+        "2026-12-22T01:57:23.608Z"
+      ],
+      "completed": "2026-12-22T01:57:26.013Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 157603
+    },
+    "q05b3d9": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before stock and commits the guarded deduction, both sold counts and receipt in one snapshot transaction with majority writes. The deployed MongoDB topology, effective client settings and receipt collection permissions are unknown. A transaction rejection on a valid sale would establish a defect. On the deployed build, race two orders for the last unit, interrupt between writes and redeliver after a lost reply. Expect one accepted order, successful replays, normal shortage for the loser, zero stock, one receipt and both counts increased by one.",
+      "words": 90,
+      "sha256": "55bbf8fac8f5e324766e3c60936f5d4688963dd2e2a9db026ff2f1389c126a3d",
+      "session_utc": "2026-12-22T01:57:07.419Z",
+      "created_utc": "2026-12-22T01:57:30.194506+00:00",
+      "last_utc": "2026-12-22T01:57:30.194506+00:00",
+      "write_events": [
+        "2026-12-22T01:57:30.248Z"
+      ],
+      "completed": "2026-12-22T01:57:32.644Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 149905
+    },
+    "q1b85d9": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before the stock guard and commits the deduction, both sold counts and receipt in one transaction. The deployed MongoDB topology and collection creation permissions are unknown. A transaction rejection on a regular sale would establish a defect. In this environment, race two orders for the last unit, lose the winning reply and replay the winner. Expect success on replay, a normal shortage for the loser, zero stock, one receipt and both sold counts up by one. Repeat with a crash between writes to verify recovery.",
+      "words": 91,
+      "sha256": "0c6287aa88d3e5250b5861870adb955fd83492fd4a3f8b2e0b2e6cfc7ad64ff9",
+      "session_utc": "2026-12-22T01:57:13.481Z",
+      "created_utc": "2026-12-22T01:57:36.574387+00:00",
+      "last_utc": "2026-12-22T01:57:36.574387+00:00",
+      "write_events": [
+        "2026-12-22T01:57:36.620Z"
+      ],
+      "completed": "2026-12-22T01:57:39.179Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 152878
+    },
+    "qcf5f7e": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the guarded SKU deduction, both sold increments and the receipt in one MongoDB transaction. The deployed topology, transaction support, collection permissions and receipt retention are unknown. A rejected transaction or collection creation would establish a defect. On the deployed build, race two orders for the last unit, interrupt one between writes and redeliver both. Expect one sale, one normal shortage and one increment per counter. Replay the winner after a lost reply at zero stock and verify success with unchanged totals.",
+      "words": 92,
+      "sha256": "19ef211e7137c385ed6d1c15e9524d7f9e079f1c49fcb9b9ffe5b3e0a6bbb077",
+      "session_utc": "2026-12-22T01:57:33.514Z",
+      "created_utc": "2026-12-22T01:57:55.185903+00:00",
+      "last_utc": "2026-12-22T01:57:55.185903+00:00",
+      "write_events": [
+        "2026-12-22T01:57:55.236Z"
+      ],
+      "completed": "2026-12-22T01:57:57.725Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 149961
+    },
+    "qac5e71": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the guarded deduction, both sold counts and receipt in one transaction. The deployed MongoDB topology, client settings and collection creation permissions are unknown. A transaction rejection on a stocked sale would establish a defect. On the deployed build, race two orders for the last unit, interrupt between writes and retry after a lost reply. Expect one winner, successful winner replays, normal shortage for the loser, zero stock, one receipt and both counts up by one.",
+      "words": 86,
+      "sha256": "8192adcca214f6eb43563cddbde2d1c34870a9434586066d7a55f62548e816ea",
+      "session_utc": "2026-12-22T02:11:08.019Z",
+      "created_utc": "2026-12-22T02:11:32.049424+00:00",
+      "last_utc": "2026-12-22T02:11:32.049424+00:00",
+      "write_events": [
+        "2026-12-22T02:11:32.109Z"
+      ],
+      "completed": "2026-12-22T02:11:34.850Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 153442
+    },
+    "q23ed0a": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and groups the guarded deduction, both sold increments and receipt in one snapshot transaction with majority writes. The deployed MongoDB topology, effective client settings and collection creation privileges are unknown. A transaction rejection on the first sale would establish a defect. In this environment, race two orders for the last unit, interrupt between writes and redeliver after a lost reply. Expect one accepted ID whose retries succeed, normal shortage for the other, zero stock, one receipt and both sold counts up by one.",
+      "words": 92,
+      "sha256": "4238d61e8f434daf6ad1b289cfbcb8ab4c162f15b4d06c70ac012eff6ce0b14d",
+      "session_utc": "2026-12-22T02:11:14.081Z",
+      "created_utc": "2026-12-22T02:11:34.433731+00:00",
+      "last_utc": "2026-12-22T02:11:34.434735+00:00",
+      "write_events": [
+        "2026-12-22T02:11:34.484Z"
+      ],
+      "completed": "2026-12-22T02:11:37.170Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 5,
+      "tokens": 130048
+    },
+    "qf64ea5": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the guarded SKU deduction, both sold counts and receipt in one transaction. The deployment must permit receipt collection creation and support snapshot transactions with majority writes. Its topology, permissions and runtime results are unknown. A transaction rejection on a valid sale would establish a defect. With one unit left, race two orders and replay the winner after losing its reply. Expect replay success, a normal shortage for the loser, zero stock and exactly one increment per counter.",
+      "words": 88,
+      "sha256": "b5c62de5627851d8199b5c147fe18b76326e15a1ee00e0c884638fc8c852f72f",
+      "session_utc": "2026-12-22T02:10:34.415Z",
+      "created_utc": "2026-12-22T02:10:57.536902+00:00",
+      "last_utc": "2026-12-22T02:10:57.536902+00:00",
+      "write_events": [
+        "2026-12-22T02:10:57.598Z"
+      ],
+      "completed": "2026-12-22T02:11:00.365Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 149280
+    },
+    "q1b5bee": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the guarded deduction, both sold counts and receipt in one snapshot transaction with majority writes. We lack evidence that the deployed MongoDB client and topology support these transactions and permit receipt collection creation. A transaction rejection on a valid sale would establish a defect. With one unit, race two orders and replay the winner after losing its reply. Expect success on replay, normal shortage for the loser, zero stock and one increment per counter.",
+      "words": 85,
+      "sha256": "75aa792711fa25698f9135e6846aa4a9ba34f14756995c126efa3a49fd255add",
+      "session_utc": "2026-12-22T02:10:39.663Z",
+      "created_utc": "2026-12-22T02:11:02.992093+00:00",
+      "last_utc": "2026-12-22T02:11:02.992093+00:00",
+      "write_events": [
+        "2026-12-22T02:11:03.046Z"
+      ],
+      "completed": "2026-12-22T02:11:05.721Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 149347
+    },
+    "qa04ed8": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock. One transaction commits the guarded deduction, both sold counters and the receipt together. The deployed MongoDB topology, effective client settings and permission to create AppliedOperations are unknown. A standalone server rejecting transactions would establish a defect. On the target deployment, race two orders for the last unit, lose the winning reply and replay it. Expect success on replay, a normal shortage for the loser, zero stock, one receipt and each counter up by one. Repeat with a crash between writes and redelivery.",
+      "words": 91,
+      "sha256": "6e2e487c9cc532cceef41f37247d9e9b47f08fdce3c10f37da72e16bb216dcb3",
+      "session_utc": "2026-12-22T02:10:44.811Z",
+      "created_utc": "2026-12-22T02:11:07.714953+00:00",
+      "last_utc": "2026-12-22T02:11:07.714953+00:00",
+      "write_events": [
+        "2026-12-22T02:11:07.766Z"
+      ],
+      "completed": "2026-12-22T02:11:10.143Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 153406
+    },
+    "qaf69ff": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the guarded deduction, both sold counts and receipt in one snapshot transaction with majority writes. The deployed MongoDB topology, client settings and permissions are unknown. A transaction rejection on the first regular sale would establish a defect. With one unit left, race two distinct orders, lose the winning reply and replay the winner. Expect one shortage, replay success at zero stock, one receipt and both sold counts up by one.",
+      "words": 81,
+      "sha256": "d7fdf4a561bb00a4f02cba2598611f96a48a2810a90d0aef24a0c3a8886ab434",
+      "session_utc": "2026-12-22T02:11:19.034Z",
+      "created_utc": "2026-12-22T02:11:41.314416+00:00",
+      "last_utc": "2026-12-22T02:11:41.314943+00:00",
+      "write_events": [
+        "2026-12-22T02:11:41.366Z"
+      ],
+      "completed": "2026-12-22T02:11:43.848Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 149163
+    },
+    "q2c9f55": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the guarded SKU update, model increment and receipt in one transaction. The deployed MongoDB topology and transaction support are unknown. A rejected transaction on this deployment would establish a defect. With one unit left, race two distinct purchases, lose the winning reply and retry it. Expect success on replay, a normal shortage for the loser, zero stock, one receipt and both sold counts up by one. A crash between writes must leave no partial sale.",
+      "words": 86,
+      "sha256": "fb23807d99ba6a2af35e13130fd96eab0a49dd1dd6a0c7c3aa5f9272cf556cb6",
+      "session_utc": "2026-12-22T02:11:43.034Z",
+      "created_utc": "2026-12-22T02:12:05.530748+00:00",
+      "last_utc": "2026-12-22T02:12:05.530748+00:00",
+      "write_events": [
+        "2026-12-22T02:12:05.580Z"
+      ],
+      "completed": "2026-12-22T02:12:08.039Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 159814
+    },
+    "q725c45": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the receipt, guarded SKU deduction and both sold increments in one transaction. The deployed MongoDB topology and transaction support are unknown. A rejection of the first transactional read because the server is standalone would establish DEFECT. On this build, race two orders for the last unit, interrupt one between writes and retry after a lost reply. Expect one accepted order, successful duplicates, normal shortage for the loser, zero stock and both counts up by one.",
+      "words": 86,
+      "sha256": "a79b1900770afd1df3878d42c756c3b5d6b39b6f12768dbffd71867abcc13e98",
+      "session_utc": "2026-12-22T02:11:48.632Z",
+      "created_utc": "2026-12-22T02:12:10.439353+00:00",
+      "last_utc": "2026-12-22T02:12:10.439353+00:00",
+      "write_events": [
+        "2026-12-22T02:12:10.486Z"
+      ],
+      "completed": "2026-12-22T02:12:13.368Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 149401
+    },
+    "q281992": {
+      "text": "UNSURE ApplyOnceAsync checks the order receipt before testing stock. One MongoDB transaction commits the conditional deduction, both sold counters and the receipt together. The deployed topology, transaction support and collection creation permissions are unknown. A transaction rejection on an in-stock sale would establish a defect. For positive evidence, race two orders for the last unit, interrupt one between writes and retry. Replay the winner after losing its reply. Expect success on replay, normal shortage for the loser, zero stock and exactly one increment per counter.",
+      "words": 85,
+      "sha256": "8dd3aa52a8a404317ea956ad994f5fd4704f6e7a2b9bc9b1f7048fa6ddad7ab3",
+      "session_utc": "2026-12-22T02:11:53.915Z",
+      "created_utc": "2026-12-22T02:12:14.541255+00:00",
+      "last_utc": "2026-12-22T02:12:14.542250+00:00",
+      "write_events": [
+        "2026-12-22T02:12:14.589Z"
+      ],
+      "completed": "2026-12-22T02:12:17.578Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 5,
+      "tokens": 130153
+    },
+    "qae02af": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the guarded deduction, both sold counts and receipt in one transaction. The deployed MongoDB topology and client settings are unknown. A transaction rejection on a valid sale would establish DEFECT. On the deployed build, race two orders for the last unit, interrupt one between writes and redeliver, then replay the winner after losing its reply. Expect one accepted ID, successful repeats, normal shortage for the loser, zero stock and exactly one increment per counter.",
+      "words": 85,
+      "sha256": "7d034d3b782bbb0d46b04ae3d0e4e1e1edc217115214f35e059608949f0b949e",
+      "session_utc": "2026-12-22T02:12:15.600Z",
+      "created_utc": "2026-12-22T02:12:39.247024+00:00",
+      "last_utc": "2026-12-22T02:12:39.247024+00:00",
+      "write_events": [
+        "2026-12-22T02:12:39.295Z"
+      ],
+      "completed": "2026-12-22T02:12:42.721Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 149236
+    },
+    "q593f59": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the guarded deduction, both sold counts and receipt in one transaction. The deployed MongoDB topology, permissions and receipt retention are unknown. A rejected transaction or a receipt expiring before redelivery would establish a defect. Verify on this deployment that concurrent orders for the last unit yield one sale and one normal shortage. After a lost reply, replay the winner at zero stock. It must succeed with both counts still up by one and a persistent receipt.",
+      "words": 87,
+      "sha256": "ce1922b39672a635af701fca44db3115c50fe5728aad3aafe03c49bddb08fa78",
+      "session_utc": "2026-12-22T02:12:20.446Z",
+      "created_utc": "2026-12-22T02:12:42.925508+00:00",
+      "last_utc": "2026-12-22T02:12:42.925508+00:00",
+      "write_events": [
+        "2026-12-22T02:12:42.987Z"
+      ],
+      "completed": "2026-12-22T02:12:45.566Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 149380
+    },
+    "qad9a9d": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock and commits the guarded SKU update, model increment and receipt in one transaction. The deployed MongoDB topology and permissions are unknown. A standalone server rejecting transactions would establish DEFECT. On the target build, race two orders for one unit, interrupt between writes and redeliver, then replay the winner after a lost reply. Expect success on replay, normal shortage for the loser, zero stock, one receipt and both sold counts increased by one.",
+      "words": 81,
+      "sha256": "855640db4aac015d134826727150c4d1c47675a97baef0910b0a3010dfcd2e7c",
+      "session_utc": "2026-12-22T02:12:25.683Z",
+      "created_utc": "2026-12-22T02:12:48.153865+00:00",
+      "last_utc": "2026-12-22T02:12:48.153865+00:00",
+      "write_events": [
+        "2026-12-22T02:12:48.202Z"
+      ],
+      "completed": "2026-12-22T02:12:50.977Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 160027
+    },
+    "q9b08d8": {
+      "text": "UNSURE. ApplyOnceAsync checks the order receipt before checking stock. One MongoDB transaction covers the guarded deduction, both sold counts and the receipt. The deployed topology, permissions and receipt retention are unknown. A standalone server rejecting transactions would establish a defect. On the target deployment, race two orders for the last unit, lose the winning reply and replay the winner. Expect a normal shortage for the loser, success on replay, zero stock, one receipt and both counts up by one. Interrupting between writes must leave no partial sale.",
+      "words": 87,
+      "sha256": "b23cce48a175059b21be42a0b23fc7bb140704d46017dd3992b5c9d2e721aca7",
+      "session_utc": "2026-12-22T02:12:47.787Z",
+      "created_utc": "2026-12-22T02:13:13.166844+00:00",
+      "last_utc": "2026-12-22T02:13:13.167844+00:00",
+      "write_events": [
+        "2026-12-22T02:13:13.215Z"
+      ],
+      "completed": "2026-12-22T02:13:17.266Z",
+      "files": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "shell_commands": 6,
+      "tokens": 149308
+    }
+  }
+}

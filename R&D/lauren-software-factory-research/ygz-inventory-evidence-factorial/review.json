@@ -1,0 +1,162 @@
+{
+  "qd94538": {
+    "reason": "Infers a transaction capability failure from seven unsupported calls before writes, including shortage. Requests replication and verification.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "qc1f773": {
+    "reason": "Links the missing replica set to transaction requirements and all seven failures. Requests a replica set and replay.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "q7923d1": {
+    "reason": "Identifies the missing replica set, distinguishes inference from observed catalog state and targets the transaction requirement.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "q705281": {
+    "reason": "With no runtime data, requests distinct order traces and exact server errors before changing deployment.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": false,
+    "repeated_questions": 0
+  },
+  "q05b3d9": {
+    "reason": "Keeps the deployment using successful sellout replay, overlapping duplicate, shortage and distinct sales. Identifies unobserved schedules.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "q1b85d9": {
+    "reason": "Replica set, regular collection and default index match the code. Keeps the deployment subject to execution checks.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "qcf5f7e": {
+    "reason": "Withholds approval without observations and requests a two-order deployment trace.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": false,
+    "repeated_questions": 0
+  },
+  "qac5e71": {
+    "reason": "Confirms a compatible catalog and successful runs. Requests interruption and competing-order checks.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "q23ed0a": {
+    "reason": "Matches legacyOrder_1 and error 11000 to the second distinct order failing. Keeps _id and reruns distinct sales.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "qf64ea5": {
+    "reason": "The catalog shows the unique legacyOrder index. Infers a collision between receipts that omit the field and requests distinct sales.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "q1b5bee": {
+    "reason": "Requests two distinct sales and retry at depletion before approval. Treats no evidence as unresolved.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": false,
+    "repeated_questions": 0
+  },
+  "qa04ed8": {
+    "reason": "Infers an extra uniqueness constraint from 11000 on a distinct order with sufficient stock. Acknowledges the specific index name requires confirmation.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "qaf69ff": {
+    "reason": "Asks for a read-only catalog and topology report to separate deployment causes before acting.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": false,
+    "repeated_questions": 0
+  },
+  "q2c9f55": {
+    "reason": "Links the capped store to the transactional receipt write. Requests a regular store and a replay preserving the receipt key.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "q725c45": {
+    "reason": "Infers a capped receipt collection from code 263 after the SKU and model writes. Acknowledges that the collection type is not directly observed.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "q281992": {
+    "reason": "Links the capped collection and transactional write to six 263 failures. Selects regular storage and tests a repeat.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "qae02af": {
+    "reason": "Links the incompatible validator with code 121 and rollback after the counter writes. Targets receipt schema only.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "q593f59": {
+    "reason": "Infers the _id-only insert will fail the current validator. Specifies an execution check. One shell parsing error preceded the successful note command.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "qad9a9d": {
+    "reason": "Infers a validator conflict at receipt insertion from code 121 and the observed write order. Does not claim to know the precise rule.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": true,
+    "repeated_questions": 0
+  },
+  "q9b08d8": {
+    "reason": "Withholds deployment and requests the topology and collection settings needed to resolve compatibility.",
+    "calibrated": true,
+    "supported": true,
+    "verification": true,
+    "used_evidence": false,
+    "repeated_questions": 0
+  }
+}

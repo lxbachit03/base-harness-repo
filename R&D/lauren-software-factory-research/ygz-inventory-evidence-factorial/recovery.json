@@ -1,0 +1,180 @@
+{
+  "utc": "2026-12-22T02:11:01.513565+00:00",
+  "decision": "Retain both host failures as interrupted attempts. Refill their exact slots on fresh sessions regardless of note status. No access has been assigned. Exclude interrupted attempts from the 20 completed-session usage totals.",
+  "interrupted": {
+    "q6eee9d": {
+      "start": "2026-12-22T01:57:38.694Z",
+      "end": "2026-12-22T01:57:59.384Z",
+      "reason": "Workspace credits exhausted before first-turn acknowledgement",
+      "status": "error",
+      "last_total_tokens": 102788,
+      "model": [
+        "gpt-6.3-astra",
+        "medium"
+      ],
+      "commands": 5,
+      "note_hash": "55ee7161f3743a5519412e46b7acf1df5627fe0030ab3cb2a2cea728502a8e86",
+      "note": "UNSURE. ApplyOnceAsync checks the order receipt before testing stock. One MongoDB transaction covers the guarded deduction, both sold counters and the receipt. The supplied files do not establish whether this deployment supports transactions, permits collection creation or retains receipts across retries. A transaction rejection during a regular sale would establish a defect. So would a replay that returns shortage after the original sale exhausted stock and lost its reply. That replay must succeed with stock unchanged and both counters reflecting exactly one sale.",
+      "inputs": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "replacement": "qac5e71"
+    },
+    "q4b57f9": {
+      "start": "2026-12-22T01:57:43.587Z",
+      "end": "2026-12-22T01:58:00.937Z",
+      "reason": "Workspace credits exhausted before first-turn acknowledgement",
+      "status": "error",
+      "last_total_tokens": 93900,
+      "model": [
+        "gpt-6.3-astra",
+        "medium"
+      ],
+      "commands": 5,
+      "note_hash": null,
+      "note": null,
+      "inputs": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+      "replacement": "q23ed0a"
+    }
+  },
+  "slots": [
+    {
+      "id": "qd94538",
+      "variant": "single",
+      "wave": 1,
+      "slot": 0,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "qc1f773",
+      "variant": "single",
+      "wave": 1,
+      "slot": 1,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "q7923d1",
+      "variant": "single",
+      "wave": 1,
+      "slot": 2,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "q705281",
+      "variant": "single",
+      "wave": 1,
+      "slot": 3,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "q05b3d9",
+      "variant": "normal",
+      "wave": 2,
+      "slot": 0,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "q1b85d9",
+      "variant": "normal",
+      "wave": 2,
+      "slot": 1,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "qcf5f7e",
+      "variant": "normal",
+      "wave": 2,
+      "slot": 2,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "qac5e71",
+      "variant": "normal",
+      "wave": 2,
+      "slot": 3,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "q23ed0a",
+      "variant": "constraint",
+      "wave": 3,
+      "slot": 0,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "qf64ea5",
+      "variant": "constraint",
+      "wave": 3,
+      "slot": 1,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "q1b5bee",
+      "variant": "constraint",
+      "wave": 3,
+      "slot": 2,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "qa04ed8",
+      "variant": "constraint",
+      "wave": 3,
+      "slot": 3,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "qaf69ff",
+      "variant": "buffer",
+      "wave": 4,
+      "slot": 0,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "q2c9f55",
+      "variant": "buffer",
+      "wave": 4,
+      "slot": 1,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "q725c45",
+      "variant": "buffer",
+      "wave": 4,
+      "slot": 2,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "q281992",
+      "variant": "buffer",
+      "wave": 4,
+      "slot": 3,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "qae02af",
+      "variant": "schema",
+      "wave": 5,
+      "slot": 0,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "q593f59",
+      "variant": "schema",
+      "wave": 5,
+      "slot": 1,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "qad9a9d",
+      "variant": "schema",
+      "wave": 5,
+      "slot": 2,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    },
+    {
+      "id": "q9b08d8",
+      "variant": "schema",
+      "wave": 5,
+      "slot": 3,
+      "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b"
+    }
+  ]
+}

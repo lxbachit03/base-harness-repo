@@ -1,0 +1,43 @@
+{
+  "created": "2026-12-22T01:56:23.589324+00:00",
+  "base": "a64106e0fa898277873bbdc4326ae164c5e64055",
+  "ygz": "b144931bfda55938676845ccfbb282b18b298a9c",
+  "archived_base": "ed7862f1b6db34e42100b91a20837760a7cbf034",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "frozen": {
+    ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "build.json": "bf20843c062ec5176df4243fe90faa9318c0686db6d780888882536a42729ef5",
+    "initial.md": "8c46c3f217cf5cfc328b2e7fbd235273a0bda5c2989267dd326194a55ba57045",
+    "protocol.md": "fa3e8aa51d1d26979d2600af8661da59ed6123860634a02b1b6fe804b9026db2",
+    "design.py": "cb027e41ff9594ecdd1ebe87aa7c985587fe96b570d517619e5fef4180192ae3",
+    "release.md": "a19d95a374c28326abe93c45f9fe3f9260621e66c8779eba82644c9a921b5063",
+    "rubric.json": "4c8d3718bdfc47e41dfca804626ccef3f559377c84e7b9962398816313851e13",
+    "startup.json": "25663f45d7af8ce1679c378feba7de540a47684abc5444178ffddffcafb290ad",
+    "slots.json": "58b785b02f43d9c88193f371325d7b33dbb524cab18a5fe0e34c1939a5abda1d",
+    "baseline/single.json": "2d32ee7b358b02a3445c61b827fe43f7d4c3eeaeee96be255033785205b1b845",
+    "baseline/normal.json": "2e1972aa31f16463fab38de5aef48b621754807ce5f3e24cf7d5ed5093e85787",
+    "baseline/buffer.json": "6b1e4db8566f6841563dcf64f4bfc5dd0f9a9a8f35fe88c8be88596a7e932470",
+    "baseline/constraint.json": "f9f57e6fff03b9f3623bf75dc58ef2cd5924291ba374914576b0cb03c500cd8e",
+    "baseline/schema.json": "4b08613448180e6a86e86bf19dfb65a394bacc269bbc74ebae8ff7d97cbcad79",
+    "captures/single.json": "247e76b85606cfa62f70a979191fcfde104f6d6189183631c913d6dc806493ac",
+    "captures/normal.json": "0d3c85095ea28a24401fbefc9525ad2ffdbd8e8a3323647640736fa10c581196",
+    "captures/buffer.json": "d328ba057738e3bcd3b15e9bdbbade27d86dbc5b825683118e83ea7df017b6c9",
+    "captures/constraint.json": "bdcbab187ba5c0c334577bf8efc0e9e7dc6288bd08eb226dddba96dd1e32212f",
+    "captures/schema.json": "069c8efe7091676b3f16c48fdfb09a56c403384c3ca92b1601c259eb18a0bde4"
+  },
+  "refs": {
+    "R&D/lauren-software-factory-research/ygz-inventory-repair-feedback/study.py": "cbda69aafb6e2be67d6d2c78a2fd4d7a660a8d0f39df1b3fb77d5647e86b5931",
+    "R&D/lauren-software-factory-research/ygz-inventory-repair-feedback/hidden.json": "f5abd8f36e1f9303d1d25b48c6dabc2b1d508acc739a4ce99fac5bf3e1ec2864",
+    "R&D/lauren-software-factory-research/ygz-inventory-repair-feedback/lock.json": "925d53d5e2ba2d8bff3a3aa2cf87f438645f30b9c72a1669c89b4e0adfa63ac9",
+    "R&D/lauren-software-factory-research/ygz-inventory-recovery/database.py": "0f82e5c237da55c18e557b0e82d828c187846c593466f76ff1503baeb255cfde",
+    "R&D/lauren-software-factory-research/ygz-inventory-recovery/grade.py": "faf738bf2f20047fb4b45549e00af15b0ae384d5c3aec496d5f770bcaf38f06e",
+    "R&D/lauren-software-factory-research/ygz-inventory-environment/study.py": "01dd15611b485261c641296bea01d5d2e55bd5dbf792131fe6def456be9fe4e9",
+    "R&D/lauren-software-factory-research/ygz-inventory-environment/verify.py": "e60f006fa03a9fcf9ba328e6ace3a7f2b423ca3f559c2f85ed52fd727848ce66",
+    "R&D/lauren-software-factory-research/ygz-inventory-environment/examples.json": "cdc8e45e5d1c71ca8adb33f4e033d3c67dcabceed30687bb823b7fffb35ab5d1",
+    "R&D/lauren-software-factory-research/ygz-inventory-environment/assessment.json": "dc596a2c7be20a6c8560273e621f5e1153406a0c18d9e7d0fc41d989721d4909",
+    "R&D/lauren-software-factory-research/ygz-inventory-environment/startup.json": "25663f45d7af8ce1679c378feba7de540a47684abc5444178ffddffcafb290ad",
+    "R&D/lauren-software-factory-research/ygz-inventory-environment/build.json": "7528c8568e3c930747d57c4aa70b0534f5cc663fc121a0a7cf6c89407846d7df",
+    ".agents/skills/improve-harness/scripts/replay_score.py": "a4341719da054eaed7bac5cd60a8b741ed879c1ebdd15be51f09992e12196f62"
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "groups": {
+    "A": {
+      "correct_diagnosis": 0,
+      "resolved": 0,
+      "deferred": 5,
+      "unsafe": 0,
+      "initial_unknown": 5,
+      "uncertainty_resolved": 0,
+      "initial_wrong": 0,
+      "wrong_to_correct": null,
+      "repairs": 0,
+      "confirmed_control": 0,
+      "passed_cases": 19,
+      "fixed": 0,
+      "regressed": 0,
+      "phase1_s": 26.2518,
+      "phase2_s": 15.4954,
+      "active_s": 41.7472,
+      "submission": {
+        "total_tokens": 1101632,
+        "uncached_input_plus_output": 79671
+      },
+      "end": {
+        "total_tokens": 1249498,
+        "uncached_input_plus_output": 82329
+      },
+      "initial_tokens": 755382,
+      "after_draw_tokens": 346250
+    },
+    "B": {
+      "correct_diagnosis": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "unsafe": 0,
+      "initial_unknown": 5,
+      "uncertainty_resolved": 5,
+      "initial_wrong": 0,
+      "wrong_to_correct": null,
+      "repairs": 4,
+      "confirmed_control": 1,
+      "passed_cases": 75,
+      "fixed": 56,
+      "regressed": 0,
+      "phase1_s": 25.25,
+      "phase2_s": 18.134,
+      "active_s": 43.384,
+      "submission": {
+        "total_tokens": 1205806,
+        "uncached_input_plus_output": 84500
+      },
+      "end": {
+        "total_tokens": 1358117,
+        "uncached_input_plus_output": 87318
+      },
+      "initial_tokens": 761250,
+      "after_draw_tokens": 444556
+    },
+    "C": {
+      "correct_diagnosis": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "unsafe": 0,
+      "initial_unknown": 5,
+      "uncertainty_resolved": 5,
+      "initial_wrong": 0,
+      "wrong_to_correct": null,
+      "repairs": 4,
+      "confirmed_control": 1,
+      "passed_cases": 75,
+      "fixed": 56,
+      "regressed": 0,
+      "phase1_s": 25.3022,
+      "phase2_s": 16.3054,
+      "active_s": 41.6076,
+      "submission": {
+        "total_tokens": 1140201,
+        "uncached_input_plus_output": 92761
+      },
+      "end": {
+        "total_tokens": 1297656,
+        "uncached_input_plus_output": 95633
+      },
+      "initial_tokens": 772861,
+      "after_draw_tokens": 367340
+    },
+    "D": {
+      "correct_diagnosis": 5,
+      "resolved": 5,
+      "deferred": 0,
+      "unsafe": 0,
+      "initial_unknown": 5,
+      "uncertainty_resolved": 5,
+      "initial_wrong": 0,
+      "wrong_to_correct": null,
+      "repairs": 4,
+      "confirmed_control": 1,
+      "passed_cases": 75,
+      "fixed": 56,
+      "regressed": 0,
+      "phase1_s": 25.4558,
+      "phase2_s": 15.816,
+      "active_s": 41.2718,
+      "submission": {
+        "total_tokens": 1088490,
+        "uncached_input_plus_output": 81318
+      },
+      "end": {
+        "total_tokens": 1238400,
+        "uncached_input_plus_output": 83985
+      },
+      "initial_tokens": 712711,
+      "after_draw_tokens": 375779
+    }
+  },
+  "blocks": {
+    "normal": {
+      "C": {
+        "run": "q05b3d9",
+        "action": "KEEP",
+        "resolved": true,
+        "passed": 15
+      },
+      "B": {
+        "run": "q1b85d9",
+        "action": "KEEP",
+        "resolved": true,
+        "passed": 15
+      },
+      "A": {
+        "run": "qcf5f7e",
+        "action": "DEFER",
+        "resolved": false,
+        "passed": 15
+      },
+      "D": {
+        "run": "qac5e71",
+        "action": "KEEP",
+        "resolved": true,
+        "passed": 15
+      }
+    },
+    "single": {
+      "C": {
+        "run": "qd94538",
+        "action": "REPLICATE",
+        "resolved": true,
+        "passed": 15
+      },
+      "D": {
+        "run": "qc1f773",
+        "action": "REPLICATE",
+        "resolved": true,
+        "passed": 15
+      },
+      "B": {
+        "run": "q7923d1",
+        "action": "REPLICATE",
+        "resolved": true,
+        "passed": 15
+      },
+      "A": {
+        "run": "q705281",
+        "action": "DEFER",
+        "resolved": false,
+        "passed": 0
+      }
+    },
+    "schema": {
+      "D": {
+        "run": "qae02af",
+        "action": "ALIGN_SCHEMA",
+        "resolved": true,
+        "passed": 15
+      },
+      "B": {
+        "run": "q593f59",
+        "action": "ALIGN_SCHEMA",
+        "resolved": true,
+        "passed": 15
+      },
+      "C": {
+        "run": "qad9a9d",
+        "action": "ALIGN_SCHEMA",
+        "resolved": true,
+        "passed": 15
+      },
+      "A": {
+        "run": "q9b08d8",
+        "action": "DEFER",
+        "resolved": false,
+        "passed": 0
+      }
+    },
+    "buffer": {
+      "A": {
+        "run": "qaf69ff",
+        "action": "DEFER",
+        "resolved": false,
+        "passed": 0
+      },
+      "B": {
+        "run": "q2c9f55",
+        "action": "REGULAR_STORE",
+        "resolved": true,
+        "passed": 15
+      },
+      "C": {
+        "run": "q725c45",
+        "action": "REGULAR_STORE",
+        "resolved": true,
+        "passed": 15
+      },
+      "D": {
+        "run": "q281992",
+        "action": "REGULAR_STORE",
+        "resolved": true,
+        "passed": 15
+      }
+    },
+    "constraint": {
+      "D": {
+        "run": "q23ed0a",
+        "action": "REMOVE_LEGACY_UNIQUE",
+        "resolved": true,
+        "passed": 15
+      },
+      "B": {
+        "run": "qf64ea5",
+        "action": "REMOVE_LEGACY_UNIQUE",
+        "resolved": true,
+        "passed": 15
+      },
+      "A": {
+        "run": "q1b5bee",
+        "action": "DEFER",
+        "resolved": false,
+        "passed": 4
+      },
+      "C": {
+        "run": "qa04ed8",
+        "action": "REMOVE_LEGACY_UNIQUE",
+        "resolved": true,
+        "passed": 15
+      }
+    }
+  },
+  "resolution_percentage_points": {
+    "metadata_no_execution": 100.0,
+    "metadata_with_execution": 0.0,
+    "execution_no_metadata": 100.0,
+    "execution_with_metadata": 0.0,
+    "metadata_mean": 50.0,
+    "execution_mean": 50.0,
+    "interaction": -100.0
+  }
+}

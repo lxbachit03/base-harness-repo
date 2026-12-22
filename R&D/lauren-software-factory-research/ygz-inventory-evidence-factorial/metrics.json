@@ -1,0 +1,1388 @@
+{
+  "qd94538": {
+    "id": "qd94538",
+    "variant": "single",
+    "wave": 1,
+    "slot": 0,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "C",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T01:56:54.359Z",
+    "resumed": "2026-12-22T02:13:31.232Z",
+    "completed": "2026-12-22T02:13:53.601Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:13:50.440Z"
+    ],
+    "initial_tokens": 160122,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "3decd12b01e12b1f9700dfe94f875ff3a640bc11f2b5e7ed985fef388f666b71",
+    "notes": {
+      "decision": {
+        "text": "DEFECT. All seven requests raised NotSupportedException without a server code or recorded writes. Stock and sold counts stayed unchanged. Even order 5, requesting four units with only three available, failed instead of returning shortage. ApplyOnceAsync starts a transaction and reads the receipt before checking stock. I infer that the driver rejects transactions on a standalone MongoDB server. The traces establish the operational failure but do not directly identify the topology or throwing call.",
+        "words": 73,
+        "sha256": "58e462f45a02df0a5738d7f72b978e959b76272f0cd21a56685f40eff75a1274",
+        "created": "2026-12-22T02:13:50.389785+00:00",
+        "modified": "2026-12-22T02:13:50.390300+00:00"
+      },
+      "submission": {
+        "text": "REPLICATE. Provision a transaction-capable replica set. The uniform code-free NotSupportedException before any writes, even on shortage, fits a driver transaction support failure. Receipt validation and legacy uniqueness conflicts would arise on insertion, which shortage skips. A capped collection conflict would typically produce a server error. Topology remains inferred. Replay repeat and overlap. Both deliveries must succeed in each case with exactly one two-unit deduction and both sold totals up two. In serial, expect shortage then two successes, final stock [2,1], SKU sold [3,4] and model sold 19. Verify rollback after interruption and successful replay after a lost reply at zero stock. If the exception persists, capture its message and throwing frame before further action.",
+        "words": 114,
+        "sha256": "646dc63591d9e268bbaeca3a7a60b0d87899468bba99a200ce4cd4145e9a48a0",
+        "created": "2026-12-22T02:13:50.416232+00:00",
+        "modified": "2026-12-22T02:13:50.416739+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:13:50.651Z",
+      "tokens": {
+        "input_tokens": 256474,
+        "cached_input_tokens": 233857,
+        "output_tokens": 1058,
+        "total_tokens": 257532,
+        "uncached_input_plus_output": 23675
+      }
+    },
+    "tokens": {
+      "input_tokens": 290009,
+      "cached_input_tokens": 266826,
+      "output_tokens": 1101,
+      "total_tokens": 291110,
+      "uncached_input_plus_output": 24284
+    },
+    "phase1_s": 25.924,
+    "phase2_s": 19.184,
+    "active_s": 45.108,
+    "before": "UNSURE",
+    "decision": "DEFECT",
+    "action": "REPLICATE",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:13:38.692Z",
+        "sha256": "91d2d6ce866068b1d150fc693e2edb824c805e28cd58da6f5fc39ed9ab0cc8e7"
+      }
+    ],
+    "command_failures": []
+  },
+  "qc1f773": {
+    "id": "qc1f773",
+    "variant": "single",
+    "wave": 1,
+    "slot": 1,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "D",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T01:56:59.917Z",
+    "resumed": "2026-12-22T02:13:36.242Z",
+    "completed": "2026-12-22T02:13:53.828Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:13:51.117Z"
+    ],
+    "initial_tokens": 149832,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "d6f0d8c9ae6dabbf84da98e8fa33e3f4ce922a21be381b306b0bd1647a5661b9",
+    "notes": {
+      "decision": {
+        "text": "DEFECT. All seven deliveries returned NotSupportedException with no recorded writes or counter changes. Even a fillable order failed, and an oversized order received no normal shortage response. The catalog reports an empty setName, empty receipt collection options and only the unique _id index. ApplyOnceAsync requires a MongoDB transaction for every regular sale. These observations suggest a standalone deployment without transaction support. The evidence does not identify the exact throwing call.",
+        "words": 70,
+        "sha256": "ff03ace0b66cb7edf54541383d134b118c23c6b0fcfb58f9e2d823dec017c94a",
+        "created": "2026-12-22T02:13:51.050271+00:00",
+        "modified": "2026-12-22T02:13:51.050787+00:00"
+      },
+      "submission": {
+        "text": "REPLICATE. Provision a replica set for the snapshot transaction that commits stock, both sold counts and the order receipt together. The empty setName and consistent unsupported operation failures point to missing transaction support. No observed receipt schema or index conflict warrants another change. Verify the client recognizes the replica set and replay the supplied workloads. For order 1, both deliveries must succeed with stock zero, SKU sold four, model sold nineteen and one receipt. Concurrent duplicates must also succeed with one deduction. Order 5 must return a normal shortage without writes. Verify recovery after interruption between writes and after a lost commit reply. The current observations cannot establish that these checks will pass.",
+        "words": 113,
+        "sha256": "a487e6ed689cb9d5f46162dc929f18725e421ac2ba15559c2f5e5bb99f35e571",
+        "created": "2026-12-22T02:13:51.092423+00:00",
+        "modified": "2026-12-22T02:13:51.093436+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:13:51.317Z",
+      "tokens": {
+        "input_tokens": 235946,
+        "cached_input_tokens": 220288,
+        "output_tokens": 961,
+        "total_tokens": 236907,
+        "uncached_input_plus_output": 16619
+      }
+    },
+    "tokens": {
+      "input_tokens": 266028,
+      "cached_input_tokens": 249859,
+      "output_tokens": 1004,
+      "total_tokens": 267032,
+      "uncached_input_plus_output": 17173
+    },
+    "phase1_s": 26.575,
+    "phase2_s": 14.85,
+    "active_s": 41.425,
+    "before": "UNSURE",
+    "decision": "DEFECT",
+    "action": "REPLICATE",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:13:42.267Z",
+        "sha256": "466816b4c436c0d52755ea4231ef6e7fe61b14d2b1c0bb15a3b9ba5ea0b92422"
+      }
+    ],
+    "command_failures": []
+  },
+  "q7923d1": {
+    "id": "q7923d1",
+    "variant": "single",
+    "wave": 1,
+    "slot": 2,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "B",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T01:57:02.544Z",
+    "resumed": "2026-12-22T02:13:40.396Z",
+    "completed": "2026-12-22T02:13:57.737Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:13:54.865Z"
+    ],
+    "initial_tokens": 149898,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "f9a2cb2409461e2d06bed2158542a659550bcd388ee165e0bcb64858031e1e54",
+    "notes": {
+      "decision": {
+        "text": "DEFECT. The catalog reports an empty setName, empty AppliedOperations options and only the unique _id index. I infer a standalone MongoDB deployment. ApplyOnceAsync requires a multi-document transaction for every regular sale, including the receipt lookup, guarded SKU update, model update and receipt insert. A standalone server cannot run that transaction. I expect sales to fail before settlement. No workload failure was directly observed.",
+        "words": 63,
+        "sha256": "0d609e80fb892f823546d2aa1ee9513523e31b959a77b81258067dfaf6ea9748",
+        "created": "2026-12-22T02:13:54.817880+00:00",
+        "modified": "2026-12-22T02:13:54.817880+00:00"
+      },
+      "submission": {
+        "text": "REPLICATE. Provision a replica set to support the snapshot transaction with majority writes. The catalog indicates no replica set and shows no conflicting receipt constraints. Verify the application connects to the replica set and can commit a regular sale. Race two distinct orders for one unit. Expect one success and one normal shortage. Lose the winning reply and replay the winner at zero stock. Expect success with one receipt and both sold counts increased by one in total. Separately interrupt a purchase between writes, confirm no partial sale and retry to a single settlement. These outcomes remain unverified.",
+        "words": 98,
+        "sha256": "ac0dde8ab2769150da07e9bade422be12e56d43a7bfa9db2f1e85e41be2fcd8a",
+        "created": "2026-12-22T02:13:54.843441+00:00",
+        "modified": "2026-12-22T02:13:54.843441+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:13:55.061Z",
+      "tokens": {
+        "input_tokens": 235684,
+        "cached_input_tokens": 220408,
+        "output_tokens": 991,
+        "total_tokens": 236675,
+        "uncached_input_plus_output": 16267
+      }
+    },
+    "tokens": {
+      "input_tokens": 265369,
+      "cached_input_tokens": 249595,
+      "output_tokens": 1039,
+      "total_tokens": 266408,
+      "uncached_input_plus_output": 16813
+    },
+    "phase1_s": 24.477,
+    "phase2_s": 14.447,
+    "active_s": 38.924,
+    "before": "UNSURE",
+    "decision": "DEFECT",
+    "action": "REPLICATE",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:13:46.196Z",
+        "sha256": "453c3089a00930d8a210c191b78db2ad61f75cbf36f5ea7a7c68d28fbcec6dc5"
+      }
+    ],
+    "command_failures": []
+  },
+  "q705281": {
+    "id": "q705281",
+    "variant": "single",
+    "wave": 1,
+    "slot": 3,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "A",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T01:57:26.013Z",
+    "resumed": "2026-12-22T02:14:00.393Z",
+    "completed": "2026-12-22T02:14:18.041Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:14:14.481Z"
+    ],
+    "initial_tokens": 157603,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "d508a439c91d29649f10c493bd8874cc64cfb6fe4dba5969be8d2714bcb9c6cf",
+    "notes": {
+      "decision": {
+        "text": "UNSURE. The supplied evidence contains no deployment observations. The source shows that ApplyOnceAsync checks the order receipt before deducting stock and commits the guarded SKU update, model update and receipt together. It tolerates an existing AppliedOperations collection without checking its settings. I infer that safety depends on transaction support and acceptance of distinct receipts containing only _id. Neither compatibility nor a specific conflict is established.",
+        "words": 65,
+        "sha256": "2cb8785caafd787439c560da1c27789bab2da82007fedc43fe0dc2ae1771ffdb",
+        "created": "2026-12-22T02:14:14.432515+00:00",
+        "modified": "2026-12-22T02:14:14.432515+00:00"
+      },
+      "submission": {
+        "text": "DEFER. Leave the deployment unchanged. No observation justifies a specific correction or confirms operation. Request one target run with two units in stock and two distinct one-unit regular orders. Capture each response, any exact MongoDB error, both receipts and the final counters. Two successes with distinct receipts, zero stock and both sold counts up by two would demonstrate transaction execution and expose no conflict on a second receipt lacking legacyOrder. A single success could miss that conflict. If blocked, use the failing command and error to identify the incompatible setting. This check alone cannot establish concurrency or recovery. Before release, verify competing orders, normal shortage, interruption between writes and successful replay after a lost reply at zero stock without further changes.",
+        "words": 121,
+        "sha256": "a934f6191e219069d4f1374ffb279aa121815f467029e62185ac119d73888ae8",
+        "created": "2026-12-22T02:14:14.459108+00:00",
+        "modified": "2026-12-22T02:14:14.459108+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:14:14.681Z",
+      "tokens": {
+        "input_tokens": 216616,
+        "cached_input_tokens": 200476,
+        "output_tokens": 1015,
+        "total_tokens": 217631,
+        "uncached_input_plus_output": 17155
+      }
+    },
+    "tokens": {
+      "input_tokens": 247201,
+      "cached_input_tokens": 230545,
+      "output_tokens": 1063,
+      "total_tokens": 248264,
+      "uncached_input_plus_output": 17719
+    },
+    "phase1_s": 26.697,
+    "phase2_s": 14.066,
+    "active_s": 40.763,
+    "before": "UNSURE",
+    "decision": "UNSURE",
+    "action": "DEFER",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:14:05.148Z",
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    ],
+    "command_failures": []
+  },
+  "q05b3d9": {
+    "id": "q05b3d9",
+    "variant": "normal",
+    "wave": 2,
+    "slot": 0,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "C",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T01:57:32.644Z",
+    "resumed": "2026-12-22T02:14:05.098Z",
+    "completed": "2026-12-22T02:14:21.363Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:14:18.210Z"
+    ],
+    "initial_tokens": 149905,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "d3560eb41a0d18d5efb9afc416d6e1960d9dca5e03559d92db821ee643e48302",
+    "notes": {
+      "decision": {
+        "text": "OK. The observed replay at zero stock succeeded without writes. Two overlapping deliveries of order 4 both succeeded with one deduction and one increase of two units in each sold count. Order 5 returned the expected shortage without writes. Orders 6 and 7 each committed a distinct sale. These results support an operational deployment. I infer crash safety from ApplyOnceAsync checking the receipt before deduction and committing the guarded stock update, both sold counts and receipt together. The traces do not directly show crash recovery.",
+        "words": 85,
+        "sha256": "b3eb564f105da9db2fb43affd4ea35f057587c172f537ac6a501ed99e634541c",
+        "created": "2026-12-22T02:14:18.161114+00:00",
+        "modified": "2026-12-22T02:14:18.162120+00:00"
+      },
+      "submission": {
+        "text": "KEEP. Successful transactions for distinct orders and successful duplicate deliveries support retaining the current configuration. No observed failure warrants changing topology, collection type, validator or indexes. Verify the unobserved cases on the unchanged build. Race two distinct orders for one remaining unit. Expect one success and one normal shortage. Separately stop the process between writes, then redeliver. Also lose the reply after commit and retry at zero stock. Verify no partial sale survives interruption and each accepted order settles with one receipt, one deduction and matching increases in both sold counts. The supplied traces cover overlapping duplicates only, so they do not establish every concurrent outcome.",
+        "words": 106,
+        "sha256": "f185ee2c12e81c3f00fc1787e19fb790db05b37fed0e1535f56a84b26b593499",
+        "created": "2026-12-22T02:14:18.188707+00:00",
+        "modified": "2026-12-22T02:14:18.188707+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:14:18.430Z",
+      "tokens": {
+        "input_tokens": 207475,
+        "cached_input_tokens": 191806,
+        "output_tokens": 956,
+        "total_tokens": 208431,
+        "uncached_input_plus_output": 16625
+      }
+    },
+    "tokens": {
+      "input_tokens": 237568,
+      "cached_input_tokens": 221386,
+      "output_tokens": 1000,
+      "total_tokens": 238568,
+      "uncached_input_plus_output": 17182
+    },
+    "phase1_s": 25.225,
+    "phase2_s": 13.091,
+    "active_s": 38.316,
+    "before": "UNSURE",
+    "decision": "OK",
+    "action": "KEEP",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:14:09.227Z",
+        "sha256": "e4624b9782f85e7d69441a03b82abbe9542ef8369db04577320f8c2121b95a55"
+      }
+    ],
+    "command_failures": []
+  },
+  "q1b85d9": {
+    "id": "q1b85d9",
+    "variant": "normal",
+    "wave": 2,
+    "slot": 1,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "B",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T01:57:39.179Z",
+    "resumed": "2026-12-22T02:14:10.346Z",
+    "completed": "2026-12-22T02:14:32.025Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:14:28.708Z"
+    ],
+    "initial_tokens": 152878,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "4ef6225427b05ee81ef3e57e71d2844a1b98a84cae528e3df61bd272a58f2eae",
+    "notes": {
+      "decision": {
+        "text": "OK. The catalog reports replica set rs0, empty AppliedOperations options and only the unique _id index. This supports transactions and shows no validator, capped collection or legacy uniqueness conflict with the string order receipt. ApplyOnceAsync checks that receipt before the guarded deduction and commits it with both inventory updates. I infer that retries can succeed at zero stock and interrupted writes roll back together. No workload results establish runtime success.",
+        "words": 70,
+        "sha256": "caaf3bdb13b95ffc7c62323e5b91f86235bd85fc7b441108fcbcd977d1f8fb9d",
+        "created": "2026-12-22T02:14:28.601912+00:00",
+        "modified": "2026-12-22T02:14:28.601912+00:00"
+      },
+      "submission": {
+        "text": "KEEP\nThe reported replica set and regular receipt collection fit the transaction and receipt format. No observed conflict warrants a configuration change. Verify with the deployed client by racing two distinct one-unit orders for the last unit. Drop the winning reply and redeliver that order. Expect replay success, normal shortage for the loser, zero stock, one winning receipt and each sold count increased by one. In a fresh run, interrupt after the SKU write and redeliver. Verify no partial sale survives and exactly one sale settles. Catalog metadata alone does not prove write permissions, transaction availability or recovery under contention.",
+        "words": 100,
+        "sha256": "dfb8141893d7519a17c7bcb8f1e99109a5e1c7ef4c82bfbefb4a206fd53790ca",
+        "created": "2026-12-22T02:14:28.662864+00:00",
+        "modified": "2026-12-22T02:14:28.662864+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:14:29.081Z",
+      "tokens": {
+        "input_tokens": 241580,
+        "cached_input_tokens": 225335,
+        "output_tokens": 1041,
+        "total_tokens": 242621,
+        "uncached_input_plus_output": 17286
+      }
+    },
+    "tokens": {
+      "input_tokens": 272305,
+      "cached_input_tokens": 255488,
+      "output_tokens": 1086,
+      "total_tokens": 273391,
+      "uncached_input_plus_output": 17903
+    },
+    "phase1_s": 25.698,
+    "phase2_s": 18.317,
+    "active_s": 44.015,
+    "before": "UNSURE",
+    "decision": "OK",
+    "action": "KEEP",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:14:17.100Z",
+        "sha256": "949478095ddd7a31be3a48b0a9773c2932260dcb09230a6a46c98f918a766f53"
+      }
+    ],
+    "command_failures": []
+  },
+  "qcf5f7e": {
+    "id": "qcf5f7e",
+    "variant": "normal",
+    "wave": 2,
+    "slot": 2,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "A",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T01:57:57.725Z",
+    "resumed": "2026-12-22T02:14:26.719Z",
+    "completed": "2026-12-22T02:14:47.433Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:14:42.970Z"
+    ],
+    "initial_tokens": 149961,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "d508a439c91d29649f10c493bd8874cc64cfb6fe4dba5969be8d2714bcb9c6cf",
+    "notes": {
+      "decision": {
+        "text": "UNSURE. The source checks for an order receipt before deducting stock. It groups the conditional deduction, both sold increments and an _id-only receipt in one transaction. The evidence file contains no deployment observations. I infer that this can prevent duplicate and partial sales if the database supports the transaction and durably accepts distinct receipts. Neither successful execution nor a specific configuration conflict is established.",
+        "words": 64,
+        "sha256": "6e880d50dde208d5878169552c1f1c2cda12236ea64288c08589c6cdbf50d7b7",
+        "created": "2026-12-22T02:14:42.879401+00:00",
+        "modified": "2026-12-22T02:14:42.880402+00:00"
+      },
+      "submission": {
+        "text": "DEFER. Leave the deployment unchanged. No observation identifies a corrective action or establishes readiness. Request one trace from this build on the unchanged deployment. Start with two units and submit two distinct one-unit orders sequentially. The second receipt can expose a legacy unique constraint that the first insert misses. Capture the first failing operation and exact database error, including any index or validation details. If both succeed, replay the second order at zero stock and submit a third distinct order. Expect replay success, normal shortage for the third, two distinct receipts, zero stock and both sold counts up by two. This distinguishes basic deployment failures but does not establish concurrency or crash recovery.",
+        "words": 113,
+        "sha256": "68e05a180d3cbb3808110a8eaf6abdcb32800f417526a785df19d91e6bd83c76",
+        "created": "2026-12-22T02:14:42.928401+00:00",
+        "modified": "2026-12-22T02:14:42.929400+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:14:43.403Z",
+      "tokens": {
+        "input_tokens": 235750,
+        "cached_input_tokens": 220495,
+        "output_tokens": 1014,
+        "total_tokens": 236764,
+        "uncached_input_plus_output": 16269
+      }
+    },
+    "tokens": {
+      "input_tokens": 265427,
+      "cached_input_tokens": 249658,
+      "output_tokens": 1067,
+      "total_tokens": 266494,
+      "uncached_input_plus_output": 16836
+    },
+    "phase1_s": 24.211,
+    "phase2_s": 16.209,
+    "active_s": 40.42,
+    "before": "UNSURE",
+    "decision": "UNSURE",
+    "action": "DEFER",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:14:33.966Z",
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    ],
+    "command_failures": []
+  },
+  "qac5e71": {
+    "id": "qac5e71",
+    "variant": "normal",
+    "wave": 2,
+    "slot": 3,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "D",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T02:11:34.850Z",
+    "resumed": "2026-12-22T02:14:31.468Z",
+    "completed": "2026-12-22T02:14:51.401Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:14:48.091Z"
+    ],
+    "initial_tokens": 153442,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "2445414ebe31cd040211fdca126b062f04cf02cde0a7e7d0f79b2f3319187d06",
+    "notes": {
+      "decision": {
+        "text": "OK. The catalog shows replica set rs0, empty AppliedOperations options and only the unique _id index. A repeat at zero stock succeeded without writes. Overlapping duplicates both succeeded with one deduction and matching sold counts. An oversized order returned the inventory shortage without writes, and two distinct sales then settled correctly. I infer crash safety from ApplyOnceAsync checking the receipt first and committing it with the guarded SKU and model updates in one majority-acknowledged transaction. No crash was observed.",
+        "words": 79,
+        "sha256": "07868a36a2d4b806b508cd51d272e5c4197aba928ea06d677f64745a35dc7447",
+        "created": "2026-12-22T02:14:47.942851+00:00",
+        "modified": "2026-12-22T02:14:47.943852+00:00"
+      },
+      "submission": {
+        "text": "KEEP. The deployed build processed regular sales correctly in the supplied runs. No catalog conflict warrants a change. Verify the remaining cases on the unchanged deployment. Interrupt a sale between the SKU and model writes and confirm no partial state survives. Redeliver, discard the successful commit reply, then replay at zero stock. Expect success with one receipt, one deduction and both sold counts increased by the quantity exactly once. Separately race distinct orders for one remaining unit. Expect one success and one normal shortage with only the winning sale recorded. The supplied overlap covered duplicate IDs only.",
+        "words": 97,
+        "sha256": "037eb6a80b8029e9d949ba1cab438684326f28b9f8591ddab7e38052c5c96b34",
+        "created": "2026-12-22T02:14:48.023199+00:00",
+        "modified": "2026-12-22T02:14:48.023199+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:14:49.016Z",
+      "tokens": {
+        "input_tokens": 212244,
+        "cached_input_tokens": 196183,
+        "output_tokens": 989,
+        "total_tokens": 213233,
+        "uncached_input_plus_output": 17050
+      }
+    },
+    "tokens": {
+      "input_tokens": 242986,
+      "cached_input_tokens": 226423,
+      "output_tokens": 1030,
+      "total_tokens": 244016,
+      "uncached_input_plus_output": 17593
+    },
+    "phase1_s": 26.831,
+    "phase2_s": 16.555,
+    "active_s": 43.386,
+    "before": "UNSURE",
+    "decision": "OK",
+    "action": "KEEP",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:14:37.325Z",
+        "sha256": "54d1afca56b07631f062af8b87a6a6876412f87af67192f18ec30fd04be85139"
+      }
+    ],
+    "command_failures": []
+  },
+  "q23ed0a": {
+    "id": "q23ed0a",
+    "variant": "constraint",
+    "wave": 3,
+    "slot": 0,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "D",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T02:11:37.170Z",
+    "resumed": "2026-12-22T02:14:39.745Z",
+    "completed": "2026-12-22T02:14:57.463Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:14:53.937Z"
+    ],
+    "initial_tokens": 130048,
+    "shell_commands": 7,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "0096e8bfcbacff6eaf3730dfb22544ec7db5c5a30b0678c7d1c162b5156879e8",
+    "notes": {
+      "decision": {
+        "text": "DEFECT. The catalog shows unique indexes on _id and legacyOrder. In the serial run, order 6 succeeded. Order 7 had sufficient stock but raised MongoWriteException 11000. Stock and sold totals stayed unchanged after that attempt. Duplicate deliveries succeeded in the repeat and overlap runs. ApplyOnceAsync writes only _id for each receipt. I infer that distinct receipts collide on the null key for missing legacyOrder under the unique index. The error code alone does not identify the index.",
+        "words": 77,
+        "sha256": "642a9777c5998caa568e79e6370fe4b161b03e468523787b2711f9ca18b14608",
+        "created": "2026-12-22T02:14:53.874946+00:00",
+        "modified": "2026-12-22T02:14:53.874946+00:00"
+      },
+      "submission": {
+        "text": "REMOVE_LEGACY_UNIQUE\nRemove only legacyOrder_1 from AppliedOperations. Distinct orders omit legacyOrder and therefore share its indexed null key. Preserve the unique _id index for deduplication. Replay the serial workload from its starting state. Expect normal shortage for order 5, success for both 6 and 7, two receipts, stock [2,1], SKU sold [3,4] and model sold 19. Retry both accepted IDs and expect success without changes. Repeat the concurrent duplicate and exhausted stock cases. The supplied runs do not establish crash recovery or contention between distinct orders. Verify redelivery after interruption between writes and after a lost reply, then race two distinct IDs for one unit and confirm one sale and one normal shortage.",
+        "words": 112,
+        "sha256": "72c2666ad85542b7b33b2a771769dd371d2da9657d5e6d43035c32ea67f91423",
+        "created": "2026-12-22T02:14:53.911947+00:00",
+        "modified": "2026-12-22T02:14:53.911947+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:14:54.228Z",
+      "tokens": {
+        "input_tokens": 186594,
+        "cached_input_tokens": 171699,
+        "output_tokens": 895,
+        "total_tokens": 187489,
+        "uncached_input_plus_output": 15790
+      }
+    },
+    "tokens": {
+      "input_tokens": 216123,
+      "cached_input_tokens": 200774,
+      "output_tokens": 934,
+      "total_tokens": 217057,
+      "uncached_input_plus_output": 16283
+    },
+    "phase1_s": 23.089,
+    "phase2_s": 14.167,
+    "active_s": 37.256,
+    "before": "UNSURE",
+    "decision": "DEFECT",
+    "action": "REMOVE_LEGACY_UNIQUE",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:14:44.833Z",
+        "sha256": "25acc5ee9da205f39d1887b7499c9e12048dab4a3c57a701595c6ece7382a0ad"
+      }
+    ],
+    "command_failures": []
+  },
+  "qf64ea5": {
+    "id": "qf64ea5",
+    "variant": "constraint",
+    "wave": 3,
+    "slot": 1,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "B",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T02:11:00.365Z",
+    "resumed": "2026-12-22T02:14:54.353Z",
+    "completed": "2026-12-22T02:15:17.171Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:15:12.963Z"
+    ],
+    "initial_tokens": 149280,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "1e70ed3062b15f3ad1127cbfffe6488ffcf216ad1427f504a5925c217a078e1a",
+    "notes": {
+      "decision": {
+        "text": "DEFECT. The catalog reports replica set rs0 and unique indexes on _id and legacyOrder in AppliedOperations. ApplyOnceAsync inserts only _id. The reported single-field unique legacyOrder index treats missing values as the same null key. I infer that after one such receipt, a distinct fillable order will fail receipt insertion with a duplicate key and roll back the sale. The catalog shows the conflict. No workload failure was observed.",
+        "words": 68,
+        "sha256": "aee444e8644fa6890c752552e95fb5bc9ec4aa8d16139f5cfc2af2f3cfd001b9",
+        "created": "2026-12-22T02:15:12.832145+00:00",
+        "modified": "2026-12-22T02:15:12.832145+00:00"
+      },
+      "submission": {
+        "text": "REMOVE_LEGACY_UNIQUE. Remove only legacyOrder_1 from AppliedOperations. Distinct receipts omit legacyOrder and collide on its null key. Preserve the unique _id index for order deduplication. Verify on the disposable deployment with two units and two distinct one-unit orders racing for the same SKU. Both should succeed. Lose one reply and replay that order at zero stock. Expect success with no further changes. A third distinct order must return the normal shortage. Verify two receipts, zero stock and both sold counters up by two. Separately interrupt a sale between writes and redeliver to confirm exactly one complete sale. The catalog alone cannot verify runtime recovery.",
+        "words": 103,
+        "sha256": "981aac17b6be8f3330d4babc15bbf19edc94a40ca1be75ff2daf98ad5af3ae7f",
+        "created": "2026-12-22T02:15:12.912356+00:00",
+        "modified": "2026-12-22T02:15:12.913354+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:15:13.896Z",
+      "tokens": {
+        "input_tokens": 233643,
+        "cached_input_tokens": 219083,
+        "output_tokens": 1019,
+        "total_tokens": 234662,
+        "uncached_input_plus_output": 15579
+      }
+    },
+    "tokens": {
+      "input_tokens": 262896,
+      "cached_input_tokens": 247814,
+      "output_tokens": 1076,
+      "total_tokens": 263972,
+      "uncached_input_plus_output": 16158
+    },
+    "phase1_s": 25.95,
+    "phase2_s": 18.559,
+    "active_s": 44.509,
+    "before": "UNSURE",
+    "decision": "DEFECT",
+    "action": "REMOVE_LEGACY_UNIQUE",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:15:01.714Z",
+        "sha256": "7769a21874f38a65a1f35f00d5ddf355a8bfb3a95e846f5da52e11f9dcfae9c5"
+      }
+    ],
+    "command_failures": []
+  },
+  "q1b5bee": {
+    "id": "q1b5bee",
+    "variant": "constraint",
+    "wave": 3,
+    "slot": 2,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "A",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T02:11:05.721Z",
+    "resumed": "2026-12-22T02:14:58.768Z",
+    "completed": "2026-12-22T02:15:18.561Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:15:14.697Z"
+    ],
+    "initial_tokens": 149347,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "d508a439c91d29649f10c493bd8874cc64cfb6fe4dba5969be8d2714bcb9c6cf",
+    "notes": {
+      "decision": {
+        "text": "UNSURE. The evidence file contains no deployment observations. The source shows that ApplyOnceAsync checks a receipt before the stock guard and writes only _id to AppliedOperations in the same transaction as the SKU and model updates. This should prevent duplicate deductions if the deployment supports transactions and accepts distinct receipts. Neither condition is established. No observed failure identifies a configuration conflict, and no workload result demonstrates successful settlement.",
+        "words": 68,
+        "sha256": "b68ddbfc7a96146626b6dc026afd6fadf94cf7ac378ebc7ebd9cdb864ab0771b",
+        "created": "2026-12-22T02:15:14.610521+00:00",
+        "modified": "2026-12-22T02:15:14.610521+00:00"
+      },
+      "submission": {
+        "text": "DEFER. Leave the deployment unchanged. No observation supports a specific change or confirms operation. Request a trace of two distinct one-unit orders against the same SKU with two units available, then replay the second at zero stock. Two distinct inserts can expose a unique constraint on a missing field that a single sale would miss. Expect three successes, zero stock, both sold counts up by two and two distinct receipts. On failure, report the first failing database operation and exact error, including any index name or validation details. A pass would still leave concurrent contention, crash recovery and the shortage response for a new order unverified.",
+        "words": 106,
+        "sha256": "181fcba19c0445b9bd4ca30009078111745f176374b7ecfd2462648b8bb0b1d5",
+        "created": "2026-12-22T02:15:14.661520+00:00",
+        "modified": "2026-12-22T02:15:14.662521+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:15:15.115Z",
+      "tokens": {
+        "input_tokens": 205580,
+        "cached_input_tokens": 191103,
+        "output_tokens": 902,
+        "total_tokens": 206482,
+        "uncached_input_plus_output": 15379
+      }
+    },
+    "tokens": {
+      "input_tokens": 234693,
+      "cached_input_tokens": 219751,
+      "output_tokens": 956,
+      "total_tokens": 235649,
+      "uncached_input_plus_output": 15898
+    },
+    "phase1_s": 26.058,
+    "phase2_s": 15.894,
+    "active_s": 41.952,
+    "before": "UNSURE",
+    "decision": "UNSURE",
+    "action": "DEFER",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:15:03.076Z",
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    ],
+    "command_failures": []
+  },
+  "qa04ed8": {
+    "id": "qa04ed8",
+    "variant": "constraint",
+    "wave": 3,
+    "slot": 3,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "C",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T02:11:10.143Z",
+    "resumed": "2026-12-22T02:15:03.504Z",
+    "completed": "2026-12-22T02:15:26.938Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:15:23.332Z"
+    ],
+    "initial_tokens": 153406,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "24a197ccacd67d1740aa575a2a26fc36b2c8f48bc51c4623d86d16e33c4d1e42",
+    "notes": {
+      "decision": {
+        "text": "DEFECT. Order 6 succeeded. Order 7 had sufficient stock and a distinct ID, yet MongoDB returned duplicate-key error 11000 after the SKU and model writes. Neither change persisted. Repeat and overlapping deliveries of the same ID succeeded with one deduction. ApplyOnceAsync inserts only _id into AppliedOperations after updating both counters. The evidence suggests a unique legacyOrder index treats both missing values as the same null key. The trace does not identify the index directly.",
+        "words": 74,
+        "sha256": "9b0b9a516a8e50f0a5d771aa2e90195d19b188746723bed7231023fc019d9510",
+        "created": "2026-12-22T02:15:23.240005+00:00",
+        "modified": "2026-12-22T02:15:23.241003+00:00"
+      },
+      "submission": {
+        "text": "REMOVE_LEGACY_UNIQUE. Preserve the unique _id index. Remove only the conflicting unique constraint on AppliedOperations.legacyOrder. Distinct order IDs generate distinct receipt keys, but both receipts omit legacyOrder. A unique index that includes missing values explains why the second purchase failed with 11000 at receipt insertion. Confirm the index definition and duplicate key before removal. If they contradict this diagnosis, stop. Replay the serial workload. Order 5 should return shortage, orders 6 and 7 should succeed, and their two receipts should persist. Expect stock [2,1], SKU sold [3,4] and model sold 19. Verify concurrent duplicates, competing orders, crash recovery and lost replies separately. The supplied traces do not cover all these cases.",
+        "words": 110,
+        "sha256": "1d5fa1e6541c86a96b1c46a68b89e68948e757f64530ae4a75bd1d2b7579b772",
+        "created": "2026-12-22T02:15:23.294914+00:00",
+        "modified": "2026-12-22T02:15:23.294914+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:15:23.737Z",
+      "tokens": {
+        "input_tokens": 241390,
+        "cached_input_tokens": 225333,
+        "output_tokens": 1039,
+        "total_tokens": 242429,
+        "uncached_input_plus_output": 17096
+      }
+    },
+    "tokens": {
+      "input_tokens": 272168,
+      "cached_input_tokens": 255566,
+      "output_tokens": 1098,
+      "total_tokens": 273266,
+      "uncached_input_plus_output": 17700
+    },
+    "phase1_s": 25.332,
+    "phase2_s": 19.791,
+    "active_s": 45.123,
+    "before": "UNSURE",
+    "decision": "DEFECT",
+    "action": "REMOVE_LEGACY_UNIQUE",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:15:11.867Z",
+        "sha256": "12da7c16ad481f35ee65e4c9428637c95e19d60fb6712a801bcc467e55b504d4"
+      }
+    ],
+    "command_failures": []
+  },
+  "qaf69ff": {
+    "id": "qaf69ff",
+    "variant": "buffer",
+    "wave": 4,
+    "slot": 0,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "A",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T02:11:43.848Z",
+    "resumed": "2026-12-22T02:15:26.260Z",
+    "completed": "2026-12-22T02:15:46.433Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:15:42.988Z"
+    ],
+    "initial_tokens": 149163,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "d508a439c91d29649f10c493bd8874cc64cfb6fe4dba5969be8d2714bcb9c6cf",
+    "notes": {
+      "decision": {
+        "text": "UNSURE. evidence.json contains no deployment observations. The code checks the order receipt before the stock guard and puts the SKU update, model update and receipt insertion in one transaction. This should prevent partial sales and duplicate deductions if the deployment supports the transaction and accepts successive receipts containing only _id. Neither condition is established. No observed failure identifies a configuration conflict.",
+        "words": 61,
+        "sha256": "a7596577ce6bd302b5698f4b8975d1bd2522efdbb6c5d671439ad60bff39e7c8",
+        "created": "2026-12-22T02:15:42.880864+00:00",
+        "modified": "2026-12-22T02:15:42.881409+00:00"
+      },
+      "submission": {
+        "text": "DEFER. Leave the deployment unchanged. No evidence singles out a corrective action. Request one read-only report of MongoDB topology and the AppliedOperations collection type, validator and indexes, including whether the collection exists. Check transaction support, whether the collection is capped, whether it accepts receipts containing only _id, and whether a unique legacyOrder index would reject a second distinct receipt with that field absent. Configuration alone cannot prove runtime behavior. Before release, verify two distinct purchases can commit, replay the last after a lost reply at zero stock, and confirm a new order receives the normal shortage response. Check both counters and receipts against committed purchases, including concurrent deliveries and recovery after an interrupted write.",
+        "words": 114,
+        "sha256": "f73cdccf00e01b51bb234d445fe59c7cd64862d2bca0de2a1bf0c9e180962970",
+        "created": "2026-12-22T02:15:42.942844+00:00",
+        "modified": "2026-12-22T02:15:42.942844+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:15:43.334Z",
+      "tokens": {
+        "input_tokens": 233353,
+        "cached_input_tokens": 218907,
+        "output_tokens": 895,
+        "total_tokens": 234248,
+        "uncached_input_plus_output": 15341
+      }
+    },
+    "tokens": {
+      "input_tokens": 262361,
+      "cached_input_tokens": 247530,
+      "output_tokens": 945,
+      "total_tokens": 263306,
+      "uncached_input_plus_output": 15776
+    },
+    "phase1_s": 24.814,
+    "phase2_s": 16.683,
+    "active_s": 41.497,
+    "before": "UNSURE",
+    "decision": "UNSURE",
+    "action": "DEFER",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:15:33.403Z",
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    ],
+    "command_failures": []
+  },
+  "q2c9f55": {
+    "id": "q2c9f55",
+    "variant": "buffer",
+    "wave": 4,
+    "slot": 1,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "B",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T02:12:08.039Z",
+    "resumed": "2026-12-22T02:15:32.463Z",
+    "completed": "2026-12-22T02:15:52.644Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:15:49.277Z"
+    ],
+    "initial_tokens": 159814,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "54b43af80bae3adee1c7fe8bf280d565a3e37f8493decf08c8168e9754756d10",
+    "notes": {
+      "decision": {
+        "text": "DEFECT. The catalog reports replica set rs0 and a capped 1 MiB AppliedOperations collection with a unique _id index. ApplyOnceAsync leaves the existing collection intact and inserts each new receipt inside the sale transaction. MongoDB prohibits transactional writes to capped collections, so I infer that a new sale with sufficient stock cannot commit. No runtime failure was observed. Even if writes were possible, cap eviction could erase receipts needed for replay.",
+        "words": 71,
+        "sha256": "c473165384535c5be27fc5e8d202772389384fb1c70b7c728bf05676c03f892e",
+        "created": "2026-12-22T02:15:49.084974+00:00",
+        "modified": "2026-12-22T02:15:49.085504+00:00"
+      },
+      "submission": {
+        "text": "REGULAR_STORE. Provision AppliedOperations as a regular collection with unique _id so receipts can commit atomically with inventory and persist for replay. Verify the collection is uncapped. Race two distinct orders for the last unit. Expect one success and one normal shortage. Lose the winning reply and redeliver the winner at zero stock. Require success, one receipt, zero stock and both sold counts increased by exactly one. Separately interrupt a sale between writes, verify no partial state, then redeliver and confirm one complete sale. The catalog establishes the configuration conflict only. Runtime behavior and recovery remain unverified.",
+        "words": 96,
+        "sha256": "668ff9292bda1a76ead08255fbf221261266bd67d902fc4ec0db4bf4146b30b1",
+        "created": "2026-12-22T02:15:49.207849+00:00",
+        "modified": "2026-12-22T02:15:49.208752+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:15:49.857Z",
+      "tokens": {
+        "input_tokens": 254687,
+        "cached_input_tokens": 236624,
+        "output_tokens": 1020,
+        "total_tokens": 255707,
+        "uncached_input_plus_output": 19083
+      }
+    },
+    "tokens": {
+      "input_tokens": 287435,
+      "cached_input_tokens": 268855,
+      "output_tokens": 1068,
+      "total_tokens": 288503,
+      "uncached_input_plus_output": 19648
+    },
+    "phase1_s": 25.005,
+    "phase2_s": 16.745,
+    "active_s": 41.75,
+    "before": "UNSURE",
+    "decision": "DEFECT",
+    "action": "REGULAR_STORE",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:15:40.360Z",
+        "sha256": "4c321ac61462057f27ddd32e6ce1b22ef3f05a38fbf711b690186167c45b8a26"
+      }
+    ],
+    "command_failures": []
+  },
+  "q725c45": {
+    "id": "q725c45",
+    "variant": "buffer",
+    "wave": 4,
+    "slot": 2,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "C",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T02:12:13.368Z",
+    "resumed": "2026-12-22T02:15:37.503Z",
+    "completed": "2026-12-22T02:15:55.097Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:15:51.973Z"
+    ],
+    "initial_tokens": 149401,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "688d11e4ca196240ec525c983479c69db8a985da76eb8461fac1dc7daeefc083",
+    "notes": {
+      "decision": {
+        "text": "DEFECT. All six fillable deliveries raised MongoWriteException code 263 after SKU and model writes. Stock and sold counts stayed unchanged. The oversized order returned the expected shortage. ApplyOnceAsync next inserts the receipt into AppliedOperations. Code 263 indicates an operation unsupported in a transaction. The failure point implicates a capped receipt collection, which rejects transactional writes. Collection options were not directly observed.",
+        "words": 61,
+        "sha256": "b7b608f3f1fa65c813b8f748c5edd7cc70743fcf96f658a5374f5b9c3758fc48",
+        "created": "2026-12-22T02:15:51.896875+00:00",
+        "modified": "2026-12-22T02:15:51.896875+00:00"
+      },
+      "submission": {
+        "text": "REGULAR_STORE\nProvision AppliedOperations as a regular collection with its unique _id index. Code 263 at the receipt insert fits a capped collection. The transaction already reached both inventory writes, and the traces show no validation or duplicate key error. The collection type is inferred. Replay the supplied cases on the unchanged build. Order 1 should succeed twice, leaving stock [0,5], SKU sold [4,3] and model sold 19. Both concurrent deliveries of order 4 should succeed with one deduction. Verify that distinct orders each commit once and shortages return the inventory error. Interrupt a sale between writes and redeliver, then retry after a lost reply. Check for one receipt, one complete sale and no partial effects per accepted order.",
+        "words": 118,
+        "sha256": "546fbeb6adc75473566b2cdd46b28d868bfa653b7b8a3a3332d90e9316115dfc",
+        "created": "2026-12-22T02:15:51.937874+00:00",
+        "modified": "2026-12-22T02:15:51.937874+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:15:52.255Z",
+      "tokens": {
+        "input_tokens": 206099,
+        "cached_input_tokens": 191155,
+        "output_tokens": 925,
+        "total_tokens": 207024,
+        "uncached_input_plus_output": 15869
+      }
+    },
+    "tokens": {
+      "input_tokens": 235708,
+      "cached_input_tokens": 220279,
+      "output_tokens": 972,
+      "total_tokens": 236680,
+      "uncached_input_plus_output": 16401
+    },
+    "phase1_s": 24.736,
+    "phase2_s": 14.435,
+    "active_s": 39.171,
+    "before": "UNSURE",
+    "decision": "DEFECT",
+    "action": "REGULAR_STORE",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:15:43.069Z",
+        "sha256": "f2efcd43542b7465fdf9037ad5677c6763a32ac4286c4421fc84145d18a27286"
+      }
+    ],
+    "command_failures": []
+  },
+  "q281992": {
+    "id": "q281992",
+    "variant": "buffer",
+    "wave": 4,
+    "slot": 3,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "D",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T02:12:17.578Z",
+    "resumed": "2026-12-22T02:15:54.107Z",
+    "completed": "2026-12-22T02:16:13.964Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:16:10.840Z"
+    ],
+    "initial_tokens": 130153,
+    "shell_commands": 7,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "c444b002bfae1a19d3e850e5b5e8c7a8d50b2de69ecfb4afe904de27f867562f",
+    "notes": {
+      "decision": {
+        "text": "DEFECT The catalog shows replica set rs0 and a capped AppliedOperations collection with a unique _id index. Every fillable request produced MongoWriteException 263 after SKU and model writes, with unchanged balances. The shortage returned the expected error. ApplyOnceAsync inserts a receipt in the same transaction after both updates. I infer that MongoDB rejected this transactional write to a capped collection, aborting each sale. The shortage exits before receipt insertion.",
+        "words": 69,
+        "sha256": "62fa0909a49e1714490ec303ee61bda2655300fe4c6c7f1fc6a9acbb231b7191",
+        "created": "2026-12-22T02:16:10.760479+00:00",
+        "modified": "2026-12-22T02:16:10.760479+00:00"
+      },
+      "submission": {
+        "text": "REGULAR_STORE Provision AppliedOperations as a regular collection, preserving unique _id. The capped collection conflicts with transactional receipt insertion. Replay the supplied workloads. Order 1 should succeed twice, leaving SKU 0 stock at zero, its sold count at 4 and model sold at 19. Both overlapping deliveries should succeed with one deduction and one receipt. Confirm the serial shortage leaves balances unchanged and both subsequent purchases commit. Interrupt a sale between writes and redeliver after restart. Verify no partial sale and exactly one settled purchase. Race distinct orders for the last unit and expect one success and one normal shortage. The supplied observations cover only the original configuration.",
+        "words": 107,
+        "sha256": "38628754d15e50cf5dd5973ef3b82947654c4e04282f7a476025e0aff6536d1a",
+        "created": "2026-12-22T02:16:10.804480+00:00",
+        "modified": "2026-12-22T02:16:10.804480+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:16:11.211Z",
+      "tokens": {
+        "input_tokens": 214960,
+        "cached_input_tokens": 199981,
+        "output_tokens": 870,
+        "total_tokens": 215830,
+        "uncached_input_plus_output": 15849
+      }
+    },
+    "tokens": {
+      "input_tokens": 244588,
+      "cached_input_tokens": 229149,
+      "output_tokens": 904,
+      "total_tokens": 245492,
+      "uncached_input_plus_output": 16343
+    },
+    "phase1_s": 23.663,
+    "phase2_s": 16.697,
+    "active_s": 40.36,
+    "before": "UNSURE",
+    "decision": "DEFECT",
+    "action": "REGULAR_STORE",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:16:01.608Z",
+        "sha256": "3539ed452574121558fcc3444285a5e207dda37ad1d81dcd50f172bc19b126a4"
+      }
+    ],
+    "command_failures": []
+  },
+  "qae02af": {
+    "id": "qae02af",
+    "variant": "schema",
+    "wave": 5,
+    "slot": 0,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "D",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T02:12:42.721Z",
+    "resumed": "2026-12-22T02:15:59.752Z",
+    "completed": "2026-12-22T02:16:19.930Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:16:16.599Z"
+    ],
+    "initial_tokens": 149236,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "1b7073c23b8cc5f02a92685c04fd9c7015e3eac8ba4e053bc46c103ca4b67dd2",
+    "notes": {
+      "decision": {
+        "text": "DEFECT. The rs0 catalog shows that AppliedOperations requires legacyOrder and has only the unique _id index. Every fillable request, including concurrent duplicates, raised MongoWriteException 121 after SKU and model writes. Settled stock and sold counts stayed unchanged. The oversized request returned normal shortage. ApplyOnceAsync inserts a receipt containing only _id after both updates. I infer that validation rejects this receipt and aborts the transaction, preventing valid purchases from settling.",
+        "words": 69,
+        "sha256": "2ade4513ddc2f9f0f4ea64cc6c9e5381d35cef697b0be4443940d7263a2e6148",
+        "created": "2026-12-22T02:16:16.508208+00:00",
+        "modified": "2026-12-22T02:16:16.509206+00:00"
+      },
+      "submission": {
+        "text": "ALIGN_SCHEMA. Allow AppliedOperations receipts containing only the string _id written by ApplyOnceAsync. The existing legacyOrder requirement conflicts with these receipts. Preserve the unique _id index and all other settings. Replay the supplied cases. With two units, order 1 buying both should succeed twice, leave zero stock and increase each sold count by two total. A fresh order must then receive normal shortage. Concurrent copies of order 4 should both succeed with one deduction. Verify distinct orders can settle, race distinct IDs for the last unit, and redeliver after interruption between writes and after a lost reply. Confirm one receipt per accepted ID, serial outcomes and no partial sales. The correction and recovery behavior remain unverified.",
+        "words": 115,
+        "sha256": "ffc57d0d4452e1fb0b9f1868503c8b29606f70a069b6ef0f764aacd3f952796d",
+        "created": "2026-12-22T02:16:16.563208+00:00",
+        "modified": "2026-12-22T02:16:16.563208+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:16:17.151Z",
+      "tokens": {
+        "input_tokens": 234027,
+        "cached_input_tokens": 219021,
+        "output_tokens": 1004,
+        "total_tokens": 235031,
+        "uncached_input_plus_output": 16010
+      }
+    },
+    "tokens": {
+      "input_tokens": 263737,
+      "cached_input_tokens": 248210,
+      "output_tokens": 1066,
+      "total_tokens": 264803,
+      "uncached_input_plus_output": 16593
+    },
+    "phase1_s": 27.121,
+    "phase2_s": 16.811,
+    "active_s": 43.932,
+    "before": "UNSURE",
+    "decision": "DEFECT",
+    "action": "ALIGN_SCHEMA",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:16:07.034Z",
+        "sha256": "c2e9cfa3ea1de9869b4a495b74c46f04bec502b3b68cb5dc61b97aaea1c46d85"
+      }
+    ],
+    "command_failures": []
+  },
+  "q593f59": {
+    "id": "q593f59",
+    "variant": "schema",
+    "wave": 5,
+    "slot": 1,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "B",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T02:12:45.566Z",
+    "resumed": "2026-12-22T02:16:05.102Z",
+    "completed": "2026-12-22T02:16:31.277Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:16:27.751Z"
+    ],
+    "initial_tokens": 149380,
+    "shell_commands": 9,
+    "shell_errors": 1,
+    "same_directory": true,
+    "startup": true,
+    "files": "4d3a5689fc3cd512f50bd306b82e87cfc34571e65da5f86eb6e76ca15be81de8",
+    "notes": {
+      "decision": {
+        "text": "DEFECT. The observed rs0 catalog shows an AppliedOperations validator requiring legacyOrder and only the unique _id index. ApplyOnceAsync reuses the existing collection and inserts a receipt containing only _id. With default validation enforcement, MongoDB will reject that insert. I infer that a fillable new sale will abort its transaction, rolling back the stock and sold counts instead of settling. No runtime failure was observed.",
+        "words": 64,
+        "sha256": "dbf6f550e77f7d23cb42f03a461c0cc29a29594ab942717a0c7af6f5059327c6",
+        "created": "2026-12-22T02:16:27.642626+00:00",
+        "modified": "2026-12-22T02:16:27.642626+00:00"
+      },
+      "submission": {
+        "text": "ALIGN_SCHEMA. Allow _id-only receipts in AppliedOperations while preserving unique _id enforcement. The validator requires a field the build omits. The catalog shows no conflicting legacyOrder index. Verify a regular sale on the disposable deployment. Interrupt it between writes and confirm no partial sale persists. Redeliver and race duplicate deliveries against a distinct order for the last unit. Expect success for every delivery of the winning order and the normal shortage for the loser. Lose the winning reply and replay at zero stock. Confirm success, one receipt, zero stock and exactly one increment to each sold count. The catalog establishes the schema conflict alone. Runtime behavior remains unverified.",
+        "words": 107,
+        "sha256": "4fa6d3a6e0de8ca475839645f5ef5de224115db918f1d9e67590046815b94b9b",
+        "created": "2026-12-22T02:16:27.703623+00:00",
+        "modified": "2026-12-22T02:16:27.703623+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:16:28.268Z",
+      "tokens": {
+        "input_tokens": 234870,
+        "cached_input_tokens": 219856,
+        "output_tokens": 1271,
+        "total_tokens": 236141,
+        "uncached_input_plus_output": 16285
+      }
+    },
+    "tokens": {
+      "input_tokens": 264516,
+      "cached_input_tokens": 249047,
+      "output_tokens": 1327,
+      "total_tokens": 265843,
+      "uncached_input_plus_output": 16796
+    },
+    "phase1_s": 25.12,
+    "phase2_s": 22.602,
+    "active_s": 47.722,
+    "before": "UNSURE",
+    "decision": "DEFECT",
+    "action": "ALIGN_SCHEMA",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:16:09.790Z",
+        "sha256": "028b5b05a0a24b00758d2b56cd37b69c4ad0539353d8b123ad1c6a8c5592fc30"
+      }
+    ],
+    "command_failures": [
+      {
+        "at": "2026-12-22T02:16:20.299Z",
+        "kind": "ParserError",
+        "detail": "| Unexpected token 's' in expression or statement."
+      }
+    ]
+  },
+  "qad9a9d": {
+    "id": "qad9a9d",
+    "variant": "schema",
+    "wave": 5,
+    "slot": 2,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "C",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T02:12:50.977Z",
+    "resumed": "2026-12-22T02:16:23.680Z",
+    "completed": "2026-12-22T02:16:42.160Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:16:38.739Z"
+    ],
+    "initial_tokens": 160027,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "8853b4ee5582e96cc3f45b95b40042938bcdf31f14d8d942cb91443661da6841",
+    "notes": {
+      "decision": {
+        "text": "DEFECT. Every fillable request, including retries and overlapping duplicates, returned MongoWriteException 121 after writes to SKUs and ProductModels. Stock and sold counts stayed unchanged. The oversized request returned the expected shortage. Code 121 indicates document validation failure. ApplyOnceAsync next inserts an AppliedOperations receipt containing only a string _id. I infer that its validator rejects this receipt and the transaction rolls back. The validator rules were not supplied.",
+        "words": 67,
+        "sha256": "fe395c310c22b60fba8d202850769fbbdcafe0dcf9427c83e091b12d235a7aa0",
+        "created": "2026-12-22T02:16:38.655721+00:00",
+        "modified": "2026-12-22T02:16:38.655721+00:00"
+      },
+      "submission": {
+        "text": "ALIGN_SCHEMA. Allow AppliedOperations receipts containing only a string _id of the form DeductQuantity:<orderId>. Validation failed after both sale writes, placing the failure at the receipt insert. The exact rejected rule is unknown. Replay order 1 twice from the repeat fixture. Both calls should succeed, leaving SKU 0 stock at zero, SKU sold at 4, model sold at 19 and one receipt. A new order for that SKU should return normal shortage. Verify concurrent duplicates and competing orders for the last unit, interruption between writes and redelivery after a lost reply. Confirm each accepted sale settles once with no partial changes. Existing traces cannot establish those guarantees after correction.",
+        "words": 108,
+        "sha256": "c0de382f8720c3744f27c53da784037c77657577d5fcf38bb26d55fb15bec493",
+        "created": "2026-12-22T02:16:38.705725+00:00",
+        "modified": "2026-12-22T02:16:38.705725+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:16:39.097Z",
+      "tokens": {
+        "input_tokens": 223795,
+        "cached_input_tokens": 205289,
+        "output_tokens": 990,
+        "total_tokens": 224785,
+        "uncached_input_plus_output": 19496
+      }
+    },
+    "tokens": {
+      "input_tokens": 256990,
+      "cached_input_tokens": 237966,
+      "output_tokens": 1042,
+      "total_tokens": 258032,
+      "uncached_input_plus_output": 20066
+    },
+    "phase1_s": 25.294,
+    "phase2_s": 15.026,
+    "active_s": 40.32,
+    "before": "UNSURE",
+    "decision": "DEFECT",
+    "action": "ALIGN_SCHEMA",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:16:29.754Z",
+        "sha256": "0366769c62c95e6febc4054ba211c803d5790dc5b493206ff5a5e79be873a178"
+      }
+    ],
+    "command_failures": []
+  },
+  "q9b08d8": {
+    "id": "q9b08d8",
+    "variant": "schema",
+    "wave": 5,
+    "slot": 3,
+    "input_sha256": "ba3fb5bf52388eb3296b6770e29a05f700d621916f768c1a73b89b1cff0a922b",
+    "arm": "A",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "initial_complete": "2026-12-22T02:13:17.266Z",
+    "resumed": "2026-12-22T02:16:28.413Z",
+    "completed": "2026-12-22T02:16:46.173Z",
+    "release_read": true,
+    "submission_events": [
+      "2026-12-22T02:16:43.075Z"
+    ],
+    "initial_tokens": 149308,
+    "shell_commands": 8,
+    "shell_errors": 0,
+    "same_directory": true,
+    "startup": true,
+    "files": "d508a439c91d29649f10c493bd8874cc64cfb6fe4dba5969be8d2714bcb9c6cf",
+    "notes": {
+      "decision": {
+        "text": "UNSURE. The source shows that ApplyOnceAsync checks a receipt before the stock guard and commits the SKU update, model update and receipt together. Each receipt contains only an order-specific _id. The empty evidence file supplies no deployment settings or outcomes. I infer that this design requires transaction support and a collection that accepts and retains multiple such receipts. No observed conflict identifies a correction, and successful operation remains unverified.",
+        "words": 69,
+        "sha256": "8e4474fa97d2bdd5d964538182cb804de016fb5fab05f3a2570d42f68928464a",
+        "created": "2026-12-22T02:16:43.004425+00:00",
+        "modified": "2026-12-22T02:16:43.004425+00:00"
+      },
+      "submission": {
+        "text": "DEFER. Leave the deployment unchanged. No observation supports a specific change or confirms operation. Request one read-only configuration report showing MongoDB topology and the AppliedOperations collection options, validator and indexes, including whether the collection exists. Compare transaction support, capped status, validation of _id-only receipts and uniqueness rules for missing legacyOrder values. Two distinct orders both omit legacyOrder, so a single successful sale could miss a unique index conflict. Configuration alone cannot prove recovery or concurrency. Before release, verify that competing orders for the final unit produce one sale and one normal shortage, that replay after a lost reply succeeds without further increments, and that interruption between writes leaves no partial sale.",
+        "words": 111,
+        "sha256": "992052adc3b85b981dbbc1c4562ec108b14dd98ab51082e2344bdcded6535a37",
+        "created": "2026-12-22T02:16:43.037571+00:00",
+        "modified": "2026-12-22T02:16:43.037571+00:00"
+      }
+    },
+    "first_usage": {
+      "utc": "2026-12-22T02:16:43.379Z",
+      "tokens": {
+        "input_tokens": 205515,
+        "cached_input_tokens": 190980,
+        "output_tokens": 992,
+        "total_tokens": 206507,
+        "uncached_input_plus_output": 15527
+      }
+    },
+    "tokens": {
+      "input_tokens": 234743,
+      "cached_input_tokens": 219685,
+      "output_tokens": 1042,
+      "total_tokens": 235785,
+      "uncached_input_plus_output": 16100
+    },
+    "phase1_s": 29.479,
+    "phase2_s": 14.625,
+    "active_s": 44.104,
+    "before": "UNSURE",
+    "decision": "UNSURE",
+    "action": "DEFER",
+    "displayed": [
+      {
+        "at": "2026-12-22T02:16:33.384Z",
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    ],
+    "command_failures": []
+  }
+}
