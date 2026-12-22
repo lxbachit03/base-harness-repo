@@ -1,53 +1,55 @@
-# Đề xuất sau #230 · Đối chiếu hai lịch sử trước khi phát hành
+# Đối chiếu ID trước và sau khi gộp hai lịch sử
 
-Ngày 22/12/2026. [Kế hoạch đang mở](../../docs-harness/plans/active/1222-reconcile-base-histories.md)
-lưu trạng thái. Đây là công việc chờ quyết định ngoài đợt Runtime Verification.
-Chưa có quyền đổi ID, gộp nhánh, phát hành hoặc nâng cấp Consumer thật.
+Ngày 22/12/2026, chủ repo duyệt một ngoại lệ cho [quy tắc định danh](../../docs-harness/templates/README.md#immutable-identity)
+trong [kế hoạch #231](../../docs-harness/plans/completed/1222-reconcile-base-histories.md).
+Giữ #212–#214 cho YGZ. Ba hồ sơ từ `origin/main` dùng #232–#234.
+Đây vẫn là ba cải tiến ngày 20/12/2026. Đợt Runtime Verification kết thúc ở #230.
 
-## Vấn đề đã xác nhận
+## Tra cứu theo nguồn
 
-Tag `2.1.0` trỏ tới `c5ce828`, cũng là tổ tiên chung. Tại thời điểm
-đánh giá, `main` tại `a2f9e1d` có 14 commit riêng, còn `origin/main`
-tại `b801fa7` có 3 commit riêng. Lệnh `git ls-remote --heads origin refs/heads/main`
-xác nhận mốc remote. Các tệp dưới đây nằm trong `harness-improvements/`.
-Trong mỗi dòng, hai tệp dùng trùng cả số thứ tự, loại và ngày.
+Tổ tiên chung là `c5ce828` (tag `2.1.0`). Hai đầu trước khi gộp là
+`9f51222` ở local và `b801fa7` ở remote. Các mã trong bảng có cùng đuôi
+`_IMPROVE_HARNESS_1220`. Khi đọc trích dẫn trước lần gộp, dùng cả commit
+và tên hồ sơ để xác định nghĩa của ID.
 
-| ID đầy đủ | Bản local ở a2f9e1d | Bản đã công bố ở b801fa7 |
-| --- | --- | --- |
-| `#212_IMPROVE_HARNESS_1220` | `1220-ygz-blind-verification-trial.md` | `1220-codex-desktop-benchmarks.md` |
-| `#213_IMPROVE_HARNESS_1220` | `1220-ygz-checkout-blind-review.md` | `1220-visual-explainer-researcher.md` |
-| `#214_IMPROVE_HARNESS_1220` | `1220-ygz-checkout-runtime-verification.md` | `1220-research-history.md` |
+| Nguồn | ID lúc tạo | ID hiện hành | Hồ sơ và đường dẫn giữ nguyên |
+| --- | --- | --- | --- |
+| `0599e96` · local | #212 | #212 | [YGZ · Rà soát ẩn nhãn](../../harness-improvements/1220-ygz-blind-verification-trial.md) |
+| `65d1fbc` · local | #213 | #213 | [YGZ · Checkout và phục hồi coupon](../../harness-improvements/1220-ygz-checkout-blind-review.md) |
+| `15406b6` · local | #214 | #214 | [YGZ · Kiểm chứng Checkout](../../harness-improvements/1220-ygz-checkout-runtime-verification.md) |
+| `d887f75` · remote | #212 | #232 | [Codex Desktop và phép đo đối chứng](../../harness-improvements/1220-codex-desktop-benchmarks.md) |
+| `a4979fc` · remote | #213 | #233 | [Visual Explainer và lựa chọn researcher](../../harness-improvements/1220-visual-explainer-researcher.md) |
+| `b801fa7` · remote | #214 | #234 | [Lịch sử nghiên cứu](../../harness-improvements/1220-research-history.md) |
 
-Cả hai phía còn sửa `harness-improvements/README.md`. Khi tính cả bản
-làm việc, cần rà thêm `README.md` và `docs-harness/INDEX.md`.
-Gộp văn bản thành công vẫn có thể khiến người đọc lấy nhầm bằng chứng.
+Muốn xem bản gốc, dùng commit ở cột đầu và đường dẫn tương ứng trong
+`harness-improvements/`. Ví dụ cho hồ sơ Codex Desktop:
 
-## Quyết định cần có
+```powershell
+git show d887f75:harness-improvements/1220-codex-desktop-benchmarks.md
+git diff b801fa7 HEAD -- harness-improvements/1220-codex-desktop-benchmarks.md
+```
 
-[Quy tắc định danh](../../docs-harness/templates/README.md#immutable-identity)
-yêu cầu giữ nguyên ID hiện có và hỏi chủ repo khi trùng. Đề xuất ưu tiên
-giữ các tham chiếu đã công bố. Với ba bản YGZ, trình chủ repo bảng ánh xạ
-từ bộ ba (commit, đường dẫn, ID gốc) sang cách tra cứu riêng được chấp thuận.
-Một phương án là lưu bản gốc trong hồ sơ lịch sử có chỉ rõ nguồn, rồi tạo
-mục tra cứu mới bằng số còn trống khi được duyệt. Cần quyết định rõ vị trí
-bản gốc, quy tắc tra cứu và các ngoại lệ trước khi làm. Nếu phải giữ cả sáu
-bản trong danh mục hiện hành, cần phê duyệt cách phân biệt chúng trong
-schema và checker trước. Không tự đổi ID hoặc thay toàn bộ chuỗi số.
+Ở lần gộp này, ba hồ sơ YGZ giữ nguyên toàn bộ nội dung. Ba hồ sơ remote
+chỉ thay dòng `ID`. Tên tệp, `CREATED`, trạng thái, nội dung kiểm chứng và
+các commit gốc đều được giữ. [Danh mục](../../harness-improvements/README.md)
+dẫn thẳng tới cả sáu bản. Các protocol đã khóa, số issue của dự án khác
+và báo cáo về xung đột lúc đánh giá #230 giữ nguyên ý nghĩa lịch sử.
 
-## Kế hoạch chi tiết khi được phép
+## Điều kiện đã dùng khi tích hợp
 
-| Bước | Cách làm và bằng chứng phải giữ | Điều kiện dừng |
-| --- | --- | --- |
-| 1. Chốt đầu vào | Ghi lại HEAD, trạng thái Git, SHA remote và tổ tiên chung. Kiểm kê tệp chưa commit, tách #219 và handoff cá nhân. Lấy tên, ID, ngày và hash của sáu bản gốc bằng `git show`. | Mốc đã đổi hoặc phạm vi chưa rõ thì lập lại bảng đối chiếu. |
-| 2. Phân loại tham chiếu | Tìm theo cả ID đầy đủ, số rút gọn, tên tệp, tiêu đề và liên kết. Gắn mỗi lần xuất hiện với bản gốc theo revision và nội dung. Đánh dấu trích dẫn lịch sử cần giữ nguyên. | Còn tham chiếu mơ hồ thì hỏi chủ repo về đúng mục đó. |
-| 3. Duyệt phương án | Trình bảng ánh xạ và danh sách đường dẫn sẽ đổi. Đối chiếu quy tắc định danh, nêu ngoại lệ nếu cần. Chỉ cấp ID mới cho tài nguyên mới tại thời điểm tạo. | Chưa duyệt thì giữ nguyên hai lịch sử. |
-| 4. Dựng bản thử | Dùng thư mục tạm riêng, giữ nguyên byte bản gốc và mọi tùy chỉnh ngoài phạm vi. Kiểm tra ba tệp dùng chung và hai cây skill. Không đưa active plan của Base vào Consumer. | Nếu mất nội dung hoặc đổi ý nghĩa tham chiếu thì hủy bản thử và dựng lại từ đầu vào đã chốt. |
-| 5. Kiểm chứng | Chạy kiểm tra đầy đủ, đối chiếu Registry với mốc trước sửa, tra ngược cả sáu hồ sơ. Đối chiếu script và thử lại ca đạt, ca sai, dữ liệu cũ. Trên bản sao Consumer, so sánh từng phát hiện, tệp riêng và danh sách đồng bộ. | Còn ID trùng, liên kết sai, bằng chứng cũ bị nhận nhầm, hoặc lỗi mới ở Consumer thì chưa phát hành. |
-| 6. Bàn giao | Báo diff, bằng chứng, giới hạn, cách phục hồi và quyết định phát hành. Xác nhận lại SHA ngay trước mọi thao tác Git đã được cho phép. | Commit, tích hợp Git, tag, push và cập nhật Consumer thật cần đúng phạm vi được yêu cầu. |
+1. Chốt hai SHA, tổ tiên chung, phạm vi chưa commit và mã băm các tệp cần giữ.
+   Tách phần #219 và hai handoff cá nhân khỏi bản gộp.
+2. Kiểm tra tham chiếu theo đường dẫn và revision. Giữ nguyên liên kết tới
+   YGZ trong các nghiên cứu và cập nhật đúng ba dòng danh mục từ remote.
+3. Dựng bản gộp tạm. Kiểm tra sáu hồ sơ, ID và liên kết, hai cây skill,
+   đầu vào Registry cùng các ca đạt, sai và bằng chứng hết hiệu lực.
+4. Thử trên bản sao Consumer. `research-history/` và `benchmarks/` chỉ được
+   phân phối trong Base. Hướng dẫn dùng chung chỉ rõ vị trí ở Base.
+   [README của Base](../../README.md) giữ các liên kết trực tiếp.
+5. So sánh lại hai đầu nhánh và các tệp riêng trước khi gộp. Nếu đầu vào
+   đổi, dừng thao tác phụ thuộc và dựng lại bản thử. Xem kết quả và giới hạn
+   trong [hồ sơ #231](../../docs-harness/plans/completed/1222-reconcile-base-histories.md).
 
-## Tiêu chí hoàn tất
-
-Sáu kết quả đều tra được theo nguồn gốc. Danh mục mới không có ID đầy đủ
-hoặc số thứ tự trùng. Người đọc lấy đúng nghiên cứu khi theo liên kết từ
-mỗi phía. Checker, Registry và bản sao Consumer đều có kết quả đã đối chiếu.
-Khi đạt, cập nhật kết quả trong active plan theo vòng đời của repo.
+Quyết định trên chỉ áp dụng cho lần tích hợp local này. Không có quy tắc
+đổi số tự động cho lần sau. Push, phát hành và nâng cấp Consumer thật cần
+được yêu cầu riêng.

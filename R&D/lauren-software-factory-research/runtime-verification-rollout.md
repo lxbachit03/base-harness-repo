@@ -75,7 +75,7 @@ Skill Creator từ chối khóa `disable-model-invocation` có từ trước ở
 ticket-solving. Giữ nguyên hợp đồng gọi skill của repo và kiểm tra trực tiếp.
 
 Remote `b801fa7` và local có chung tổ tiên `c5ce828`, sau đó dùng trùng
-#212–#214 cho sáu hồ sơ khác nhau. Cần giải quyết định danh trước khi
-phát hành. [Đề xuất và kế hoạch chi tiết](base-history-reconciliation.md)
-có [active plan riêng](../../docs-harness/plans/active/1222-reconcile-base-histories.md).
-Mọi thao tác tích hợp Git, công bố và cập nhật Consumer thật vẫn chờ quyết định.
+#212–#214 cho sáu hồ sơ khác nhau. Đây là kết luận tại thời điểm #230.
+Sau đó, chủ repo duyệt [ánh xạ theo từng nguồn](base-history-reconciliation.md)
+trong [kế hoạch #231](../../docs-harness/plans/completed/1222-reconcile-base-histories.md).
+Việc phát hành và nâng cấp Consumer thật vẫn cần quyết định riêng.

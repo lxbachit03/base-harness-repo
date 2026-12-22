@@ -38,6 +38,12 @@ or a User-reported change to a loaded file. Then repeat retrieval.
 7. Read only metadata for `plans/active/` (ID, title, status, priority,
    references) and nested `tickets/active/**/ticket.md` (identity, status).
 
+For Deep Research, R&D or independent review of a saved study on any host,
+follow `research-history/README.md` in the Base Harness checkout for results and attribution.
+For Codex deep research, including repository studies routed by BaleSBH,
+apply [researcher selection](RESEARCHER.md) before source collection.
+For requested HTML reports use [Visual Explainer](../.agents/skills/visual-explainer/SKILL.md).
+
 Load bodies as needed, including proposals with their ticket or plan.
 Read completed history only by request or dependency. Before resuming
 an experiment, check its scope and decision. Current policy governs.
@@ -163,7 +169,7 @@ domain behavior or User-confirmed context. No `[CONFIRMED]` or
 | [formal-verification/](formal-verification/README.md) | Selecting checks for a rule, algorithm or workflow, finding models, reviewing freshness or registering evidence. |
 | [runtime-verification/](runtime-verification/README.md) | Checking an environment or a measured effect, replaying saved observations or reviewing their freshness. |
 | [plans/](plans/README.md) | Work spans sessions, contributors or dependencies, or needs recovery. |
-| [plans/active/](plans/active/README.md) | Resuming or coordinating work. See active plans below. |
+| [plans/active/](plans/active/README.md) | Resuming or coordinating work. None indexed. |
 | [plans/completed/](plans/completed/README.md) | Relevant execution history. |
 | [tickets/](tickets/README.md) | `$ticket-solving` or a supplied ticket source. |
 | [tickets/active/](tickets/active/README.md) | Creating, resuming or solving tickets. Default location. |
@@ -173,7 +179,3 @@ domain behavior or User-confirmed context. No `[CONFIRMED]` or
 | [agy-instructions/](agy-instructions/README.md) | Antigravity, step 5. |
 | [onboarding/](onboarding/README.md) | `$onboarding` or one flow. Load only that workspace. |
 | [templates/](templates/README.md) | Creating resources, choosing templates or checking IDs and metadata. Exclude example scaffolds from records. |
-
-## Active plans
-
-- [Reconcile published and local Harness record identities before release](plans/active/1222-reconcile-base-histories.md) — `#231_PLAN_1222`, `PRIORITY: [MEDIUM]`

@@ -1,0 +1,13 @@
+task,tool,trial,expected,observed,elapsed_ms,status,text_tokens,image_tokens,images
+7+5,agent-desktop,1,12,12,2569,ok,,,0
+9x4,agent-desktop,1,36,36,2551,ok,,,0
+8-3,agent-desktop,1,5,5,2631,ok,,,0
+7+5,agent-desktop,2,12,12,2703,ok,,,0
+9x4,agent-desktop,2,36,36,2622,ok,,,0
+8-3,agent-desktop,2,5,5,2686,ok,,,0
+7+5,agent-desktop,3,12,12,2812,ok,,,0
+9x4,agent-desktop,3,36,36,2729,ok,,,0
+8-3,agent-desktop,3,5,5,2814,ok,,,0
+7+5,codex-computer-use,1,12,12,10039,ok,,,2
+9x4,codex-computer-use,1,36,36,10064,ok,,,2
+8-3,codex-computer-use,1,5,5,9748,ok,,,2

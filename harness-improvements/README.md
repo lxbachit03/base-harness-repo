@@ -31,6 +31,9 @@ production productivity. Record keep/revise/remove only with the relevant
 replay evidence, or pending fresh rerun with a concrete next case and owner.
 Preserve old experiment evidence when its policy is superseded.
 
+For references to the three records published at `b801fa7`, use the
+[revision and ID map](../R&D/lauren-software-factory-research/base-history-reconciliation.md). Local YGZ citations keep their original IDs.
+
 ## Records
 
 Coordination-skill references in earlier records are historical, including
@@ -247,3 +250,6 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Evaluate runtime evidence during a Harness improvement](1222-runtime-improvement-evidence.md) — `#228_IMPROVE_HARNESS_1222`, `PRIORITY: [MEDIUM]`
 - [Rehearse runtime verification on an isolated WeCopyTrade.BE copy](1222-runtime-consumer-rehearsal.md) — `#229_IMPROVE_HARNESS_1222`, `PRIORITY: [MEDIUM]`
 - [Assess release readiness and close the runtime verification series](1222-runtime-release-assessment.md) — `#230_IMPROVE_HARNESS_1222`, `PRIORITY: [MEDIUM]`
+- [Codex desktop routing and comparative benchmarks](1220-codex-desktop-benchmarks.md) — `#232_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
+- [Visual Explainer and Codex research selection](1220-visual-explainer-researcher.md) — `#233_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
+- [Preserve research history for independent review](1220-research-history.md) — `#234_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`

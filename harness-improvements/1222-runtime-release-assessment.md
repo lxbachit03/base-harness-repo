@@ -57,7 +57,7 @@ improvement. The User requested a commit through #225 only.
 - 2026-12-22. Scope and replay criteria set before intervention.
 - Wrote the [R&D assessment](../R&D/lauren-software-factory-research/runtime-verification-rollout.md)
   and the [separate proposal](../R&D/lauren-software-factory-research/base-history-reconciliation.md).
-  Routed [active plan #231](../docs-harness/plans/active/1222-reconcile-base-histories.md).
+  Routed [plan #231](../docs-harness/plans/completed/1222-reconcile-base-histories.md).
   This supporting plan is outside the improvement series.
 
 ## Validation

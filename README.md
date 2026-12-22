@@ -6,6 +6,9 @@ Xem [thay đổi và lưu ý nâng cấp 2.1.0](CHANGELOG.md#210--2026-12-20).
 làm việc, kế hoạch, ticket và kiến thức domain. Bắt đầu từ
 [AGENTS.md](AGENTS.md), rồi [INDEX.md](docs-harness/INDEX.md).
 
+Mở [lịch sử Deep Research và R&D](research-history/README.md) để xem model từng lượt và hướng dẫn review bằng Claude Code.
+Xem [các phép đo đối chứng](benchmarks/README.md) để kiểm tra dữ liệu và cách đo.
+
 Xem [Triết lý thiết kế Harness](docs/PHILOSOPHY.md) để biết khi nào agent
 nên tra mục lục (Top-Down), tìm trực tiếp từ nguồn (Bottom-Up) hoặc dùng công cụ kiểm chứng.
 
