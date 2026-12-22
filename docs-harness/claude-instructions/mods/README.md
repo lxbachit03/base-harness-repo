@@ -21,7 +21,8 @@ A delegated worker and a host without `claude` skip it.
 3. Ask the User once, in one question, which of them to install now, naming each mod and
    what it shows. A "no", or no answer, closes the question for this session: install
    nothing. A worker reports the missing mods to its coordinator instead of asking.
-4. After a yes, read that mod's file and follow its Install steps for the mods the User
+4. After a yes, read that mod's file and follow the Install steps in
+   [harness-usage-mods.md](harness-usage-mods.md) (the three harness mods share them) for the mods the User
    chose, then report what `claude plugin list` shows.
 
 When the User asks about a mod, or to update or remove one, read its file.
@@ -32,11 +33,11 @@ When the User asks about a mod, or to update or remove one, read its file.
   the time left and the cost if it expires; warns 5 minutes before expiry.
 - [x] [filetree](filetree.md): a file tree pane with git status that lights the files
   Claude reads, writes and commits (third-party).
-- [x] [mod-read-router](harness-usage-mods.md): Haiku summarises big connector results;
+- [x] [mod-read-router](read-router.md): Haiku summarises big connector results;
   project files always pass word for word (harness build).
-- [x] [mod-subagent-router](harness-usage-mods.md): Haiku picks the model of a subagent nobody
+- [x] [mod-subagent-router](subagent-router.md): Haiku picks the model of a subagent nobody
   chose one for (harness build).
-- [x] [mod-effort-optimizer](harness-usage-mods.md): a judge model picks the effort (low to max)
+- [x] [mod-effort-optimizer](effort-optimizer.md): a judge model picks the effort (low to max)
   of each typed turn; the session's level comes back after, never saved (harness build).
 
 [Claude Instructions](../README.md)
