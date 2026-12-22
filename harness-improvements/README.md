@@ -242,3 +242,8 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Randomize YGZ runtime access after independent diagnoses](1221-ygz-inventory-delayed-feedback.md) — `#223_IMPROVE_HARNESS_1221`, `PRIORITY: [MEDIUM]`
 - [Compare YGZ environment decisions with randomized runtime access](1222-ygz-inventory-environment.md) — `#224_IMPROVE_HARNESS_1222`, `PRIORITY: [MEDIUM]`
 - [Separate metadata and execution evidence for YGZ inventory decisions](1222-ygz-inventory-evidence-factorial.md) — `#225_IMPROVE_HARNESS_1222`, `PRIORITY: [MEDIUM]`
+- [Verify runtime behavior with project commands and private Consumer evidence](1222-runtime-verification.md) — `#226_IMPROVE_HARNESS_1222`, `PRIORITY: [MEDIUM]`
+- [Evaluate runtime evidence while solving a ticket](1222-runtime-ticket-evidence.md) — `#227_IMPROVE_HARNESS_1222`, `PRIORITY: [MEDIUM]`
+- [Evaluate runtime evidence during a Harness improvement](1222-runtime-improvement-evidence.md) — `#228_IMPROVE_HARNESS_1222`, `PRIORITY: [MEDIUM]`
+- [Rehearse runtime verification on an isolated WeCopyTrade.BE copy](1222-runtime-consumer-rehearsal.md) — `#229_IMPROVE_HARNESS_1222`, `PRIORITY: [MEDIUM]`
+- [Assess release readiness and close the runtime verification series](1222-runtime-release-assessment.md) — `#230_IMPROVE_HARNESS_1222`, `PRIORITY: [MEDIUM]`

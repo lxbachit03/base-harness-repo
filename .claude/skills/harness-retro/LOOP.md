@@ -199,8 +199,10 @@ before relying on it. On exit 1, hold the conflicting files for a decision
 and continue independent agreed work with a scoped plan. Keep the original
 protected snapshot for the final comparison.
 Report `skip` paths as preserved. Never mirror a
-whole directory. Under `docs-harness/formal-verification/`, only the
-shared `README.md` syncs. Protect `local/` including its hidden ignore
+whole directory. Under `docs-harness/formal-verification/` and
+[`docs-harness/runtime-verification/`](../../../docs-harness/runtime-verification/README.md),
+sync only each shared `README.md`. Use a guard that covers both stores.
+Protect `local/` including its hidden ignore
 rule, any older data beside the guide and the former root store
 `formal-verification/`. Leave missing files absent. Never remove ignored
 data while cleaning or replacing Harness files. Initialization and

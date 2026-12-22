@@ -12,8 +12,8 @@ import sys
 import tempfile
 
 PREVIOUS = "formal-verification"
-FORMAL = "docs-harness/formal-verification"
-GUIDE = FORMAL + "/README.md"
+STORES = ("docs-harness/formal-verification", "docs-harness/runtime-verification")
+GUIDES = {path + "/README.md" for path in STORES}
 MARKER = "docs-harness/.base-revision"
 SKILLS = (".agents/skills/", ".claude/skills/")
 PROJECT_FOLDERS = ("domain", "onboarding", "project-constraints", "proposed-constraints",
@@ -42,10 +42,10 @@ def protected(root):
                 collect(path)
             elif not path.is_file():
                 raise ValueError(f"review non-file before sync: {name}")
-            elif name != GUIDE:
+            elif name not in GUIDES:
                 hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
 
-    for name in (PREVIOUS, FORMAL):
+    for name in (PREVIOUS, *STORES):
         folder = local(root, name)
         if folder.exists():
             collect(folder)
@@ -56,8 +56,8 @@ def shared(name):
     key = name.casefold()
     # Only the canonical guide can travel. Preserve all personal, old and
     # as-yet unregistered files, including the local ignore rule.
-    if key == FORMAL or key.startswith(FORMAL + "/"):
-        return name == GUIDE
+    if any(key == path or key.startswith(path + "/") for path in STORES):
+        return name in GUIDES
     if key == "agents.md":
         return True
     return key.startswith(("docs-harness/", ".agents/", ".claude/")) and "evals" not in key.split("/")

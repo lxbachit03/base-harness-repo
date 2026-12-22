@@ -165,6 +165,21 @@ new successful run. If a required check is unavailable, record the missing
 proof and next step. Add a DoD item only for an action or answer the User
 must supply. Do not make optional checks or unrelated drift new criteria.
 
+## Runtime evidence when solving
+
+During authorized solving, use [runtime verification](../../.agents/skills/runtime-verification/SKILL.md)
+when a criterion depends on the target environment, measured effects
+or reuse of earlier observations. Prefer an existing focused project
+check that exposes the effect. Keep intake and status read-only with
+respect to execution.
+
+In the existing Validation section, name the AC, target, expected and
+observed effect, evidence source or safe reproduction steps, freshness
+and gaps. After a relevant change, measure the final behavior again.
+For a failed or inconclusive required claim keep the ticket open and
+name the next check. Use a DoD item only when the User must act.
+No new folder, saved run or Registry is required.
+
 ## Automated ticket checks
 
 Run the [read-only checker](../../.agents/skills/harness-check/SKILL.md)

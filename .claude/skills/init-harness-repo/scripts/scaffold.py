@@ -25,7 +25,7 @@ def relative(value):
     for part in value.split("/"):
         if (not part or part != part.strip() or part.endswith(".")
                 or re.search(r'[<>:"|?*`\x00-\x1f]', part) or "{{" in part
-                or part.casefold() in (".git", ".base-revision", "formal-verification")
+                or part.casefold() in (".git", ".base-revision", "formal-verification", "runtime-verification")
                 or re.fullmatch(r"(?i:con|prn|aux|nul|com[1-9]|lpt[1-9])", part.split(".")[0])):
             raise ValueError(f"unsafe or protected relative path: {value!r}")
     return value
@@ -171,8 +171,9 @@ def run(args, report):
     if redirected(args.root.lstat()):
         raise ValueError(f"redirected repository root: {args.root}")
     root = args.root.resolve(strict=True)
-    if not root.is_dir() or any(p.casefold() in (".git", "formal-verification") for p in root.parts):
-        raise ValueError(f"expected a repository root outside Git internals and Registry storage: {root}")
+    if not root.is_dir() or any(p.casefold() in (".git", "formal-verification", "runtime-verification")
+                                for p in root.parts):
+        raise ValueError(f"expected a repository root outside Git internals and verification storage: {root}")
     folder, routing = relative(args.folder), relative(args.routing)
     goal = args.goal.replace("\r\n", "\n").replace("\r", "\n")
     files, route, readmes = render(folder, routing, args.orchestrator, goal)

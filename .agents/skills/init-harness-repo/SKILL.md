@@ -166,7 +166,8 @@ constraints (`harness-constraints/`) and templates (`templates/`).
 Model selection uses runtime identity. Keep the interview at four answers.
 Generate only the guide in `agents/` and preserve any existing add-ons.
 
-Preserve `docs-harness/formal-verification/local/`, the former root
+Preserve `docs-harness/runtime-verification/local/`,
+`docs-harness/formal-verification/local/`, the former root
 `formal-verification/` and existing evidence beside the shared guide.
 Keep personal data ignored. Registry setup is separate from scaffolding.
 For an explicit request follow [consumer setup](../../../docs-harness/formal-verification/README.md#consumer-setup).

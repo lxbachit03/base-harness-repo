@@ -65,6 +65,7 @@ docs-harness/
 │   └── completed/
 ├── project-constraints/
 ├── proposed-constraints/
+├── runtime-verification/
 ├── tickets/
 │   ├── active/
 │   │   └── 01-sample-ticket/
@@ -85,8 +86,8 @@ docs-harness/
 ```
 
 Match all shared folders on disk, including template scaffolds, in any
-order. Exclude [personal storage](formal-verification/README.md#consumer-setup)
-under `formal-verification/local/` from this tree and index.
+order. Exclude private `formal-verification/local/` and
+`runtime-verification/local/` from this tree and index.
 
 ## Routing
 
@@ -160,8 +161,9 @@ domain behavior or User-confirmed context. No `[CONFIRMED]` or
 | :--- | :--- |
 | [harness-improvements/](../harness-improvements/README.md) `[IMPROVE_HARNESS]` | Changing Harness guidance, tools, routing or workflows, or locating a record from `#015`. See completed plans for `#002`–`#014`. |
 | [formal-verification/](formal-verification/README.md) | Selecting checks for a rule, algorithm or workflow, finding models, reviewing freshness or registering evidence. |
+| [runtime-verification/](runtime-verification/README.md) | Checking an environment or a measured effect, replaying saved observations or reviewing their freshness. |
 | [plans/](plans/README.md) | Work spans sessions, contributors or dependencies, or needs recovery. |
-| [plans/active/](plans/active/README.md) | Resuming or coordinating work. None indexed. |
+| [plans/active/](plans/active/README.md) | Resuming or coordinating work. See active plans below. |
 | [plans/completed/](plans/completed/README.md) | Relevant execution history. |
 | [tickets/](tickets/README.md) | `$ticket-solving` or a supplied ticket source. |
 | [tickets/active/](tickets/active/README.md) | Creating, resuming or solving tickets. Default location. |
@@ -171,3 +173,7 @@ domain behavior or User-confirmed context. No `[CONFIRMED]` or
 | [agy-instructions/](agy-instructions/README.md) | Antigravity, step 5. |
 | [onboarding/](onboarding/README.md) | `$onboarding` or one flow. Load only that workspace. |
 | [templates/](templates/README.md) | Creating resources, choosing templates or checking IDs and metadata. Exclude example scaffolds from records. |
+
+## Active plans
+
+- [Reconcile published and local Harness record identities before release](plans/active/1222-reconcile-base-histories.md) — `#231_PLAN_1222`, `PRIORITY: [MEDIUM]`

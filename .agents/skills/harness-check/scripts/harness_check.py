@@ -94,8 +94,9 @@ PRIORITIES = ("[CRITIAL]", "[MEDIUM]", "[NORMAL]")
 REQUIRED_FIELDS = ("ID", "PRIORITY", "TITLE", "CREATED", "STATUS", "REFERENCES")
 # mock-sources/ holds git-ignored clones of other projects for replays.
 PRIVATE_REGISTRY = "docs-harness/formal-verification/local"
+PRIVATE_RUNTIME = "docs-harness/runtime-verification/local"
 OLD_REGISTRY = "formal-verification"
-SKIPPED_DIRS = (".claude/skills", "docs-harness/templates", "mock-sources", PRIVATE_REGISTRY)
+SKIPPED_DIRS = (".claude/skills", "docs-harness/templates", "mock-sources", PRIVATE_REGISTRY, PRIVATE_RUNTIME)
 
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
 INLINE_CODE_RE = re.compile(r"(`+)(.+?)\1")
@@ -1014,7 +1015,7 @@ class Checker:
     def shared_folders(self):
         """Personal models and records are data outside the shared INDEX."""
         for folder, dirs, files in os.walk(self.harness):
-            if self.rel(folder) == "docs-harness/formal-verification":
+            if self.rel(folder).casefold() + "/local" in (PRIVATE_REGISTRY, PRIVATE_RUNTIME):
                 dirs[:] = [d for d in dirs if d.casefold() != "local"]
             yield folder, dirs, files
 

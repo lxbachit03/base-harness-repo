@@ -98,6 +98,19 @@ Lệnh chỉ đọc và giữ nguyên Registry cá nhân cùng `docs-harness/.ba
 Nếu chưa biết phiên bản đã đồng bộ, công cụ sẽ báo xung đột cho tệp có sẵn
 với nội dung khác. Xem [cách chọn mốc so sánh và giới hạn phạm vi](.agents/skills/harness-retro/LOOP.md#preview-a-sync).
 
+## Kiểm chứng hành vi thực tế
+
+Dùng [`$runtime-verification`](.agents/skills/runtime-verification/SKILL.md)
+khi kết luận phụ thuộc vào cấu hình hoặc dữ liệu sau khi chạy chương trình.
+
+> $runtime-verification Kiểm tra trên dữ liệu giả xem giao cùng đơn hai lần có trừ kho hai lần không. Đối chiếu tồn kho trước và sau.
+
+Agent có thể dùng lệnh sẵn có của dự án. Nếu cần giữ kết quả để kiểm tra
+lại, xem [cách lưu và đọc bằng chứng](docs-harness/runtime-verification/README.md).
+Dữ liệu riêng nằm ở `docs-harness/runtime-verification/local/` của từng
+Consumer. Không cần khởi tạo Formal Registry. Lệnh `replay` chấm lại dữ liệu
+đã lưu. Muốn quan sát hành vi sau khi sửa, cần chạy lại chương trình.
+
 ## Dùng Formal Methods trong công việc
 
 Với thay đổi đơn giản, hãy chạy kiểm tra thông thường của dự án. Khi một
