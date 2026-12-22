@@ -1,0 +1,3 @@
+# The YGZ evidence locks hash the original bytes of the shared scorer.
+/.agents/skills/improve-harness/scripts/replay_score.py text eol=lf
+/.claude/skills/improve-harness/scripts/replay_score.py text eol=lf

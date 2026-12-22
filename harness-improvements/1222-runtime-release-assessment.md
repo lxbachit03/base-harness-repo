@@ -47,10 +47,27 @@ working behavior from release readiness.
 
 ## Scope
 
-Base assessment and requested follow-up planning only. Exclude #219
+Original assessment and requested follow-up planning only. Exclude #219
 and consumer-handoffs from the proposed release set. Do not change IDs,
 merge histories, publish, tag, push, update a Consumer or start another
 improvement. The User requested a commit through #225 only.
+
+### 2.2.0 release verification
+
+After [#231](../docs-harness/plans/completed/1222-reconcile-base-histories.md)
+the User authorized stabilization of this release, its commit, annotated
+tag and push, and separate local handoff documents. Keep the original
+assessment below. No WeCopyTrade.BE rehearsal, live installation, #219
+changes or additional features in this release.
+
+The new baseline is a0305f4 on main. A full check passed on the export.
+The six checks for worker-authority.{tla,z3,lean,rocq,replay} and
+harness-permissions.z3 were CURRENT with recorded PASS. None covers
+checkout text conversion or Consumer file selection. On Windows,
+two of eleven offline verifiers rejected the CRLF copy of replay_score.py.
+Restoring the original LF bytes passed both. An isolated 2.1.0 upgrade
+copied the completed plan list but excluded its new plan, breaking the
+link and ID entry. Preserve the local lists and exact locked input.
 
 ## Progress
 
@@ -59,6 +76,11 @@ improvement. The User requested a commit through #225 only.
   and the [separate proposal](../R&D/lauren-software-factory-research/base-history-reconciliation.md).
   Routed [plan #231](../docs-harness/plans/completed/1222-reconcile-base-histories.md).
   This supporting plan is outside the improvement series.
+- 2026-12-22. Reopened the release check after reconciliation. Rebuilt
+  the damaged local split commit graph as a single file. Verify clean
+  exports, protected paths and links on a synthetic 2.1.0 upgrade.
+  A fresh reviewer should identify the correct plan exclusions, preserve
+  Consumer records and recheck both affected offline verifiers.
 
 ## Validation
 
@@ -98,6 +120,25 @@ even though the plan file stays private to Base. Keeping the Consumer
 plan list and omitting that Base-only link reproduced the exact INDEX
 hash tested in #229. The merge still needs human review for real use.
 
+### Release checks after #231
+
+The repaired local commit graph passed Git verification and full fsck.
+With Windows checkout conversion enabled, the exported scorer in both
+trees matched the original LF blob. All eleven offline verifiers passed,
+including #224 and #225 with the original locks. These are saved-data
+checks, not new service runs.
+
+The 2.1.0 synthetic Consumer retained its active and completed lists
+and all project plans. A fresh Astra 6.3 low reviewer independently
+confirmed the 122-copy preview, preserved lists and both fixed verifiers.
+It correctly treated the preview as read-only. No repeated question or
+mistake observed. The coordinator applied the 122 copies only to the
+fixture. Full and session checks passed, both trees matched at 41 skills
+and 348 files, the protected snapshot matched and a second preview had
+zero writes. A changed list failed the protected check. Adding or removing
+a plan link in INDEX required conflict review. No WeCopyTrade.BE copy
+was tested in this release pass.
+
 ## Risks
 
 One checkout can be clean while the union has duplicate records.
@@ -106,7 +147,7 @@ the live refs and document a separate reconciliation plan.
 
 ## Decision and Result
 
-Decision: keep. Close the improvement series at #230 and keep the
-on-demand tool and both routes. Hold publication and live Consumer
-adoption. Reconciliation is a planning item only. No version change,
-branch integration, tag, push or Consumer update was performed.
+Decision: keep. The original assessment closed the series at #230
+and held publication. After #231 and the authorized release checks,
+the on-demand tool and both routes are ready for 2.2.0. The release
+does not authorize or establish a live Consumer upgrade.

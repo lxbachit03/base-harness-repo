@@ -1,5 +1,48 @@
 # Lịch sử phát hành Base Harness
 
+## 2.2.0 — 2026-12-22
+
+Bản này bổ sung hai skill, nâng tổng số lên 41. Định dạng JSON của
+Harness Check vẫn ở phiên bản 1.
+
+### Thay đổi
+
+- [Runtime Verification](docs-harness/runtime-verification/README.md)
+  đối chiếu cấu hình và kết quả thực thi với tiêu chí đã xác định. Dùng
+  `check` để đo, `replay` để đánh giá lại bằng chứng đã lưu. Khi cần,
+  [giải ticket](docs-harness/tickets/README.md#runtime-evidence-when-solving)
+  và [cải tiến Harness](.agents/skills/improve-harness/SKILL.md#3-exercise-the-changed-behavior)
+  gọi cùng quy trình. Không bắt buộc tạo Registry hoặc lưu kết quả.
+- [Visual Explainer](.agents/skills/visual-explainer/SKILL.md) dựng báo cáo HTML
+  khi được yêu cầu. Codex có [hướng dẫn chọn model nghiên cứu](docs-harness/RESEARCHER.md),
+  [lịch sử nghiên cứu](research-history/README.md) và
+  [phép đo đối chứng](benchmarks/README.md). Cập nhật cách gọi
+  [agent-desktop](docs-harness/DESKTOP-CONTROL.md) trên Windows.
+- [Bảng tra cứu theo revision](R&D/lauren-software-factory-research/base-history-reconciliation.md)
+  giữ #212–#214 cho YGZ. Ba hồ sơ từng mang các số này ở `b801fa7`
+  hiện là #232–#234.
+- Bản xuất Git giữ LF cho cả hai bản `replay_score.py` để tái hiện
+  kết quả #224 và #225 trên Windows. Các mã băm gốc được giữ nguyên.
+
+### Nâng cấp từ 2.1.0
+
+1. Dùng Base sạch từ tag `2.2.0` và
+   [công cụ xem trước của bản đích](.agents/skills/harness-retro/LOOP.md#preview-a-sync).
+   So sánh với mốc Base thực tế của Consumer và kiểm tra các chỉnh sửa riêng.
+2. Giữ nguyên hai thư mục `docs-harness/plans/active/` và
+   `docs-harness/plans/completed/`, kể cả README. Giữ các liên kết kế hoạch
+   riêng khi gộp INDEX. Chỉ hướng dẫn chung trong `docs-harness/plans/README.md`
+   thuộc diện đồng bộ của thư mục kế hoạch.
+3. Bảo vệ dữ liệu cá nhân dưới `docs-harness/runtime-verification/local/`
+   và `docs-harness/formal-verification/local/`. Không sao chép kho nghiên
+   cứu, benchmark hoặc tệp cấu hình Git của Base sang dự án.
+4. Sao lưu trước khi ghi. Kiểm tra bằng cùng checker trước và sau nâng cấp,
+   đối chiếu các tệp được bảo vệ bằng `--before` và xác nhận hai cây skill
+   nếu cài cả hai. Chỉ ghi mốc mới sau khi nghiệm thu.
+
+Đã thử nâng cấp trên Consumer giả lập từ 2.1.0. Mỗi dự án cần đối chiếu
+mốc đã cài và các tùy chỉnh của chính mình trước khi áp dụng.
+
 ## 2.1.0 — 2026-12-20
 
 Bản này giúp agent chọn đúng hướng dẫn theo nhiệm vụ và đối chiếu yêu cầu

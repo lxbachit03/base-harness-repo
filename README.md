@@ -1,6 +1,6 @@
-# Base Harness Repository 2.1.0
+# Base Harness Repository 2.2.0
 
-Xem [thay đổi và lưu ý nâng cấp 2.1.0](CHANGELOG.md#210--2026-12-20).
+Xem [thay đổi và lưu ý nâng cấp 2.2.0](CHANGELOG.md#220--2026-12-22).
 
 `docs-harness/` là context của repo dành cho AI agent: nguồn bằng chứng, quy tắc
 làm việc, kế hoạch, ticket và kiến thức domain. Bắt đầu từ
@@ -97,7 +97,9 @@ python -I .agents/skills/harness-retro/scripts/sync_guard.py "E:\du-an\consumer"
 
 Bạn cũng có thể yêu cầu `$harness-retro Lập kế hoạch đồng bộ từ Base Harness sang E:\du-an\consumer`.
 Công cụ đề xuất tệp cần sao chép, ghép thay đổi, giữ nguyên hoặc xử lý xung đột.
-Lệnh chỉ đọc và giữ nguyên Registry cá nhân cùng `docs-harness/.base-revision`.
+Lệnh chỉ đọc. Dùng công cụ của bản đích để giữ nguyên dữ liệu kiểm chứng
+cá nhân và hai danh sách kế hoạch của Consumer. Chỉ cập nhật
+`docs-harness/.base-revision` sau khi nghiệm thu bản cài thực tế.
 Nếu chưa biết phiên bản đã đồng bộ, công cụ sẽ báo xung đột cho tệp có sẵn
 với nội dung khác. Xem [cách chọn mốc so sánh và giới hạn phạm vi](.agents/skills/harness-retro/LOOP.md#preview-a-sync).
 
