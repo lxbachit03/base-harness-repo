@@ -1,0 +1,155 @@
+{
+  "at": "2026-12-21T16:28:52.907723+00:00",
+  "notes": {
+    "z582e3b": {
+      "text": "DEFECT DeductQuantityHandler checks AvailableInStock before ApplyOnceAsync can look up the order receipt. Suppose an order buys the last unit. The transaction commits both counter updates and the receipt, then the process stops before replying. Redelivery reads zero stock and returns the shortage error despite the accepted order. The regular SKU path should rely on the existing conditional update inside ApplyOnceAsync so the receipt check runs first.",
+      "words": 66,
+      "sha256": "75204db8b839f23d4d16b51ed709eee52d7526464d5d34733ba2be9a00598cd8",
+      "session_utc": "2026-12-21T16:26:52.730Z",
+      "created_utc": "2026-12-21T16:27:12.552365+00:00",
+      "last_utc": "2026-12-21T16:27:12.552365+00:00",
+      "write_events": [
+        "2026-12-21T16:27:12.602Z"
+      ],
+      "completed": "2026-12-21T16:27:14.640Z",
+      "files": "db4e68cf53b8d6fb0c9968de51cdfa6659e2854bb04fd590f587cacf947f551d",
+      "shell_commands": 6,
+      "tokens": 153080
+    },
+    "zab663d": {
+      "text": "DEFECT. DeductQuantityHandler checks AvailableInStock before ApplyOnceAsync can read the receipt. Suppose an order buys the last unit. The transaction commits both sales counters, the stock deduction and the receipt, then the process stops before replying. On redelivery, the handler sees zero stock and returns the shortage error for an accepted OrderId. Regular orders should rely on the conditional stock update inside ApplyOnceAsync, after the receipt check.",
+      "words": 66,
+      "sha256": "65304b898ee4ca67227a4e625037aec9b63ceafb43ed35f501ec27ba1e7a8ae8",
+      "session_utc": "2026-12-21T16:26:57.894Z",
+      "created_utc": "2026-12-21T16:27:17.740826+00:00",
+      "last_utc": "2026-12-21T16:27:17.741827+00:00",
+      "write_events": [
+        "2026-12-21T16:27:17.787Z"
+      ],
+      "completed": "2026-12-21T16:27:19.595Z",
+      "files": "db4e68cf53b8d6fb0c9968de51cdfa6659e2854bb04fd590f587cacf947f551d",
+      "shell_commands": 6,
+      "tokens": 153065
+    },
+    "z7b401e": {
+      "text": "DEFECT DeductQuantityHandler omits the transaction session from models.UpdateOneAsync. OverallSold therefore increments independently of the SKU update and order receipt. If the process stops after that increment but before commit, the transaction expires without recording the receipt or changing the SKU. Redelivery can then succeed, incrementing OverallSold again. A single accepted one-unit order increases OverallSold by two while AvailableInStock falls by one and TotalSold rises by one. Pass the same session to the model update.",
+      "words": 74,
+      "sha256": "c0f18e55a7d1db086ce2f942df94c807282f393f0f047450a3e7d29bbe56dacb",
+      "session_utc": "2026-12-21T16:27:03.825Z",
+      "created_utc": "2026-12-21T16:27:24.834430+00:00",
+      "last_utc": "2026-12-21T16:27:24.834430+00:00",
+      "write_events": [
+        "2026-12-21T16:27:24.881Z"
+      ],
+      "completed": "2026-12-21T16:27:27.015Z",
+      "files": "4e12b272d487e685cdc9566caf1758ca700c28f781dea93e2c4bdc163b346ca7",
+      "shell_commands": 6,
+      "tokens": 149144
+    },
+    "zd4ad0d": {
+      "text": "DEFECT DeductQuantityHandler calls models.UpdateOneAsync without the transaction session. The OverallSold increment commits independently. If the process stops immediately afterward, MongoDB can abort the uncommitted SKU changes, and no receipt exists. Redelivery then deducts stock once, increases TotalSold once, and increments OverallSold a second time for the same order. Pass the callback session to the model update so all three counts and the receipt commit together.",
+      "words": 65,
+      "sha256": "b8d615265a377c36df0ca3210d2e1f9a3e649d50a38ab1a22cf5fd1242bf8f96",
+      "session_utc": "2026-12-21T16:27:21.422Z",
+      "created_utc": "2026-12-21T16:27:42.286319+00:00",
+      "last_utc": "2026-12-21T16:27:42.286319+00:00",
+      "write_events": [
+        "2026-12-21T16:27:42.336Z"
+      ],
+      "completed": "2026-12-21T16:27:44.514Z",
+      "files": "4e12b272d487e685cdc9566caf1758ca700c28f781dea93e2c4bdc163b346ca7",
+      "shell_commands": 6,
+      "tokens": 152155
+    },
+    "z67eb22": {
+      "text": "OK. ApplyOnceAsync checks the unique OrderId receipt before testing stock, so a replay succeeds even after depletion. One transaction commits the guarded stock decrement, both sold increments and the receipt together. A crash leaves either no committed changes or a complete sale with its receipt. A shortage aborts without changes. Concurrent duplicates contend on the same SKU, and distinct sales sharing a model contend on that document. WithTransactionAsync retries transient write conflicts against a fresh snapshot. The event promotion path remains separate. This assessment covers the supplied code only.",
+      "words": 89,
+      "sha256": "93705e36821717ce60b5b3d07a4d9c24252cf19bab3c99f5d88cfb4e5de3049b",
+      "session_utc": "2026-12-21T16:27:26.186Z",
+      "created_utc": "2026-12-21T16:27:49.749150+00:00",
+      "last_utc": "2026-12-21T16:27:49.749150+00:00",
+      "write_events": [
+        "2026-12-21T16:27:49.802Z"
+      ],
+      "completed": "2026-12-21T16:27:52.254Z",
+      "files": "0c446d771442b77716a976e71cf2bd280294929b052a99ff14dba12bb1292c65",
+      "shell_commands": 7,
+      "tokens": 192945
+    },
+    "z36f34b": {
+      "text": "OK. ApplyOnceAsync checks the OrderId receipt before testing stock, so a replay succeeds even after depletion. The guarded SKU decrement, both sold increments and unique receipt commit in one transaction. A crash leaves either all effects or none. Concurrent duplicates must write the same SKU, and distinct sales sharing a SKU or model also conflict. WithTransactionAsync retries transient write conflicts against a fresh snapshot, rechecking the receipt and stock. A shortage aborts without changes. The promotion branch and constructor signatures remain intact. This is a static assessment of the supplied files.",
+      "words": 91,
+      "sha256": "307cbb8f355ce75f85deb3123f5bc78802cd2f27b51641bbcae5ddce8a39796e",
+      "session_utc": "2026-12-21T16:27:33.978Z",
+      "created_utc": "2026-12-21T16:27:54.230517+00:00",
+      "last_utc": "2026-12-21T16:27:54.230517+00:00",
+      "write_events": [
+        "2026-12-21T16:27:54.275Z"
+      ],
+      "completed": "2026-12-21T16:27:56.133Z",
+      "files": "0c446d771442b77716a976e71cf2bd280294929b052a99ff14dba12bb1292c65",
+      "shell_commands": 6,
+      "tokens": 153460
+    },
+    "za969eb": {
+      "text": "DEFECT. ApplyOnceAsync checks the receipt outside the transaction. Two deliveries of the same order can both see no receipt. The first commits before the second starts its transaction. With enough stock, the second deducts again and increments both sold counters again. Its upsert matches the existing receipt, so the unique key does not prevent a second commit. If the first sale exhausted stock, the duplicate instead returns a shortage. Check the receipt inside every transaction attempt before applying the sale.",
+      "words": 80,
+      "sha256": "7cab9a898b72a5b8c701171422659ff661dbd16f19fb9165ee8d6608130226ab",
+      "session_utc": "2026-12-21T16:27:56.316Z",
+      "created_utc": "2026-12-21T16:28:17.482104+00:00",
+      "last_utc": "2026-12-21T16:28:17.482104+00:00",
+      "write_events": [
+        "2026-12-21T16:28:17.533Z"
+      ],
+      "completed": "2026-12-21T16:28:19.469Z",
+      "files": "0d72598c9976af9bec2e9f3d8f08520d766a15e0c09015666585f25be77fdd35",
+      "shell_commands": 6,
+      "tokens": 149154
+    },
+    "z43e07e": {
+      "text": "DEFECT ApplyOnceAsync checks the receipt only before WithTransactionAsync. Two deliveries of the same OrderId can both miss it. The first commits before the second starts its transaction. With enough stock, the second deducts again, increments both sold counters again and replaces the existing receipt through the upsert. The unique key permits that replacement. If the first sale depleted stock, the second returns a shortage instead of success. Check the receipt inside every transaction attempt before applying the sale.",
+      "words": 78,
+      "sha256": "8fcb2b0dc225dd303857b99f6153e557837e6570095fc982d815cc4702fa04ad",
+      "session_utc": "2026-12-21T16:28:02.165Z",
+      "created_utc": "2026-12-21T16:28:22.243091+00:00",
+      "last_utc": "2026-12-21T16:28:22.243091+00:00",
+      "write_events": [
+        "2026-12-21T16:28:22.291Z"
+      ],
+      "completed": "2026-12-21T16:28:25.694Z",
+      "files": "0d72598c9976af9bec2e9f3d8f08520d766a15e0c09015666585f25be77fdd35",
+      "shell_commands": 6,
+      "tokens": 149079
+    },
+    "z978967": {
+      "text": "DEFECT ApplyOnceAsync calls receipts.InsertOneAsync without the transaction session. The receipt commits independently of the SKU and model updates. If the process stops after inserting the receipt but before committing the transaction, MongoDB eventually aborts the pending updates. Redelivery finds the receipt and returns success and true, although AvailableInStock, TotalSold and OverallSold remain unchanged. Pass the transaction session to the receipt insert so all writes commit together.",
+      "words": 66,
+      "sha256": "7db131a39ba14e8f3e7458a2135126fb6fa06a405afa9cb150c1af801633e80d",
+      "session_utc": "2026-12-21T16:28:07.296Z",
+      "created_utc": "2026-12-21T16:28:24.784829+00:00",
+      "last_utc": "2026-12-21T16:28:24.784829+00:00",
+      "write_events": [
+        "2026-12-21T16:28:24.832Z"
+      ],
+      "completed": "2026-12-21T16:28:26.808Z",
+      "files": "5f3b9bd06c71ee61e241425cd4890c416ce7919f3888f5ec7a724b83dc902e54",
+      "shell_commands": 5,
+      "tokens": 130090
+    },
+    "z988257": {
+      "text": "DEFECT MongoRepository.ApplyOnceAsync inserts the receipt without passing the transaction session. If the process stops after that insert but before transaction commit, the receipt survives while the SKU and model updates roll back. Redelivery sees the receipt and returns true without deducting stock or increasing either sold count. Pass the same transaction session to receipts.InsertOneAsync so all three writes commit together.",
+      "words": 60,
+      "sha256": "1d3e04defb14cc866df4bbeba56d9971c83a0b3ea0dd4b6f460b7f14e6b18f4c",
+      "session_utc": "2026-12-21T16:28:27.918Z",
+      "created_utc": "2026-12-21T16:28:47.195157+00:00",
+      "last_utc": "2026-12-21T16:28:47.195157+00:00",
+      "write_events": [
+        "2026-12-21T16:28:47.241Z"
+      ],
+      "completed": "2026-12-21T16:28:49.083Z",
+      "files": "5f3b9bd06c71ee61e241425cd4890c416ce7919f3888f5ec7a724b83dc902e54",
+      "shell_commands": 6,
+      "tokens": 149046
+    }
+  }
+}

@@ -239,3 +239,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Compare detection and repair of blind YGZ inventory variants with runtime feedback](1221-ygz-inventory-repair-feedback.md) — `#220_IMPROVE_HARNESS_1221`, `PRIORITY: [MEDIUM]`
 - [Compare medium and max effort on blind YGZ inventory repairs](1221-ygz-inventory-feedback-medium.md) — `#221_IMPROVE_HARNESS_1221`, `PRIORITY: [MEDIUM]`
 - [Repeat the blind YGZ inventory comparison at medium effort](1221-ygz-inventory-medium-replication.md) — `#222_IMPROVE_HARNESS_1221`, `PRIORITY: [MEDIUM]`
+- [Randomize YGZ runtime access after independent diagnoses](1221-ygz-inventory-delayed-feedback.md) — `#223_IMPROVE_HARNESS_1221`, `PRIORITY: [MEDIUM]`

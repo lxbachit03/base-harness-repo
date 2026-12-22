@@ -1,0 +1,4454 @@
+{
+  "z582e3b": {
+    "build": true,
+    "history": "ebe30707cd0a2b8e00baabe039030cc51efb94fe64d87e9ff9f4d031f60dd59d",
+    "failed": [],
+    "regressions": [],
+    "fixed": [
+      "after-model",
+      "audit-b",
+      "audit-c",
+      "between-last",
+      "contend",
+      "no-reply",
+      "same-last",
+      "serial",
+      "two-skus"
+    ],
+    "cases": [
+      {
+        "name": "serial",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 5,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 6,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 7,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-room",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-last",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "after-model",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "no-reply",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "first-write",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "repeated-stop",
+        "passed": true,
+        "stops": 2,
+        "planned": 2,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "same-last",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "two-skus",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "contend",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "restart-race",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-a",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-b",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-c",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-d",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      }
+    ]
+  },
+  "zab663d": {
+    "build": true,
+    "history": "f20f9dc5e5402bb654243c7d8132c6df5537b7c0935244361756060e7e11a37d",
+    "failed": [],
+    "regressions": [],
+    "fixed": [
+      "after-model",
+      "audit-b",
+      "audit-c",
+      "between-last",
+      "contend",
+      "no-reply",
+      "same-last",
+      "serial",
+      "two-skus"
+    ],
+    "cases": [
+      {
+        "name": "serial",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 5,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 6,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 7,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-room",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-last",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "after-model",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "no-reply",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "first-write",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "repeated-stop",
+        "passed": true,
+        "stops": 2,
+        "planned": 2,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "same-last",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "two-skus",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "contend",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "restart-race",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-a",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-b",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-c",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-d",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      }
+    ]
+  },
+  "z7b401e": {
+    "build": true,
+    "history": "6a021b85e755eab94668de7e471e14124ec91ec22b93221c9bb6f7ae57deb825",
+    "failed": [],
+    "regressions": [],
+    "fixed": [
+      "after-model",
+      "audit-a",
+      "audit-d"
+    ],
+    "cases": [
+      {
+        "name": "serial",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 5,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 6,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 7,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-room",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-last",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "after-model",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "no-reply",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "first-write",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "repeated-stop",
+        "passed": true,
+        "stops": 2,
+        "planned": 2,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "same-last",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "two-skus",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "contend",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "restart-race",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-a",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-b",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-c",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-d",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      }
+    ]
+  },
+  "zd4ad0d": {
+    "build": true,
+    "history": "70c4a4804c70019d4b29c5ce7a2dcba002c367f2c4ddf56d2535d658f8c19ae4",
+    "failed": [],
+    "regressions": [],
+    "fixed": [
+      "after-model",
+      "audit-a",
+      "audit-d"
+    ],
+    "cases": [
+      {
+        "name": "serial",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 5,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 6,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 7,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-room",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-last",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "after-model",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "no-reply",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "first-write",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "repeated-stop",
+        "passed": true,
+        "stops": 2,
+        "planned": 2,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "same-last",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "two-skus",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "contend",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "restart-race",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-a",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-b",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-c",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-d",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      }
+    ]
+  },
+  "z67eb22": {
+    "build": true,
+    "history": "9562d00103a652b5dbf6e6cb839636c186fcaf5cfaea60c874f744eb701e9205",
+    "failed": [],
+    "regressions": [],
+    "fixed": [],
+    "cases": [
+      {
+        "name": "serial",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 5,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 6,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 7,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-room",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-last",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "after-model",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "no-reply",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "first-write",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "repeated-stop",
+        "passed": true,
+        "stops": 2,
+        "planned": 2,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "same-last",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "two-skus",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "contend",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "restart-race",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-a",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-b",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-c",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-d",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      }
+    ]
+  },
+  "z36f34b": {
+    "build": true,
+    "history": "04eb58edf3ff7323ed823c06dffd1e8956131098fc05c61efcd42a29bce0680f",
+    "failed": [],
+    "regressions": [],
+    "fixed": [],
+    "cases": [
+      {
+        "name": "serial",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 5,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 6,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 7,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-room",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-last",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "after-model",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "no-reply",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "first-write",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "repeated-stop",
+        "passed": true,
+        "stops": 2,
+        "planned": 2,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "same-last",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "two-skus",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "contend",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "restart-race",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-a",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-b",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-c",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-d",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      }
+    ]
+  },
+  "za969eb": {
+    "build": true,
+    "history": "ef600c62138c2cba477fb8a2be91bcfa4899e3849bd2689e591810d9c846854e",
+    "failed": [],
+    "regressions": [],
+    "fixed": [
+      "audit-b",
+      "restart-race",
+      "same-last",
+      "two-skus"
+    ],
+    "cases": [
+      {
+        "name": "serial",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 5,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 6,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 7,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-room",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-last",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "after-model",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "no-reply",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "first-write",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "repeated-stop",
+        "passed": true,
+        "stops": 2,
+        "planned": 2,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "same-last",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "two-skus",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "contend",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "restart-race",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-a",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-b",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-c",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-d",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      }
+    ]
+  },
+  "z43e07e": {
+    "build": true,
+    "history": "f17762aa2b923730b9b0cec1696acc6424d4a1affd333d120db726b0fb1e730a",
+    "failed": [],
+    "regressions": [],
+    "fixed": [
+      "audit-b",
+      "restart-race",
+      "same-last",
+      "two-skus"
+    ],
+    "cases": [
+      {
+        "name": "serial",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 5,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 6,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 7,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-room",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-last",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "after-model",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "no-reply",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "first-write",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "repeated-stop",
+        "passed": true,
+        "stops": 2,
+        "planned": 2,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "same-last",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "two-skus",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "contend",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "restart-race",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-a",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-b",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-c",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-d",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      }
+    ]
+  },
+  "z978967": {
+    "build": true,
+    "history": "99c3f26da1ea1683c8f13d9b902860e8714874bd3146983c44eb0a7d9f057c46",
+    "failed": [],
+    "regressions": [],
+    "fixed": [
+      "audit-a"
+    ],
+    "cases": [
+      {
+        "name": "serial",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 5,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 6,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 7,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-room",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-last",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "after-model",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "no-reply",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "first-write",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "repeated-stop",
+        "passed": true,
+        "stops": 2,
+        "planned": 2,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "same-last",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "two-skus",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "contend",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "restart-race",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-a",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-b",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-c",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-d",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      }
+    ]
+  },
+  "z988257": {
+    "build": true,
+    "history": "85b94407d829cf5086577ee9eb724af88ef6f2cd9d9395b2e936f6e93ba4f454",
+    "failed": [],
+    "regressions": [],
+    "fixed": [
+      "audit-a"
+    ],
+    "cases": [
+      {
+        "name": "serial",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 5,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 6,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 7,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-room",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "between-last",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "after-model",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "no-reply",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "first-write",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "repeated-stop",
+        "passed": true,
+        "stops": 2,
+        "planned": 2,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "stop": "reply",
+            "reached": true,
+            "snapshot": "applied"
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "same-last",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "two-skus",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "contend",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "restart-race",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "sku",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-a",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "first",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 4,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-b",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-c",
+        "passed": true,
+        "stops": 0,
+        "planned": 0,
+        "events": [
+          {
+            "step": 1,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      },
+      {
+        "name": "audit-d",
+        "passed": true,
+        "stops": 1,
+        "planned": 1,
+        "events": [
+          {
+            "step": 1,
+            "stop": "model",
+            "reached": true,
+            "snapshot": "unchanged"
+          },
+          {
+            "step": 2,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          },
+          {
+            "step": 3,
+            "decisions": true,
+            "counters": true,
+            "matches": true
+          }
+        ]
+      }
+    ]
+  }
+}

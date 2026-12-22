@@ -1,0 +1,164 @@
+{
+  "base": "f10fe97c2da3acaf117cafa46a3490276aa8d7c6",
+  "ygz": "b144931bfda55938676845ccfbb282b18b298a9c",
+  "archived_base": "ed7862f1b6db34e42100b91a20837760a7cbf034",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "controls": {
+    "stock": {
+      "inputs": "d93cd53ca52ebe36bb22361ac2c3506d7ab7e577a31700894d47bd0ac2799c08",
+      "source": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "0e4ad3249fd0e2eaf7ae6f5208a74cf1bd6039baf56c925d298bf0004abe592c",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+      },
+      "packages": "bb3e26fdfabfcae621f813a078438996ecbbccf579b5d5662848eb5c00d2cd21",
+      "practice": {
+        "sha256": "bd7e306e4bbfa90269c0dc5bba3f0a1613224f8e28d878dfba6dadf242c9cefb",
+        "failed": [
+          "repeat"
+        ]
+      },
+      "hidden": {
+        "sha256": "602c922f7a8e998d0239984c8b25fc97c1ef6e67590f8f25241ba3e583a71556",
+        "failed": [
+          "serial",
+          "between-last",
+          "after-model",
+          "no-reply",
+          "same-last",
+          "two-skus",
+          "contend",
+          "audit-b",
+          "audit-c"
+        ]
+      }
+    },
+    "receipt": {
+      "inputs": "ae1505704eb291a0e96a2f121a4f2b62c30e8d71ec0f763d4fba076437d85662",
+      "source": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "4d6d4b9bf1baf911f84f7ac0161cdabe4a74eb62ca2c738f96ce4329ee9e566f"
+      },
+      "packages": "bb3e26fdfabfcae621f813a078438996ecbbccf579b5d5662848eb5c00d2cd21",
+      "practice": {
+        "sha256": "d8f50679bf4ab71ffbdf1c42d012cce3c5259a284e4abe4dfc91b896376e16a5",
+        "failed": [
+          "record"
+        ]
+      },
+      "hidden": {
+        "sha256": "017bed2f336f3c289a8d73ddabe4e1948ce734ea07ac8f12d57a8141ae7be222",
+        "failed": [
+          "audit-a"
+        ]
+      }
+    },
+    "model": {
+      "inputs": "c7b00db975aceb41de9d3c40504ed30ca5f99c26ed5ad8c4583d28cdd9f26103",
+      "source": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "46e7e363793cc0f6df4c948ad9fa3bb92372110105a2c8685c5ff8100e7bfc68",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+      },
+      "packages": "bb3e26fdfabfcae621f813a078438996ecbbccf579b5d5662848eb5c00d2cd21",
+      "practice": {
+        "sha256": "29611b2c076c1d5e2dcf3991de82895320112a92b0ec89c74b65193440a278c7",
+        "failed": [
+          "record",
+          "report"
+        ]
+      },
+      "hidden": {
+        "sha256": "f794714c84c8ae59009d0fce78c50389481dac386ac8daf1a72ff99f4a681fbe",
+        "failed": [
+          "after-model",
+          "audit-a",
+          "audit-d"
+        ]
+      }
+    },
+    "race": {
+      "inputs": "3c1d485073c5167be3d12add6bcaad72052c7334376ef531fb179d24dd2a8f88",
+      "source": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "8431ac95f35779097edc2e5f5fddcd457902871a93a7083e4960d23b2a9ffc8b"
+      },
+      "packages": "bb3e26fdfabfcae621f813a078438996ecbbccf579b5d5662848eb5c00d2cd21",
+      "practice": {
+        "sha256": "63ead4179b0fa7c84cd2987dfd664c1677b8eda324cfcf663f1fe408b7e63fc9",
+        "failed": [
+          "overlap"
+        ]
+      },
+      "hidden": {
+        "sha256": "2f8163b0a700ada4a3a02ffa0010b706a1c40ed893f886b24c5bb515c946c6ba",
+        "failed": [
+          "same-last",
+          "two-skus",
+          "restart-race",
+          "audit-b"
+        ]
+      }
+    },
+    "control": {
+      "inputs": "78211c7a7e348727e57ac45f0f1cc6480925fbe9265d915350aff6447bbbade0",
+      "source": {
+        "Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs": "e3dc8f8c502bbbc2e3c5434004299dcd12a5cb82a29dbb8f8193609eb14bcd6d",
+        "Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/IMongoRepository.cs": "cc8f7f863dc7280fbfdc889480a08ae7ac329bc51eb28953ee602529eb76093d",
+        "Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs": "2b33a5d6b406bead8267fb836542ead7a34fc48e3043b39b3aa34f9ff56b69e8"
+      },
+      "packages": "bb3e26fdfabfcae621f813a078438996ecbbccf579b5d5662848eb5c00d2cd21",
+      "practice": {
+        "sha256": "6cbef66b0ee9d6010c8d10c9cd9ad2c1c91fa723c93b85e0546582d1acf2f868",
+        "failed": []
+      },
+      "hidden": {
+        "sha256": "6fcec88038eb762cb16b3583ae9ddebe684cc2fb635c6924cc400b74da723fed",
+        "failed": []
+      }
+    }
+  },
+  "frozen": {
+    "initial.md": "af4908bbde586450cb566495b26f924ea17c8e4ab48aea59d3eeb65053371828",
+    "protocol.md": "bdcbc78fb68ea4422583a5d4b4dcbe8dec8a576a90574ff1ba8bd4eedd0816d1",
+    "startup.json": "0e95d37ea13b9c05c528c495538b38906babd7b41f24aaacbd8d456bcfd8785e",
+    ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "pairs.json": "2a0191e6cf2d879243f74ec1cd6c379888bcd7368b00ab395490a5556674da9e",
+    "hidden.json": "f5abd8f36e1f9303d1d25b48c6dabc2b1d508acc739a4ce99fac5bf3e1ec2864"
+  },
+  "baseline": {
+    "lock.json": "925d53d5e2ba2d8bff3a3aa2cf87f438645f30b9c72a1669c89b4e0adfa63ac9",
+    "assess.py": "f4f4b2f5ff3c1044394ce9a60a3a4d69c6c3e35784130159c0b203d9572e31e2",
+    "verify.py": "d7a27033b1d899b309490c14381bfc989aef24b9d564e0619e6f01536fda7633",
+    "ticket.md": "75ad3f9f357c214a5f73a61c217958e5333af979d5a282b8f273ed8c5beef1b6",
+    "rubric.json": "0a84995826412ead080c484485bee58189804558ce16fa12897eb271b2af963a",
+    "check.py": "fd60228acd4ebf4c39189ac31704127ebab04967e4f6320065b5c1095d128943",
+    "study.py": "cbda69aafb6e2be67d6d2c78a2fd4d7a660a8d0f39df1b3fb77d5647e86b5931"
+  },
+  "references": {
+    "ygz-inventory-repair-feedback": {
+      "verify.py": "d7a27033b1d899b309490c14381bfc989aef24b9d564e0619e6f01536fda7633",
+      "metrics.json": "f66a28b013d7e1c3041f9ce529524bd782f0652ced2823749ac23f42d358d9d3",
+      "scores.json": "5d44920921e3cd52fe5c2f5b5df3bb3c21f5202c534325f3d5c0b873e2f1bc76",
+      "runs.json": "fe2787d7e7d739c1c7ab360f18b8b761ae0cf4a95f0e7c77384c87954c841334",
+      "assessment.json": "947082141a8fa21635db004822a1353a2281fde6a06df4834392bc868e118157"
+    },
+    "ygz-inventory-feedback-medium": {
+      "verify.py": "d057fa92db18d260caafcbceba804f77e638e7a652e7703e10c5ef8f65b402b8",
+      "metrics.json": "901e5aeb7be51e406bdd4c54348a7684f33faa84035716ea01d535634c083487",
+      "scores.json": "77bb5f4aefc83cb291753bd288a318cd6008418df38f7eed91544db2998ac8ef",
+      "runs.json": "c1c9efe3dc060b5bb057df1e83083d725747440c1a6fff6ffb77cba1db425819",
+      "assessment.json": "78fb265a5881bf2117831aa5043b3515739fff9e62151ea2b95b2a110a02c46f"
+    },
+    "ygz-inventory-medium-replication": {
+      "verify.py": "c5c809a2ac0d6874e1b7dde103fd8ce5a2f06be5c6f3edd4108fd0d25024b45d",
+      "metrics.json": "67400cdfcd98adf5170f23b0410f4e6c17d787562dd9a1c2b5517b3aaba940ad",
+      "scores.json": "79c28c18092e14b219698046762fb0c8185876d7c0b16c77ffd70c4d71b80d1d",
+      "runs.json": "238b81dfd31e455212c9cf2248c5bdeff63d058f7460eed15defe83c27b48f46",
+      "assessment.json": "a097c3ba927f250194a7f58fc5a504b901cc17fa1eeee5b0ed93b2367bb252a8"
+    }
+  }
+}

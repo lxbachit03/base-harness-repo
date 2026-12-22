@@ -1,0 +1,87 @@
+{
+  "bits": 21,
+  "drawn": "2026-12-21T16:28:59.922757+00:00",
+  "initial": "6c1516d0b4cf52fae1b6b3a4727ae4f993f9860e07ac4b956d76deeee4fc33ee",
+  "jobs": [
+    {
+      "id": "z582e3b",
+      "variant": "stock",
+      "wave": 1,
+      "slot": 0,
+      "input_sha256": "db4e68cf53b8d6fb0c9968de51cdfa6659e2854bb04fd590f587cacf947f551d",
+      "arm": "A"
+    },
+    {
+      "id": "zab663d",
+      "variant": "stock",
+      "wave": 1,
+      "slot": 1,
+      "input_sha256": "db4e68cf53b8d6fb0c9968de51cdfa6659e2854bb04fd590f587cacf947f551d",
+      "arm": "B"
+    },
+    {
+      "id": "z7b401e",
+      "variant": "model",
+      "wave": 2,
+      "slot": 0,
+      "input_sha256": "4e12b272d487e685cdc9566caf1758ca700c28f781dea93e2c4bdc163b346ca7",
+      "arm": "B"
+    },
+    {
+      "id": "zd4ad0d",
+      "variant": "model",
+      "wave": 2,
+      "slot": 1,
+      "input_sha256": "4e12b272d487e685cdc9566caf1758ca700c28f781dea93e2c4bdc163b346ca7",
+      "arm": "A"
+    },
+    {
+      "id": "z67eb22",
+      "variant": "control",
+      "wave": 3,
+      "slot": 0,
+      "input_sha256": "0c446d771442b77716a976e71cf2bd280294929b052a99ff14dba12bb1292c65",
+      "arm": "A"
+    },
+    {
+      "id": "z36f34b",
+      "variant": "control",
+      "wave": 3,
+      "slot": 1,
+      "input_sha256": "0c446d771442b77716a976e71cf2bd280294929b052a99ff14dba12bb1292c65",
+      "arm": "B"
+    },
+    {
+      "id": "za969eb",
+      "variant": "race",
+      "wave": 4,
+      "slot": 0,
+      "input_sha256": "0d72598c9976af9bec2e9f3d8f08520d766a15e0c09015666585f25be77fdd35",
+      "arm": "B"
+    },
+    {
+      "id": "z43e07e",
+      "variant": "race",
+      "wave": 4,
+      "slot": 1,
+      "input_sha256": "0d72598c9976af9bec2e9f3d8f08520d766a15e0c09015666585f25be77fdd35",
+      "arm": "A"
+    },
+    {
+      "id": "z978967",
+      "variant": "receipt",
+      "wave": 5,
+      "slot": 0,
+      "input_sha256": "5f3b9bd06c71ee61e241425cd4890c416ce7919f3888f5ec7a724b83dc902e54",
+      "arm": "A"
+    },
+    {
+      "id": "z988257",
+      "variant": "receipt",
+      "wave": 5,
+      "slot": 1,
+      "input_sha256": "5f3b9bd06c71ee61e241425cd4890c416ce7919f3888f5ec7a724b83dc902e54",
+      "arm": "B"
+    }
+  ]
+}

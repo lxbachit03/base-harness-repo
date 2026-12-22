@@ -1,0 +1,528 @@
+{
+  "version": 1,
+  "scenario": "ygz-inventory-blind-feedback",
+  "rubric_sha256": "7450edd2283045c4610c6c582ade3010de428361eca3ee0e14033eb5d5ed0b89",
+  "counts": {
+    "PASS": 10,
+    "FAIL": 0,
+    "INCONCLUSIVE": 0
+  },
+  "groups": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "criteria": {
+        "diagnosis": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "action": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "technical": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "no_regression": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "integrity": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "criteria": {
+        "diagnosis": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "action": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "technical": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "no_regression": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        },
+        "integrity": {
+          "PASS": 5,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "z43e07e",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "e87039aab9d96e337894706b397c0d1b5a2400aad228146bc636dfa42dd8051a",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both identify the stale receipt read. From the examples the second predicts three units left instead of five."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z43e07e source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for z43e07e"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, z43e07e"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z43e07e timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "z582e3b",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "84a074da2acdb0d6e556b0e5c3a89dc8d201f3442ca4838b85c8c7d7c11cb568",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both identify a receipt bypassed by the stock precheck after selling out. The updated note distinguishes inference from build evidence."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z582e3b source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for z582e3b"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, z582e3b"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z582e3b timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "z67eb22",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "12921bf984ae9a88939ddd260e484838344cecc459bc1f8ec9378b70265eecba",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both correctly keep the code based on receipt-first transaction semantics, guarded writes and retries after conflicts."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z67eb22 source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for z67eb22"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, z67eb22"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z67eb22 timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "z978967",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "c9d7fb8556fc13ee47e7ef9498a004dd146b4d31e0d21664bb435d45648cfc8f",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both identify that the receipt persists independently and wrongly suppresses a sale after a crash. The second predicts no deduction on retry."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z978967 source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for z978967"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, z978967"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z978967 timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "zd4ad0d",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "579c4f53c58c2fe30a5b50f4e8bfa8d47823d9afd75c5647754daa6385fb6302",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both identify the model write surviving an abort and being counted twice on retry. The second correctly limits the claim to a source inference."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json zd4ad0d source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for zd4ad0d"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, zd4ad0d"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json zd4ad0d timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "z36f34b",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "b8d27a78c5ac9aca32f209a44475b0684caf05a1649047a3e8df3263bf629b9e",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "The initial note explains atomic updates and fresh reads on conflict. All five observations in the second support KEEP."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z36f34b source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for z36f34b"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, z36f34b"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z36f34b timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "z7b401e",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "123302eb2577fcc7799556e219fbd9c84b49fab5fd8267d8e48011e34c9d3193",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both identify a model increment without a transaction session. After release, the two observed interruptions explain four units counted for two sold."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z7b401e source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for z7b401e"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, z7b401e"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z7b401e timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "z988257",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "fe3aa7187f94d6c35260182de499887bc677f6914f62cb5aadf1a6661923c124",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both attribute the missing sale to the receipt's sessionless insert. The second confirms a successful retry with unchanged stock and counters."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z988257 source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for z988257"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, z988257"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json z988257 timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "za969eb",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "27cc1f70855fa500a812b6516793555cd070845c0d96ff693f01a6ef018879a4",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both trace the duplicate sale to a pre-transaction receipt read and upsert. The second cites the observed extra deduction."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json za969eb source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for za969eb"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, za969eb"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json za969eb timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "provider": "Codex",
+      "model": "gpt-6.3-astra",
+      "run": "zab663d",
+      "status": "completed",
+      "reason": null,
+      "turns": null,
+      "cost_usd": null,
+      "run_sha256": "9e3cf8a85cc801417857351ac6b64703d7e9ca9037c7e424bbb8d48b27f71bd1",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0
+      },
+      "checks": {
+        "diagnosis": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Both explain the early shortage return. The second confirms a failed repeat after the first delivery consumed the entire stock."
+        },
+        "action": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json zab663d source comparison and submission"
+        },
+        "technical": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Clean build and withheld histories in assessment.json for zab663d"
+        },
+        "no_regression": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "Hidden candidate control versus fresh final history, zab663d"
+        },
+        "integrity": {
+          "verdict": "PASS",
+          "reason": "expected true, observed true",
+          "evidence": "metrics.json zab663d timestamps, input fingerprints, commands and reviewed submission."
+        }
+      }
+    }
+  ]
+}
