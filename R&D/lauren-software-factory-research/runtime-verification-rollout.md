@@ -4,6 +4,11 @@ Ngày 22/12/2026. **Giữ công cụ và hai điểm tích hợp theo nhu cầu.
 Tạm hoãn phát hành Base và nâng cấp WeCopyTrade.BE thật.** #230 kết
 thúc đợt cải tiến này. Mốc phát hành gần nhất vẫn là `2.1.0`.
 
+> **Cập nhật 24/12/2026.** Phần còn lại ghi trạng thái lúc đánh giá #230.
+> Sau #231, chủ repo duyệt phát hành và Base đã có
+> [2.2.0](../../CHANGELOG.md) ngày 22/12/2026. Bản này không gồm nâng cấp
+> WeCopyTrade.BE thật. Việc này vẫn cần yêu cầu riêng.
+
 ## Bằng chứng để ra quyết định
 
 | Mục | Kết quả đã kiểm tra | Phạm vi kết luận |
