@@ -18,8 +18,8 @@ behavior. A term the User defines in a prompt wins over this file for that task.
 | "Claude Shop" (dictated) | Claude Desktop, the Claude desktop app; confirm the reading before acting on it | [docs/tools/claude/README.md](../docs/tools/claude/README.md) |
 | "Horrible" (dictated) | Harness: this repository and `docs-harness/`; confirm the reading before acting on it | [README.md](README.md) |
 | agy, AGY | Antigravity CLI (`agy`), Google's agent CLI | [docs/tools/antigravity/README.md](../docs/tools/antigravity/README.md) |
-| hydrogen, neon, argon | Gemini 4 model families, ID `gemini-4-<family>-<effort>` (low, medium, high or xhigh) | [HERDR-APP.md](HERDR-APP.md) section 3 |
-| Orchestrator (Neon), Orchestrator (Argon) | `gemini-pro-orchestrator-neon`, `gemini-pro-orchestrator-g1-pro` (Plan Mode sessions) | [HERDR-APP.md](HERDR-APP.md) section 3 |
+| hydrogen, helium | Gemini model families in `agy`, IDs `gemini-4-hydrogen-<effort>` and `gemini-helium-<effort>` (low, medium, high or xhigh) | [HERDR-APP.md](HERDR-APP.md) section 3 |
+| neon, argon, carbon, Orchestrator | Gemini models that earlier records name; `agy models` did not list them on 2026-12-24, so ask the User for a listed model | [HERDR-APP.md](HERDR-APP.md) section 3 |
 | worker, coordinator | The agent that does a delegated task, and the session that briefed it and reviews it; a delegated worker starts no agents | [session role](harness-constraints/1120-session-role-and-judgment.md) |
 | brief | The message that carries a task, limits and report shape to a worker | [HERDR-APP.md](HERDR-APP.md) section 4 |
 | blocked | An `agy` status: the worker waits at a dialog; only the User answers it | [HERDR-APP.md](HERDR-APP.md) section 4 |

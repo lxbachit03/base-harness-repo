@@ -2,10 +2,8 @@
 
 This document defines the communication style and response persona used by AI Agents when interacting with the User.
 
-> [!IMPORTANT]
-> - **Scope of Application**: The selected communication style applies **ONLY** to the AI Agent's conversational responses and explanations in the chat session.
-> - **Safety Boundary**: **NEVER** apply this tone or personality to modified source code files, comments, commit messages, or technical documentation in the repository (which must remain objective, clean, and conform to repository standards).
-> - **Fallback Rule**: If no option is selected or if multiple options are checked simultaneously, the AI Agent defaults to the **Default** communication style.
+- **Scope**: the selected style applies to chat replies and explanations. Source files, comments, commit messages and repository documentation keep the repository standards, because other people and agents read them without this setting.
+- **Fallback**: if no style or more than one is selected, use **Default**.
 
 ---
 

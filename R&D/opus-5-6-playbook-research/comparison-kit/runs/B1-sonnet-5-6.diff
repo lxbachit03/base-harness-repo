@@ -1,0 +1,432 @@
+diff --git a/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/Context/ITransactionContext.cs b/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/Context/ITransactionContext.cs
+index 03bde789..fb3b1990 100644
+--- a/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/Context/ITransactionContext.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Abstractions/Data/Context/ITransactionContext.cs
+@@ -1,4 +1,5 @@
+ using MongoDB.Driver;
++using YGZ.Catalog.Domain.Core.Abstractions;
+ 
+ namespace YGZ.Catalog.Application.Abstractions.Data.Context;
+ 
+@@ -7,4 +8,8 @@ public interface ITransactionContext
+     IClientSessionHandle? CurrentSession { get; }
+     void SetSession(IClientSessionHandle session);
+     void ClearSession();
++
++    /// <summary>Domain events held back until the current transaction commits.</summary>
++    IReadOnlyList<IDomainEvent> PendingDomainEvents { get; }
++    void AddPendingDomainEvents(IEnumerable<IDomainEvent> domainEvents);
+ }
+diff --git a/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs b/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
+index 036102e4..bfaf0ea9 100644
+--- a/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
+@@ -1,5 +1,6 @@
+ ﻿
+ using Microsoft.Extensions.Logging;
++using MongoDB.Driver;
+ using YGZ.BuildingBlocks.Shared.Abstractions.CQRS;
+ using YGZ.BuildingBlocks.Shared.Abstractions.Result;
+ using YGZ.BuildingBlocks.Shared.Enums;
+@@ -15,6 +16,8 @@ namespace YGZ.Catalog.Application.Inventory.Commands.UpdateSkuCommand;
+ 
+ public class DeductQuantityHandler : ICommandHandler<DeductQuantityCommand, bool>
+ {
++    private const int MaxTransactionAttempts = 5;
++
+     private readonly ILogger<DeductQuantityHandler> _logger;
+     private readonly IMongoRepository<SKU, SkuId> _skuRepository;
+     private readonly IMongoRepository<ProductModel, ModelId> _productModelRepository;
+@@ -34,75 +37,176 @@ public class DeductQuantityHandler : ICommandHandler<DeductQuantityCommand, bool
+ 
+     public async Task<Result<bool>> Handle(DeductQuantityCommand request, CancellationToken cancellationToken)
+     {
+-        foreach (var orderItem in request.Order.OrderItems)
++        for (var attempt = 1; ; attempt++)
+         {
+-            var sku = await _skuRepository.GetByIdAsync(orderItem.SkuId, cancellationToken);
++            try
++            {
++                var result = await DeductInTransactionAsync(request, cancellationToken);
++
++                if (result.IsFailure)
++                {
++                    return result;
++                }
+ 
+-            if (sku is null)
++                break;
++            }
++            // Another order touched the same SKU or product model; nothing was committed, so the whole order can run again.
++            catch (MongoException ex) when (attempt < MaxTransactionAttempts && ex.HasErrorLabel("TransientTransactionError"))
+             {
+-                _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
+-                    nameof(_skuRepository.GetByIdAsync), "SKU not found", new { skuId = orderItem.SkuId, orderId = request.Order.OrderId });
++                _logger.LogWarning("::[Operation Warning]:: Method: {MethodName}, Warning message: {WarningMessage}, Parameters: {@Parameters}",
++                    nameof(Handle), "Transaction conflict, retrying", new { orderId = request.Order.OrderId, attempt });
+ 
+-                return Errors.Inventory.SkuDoesNotExist;
++                await Task.Delay(TimeSpan.FromMilliseconds(50 * attempt), cancellationToken);
+             }
++        }
++
++        _logger.LogInformation(":::[CommandHandler:{CommandHandler}]::: Information message: {Message}, Parameters: {@Parameters}",
++            nameof(DeductQuantityHandler), "Successfully deducted quantities for order", new { orderId = request.Order.OrderId, itemCount = request.Order.OrderItems.Count });
++
++        // Refresh chatbot cache with updated inventory
++        await _productCatalogCacheService.SetProductCatalogSummaryAsync(cancellationToken);
++
++        return true;
++    }
++
++    private async Task<Result<bool>> DeductInTransactionAsync(DeductQuantityCommand request, CancellationToken cancellationToken)
++    {
++        await _skuRepository.StartTransactionAsync(cancellationToken);
++
++        var isCommitting = false;
+ 
+-            if (sku.AvailableInStock < orderItem.Quantity)
++        try
++        {
++            var result = await DeductOrderItemsAsync(request, cancellationToken);
++
++            if (result.IsFailure)
+             {
+-                _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
+-                    nameof(Handle), "Insufficient stock", new { skuId = orderItem.SkuId, availableStock = sku.AvailableInStock, requestedQuantity = orderItem.Quantity, orderId = request.Order.OrderId });
++                await _skuRepository.RollbackTransaction(cancellationToken);
++
++                return result;
++            }
+ 
+-                return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
++            isCommitting = true;
++            await _skuRepository.CommitTransaction(cancellationToken);
++
++            return result;
++        }
++        catch (Exception ex)
++        {
++            // A transaction cannot be aborted once commit has been attempted.
++            if (!isCommitting)
++            {
++                await _skuRepository.RollbackTransaction(CancellationToken.None);
+             }
+ 
++            _logger.LogError(ex, ":[Application Exception]: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                nameof(DeductInTransactionAsync), ex.Message, new { orderId = request.Order.OrderId });
++
++            throw;
++        }
++    }
++
++    private async Task<Result<bool>> DeductOrderItemsAsync(DeductQuantityCommand request, CancellationToken cancellationToken)
++    {
++        // Each document is loaded once, so several order lines for the same SKU or model add up.
++        var skus = new Dictionary<string, SKU>();
++        var productModels = new Dictionary<string, ProductModel>();
++
++        foreach (var orderItem in request.Order.OrderItems)
++        {
++            if (!skus.TryGetValue(orderItem.SkuId, out var sku))
++            {
++                sku = await _skuRepository.GetByIdAsync(orderItem.SkuId, cancellationToken);
++
++                if (sku is null)
++                {
++                    _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                        nameof(_skuRepository.GetByIdAsync), "SKU not found", new { skuId = orderItem.SkuId, orderId = request.Order.OrderId });
++
++                    return Errors.Inventory.SkuDoesNotExist;
++                }
++
++                skus.Add(orderItem.SkuId, sku);
++            }
+ 
+             if (orderItem.PromotionType == EPromotionType.EVENT_ITEM.Name)
+             {
++                // PromotionId of an event order line is the event item id.
++                if (sku.ReservedForEvent is null || sku.ReservedForEvent.EventItemId != orderItem.PromotionId)
++                {
++                    _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                        nameof(DeductOrderItemsAsync), "No stock reserved for this event", new { skuId = orderItem.SkuId, eventItemId = orderItem.PromotionId, orderId = request.Order.OrderId });
++
++                    return Errors.Inventory.ReservedForEventNotFound;
++                }
++
++                if (sku.ReservedForEvent.ReservedQuantity < orderItem.Quantity)
++                {
++                    _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                        nameof(DeductOrderItemsAsync), "Insufficient reserved stock", new { skuId = orderItem.SkuId, reservedQuantity = sku.ReservedForEvent.ReservedQuantity, requestedQuantity = orderItem.Quantity, orderId = request.Order.OrderId });
++
++                    return Errors.Inventory.ReservedQuantityIsLessThanTheQuantityToDeduct;
++                }
++
+                 sku.DeductReservedQuantity(orderItem.Quantity);
+             }
+             else
+             {
++                if (sku.AvailableInStock < orderItem.Quantity)
++                {
++                    _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                        nameof(DeductOrderItemsAsync), "Insufficient stock", new { skuId = orderItem.SkuId, availableStock = sku.AvailableInStock, requestedQuantity = orderItem.Quantity, orderId = request.Order.OrderId });
++
++                    return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
++                }
++
+                 sku.DeductQuantity(orderItem.Quantity);
+             }
+ 
+             // increase sold quantity in product model
+-            var productModel = await _productModelRepository.GetByIdAsync(sku.ModelId.Value!, cancellationToken);
++            var modelId = sku.ModelId.Value!;
+ 
+-            if (productModel is not null)
++            if (!productModels.TryGetValue(modelId, out var productModel))
+             {
+-                productModel.IncreaseSoldQuantity(orderItem.Quantity);
+-                await _productModelRepository.UpdateAsync(productModel.Id.Value!, productModel);
++                productModel = await _productModelRepository.GetByIdAsync(modelId, cancellationToken);
++
++                if (productModel is null)
++                {
++                    continue;
++                }
++
++                productModels.Add(modelId, productModel);
+             }
+ 
++            productModel.IncreaseSoldQuantity(orderItem.Quantity);
++        }
++
++        foreach (var sku in skus.Values)
++        {
+             var updateSkuResult = await _skuRepository.UpdateAsync(sku.Id.Value!, sku);
+ 
+             if (updateSkuResult.IsFailure)
+             {
+                 _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
+-                    nameof(_skuRepository.UpdateAsync), "Failed to update SKU after deducting quantity", new { skuId = orderItem.SkuId, quantity = orderItem.Quantity, orderId = request.Order.OrderId, error = updateSkuResult.Error });
++                    nameof(_skuRepository.UpdateAsync), "Failed to update SKU after deducting quantity", new { skuId = sku.Id.Value, orderId = request.Order.OrderId, error = updateSkuResult.Error });
+ 
+                 return updateSkuResult.Error;
+             }
++        }
+ 
+-            if (productModel is not null)
+-            {
+-                var updateModelResult = await _productModelRepository.UpdateAsync(productModel.Id.Value!, productModel);
++        foreach (var productModel in productModels.Values)
++        {
++            var updateModelResult = await _productModelRepository.UpdateAsync(productModel.Id.Value!, productModel);
+ 
+-                if (updateModelResult.IsFailure)
+-                {
+-                    _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
+-                        nameof(_productModelRepository.UpdateAsync), "Failed to update product model sold quantity", new { modelId = sku.ModelId.Value, skuId = orderItem.SkuId, quantity = orderItem.Quantity, error = updateModelResult.Error });
++            if (updateModelResult.IsFailure)
++            {
++                _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                    nameof(_productModelRepository.UpdateAsync), "Failed to update product model sold quantity", new { modelId = productModel.Id.Value, orderId = request.Order.OrderId, error = updateModelResult.Error });
+ 
+-                    return updateModelResult.Error;
+-                }
++                return updateModelResult.Error;
+             }
+         }
+ 
+-        _logger.LogInformation(":::[CommandHandler:{CommandHandler}]::: Information message: {Message}, Parameters: {@Parameters}",
+-            nameof(DeductQuantityHandler), "Successfully deducted quantities for order", new { orderId = request.Order.OrderId, itemCount = request.Order.OrderItems.Count });
+-
+-        // Refresh chatbot cache with updated inventory
+-        await _productCatalogCacheService.SetProductCatalogSummaryAsync(cancellationToken);
+-
+         return true;
+     }
+ }
+diff --git a/Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs b/Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs
+index 5b4e7ba1..c26b4d09 100644
+--- a/Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs
+@@ -27,7 +27,7 @@ public class ReservedQuantityDeductedDomainEventHandler : INotificationHandler<R
+         {
+             EventItemId = notification.Sku.ReservedForEvent.EventItemId,
+             EventId = notification.Sku.ReservedForEvent.EventId,
+-            DeductQuantity = 1
++            DeductQuantity = notification.Quantity
+         });
+     }
+ }
+diff --git a/Services/Catalog/YGZ.Catalog.Domain/Core/Errors/Error.Inventory.cs b/Services/Catalog/YGZ.Catalog.Domain/Core/Errors/Error.Inventory.cs
+index e3896076..f2c94278 100644
+--- a/Services/Catalog/YGZ.Catalog.Domain/Core/Errors/Error.Inventory.cs
++++ b/Services/Catalog/YGZ.Catalog.Domain/Core/Errors/Error.Inventory.cs
+@@ -10,6 +10,7 @@ public static partial class Errors
+         
+         public static Error SkuDoesNotExist = Error.BadRequest(code: "Inventory.SkuDoesNotExist", message: "Sku does not exist", serviceName: "CatalogService");
+         public static Error ReservedQuantityIsLessThanTheQuantityToDeduct = Error.BadRequest(code: "Inventory.ReservedQuantityIsLessThanTheQuantityToDeduct", message: "Reserved quantity is less than the quantity to deduct", serviceName: "CatalogService");
++        public static Error ReservedForEventNotFound = Error.BadRequest(code: "Inventory.ReservedForEventNotFound", message: "Sku has no stock reserved for this event", serviceName: "CatalogService");
+         public static Error QuantityIsLessThanTheQuantityToDeduct = Error.BadRequest(code: "Inventory.QuantityIsLessThanTheQuantityToDeduct", message: "Quantity is less than the quantity to deduct", serviceName: "CatalogService");
+         public static Error InsufficientQuantity = Error.BadRequest(code: "Inventory.InsufficientQuantity", message: "Insufficient quantity", serviceName: "CatalogService");
+     }
+diff --git a/Services/Catalog/YGZ.Catalog.Domain/Tenants/Entities/SKU.cs b/Services/Catalog/YGZ.Catalog.Domain/Tenants/Entities/SKU.cs
+index c10c43fe..64b96ad1 100644
+--- a/Services/Catalog/YGZ.Catalog.Domain/Tenants/Entities/SKU.cs
++++ b/Services/Catalog/YGZ.Catalog.Domain/Tenants/Entities/SKU.cs
+@@ -170,18 +170,20 @@ public class SKU : Entity<SkuId>, IAuditable, ISoftDelete
+ 
+     public void DeductReservedQuantity(int quantity)
+     {
+-        if (ReservedForEvent is not null)
++        if (ReservedForEvent is null)
+         {
+-            if (ReservedForEvent.ReservedQuantity < quantity)
+-            {
+-                throw new Exception("Reserved quantity is less than the quantity to deduct");
+-            }
+-
+-            ReservedForEvent.ReservedQuantity -= quantity;
+-            TotalSold += quantity;
++            throw new Exception("Sku has no stock reserved for an event");
++        }
+ 
+-            AddDomainEvent(new ReservedQuantityDeductedDomainEvent(this));
++        if (ReservedForEvent.ReservedQuantity < quantity)
++        {
++            throw new Exception("Reserved quantity is less than the quantity to deduct");
+         }
++
++        ReservedForEvent.ReservedQuantity -= quantity;
++        TotalSold += quantity;
++
++        AddDomainEvent(new ReservedQuantityDeductedDomainEvent(this, quantity));
+     }
+ 
+     public SkuResponse ToResponse()
+diff --git a/Services/Catalog/YGZ.Catalog.Domain/Tenants/Events/ReservedQuantityDeductedDomainEvent.cs b/Services/Catalog/YGZ.Catalog.Domain/Tenants/Events/ReservedQuantityDeductedDomainEvent.cs
+index 8fe90014..d429314f 100644
+--- a/Services/Catalog/YGZ.Catalog.Domain/Tenants/Events/ReservedQuantityDeductedDomainEvent.cs
++++ b/Services/Catalog/YGZ.Catalog.Domain/Tenants/Events/ReservedQuantityDeductedDomainEvent.cs
+@@ -3,4 +3,4 @@ using YGZ.Catalog.Domain.Tenants.Entities;
+ 
+ namespace YGZ.Catalog.Domain.Tenants.Events;
+ 
+-public sealed record ReservedQuantityDeductedDomainEvent(SKU Sku) : IDomainEvent { }
++public sealed record ReservedQuantityDeductedDomainEvent(SKU Sku, int Quantity) : IDomainEvent { }
+diff --git a/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Context/TransactionContext.cs b/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Context/TransactionContext.cs
+index 04cc78d9..f94a414f 100644
+--- a/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Context/TransactionContext.cs
++++ b/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Context/TransactionContext.cs
+@@ -1,12 +1,22 @@
+ using MongoDB.Driver;
+ using YGZ.Catalog.Application.Abstractions.Data.Context;
++using YGZ.Catalog.Domain.Core.Abstractions;
+ 
+ namespace YGZ.Catalog.Infrastructure.Persistence.Context;
+ 
+ public class TransactionContext : ITransactionContext
+ {
++    private readonly List<IDomainEvent> _pendingDomainEvents = [];
++
+     public IClientSessionHandle? CurrentSession { get; private set; }
+ 
++    public IReadOnlyList<IDomainEvent> PendingDomainEvents => _pendingDomainEvents;
++
++    public void AddPendingDomainEvents(IEnumerable<IDomainEvent> domainEvents)
++    {
++        _pendingDomainEvents.AddRange(domainEvents);
++    }
++
+     public void SetSession(IClientSessionHandle session)
+     {
+         CurrentSession = session;
+@@ -15,5 +25,6 @@ public class TransactionContext : ITransactionContext
+     public void ClearSession()
+     {
+         CurrentSession = null;
++        _pendingDomainEvents.Clear();
+     }
+ }
+diff --git a/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs b/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
+index 5764ca4f..a068147e 100644
+--- a/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
++++ b/Services/Catalog/YGZ.Catalog.Infrastructure/Persistence/Repositories/MongoRepository.cs
+@@ -131,11 +131,36 @@ public class MongoRepository<TEntity, TId> : IMongoRepository<TEntity, TId> wher
+             throw new InvalidOperationException("Transaction not started");
+         }
+ 
+-        await _session.CommitTransactionAsync(cancellationToken ?? CancellationToken.None);
+-        _transactionContext.ClearSession();
++        List<IDomainEvent> domainEvents;
++
++        try
++        {
++            await _session.CommitTransactionAsync(cancellationToken ?? CancellationToken.None);
++            domainEvents = _transactionContext.PendingDomainEvents.ToList();
++        }
++        finally
++        {
++            _transactionContext.ClearSession();
++        }
+ 
+         _logger.LogInformation("::[Operation Information]:: Method: {MethodName}, Information message: {InformationMessage}, Parameters: {@Parameters}",
+             nameof(CommitTransaction), "Transaction committed", new { });
++
++        // The data is committed at this point, so a failing event handler must not surface as a failed transaction:
++        // the caller could roll back or redeliver and apply the same change twice.
++        foreach (var domainEvent in domainEvents)
++        {
++            try
++            {
++                await _dispatchDomainEventInterceptor.BeforeInsert(domainEvent);
++            }
++            catch (Exception ex)
++            {
++                var parameters = new { domainEvent = domainEvent.GetType().Name, payload = domainEvent.ToString() };
++                _logger.LogError(ex, ":[Application Exception]: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                    nameof(CommitTransaction), ex.Message, parameters);
++            }
++        }
+     }
+ 
+     public IClientSessionHandle? GetCurrentSession()
+@@ -184,7 +209,10 @@ public class MongoRepository<TEntity, TId> : IMongoRepository<TEntity, TId> wher
+     {
+         var idFilter = Builders<TEntity>.Filter.Eq("_id", new ObjectId(id));
+         var combinedFilter = ApplyTenantFilter(idFilter, ignoreBaseFilter);
+-        return await _collection.Find(combinedFilter).FirstOrDefaultAsync(cancellationToken ?? CancellationToken.None);
++        var session = _transactionContext.CurrentSession;
++        var find = session is null ? _collection.Find(combinedFilter) : _collection.Find(session, combinedFilter);
++
++        return await find.FirstOrDefaultAsync(cancellationToken ?? CancellationToken.None);
+     }
+ 
+     public Task<TEntity> GetByFilterAsync(FilterDefinition<TEntity> filter, CancellationToken? cancellationToken, bool ignoreBaseFilter = true)
+@@ -274,6 +302,8 @@ public class MongoRepository<TEntity, TId> : IMongoRepository<TEntity, TId> wher
+             var idFilter = Builders<TEntity>.Filter.Eq("_id", new ObjectId(id));
+             var combinedFilter = ApplyTenantFilter(idFilter, ignoreBaseFilter);
+ 
++            session ??= _transactionContext.CurrentSession;
++
+             if (session != null)
+             {
+                 var result = await _collection.ReplaceOneAsync(session, combinedFilter, document);
+@@ -289,9 +319,16 @@ public class MongoRepository<TEntity, TId> : IMongoRepository<TEntity, TId> wher
+ 
+             document.ClearDomainEvents();
+ 
+-            foreach (var domainEvent in domainEventEntities)
++            if (_transactionContext.CurrentSession != null)
+             {
+-                await _dispatchDomainEventInterceptor.BeforeInsert(domainEvent);
++                _transactionContext.AddPendingDomainEvents(domainEventEntities);
++            }
++            else
++            {
++                foreach (var domainEvent in domainEventEntities)
++                {
++                    await _dispatchDomainEventInterceptor.BeforeInsert(domainEvent);
++                }
+             }
+ 
+             if (modifiedCount > 0)

@@ -1,0 +1,232 @@
+diff --git a/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs b/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
+index 036102e4..d0f6d0f4 100644
+--- a/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs
+@@ -34,66 +34,112 @@ public class DeductQuantityHandler : ICommandHandler<DeductQuantityCommand, bool
+ 
+     public async Task<Result<bool>> Handle(DeductQuantityCommand request, CancellationToken cancellationToken)
+     {
++        // Phase 1: validate every item and apply the deduction in memory only.
++        // Nothing is persisted (and no domain event is dispatched) until the whole order is known to be deductible,
++        // so an order is either deducted entirely or not at all.
++        var skus = new Dictionary<string, SKU>();
++        var productModels = new Dictionary<string, ProductModel?>();
++
+         foreach (var orderItem in request.Order.OrderItems)
+         {
+-            var sku = await _skuRepository.GetByIdAsync(orderItem.SkuId, cancellationToken);
+-
+-            if (sku is null)
++            if (orderItem.Quantity <= 0)
+             {
+                 _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
+-                    nameof(_skuRepository.GetByIdAsync), "SKU not found", new { skuId = orderItem.SkuId, orderId = request.Order.OrderId });
++                    nameof(Handle), "Quantity must be greater than zero", new { skuId = orderItem.SkuId, requestedQuantity = orderItem.Quantity, orderId = request.Order.OrderId });
+ 
+-                return Errors.Inventory.SkuDoesNotExist;
++                return Errors.Inventory.InvalidQuantity;
+             }
+ 
+-            if (sku.AvailableInStock < orderItem.Quantity)
++            if (!skus.TryGetValue(orderItem.SkuId, out var sku))
+             {
+-                _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
+-                    nameof(Handle), "Insufficient stock", new { skuId = orderItem.SkuId, availableStock = sku.AvailableInStock, requestedQuantity = orderItem.Quantity, orderId = request.Order.OrderId });
++                sku = await _skuRepository.GetByIdAsync(orderItem.SkuId, cancellationToken);
+ 
+-                return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
+-            }
++                if (sku is null)
++                {
++                    _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                        nameof(_skuRepository.GetByIdAsync), "SKU not found", new { skuId = orderItem.SkuId, orderId = request.Order.OrderId });
+ 
++                    return Errors.Inventory.SkuDoesNotExist;
++                }
++
++                skus[orderItem.SkuId] = sku;
++            }
+ 
+             if (orderItem.PromotionType == EPromotionType.EVENT_ITEM.Name)
+             {
+-                sku.DeductReservedQuantity(orderItem.Quantity);
++                // Event items are taken from the quantity reserved for that exact event item, not from the regular stock
++                if (!sku.HasReservedForEventItem(orderItem.PromotionId))
++                {
++                    _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                        nameof(Handle), "No reserved quantity for the event item", new { skuId = orderItem.SkuId, eventItemId = orderItem.PromotionId, orderId = request.Order.OrderId });
++
++                    return Errors.Inventory.NoReservedQuantityForEventItem;
++                }
++
++                var reservedQuantity = sku.GetReservedQuantityForEventItem(orderItem.PromotionId);
++
++                if (reservedQuantity < orderItem.Quantity)
++                {
++                    _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                        nameof(Handle), "Insufficient reserved quantity for the event item", new { skuId = orderItem.SkuId, eventItemId = orderItem.PromotionId, reservedQuantity, requestedQuantity = orderItem.Quantity, orderId = request.Order.OrderId });
++
++                    return Errors.Inventory.ReservedQuantityIsLessThanTheQuantityToDeduct;
++                }
++
++                sku.DeductReservedQuantity(orderItem.PromotionId!, orderItem.Quantity);
+             }
+             else
+             {
++                if (sku.AvailableInStock < orderItem.Quantity)
++                {
++                    _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                        nameof(Handle), "Insufficient stock", new { skuId = orderItem.SkuId, availableStock = sku.AvailableInStock, requestedQuantity = orderItem.Quantity, orderId = request.Order.OrderId });
++
++                    return Errors.Inventory.QuantityIsLessThanTheQuantityToDeduct;
++                }
++
+                 sku.DeductQuantity(orderItem.Quantity);
+             }
+ 
+             // increase sold quantity in product model
+-            var productModel = await _productModelRepository.GetByIdAsync(sku.ModelId.Value!, cancellationToken);
+-
+-            if (productModel is not null)
++            if (!productModels.TryGetValue(sku.ModelId.Value!, out var productModel))
+             {
+-                productModel.IncreaseSoldQuantity(orderItem.Quantity);
+-                await _productModelRepository.UpdateAsync(productModel.Id.Value!, productModel);
++                productModel = await _productModelRepository.GetByIdAsync(sku.ModelId.Value!, cancellationToken);
++                productModels[sku.ModelId.Value!] = productModel;
+             }
+ 
+-            var updateSkuResult = await _skuRepository.UpdateAsync(sku.Id.Value!, sku);
++            productModel?.IncreaseSoldQuantity(orderItem.Quantity);
++        }
++
++        // Phase 2: persist. All validation has passed at this point.
++        foreach (var (skuId, sku) in skus)
++        {
++            var updateSkuResult = await _skuRepository.UpdateAsync(skuId, sku);
+ 
+             if (updateSkuResult.IsFailure)
+             {
+                 _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
+-                    nameof(_skuRepository.UpdateAsync), "Failed to update SKU after deducting quantity", new { skuId = orderItem.SkuId, quantity = orderItem.Quantity, orderId = request.Order.OrderId, error = updateSkuResult.Error });
++                    nameof(_skuRepository.UpdateAsync), "Failed to update SKU after deducting quantity", new { skuId, orderId = request.Order.OrderId, error = updateSkuResult.Error });
+ 
+                 return updateSkuResult.Error;
+             }
++        }
+ 
+-            if (productModel is not null)
++        foreach (var (modelId, productModel) in productModels)
++        {
++            if (productModel is null)
+             {
+-                var updateModelResult = await _productModelRepository.UpdateAsync(productModel.Id.Value!, productModel);
++                continue;
++            }
+ 
+-                if (updateModelResult.IsFailure)
+-                {
+-                    _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
+-                        nameof(_productModelRepository.UpdateAsync), "Failed to update product model sold quantity", new { modelId = sku.ModelId.Value, skuId = orderItem.SkuId, quantity = orderItem.Quantity, error = updateModelResult.Error });
++            var updateModelResult = await _productModelRepository.UpdateAsync(modelId, productModel);
+ 
+-                    return updateModelResult.Error;
+-                }
++            if (updateModelResult.IsFailure)
++            {
++                _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                    nameof(_productModelRepository.UpdateAsync), "Failed to update product model sold quantity", new { modelId, orderId = request.Order.OrderId, error = updateModelResult.Error });
++
++                return updateModelResult.Error;
+             }
+         }
+ 
+diff --git a/Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs b/Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs
+index 5b4e7ba1..a72b6b6b 100644
+--- a/Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs
++++ b/Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs
+@@ -25,9 +25,9 @@ public class ReservedQuantityDeductedDomainEventHandler : INotificationHandler<R
+ 
+         await _discountProtoServiceClient.DeductEventItemQuantityGpcAsync(new DeductEventItemQuantityGpcRequest
+         {
+-            EventItemId = notification.Sku.ReservedForEvent.EventItemId,
++            EventItemId = notification.EventItemId,
+             EventId = notification.Sku.ReservedForEvent.EventId,
+-            DeductQuantity = 1
++            DeductQuantity = notification.Quantity
+         });
+     }
+ }
+diff --git a/Services/Catalog/YGZ.Catalog.Domain/Core/Errors/Error.Inventory.cs b/Services/Catalog/YGZ.Catalog.Domain/Core/Errors/Error.Inventory.cs
+index e3896076..d38fe657 100644
+--- a/Services/Catalog/YGZ.Catalog.Domain/Core/Errors/Error.Inventory.cs
++++ b/Services/Catalog/YGZ.Catalog.Domain/Core/Errors/Error.Inventory.cs
+@@ -11,6 +11,8 @@ public static partial class Errors
+         public static Error SkuDoesNotExist = Error.BadRequest(code: "Inventory.SkuDoesNotExist", message: "Sku does not exist", serviceName: "CatalogService");
+         public static Error ReservedQuantityIsLessThanTheQuantityToDeduct = Error.BadRequest(code: "Inventory.ReservedQuantityIsLessThanTheQuantityToDeduct", message: "Reserved quantity is less than the quantity to deduct", serviceName: "CatalogService");
+         public static Error QuantityIsLessThanTheQuantityToDeduct = Error.BadRequest(code: "Inventory.QuantityIsLessThanTheQuantityToDeduct", message: "Quantity is less than the quantity to deduct", serviceName: "CatalogService");
++        public static Error NoReservedQuantityForEventItem = Error.BadRequest(code: "Inventory.NoReservedQuantityForEventItem", message: "Sku has no reserved quantity for the event item", serviceName: "CatalogService");
++        public static Error InvalidQuantity = Error.BadRequest(code: "Inventory.InvalidQuantity", message: "Quantity must be greater than zero", serviceName: "CatalogService");
+         public static Error InsufficientQuantity = Error.BadRequest(code: "Inventory.InsufficientQuantity", message: "Insufficient quantity", serviceName: "CatalogService");
+     }
+ }
+\ No newline at end of file
+diff --git a/Services/Catalog/YGZ.Catalog.Domain/Tenants/Entities/SKU.cs b/Services/Catalog/YGZ.Catalog.Domain/Tenants/Entities/SKU.cs
+index c10c43fe..af58a928 100644
+--- a/Services/Catalog/YGZ.Catalog.Domain/Tenants/Entities/SKU.cs
++++ b/Services/Catalog/YGZ.Catalog.Domain/Tenants/Entities/SKU.cs
+@@ -168,20 +168,34 @@ public class SKU : Entity<SkuId>, IAuditable, ISoftDelete
+         TotalSold += quantity;
+     }
+ 
+-    public void DeductReservedQuantity(int quantity)
++    public bool HasReservedForEventItem(string? eventItemId)
+     {
+-        if (ReservedForEvent is not null)
+-        {
+-            if (ReservedForEvent.ReservedQuantity < quantity)
+-            {
+-                throw new Exception("Reserved quantity is less than the quantity to deduct");
+-            }
++        return ReservedForEvent is not null
++            && !string.IsNullOrWhiteSpace(eventItemId)
++            && ReservedForEvent.EventItemId == eventItemId;
++    }
++
++    public int GetReservedQuantityForEventItem(string? eventItemId)
++    {
++        return HasReservedForEventItem(eventItemId) ? ReservedForEvent!.ReservedQuantity : 0;
++    }
+ 
+-            ReservedForEvent.ReservedQuantity -= quantity;
+-            TotalSold += quantity;
++    public void DeductReservedQuantity(string eventItemId, int quantity)
++    {
++        if (!HasReservedForEventItem(eventItemId))
++        {
++            throw new InvalidOperationException("SKU has no reserved quantity for the given event item");
++        }
+ 
+-            AddDomainEvent(new ReservedQuantityDeductedDomainEvent(this));
++        if (ReservedForEvent!.ReservedQuantity < quantity)
++        {
++            throw new InvalidOperationException("Reserved quantity is less than the quantity to deduct");
+         }
++
++        ReservedForEvent.ReservedQuantity -= quantity;
++        TotalSold += quantity;
++
++        AddDomainEvent(new ReservedQuantityDeductedDomainEvent(this, eventItemId, quantity));
+     }
+ 
+     public SkuResponse ToResponse()
+diff --git a/Services/Catalog/YGZ.Catalog.Domain/Tenants/Events/ReservedQuantityDeductedDomainEvent.cs b/Services/Catalog/YGZ.Catalog.Domain/Tenants/Events/ReservedQuantityDeductedDomainEvent.cs
+index 8fe90014..f72c8b4b 100644
+--- a/Services/Catalog/YGZ.Catalog.Domain/Tenants/Events/ReservedQuantityDeductedDomainEvent.cs
++++ b/Services/Catalog/YGZ.Catalog.Domain/Tenants/Events/ReservedQuantityDeductedDomainEvent.cs
+@@ -3,4 +3,4 @@ using YGZ.Catalog.Domain.Tenants.Entities;
+ 
+ namespace YGZ.Catalog.Domain.Tenants.Events;
+ 
+-public sealed record ReservedQuantityDeductedDomainEvent(SKU Sku) : IDomainEvent { }
++public sealed record ReservedQuantityDeductedDomainEvent(SKU Sku, string EventItemId, int Quantity) : IDomainEvent { }

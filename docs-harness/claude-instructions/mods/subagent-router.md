@@ -8,10 +8,10 @@ this build is in
 [live-tests/2026-12-11/](../../../R&D/usage-mods-research/live-tests/2026-12-11/README.md).
 
 Haiku picks the model of a built-in subagent that nobody chose a model for. A model the caller or a
-Harness rule sets is never changed. The pane closes on `/mod-subagent-router pane off` (0.3.0), which
-leaves the routing on or off as it was. Since 0.5.0 the mod writes no detail file: a card's Details
-hold the run's facts (time, models, tokens, prices), and since 0.6.0 also the subagent's own
-response, cut to 4,000 characters. A card made before an update lacks these.
+Harness rule sets is never changed. The pane closes on `/mod-subagent-router pane off`, which
+leaves the routing on or off as it was. The mod writes no detail file: a card's Details
+hold the run's facts (time, models, tokens, prices) and the subagent's own
+response, cut to 4,000 characters.
 
 Source folder: `mod-subagent-router/` in `lxbachit03/claude-mods`. Log: `~/.claude/usage-mods-harness/`.
 

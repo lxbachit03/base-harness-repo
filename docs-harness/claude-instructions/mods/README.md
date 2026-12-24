@@ -34,7 +34,7 @@ When the User asks about a mod, or to update or remove one, read its file.
 - [x] [filetree](filetree.md): a file tree pane with git status that lights the files
   Claude reads, writes and commits (third-party).
 - [x] [mod-read-router](read-router.md): Haiku summarises big connector results;
-  project files always pass word for word (harness build).
+  project files pass whole unless the User turns their notes on (harness build).
 - [x] [mod-subagent-router](subagent-router.md): Haiku picks the model of a subagent nobody
   chose one for (harness build).
 - [x] [mod-effort-optimizer](effort-optimizer.md): a judge model picks the effort (low to max)

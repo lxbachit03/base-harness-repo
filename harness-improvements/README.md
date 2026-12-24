@@ -255,3 +255,6 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Visual Explainer and Codex research selection](1220-visual-explainer-researcher.md) — `#233_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
 - [Preserve research history for independent review](1220-research-history.md) — `#234_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
 - [Add the explain-clearly skill for text the User finds hard to understand](1224-explain-clearly-skill.md) — `#235_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`
+- [Apply five prompt-audit fixes to the persona, Herdr app and mod guides](1224-prompt-audit-fixes.md) — `#236_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`
+- [Match the Gemini model lists to agy 1.6.1 and record the picks of the User](1224-agy-model-lists-1-6-1.md) — `#237_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`
+- [Run coding sub-sessions on Sonnet 5.6 at medium effort with an Opus 5.6 advisor](1224-coding-session-sonnet-5-6-medium.md) — `#238_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`

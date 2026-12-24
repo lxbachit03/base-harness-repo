@@ -68,25 +68,24 @@ and then the target file, +13k tokens in its turn. A worker told to load does th
 retrieval, which earlier Harness replays put near 100k tokens.
 
 Gemini model for an `agy` worker (select exactly one by marking `[x]`). If none or several
-are marked, use the first. The IDs were copied from `agy models` on 2026-11-21 and
-pruned to that list on 2026-12-05 (`agy` 1.5.24); the list depends on the account and
-the release: before starting, confirm the marked ID is in `agy models`, and when it is
-not, tell the User and ask. The User may name another model for one task. These two choices are this file's own; the TUI file keeps
+are marked, use the first. The IDs are the full `agy models` list of 2026-12-24
+(`agy` 1.6.1); the list depends on the account and the release: before starting, confirm the
+marked ID is in `agy models`, and when it is not, tell the User and ask. The User may name
+another model for one task. These two choices are this file's own; the TUI file keeps
 separate ones.
 
-- [ ] `gemini-4-neon-low`: Gemini 4 Neon (Low)
-- [ ] `gemini-4-neon-medium`: Gemini 4 Neon (Medium)
-- [ ] `gemini-4-neon-high`: Gemini 4 Neon (High)
-- [ ] `gemini-4-neon-xhigh`: Gemini 4 Neon (XHigh)
-- [ ] `gemini-4-hydrogen-low`: Gemini 4 Hydrogen (Low)
-- [ ] `gemini-4-hydrogen-medium`: Gemini 4 Hydrogen (Medium)
-- [ ] `gemini-4-hydrogen-high`: Gemini 4 Hydrogen (High)
-- [x] `gemini-4-hydrogen-xhigh`: Gemini 4 Hydrogen (XHigh)
-- [ ] `gemini-pro-orchestrator-neon`: Orchestrator (Neon)
+- [ ] `gemini-4-hydrogen-low`: Gemini Hydrogen (Low)
+- [ ] `gemini-4-hydrogen-medium`: Gemini Hydrogen (Medium)
+- [ ] `gemini-4-hydrogen-high`: Gemini Hydrogen (High)
+- [x] `gemini-4-hydrogen-xhigh`: Gemini Hydrogen (XHigh)
+- [ ] `gemini-helium-low`: Gemini Helium (Low)
+- [ ] `gemini-helium-medium`: Gemini Helium (Medium)
+- [ ] `gemini-helium-high`: Gemini Helium (High)
+- [ ] `gemini-helium-xhigh`: Gemini Helium (XHigh)
 
-`agy` is Google's Antigravity CLI (1.5.24 here); `agy models` also lists
-`claude-opus-5-5-*` and `claude-sonnet-5-5-*`, which this list does not offer. The
-effort is the suffix of the ID. Its default mode auto-approves edits and safe commands; add `--mode plan|accept-edits` when the task calls for it, and `--sandbox`
+`agy` is Google's Antigravity CLI (1.6.1 here). The effort is the suffix of the
+ID. Its default mode auto-approves edits and safe commands; add `--mode plan|accept-edits`
+when the task calls for it, and `--sandbox`
 only when the User asks for it; the permission flag follows the choice below. Its footer
 shows the User's account email and quota bars: leave the email out of briefs and records,
 and expect each worker to spend the quota.
@@ -273,28 +272,9 @@ same terminal (section 4).
    rename or move the User's own spaces, and do not edit `~/.config/herdr-app` (the User's
    settings) without separate authority.
 
-Run on 2026-11-21 in the User's open app: `space.new` with `--task` made the terminal and
-`agy` refused the argument; after `hc send` started `agy` in it, `hc send --wait` returned
-`status: done` in 37 s with the right answer, `git status` unchanged, and `herdr-app ls`
-showed the space active with `idle` and `antigravity`.
-
-Run on 2026-11-23 (`hc 0.1.22`, `agy` 1.5.14, `gemini-4-hydrogen-high`, read-only task): a
-`--mode plan` worker met the trust question, then answered after a second message; a
-Skip-permission worker whose brief stated the User's INDEX override answered in one turn.
-`git status` stayed clean.
-
-Run on 2026-12-13 (`hc 0.1.23`, `codex-cli 0.177.4`, `gpt-6.3-astra` effort high, `--yolo`,
-Load context, read-only task, Claude Desktop in auto mode, which ran the start without a
-refusal): `space.new --argv` left a PowerShell prompt; `hc send` started Codex with no
-folder-trust question; the brief needed `hc keys enter`; `hc wait` returned `done` after
-about 44 s of work with the right answer. `git status` stayed clean. A second run with
-effort `auto` picked `low` for the same kind of task: the footer showed `GPT-6.3-Astra low`,
-`hc send`, `hc keys enter` and `hc wait` returned `done` after 34 s with a correct summary,
-and the worker's harness check used the model ID the brief gave it. A fresh Haiku `claude -p`
-coordinator, told only the task, the model and to run it, followed this file: `space.new`,
-`hc send` start with effort `low` picked by `auto` and `--yolo`, brief, `hc keys enter`,
-`hc wait`, a correct summary in 16 turns. Record
-[#167](../harness-improvements/1213-codex-worker-in-herdr-app.md).
+Runs behind this section: [visible worker](../harness-improvements/1121-herdr-app-visible-worker.md),
+[plan mode, trust question and INDEX override](../harness-improvements/1123-herdr-app-test-findings.md),
+[Codex](../harness-improvements/1213-codex-worker-in-herdr-app.md).
 
 ## 6. Safety
 
@@ -317,9 +297,7 @@ coordinator, told only the task, the model and to run it, followed this file: `s
   ([#074](harness-constraints/1120-session-role-and-judgment.md)); it reports the request
   to its coordinator.
 
-Run on 2026-11-21 (`hc 0.1.21`, Windows) in own `HC_SESSION` cores. Not run: the app
-showing these terminals, templates, `--on`, `hc wait --children` with agents (it completed
-for a plain program), `HARNESS_ROLE` reaching a child, a worker that edits files, and the
-Load context option through `hc`.
+Runs on Windows and what they left unproven are in the record
+[hc orchestration](../harness-improvements/1121-herdr-app-hc-orchestration.md).
 
 [Harness Index](INDEX.md)

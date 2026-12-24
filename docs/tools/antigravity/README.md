@@ -210,7 +210,7 @@ Gõ `/` trong `agy` mở menu **80 mục** (đọc trực tiếp từ một phi�
 
 ### 5.4 Model
 
-Danh sách theo tài khoản và bản phát hành, lấy bằng `agy models`: họ `gemini-4-hydrogen-*`, `gemini-4-neon-*`, `gemini-4-argon-*`, `gemini-pro-orchestrator-*`, `gemini-3.8-flash-*`, ngoài ra `claude-*` và `gpt-oss-120b-medium`. Hydrogen/Carbon từ 1.5.8, Orchestrator từ 1.5.10, Neon từ 1.5.12.
+Danh sách theo tài khoản và bản phát hành, lấy bằng `agy models`. Ngày 2026-12-24 (`agy` 1.6.1) chỉ có hai họ `gemini-4-hydrogen-*` và `gemini-helium-*`, mỗi họ bốn mức `low`, `medium`, `high`, `xhigh`. Hydrogen/Carbon từ 1.5.8, Orchestrator từ 1.5.10, Neon từ 1.5.12.
 
 ---
 

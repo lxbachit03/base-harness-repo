@@ -5,12 +5,13 @@ The reviewer agents from other AI providers that the
 has its own section with the same fields. Only Gemini is listed. Add another provider,
 for example Codex, as a new section after its own smoke run.
 
-Every model list and limit below was read on 2026-12-06 and changes with the provider's
-releases. Rerun the list command before you pick a model the list does not show.
+The model list below was read on 2026-12-24 (`agy` 1.6.1) and the limits on 2026-12-06
+(`agy` 1.5.24); both change with the provider's releases.
+Rerun the list command before you pick a model the list does not show.
 
 ## Gemini (Google), through the Antigravity CLI `agy`
 
-- CLI: `agy` 1.5.24, signed in with the User's Google account. No API key is used.
+- CLI: `agy` 1.6.1, signed in with the User's Google account. No API key is used.
   Version: `agy --version`. Models: `agy models`. Quota: `agy usage`.
 - Reviewer models: the ticked boxes in [Model choice](#model-choice).
 - Launch: the ticked box in [Launch method](#launch-method). Each method below gives the
@@ -114,19 +115,13 @@ Tick the box of each model that should review. `cross-review` runs one outside r
 for each ticked model, all at the same time. A model the User names in the request
 replaces the ticks for that run. If nothing is ticked, the skill asks.
 
-- [ ] `gemini-4-neon-xhigh`: Gemini 4 Neon (XHigh)
-- [x] `gemini-4-neon-high`: Gemini 4 Neon (High)
-- [ ] `gemini-4-neon-medium`: Gemini 4 Neon (Medium), used for the smoke runs
-- [ ] `gemini-4-neon-low`: Gemini 4 Neon (Low)
-- [ ] `gemini-4-hydrogen-xhigh`: Gemini 4 Hydrogen (XHigh)
-- [ ] `gemini-4-hydrogen-high`: Gemini 4 Hydrogen (High)
-- [ ] `gemini-4-hydrogen-medium`: Gemini 4 Hydrogen (Medium)
-- [ ] `gemini-4-hydrogen-low`: Gemini 4 Hydrogen (Low)
-- [ ] `gemini-4-carbon-high`: Gemini 4 Carbon (High)
-- [ ] `gemini-4-carbon-medium`: Gemini 4 Carbon (Medium)
-- [ ] `gemini-4-carbon-low`: Gemini 4 Carbon (Low)
-- [ ] `gemini-pro-orchestrator-neon`: Orchestrator (Neon), multi-agent, not tried for review
-- [ ] `gemini-pro-orchestrator`: Orchestrator (Carbon), multi-agent, not tried for review
-- [ ] `gemini-pro-orchestrator-argon`: Orchestrator (Argon), multi-agent, not tried for review
+- [ ] `gemini-4-hydrogen-xhigh`: Gemini Hydrogen (XHigh)
+- [ ] `gemini-4-hydrogen-high`: Gemini Hydrogen (High)
+- [ ] `gemini-4-hydrogen-medium`: Gemini Hydrogen (Medium)
+- [ ] `gemini-4-hydrogen-low`: Gemini Hydrogen (Low)
+- [ ] `gemini-helium-xhigh`: Gemini Helium (XHigh)
+- [x] `gemini-helium-high`: Gemini Helium (High)
+- [ ] `gemini-helium-medium`: Gemini Helium (Medium)
+- [ ] `gemini-helium-low`: Gemini Helium (Low)
 
 [Harness Index](INDEX.md)

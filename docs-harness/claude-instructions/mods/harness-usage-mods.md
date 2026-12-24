@@ -50,10 +50,10 @@ the User deletes it.
 
 ## The originals (nhatanhai-*)
 
-The unchanged originals (`usage-mods` 0.1.0, names prefixed `nhatanhai-`) are installed
-from the local marketplace `nhatanhai-usage-mods` at
-`C:/Users/DEV/.claude/local-marketplaces/nhatanhai-usage-mods/` for side-by-side use. They
-are not Harness mods: the session-start check does not offer them.
+On some machines the unchanged originals (`usage-mods` 0.1.0, names prefixed `nhatanhai-`) are
+installed from the local marketplace `nhatanhai-usage-mods` for side-by-side use;
+`claude plugin list` shows whether they are. They are not Harness mods: the session-start check
+does not offer them. When they are installed:
 
 - Keep one mod of each pair enabled (`mod-read-router` or `nhatanhai-read-router`, and so on):
   both of a pair act on the same events.
