@@ -179,8 +179,8 @@ Reason: this record's pending case tests the catalog as measured on 2026-11-15.
 evidence rules, and replayed the revised catalog and skill with fresh subagents.
 
 Limits: the #093 replays covered web reading and agent types. The MCP and plugin state task
-and the PDF task never ran. The Jev task stays open in
-[#065](1115-jev-trigger-and-fixture-cleanup.md).
+and the PDF task never ran. The Jev task never ran either;
+the User closed [#065](1115-jev-trigger-and-fixture-cleanup.md) without it.
 
 Earlier decision (2026-11-15), superseded:
 

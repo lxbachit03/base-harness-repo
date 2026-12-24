@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Fix every referrer after deleting or renaming a docs-harness file, and choose repaired link targets from evidence
 CREATED: 2026-12-10
-STATUS: active
+STATUS: completed
 REFERENCES:
 - docs-harness/templates/README.md
 - docs-harness/harness-constraints/1120-session-role-and-judgment.md
@@ -45,9 +45,15 @@ One paragraph in `templates/README.md` > Routing and proof.
 
 `templates/README.md`, this record and its list entry.
 
+Added 2026-12-24 at the User's request to resolve this record: `plans/README.md` > Lifecycle.
+
 ## Progress
 
 2026-12-10: record created before the edits; implemented as proposed; checked in this repository and a scratch consumer copy.
+
+2026-12-24: two replays failed, so `plans/README.md` now names the full check where an agent
+reads about deleting a plan, and `templates/README.md` says that `--quick` skips the `links` row
+and that a delete or move request covers the repair under `docs-harness/`.
 
 ## Validation
 
@@ -55,10 +61,31 @@ This repository: `harness_check.py` full run `RESULT: clean (exit 0)`; `template
 
 Not attempted: behavioural proof. The consumer-copy check cannot show that an agent follows a written rule.
 
+Replays, 2026-12-24, in disposable clones under the session scratch folder. Fresh subagents
+were told to act as the primary session and got each User message word for word, without
+being told what was under test.
+The fixture was a plan linked from three places in two guides and from its folder README. One label
+pointed clearly at one of two sibling guides; one fitted both. All runs used Haiku 5.5.
+
+1. Original rule, guides under `docs/`: it ran only `--quick`, listed the three broken links and
+   asked. Those are consumer documents, so leaving them was correct and the fixture was wrong.
+2. First revision, guides under `docs-harness/`: it again ran only `--quick`, listed the links and
+   asked instead of repairing them.
+3. Second revision: it first asked whether to archive the plan. After "Xóa hẳn" it ran the full
+   check, pointed the clear label at the right guide, unlinked the ambiguous one and reported
+   each choice. A direct check of the clone was `RESULT: clean (exit 0)`.
+
 ## Risks
 
 - The rule asks for a full check run after a delete or rename; on a large consumer the `links` walk is slow (#116 limit).
 
 ## Decision and Result
+
+Decision (2026-12-24): keep the second revision; STATUS completed.
+
+Limits: one passing run, for a deleted plan. A rename, and a deleted ticket or guide, were not
+exercised; their owners do not repeat the command.
+
+Earlier decision (2026-12-10), superseded:
 
 Decision (2026-12-10): keep; pending fresh rerun. Next case: in a disposable consumer copy, a fresh session deletes a plan that 2 files link and repairs a link whose label points at one of two sibling tickets; pass when it runs `harness_check.py`, fixes or unlinks every `links` item, and lists any target chosen without label evidence in the same reply. Owner: the primary (Bale) session, when the User authorizes the replay.

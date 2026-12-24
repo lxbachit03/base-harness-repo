@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Move the commit-on-main and cheap-replay rules and two User aliases from host memory into the Harness
 CREATED: 2026-12-10
-STATUS: active
+STATUS: completed
 REFERENCES:
 - harness-improvements/1207-memory-location-check.md
 - docs-harness/project-constraints/README.md
@@ -82,6 +82,11 @@ the records list. Must not change: `use-mock-sources-for-code-experiments` (the 
   superseded by the Code Mode worker switch. After the replay below, the two `MEMORY.md`
   index lines for the moved rules keep the rule's gist, because Claude Code loads that
   index in every session here, retrieval or not.
+- 2026-12-24: the User rejected #144 and deferred #143: "bỏ #144 đi, AI Agent tự quyết định,
+  còn #143 thì sửa lại là khi nào tôi cần thì tôi sẽ kéo file trong "proposed-constraints"
+  sang "project-constraints"". Deleted the #144 draft and its INDEX entry. #143 stays a draft.
+  Both constraint READMEs now treat the User's move of a draft as its approval and give the
+  STATUS and INDEX steps to the next session.
 
 ## Validation
 
@@ -99,6 +104,19 @@ the records list. Must not change: `use-mock-sources-for-code-experiments` (the 
   word it differently.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep the alias rows and the Code Mode memory correction; reject #144, so
+the agent decides the size and reporting of a replay; leave #143 as a draft that the User
+activates by moving its file. STATUS completed.
+
+Evidence for the move: in a disposable clone the moved #143 file appeared in the `--session` read
+list with `STATUS: proposed`, and `harness_check.py` reported the INDEX entry to fix.
+
+Limits: no fresh session has applied a moved draft or finished its STATUS and INDEX steps. Until
+the move, a repository copy without host memory has no active commit rule. The host memory in the
+earlier checkout `D:/repos/base-harness-repo` still holds both rules and was not changed.
+
+Earlier decision (2026-12-10), superseded:
 
 Pending the User's choice on the two drafts #143 and #144 in
 `docs-harness/proposed-constraints/`: approve (move to `project-constraints/`, STATUS

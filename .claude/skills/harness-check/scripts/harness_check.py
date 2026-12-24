@@ -80,6 +80,7 @@ DOD_RULE = "docs-harness/tickets/README.md > Ticket DoD"
 PRD_RULE = "docs-harness/tickets/README.md > PRD report consistency"
 DOMAIN_RULE = "docs-harness/domain/README.md > Capture and layout"
 FRESHNESS_RULE = "docs-harness/domain/README.md > Freshness after changes"
+AGENTS_RULE = "AGENTS.md > Length of this file"
 ENTRY_RULE = "docs-harness/templates/README.md > Routing and proof"
 GUIDE_TREES = ("layers", "claude-instructions", "agy-instructions")
 LINK_RULE = "docs-harness/templates/README.md > Routing and proof"
@@ -749,6 +750,7 @@ NEXT_ACTION = {
     "folder-tree": "Compare the listed folders with INDEX before editing the tree.",
     "folder-readmes": "Check the folder owner and manifest exemption before adding a README.",
     "routing": "Locate the resource and its classification route in INDEX or the linked folder guide.",
+    "agents-length": "Ask the User whether to move the AGENTS.md rules into project-constraints.",
     "guide-routes": "Check the guide's route from INDEX or its owner README and its return link.",
     "index-links": "Verify the target path and anchor from INDEX.",
     "index-entries": "Compare each entry with its canonical ID and priority.",
@@ -1184,6 +1186,24 @@ class Checker:
         else:
             report.add("ok", "folder-tree", INDEX_RULE,
                        "%d folders match the Folder Tree" % len(disk))
+
+    def check_agents_length(self, report):
+        """Count for the agent, which misses a limit it has to measure itself."""
+        path = os.path.join(self.root, "AGENTS.md")
+        if not os.path.isfile(path):
+            return
+        text = self.text(path)
+        limit = re.search(r"longer than (\d+) lines", text)
+        if not limit:  # The rule owns the number; without it there is nothing to check.
+            return
+        count = len(text.splitlines())
+        if count > int(limit[1]):
+            report.add("info", "agents-length", AGENTS_RULE,
+                       "AGENTS.md has %d lines, over its limit of %s: in your next reply, ask the User "
+                       "whether to move its rules into docs-harness/project-constraints/" % (count, limit[1]))
+        else:
+            report.add("ok", "agents-length", AGENTS_RULE,
+                       "AGENTS.md has %d of at most %s lines" % (count, limit[1]))
 
     # Next identity (--next-id) -------------------------------------------
 
@@ -2678,6 +2698,7 @@ def collect(args, root, report):
     checker.check_guide_routes(report, resources)
     checker.check_index_links(report)
     checker.check_folder_tree(report)
+    checker.check_agents_length(report)
     checker.check_base_revision(report)
     requirement_text = []
     if not args.quick:

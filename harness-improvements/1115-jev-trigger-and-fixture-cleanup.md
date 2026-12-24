@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Consult Jev only on request and retire unused Jev test assets
 CREATED: 2026-11-15
-STATUS: active
+STATUS: completed
 REFERENCES:
 - docs-harness/JEV-AI.md
 - harness-improvements/1031-jev-integration-reliability.md
@@ -123,6 +123,16 @@ unprompted.
   the User for a new test (`#058`).
 
 ## Decision and Result
+
+Decision (2026-12-24): keep; STATUS completed. The User said that Jev is still in use
+and asked to close this record without the pending replay.
+
+Basis: the User's decision, not a replay result.
+
+Limits: no fresh session has shown that an agent leaves Jev alone unless asked, or that it
+consults Jev, or reports the bypass, when asked. Reopen this work with a new record if use shows a defect.
+
+Earlier decision (2026-11-15), superseded:
 
 Decision: keep; pending a fresh rerun of the trigger case. The fixture
 removal is proven by the search counts and git recovery above. The narrowed

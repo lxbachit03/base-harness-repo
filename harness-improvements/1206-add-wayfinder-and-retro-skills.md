@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Add the wayfinder and retro skills from mattpocock/skills, adapted to Harness rules
 CREATED: 2026-12-06
-STATUS: active
+STATUS: completed
 REFERENCES:
 - .agents/skills/matt-wayfinder/SKILL.md
 - .agents/skills/matt-retro/SKILL.md
@@ -145,6 +145,16 @@ skills, constraints, INDEX, plans, hooks or settings.
 - Always-loaded text: none, since both skills are user-invoked.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep; STATUS completed. The User said that `matt-wayfinder` is still in use
+and asked to close this record without the pending replay.
+
+Basis: the User's decision, not a replay result.
+
+Limits: no replay of `matt-wayfinder` ran, so writing the map as a plan and asking before a
+tracker write or push are unobserved. The `matt-retro` gaps below also remain. Reopen this work with a new record if use shows a defect.
+
+Earlier decision (2026-12-06), superseded:
 
 Decision: keep `matt-retro`; `matt-wayfinder` pending fresh rerun. Next case: the
 wayfinder replay under Validation, run only when the User asks (owner: Bale session).

@@ -107,7 +107,9 @@ domain state and final diff, and report the evidence and any unattempted proof.
 Static checks do not confirm business facts.
 
 After deleting, moving or renaming a file under `docs-harness/`, run
-`harness_check.py` and fix or unlink every failing `links` item. When a repair
+`harness_check.py` without `--quick`, which skips the `links` row, and fix or
+unlink every failing `links` item under `docs-harness/`: the request to delete or
+move covers this repair. List items outside that folder and ask. When a repair
 needs a new target, choose it from the link's label and the text around it; in the
 reply that makes the edit, list every target chosen without such evidence.
 

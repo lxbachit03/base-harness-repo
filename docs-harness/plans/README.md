@@ -26,7 +26,10 @@ restore that policy.
 Update progress as evidence changes. After the outcome and relevant proof are
 recorded, move the plan from active/ to completed/ within the authorized task,
 replace its INDEX entry with an entry in completed/README.md, and update
-current links. Preserve ID, creation date, and evidence.
+current links. Preserve ID, creation date, and evidence. After moving or
+deleting a plan, run `harness_check.py` without `--quick` and repair every
+failing `links` item under `docs-harness/` in the same task, choosing targets by
+[Routing and proof](../templates/README.md#routing-and-proof).
 
 New Harness improvement records live in harness-improvements/ and serve as their
 working memory under harness-improvements/README.md, rather than

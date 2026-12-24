@@ -153,7 +153,6 @@ Read [proposals](proposed-constraints/README.md) only for User review.
 They await approval and do not apply.
 
 - [Commit on main; branch or open a pull request only when the User asks](proposed-constraints/1210-commit-on-main.md) — `#143_CONSTRAINTS_1210`, `PRIORITY: [MEDIUM]`
-- [Keep fresh-session replays cheap and state their cost and gaps first](proposed-constraints/1210-cheap-replays.md) — `#144_CONSTRAINTS_1210`, `PRIORITY: [MEDIUM]`
 
 ## TAG: [DOMAIN]
 

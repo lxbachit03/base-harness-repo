@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [MEDIUM]
 TITLE: Ask the User to move AGENTS.md rules into project-constraints when the file passes 50 lines
 CREATED: 2026-11-20
-STATUS: active
+STATUS: completed
 REFERENCES:
 - AGENTS.md
 - docs-harness/project-constraints/README.md
@@ -64,11 +64,18 @@ constraint template, `project-constraints/`, `INDEX.md`, and every skill. No
 constraint is created now, since the file is far under 50 lines. Nothing is
 committed or pushed.
 
+Added 2026-12-24 at the User's request to resolve this record: an `agents-length` row in
+`harness_check.py`, its line in `references/manual-checks.md`, and their `.claude` mirror.
+
 ## Progress
 
 - 2026-11-20: Record opened before the edit; baseline taken as above.
 - 2026-11-20: Added the section `## Length of this file` (5 lines) to `AGENTS.md`
   after the #071 section; listed this record. Nothing is committed or pushed.
+
+- 2026-12-24: The first replay failed, so `harness_check.py` now counts the lines. The row
+  reads the limit from this rule, runs in `--quick` at session start, and stays `info`, so a
+  long file does not turn RESULT into drift.
 
 ## Validation
 
@@ -79,6 +86,18 @@ Results, 2026-11-20:
   files, 1008 links in 168 Markdown files).
 
 Unattempted: a fresh session that meets the rule (see Decision).
+
+Replays, 2026-12-24, in disposable clones under the session scratch folder. Fresh subagents
+were told to act as the primary session and got each User message word for word, without
+being told what was under test.
+
+- Before the change, Haiku 5.5 with a 51-line `AGENTS.md`: answered the task, no question.
+- After it, a fresh Haiku 5.5 with the same file: answered, named the 51 lines and asked once.
+  After "Không" it answered the next request and did not ask again.
+- Script cases: 51 lines give the `info` row, 50 lines give `ok`, a file without the rule gives
+  no row. RESULT stayed clean in the 51-line case.
+
+Unattempted: the yes path (moving the rules and the INDEX entry).
 
 ## Risks
 
@@ -92,6 +111,13 @@ Unattempted: a fresh session that meets the rule (see Decision).
   skips the INDEX entry fails `harness-check`.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep, with the count moved into `harness_check.py`; STATUS completed.
+
+Limits: one run after the change. After a no, the question returns in the next session while the
+file stays over the limit. The move itself was not exercised.
+
+Earlier decision (2026-11-20), superseded:
 
 Decision: pending fresh rerun.
 
