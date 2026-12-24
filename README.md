@@ -171,4 +171,4 @@ Thư mục `local/` có quy tắc bỏ qua Git riêng. Trong
 hoặc có thể thêm vào Git. Khi chuyển dữ liệu, bản gốc vẫn còn nguyên.
 Hãy sao lưu riêng `local/` trước khi xóa hoặc thay bản làm việc.
 
-[Tổng kết nghiên cứu và lộ trình tạm dừng](R&D/formal-methods-skills-research/README.md).
+[Tổng kết nghiên cứu và lộ trình đã đóng](R&D/formal-methods-skills-research/README.md).
