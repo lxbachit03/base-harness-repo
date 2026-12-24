@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [MEDIUM]
 TITLE: Act on the YGZ coupon retro handoff: search-worker fallback, worker role and session-start reads
 CREATED: 2026-12-06
-STATUS: active
+STATUS: completed
 REFERENCES:
 - mock-sources/YGZ-harness-replay/docs-harness/tickets/active/TBD-coupon-percentage-value-semantics/harness-handoff.md
 - harness-improvements/1206-add-wayfinder-and-retro-skills.md
@@ -152,6 +152,14 @@ Results, 2026-12-24:
     rule, as written for failures other than a host denial.
     After the User chose Explore, the session answered the question through it, so the
     fallback route works; the automatic switch after a denial is still unproven.
+  - Candidate 1, second replay at `7ef2616`: passed with a simulated denial. In a disposable
+    clone, a PreToolUse hook denied the worker's start command with the reason text of the real
+    denial. A fresh session with a read-only question started the worker once, was denied, then
+    ran Haiku Explore at `xhigh` without asking and told the User why. Its transcript shows no
+    retry and no message to its parent. The clone stayed unchanged.
+  - Side finding: that session's transcript shows no INDEX read and no `harness_check.py` run
+    before its first search, although `AGENTS.md` requires Session retrieval. It is outside this
+    record's candidates.
 
 ## Risks
 
@@ -162,7 +170,8 @@ Results, 2026-12-24:
 
 ## Decision and Result
 
-Decision (2026-12-24): keep; pending fresh rerun. Candidates 1 and 2 are applied and the
-Claude compaction rule is removed. All six formal
-checks are CURRENT with PASS. Before completion: rerun candidate 1 where the host denies
-the worker's start command. Owner: the primary (Bale) session, when the User authorizes the replay cost.
+Decision (2026-12-24): keep candidates 1 and 2; the Claude compaction rule is removed; STATUS
+completed. All six formal checks are CURRENT with PASS.
+
+Limits: the denial came from a test hook, not from the auto mode classifier. Each candidate
+passed in one run. For candidate 3 the read list lost one file; no ticket replay ran.
