@@ -4,6 +4,7 @@
 
 | Ngày | Kết quả | Loại | Công cụ | Model ID | Effort | Review |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | [Humanizer cho nội dung khó hiểu](2026-12-24-humanizer.md) | R&D | Claude Code | `claude-opus-5-6` | không rõ | Chưa có review độc lập |
 | 2026-12-23 | [AI Hero /teach và Anatomy cho Lesson Path và SDH](2026-12-23-teach-anatomy.md) | Deep Research · R&D | Codex | `gpt-6.3-astra` | high | Chưa có review độc lập |
 | 2026-12-20 | [Visual Explainer](2026-12-20-visual-explainer.md) | Deep Research · tổng hợp | Codex | `gpt-6.3-astra` | low, medium, high | Chưa có review độc lập |
 

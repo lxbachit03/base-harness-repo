@@ -418,10 +418,10 @@ frontmatter rồi đến `skillOverrides` và deny rule `Skill(...)`.
 
 ### 7.3 Skill có sẵn theo nhóm (phiên tham chiếu)
 
-**Skill của repo Harness** (34; `.claude/skills/` + `.agents/skills/`),
+**Skill của repo Harness** (35; `.claude/skills/` + `.agents/skills/`),
 model-invoked: `asset-design-systems`, `asset-design-systems-hallmark`,
 `blast-radius`, `matt-codebase-design`, `matt-diagnosing-bugs`, `matt-prototype`, `matt-wizard`,
-`asset-design-systems-uiux-promax`, `goal-griller`, `improve-harness`, `lesson-path`, `onboarding`, `prd-research`,
+`asset-design-systems-uiux-promax`, `explain-clearly`, `goal-griller`, `improve-harness`, `lesson-path`, `onboarding`, `prd-research`,
 `prompt-leverage`, `rnd`, `sequence-execution-plan`, `typesafe-ai`,
 `utilizing-tools-agy`, `utilizing-tools-claude`, `utilizing-tools-codex`,
 `utilizing-tools-opencode`, `utilizing-tools-orca-ade`, `writing-for-agents`,

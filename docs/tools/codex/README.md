@@ -274,6 +274,8 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
   luận nó có hợp harness không; output trong `R&D/<slug>-research/`.
 - **`lesson-path`**: dựng lộ trình học theo tư duy hệ thống cho người mới từ một
   nguồn (repo, codebase, tài liệu); output trong `Lessons/<slug>/`.
+- **`explain-clearly`**: giải thích lại một tệp, một đoạn hoặc câu trả lời khó hiểu mà
+  giữ nguyên số liệu, điều kiện và mức chắc chắn.
 - **`blast-radius`**: tìm những gì một thay đổi có thể làm hỏng ngoài diff và chứng
   minh sự thật mà độ an toàn của nó dựa vào bằng một script chạy code thật.
 - **`matt-diagnosing-bugs`**, **`matt-codebase-design`**,
