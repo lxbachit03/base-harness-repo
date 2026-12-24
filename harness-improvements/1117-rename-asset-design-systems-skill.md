@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Rename the asset-design-style skill to asset-design-systems
 CREATED: 2026-11-17
-STATUS: active
+STATUS: completed
 REFERENCES:
 - .agents/skills/asset-design-systems/SKILL.md
 - .claude/skills/asset-design-systems/SKILL.md
@@ -113,6 +113,18 @@ Unattempted: a call in a new session under the new name (see Decision).
   and this record explain the rename.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep; STATUS completed. The User asked to close records that are no
+longer needed; no new replay ran.
+
+Reason: the change is a rename. Validation shows that only name lines differ, and a new
+desktop session on 2026-12-24 lists the skill as `asset-design-systems`. The pending call
+would mostly retest the menu, which this record did not change.
+
+Limits: the skill was not called under the new name, so the menu output there is unobserved.
+The second purpose stays a candidate that the User has not confirmed.
+
+Earlier decision (2026-11-17), superseded:
 
 Decision: pending fresh rerun. The edits above are the implementation; the
 effect under the new name is unverified until a new session calls it.

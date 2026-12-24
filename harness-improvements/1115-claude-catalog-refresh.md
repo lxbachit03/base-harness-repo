@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Refresh the Claude Code catalog and routing skill to the 2026-11-15 runtime
 CREATED: 2026-11-15
-STATUS: active
+STATUS: completed
 REFERENCES:
 - docs/tools/claude/README.md
 - docs/README.md
@@ -170,6 +170,19 @@ the changelog for `2.1.279`-`2.1.318`.
   [DOCS] or [SESSION], and unverified items stay [UNKNOWN].
 
 ## Decision and Result
+
+Decision (2026-12-24): keep; STATUS completed as superseded. The User asked to close records
+that are no longer needed; no new replay ran.
+
+Reason: this record's pending case tests the catalog as measured on 2026-11-15.
+[#093](1123-claude-catalog-refresh.md) measured it again on 2026-11-23, kept this record's
+evidence rules, and replayed the revised catalog and skill with fresh subagents.
+
+Limits: the #093 replays covered web reading and agent types. The MCP and plugin state task
+and the PDF task never ran. The Jev task stays open in
+[#065](1115-jev-trigger-and-fixture-cleanup.md).
+
+Earlier decision (2026-11-15), superseded:
 
 Decision: keep; pending a fresh rerun. The catalog and the skill match the
 2026-11-15 evidence and `harness-check` stays clean. Whether a fresh agent picks
