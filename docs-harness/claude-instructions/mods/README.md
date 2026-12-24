@@ -21,9 +21,8 @@ A delegated worker and a host without `claude` skip it.
 3. Ask the User once, in one question, which of them to install now, naming each mod and
    what it shows. A "no", or no answer, closes the question for this session: install
    nothing. A worker reports the missing mods to its coordinator instead of asking.
-4. After a yes, read that mod's file and follow the Install steps in
-   [harness-usage-mods.md](harness-usage-mods.md) (the three harness mods share them) for the mods the User
-   chose, then report what `claude plugin list` shows.
+4. After a yes, read the file of each mod the User chose and follow its Install steps, then
+   report what `claude plugin list` shows.
 
 When the User asks about a mod, or to update or remove one, read its file.
 

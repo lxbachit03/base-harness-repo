@@ -33,4 +33,4 @@ Không bật cùng lúc bản Harness và bản gốc `nhatanhai-<name>` của c
 
 - Trừ `mod-login-watch` (không có lệnh), ở mọi mod, lệnh `/<mod>` không có tham số sẽ cho biết trạng thái hiện tại.
 - Thiết lập đổi bằng lệnh `/<mod> ...` được lưu lại, nên vẫn còn khi mở chat mới, trừ các lệnh ghi rõ "chỉ chat này".
-- Quy tắc của Harness cho các mod này nằm ở [harness-usage-mods.md](../../docs-harness/claude-instructions/mods/harness-usage-mods.md). Kết quả đo nằm ở [R&D/usage-mods-research/live-tests/](../../R&D/usage-mods-research/live-tests/).
+- Quy tắc của Harness cho các mod này nằm ở [mods/README.md](../../docs-harness/claude-instructions/mods/README.md). Kết quả đo nằm ở [R&D/usage-mods-research/live-tests/](../../R&D/usage-mods-research/live-tests/).

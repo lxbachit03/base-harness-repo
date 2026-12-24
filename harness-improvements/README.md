@@ -255,3 +255,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Visual Explainer and Codex research selection](1220-visual-explainer-researcher.md) — `#233_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
 - [Preserve research history for independent review](1220-research-history.md) — `#234_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
 - [Add the mod-login-watch guide to the Claude Code mods](1224-mod-login-watch-guide.md) — `#235_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`
+- [Remove the harness-usage-mods guide and give each mod its own steps](1224-remove-harness-usage-mods-guide.md) — `#236_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`

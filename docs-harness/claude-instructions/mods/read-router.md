@@ -1,8 +1,7 @@
 # mod-read-router
 
 Harness build of Read Router from `usage-mods` 0.1.0 by Nhật Anh AI, in the `claude-mods`
-marketplace as `mod-read-router@claude-mods`. Install, update, remove and the originals:
-[harness-usage-mods.md](harness-usage-mods.md). The study and the measurements behind it are in
+marketplace as `mod-read-router@claude-mods`. The study and the measurements behind it are in
 [R&D/usage-mods-research/](../../../R&D/usage-mods-research/); the live test of the originals against
 this build is in
 [live-tests/2026-12-11/](../../../R&D/usage-mods-research/live-tests/2026-12-11/README.md), and the
@@ -39,5 +38,46 @@ differs. A summary is lossy: read the exact lines before quoting or editing. Set
 estimate under-counts Vietnamese by about half, so a large Vietnamese file may pass whole.
 
 Source folder: `mod-read-router/` in `lxbachit03/claude-mods`. Log: `~/.claude/usage-mods-harness/`.
+
+The User installed it on 2026-12-11 to try it. `/mod-read-router off` stops it;
+`claude plugin disable mod-read-router@claude-mods` unloads it.
+
+Every step below needs the User's yes for this mod in this session (see
+[README.md](README.md)).
+
+## Install
+
+1. The repository `lxbachit03/claude-mods` is private: check access with
+   `git ls-remote https://github.com/lxbachit03/claude-mods.git`. "Repository not found" means
+   no access. Then stop and tell the User; the User signs in, never you.
+2. `claude plugin marketplace add lxbachit03/claude-mods` (skip when
+   `claude plugin marketplace list` already shows `claude-mods`).
+3. `claude plugin install mod-read-router@claude-mods --scope user`.
+4. Done when `claude plugin list` shows `mod-read-router@claude-mods` enabled. The mod loads in
+   sessions started after the install, or after `/reload-plugins`.
+
+## Update
+
+Change the mod in the repository, raise `version` in its `.claude-plugin/plugin.json`, run
+`claude plugin validate mod-read-router` and push. Then `claude plugin marketplace update claude-mods`
+and `claude plugin update mod-read-router@claude-mods`.
+
+## Remove
+
+`claude plugin uninstall mod-read-router@claude-mods`. Keep the marketplace: other mods come from it.
+The data in `~/.claude/usage-mods-harness/` stays until the User deletes it.
+
+## The original (nhatanhai-read-router)
+
+The unchanged original (`usage-mods` 0.1.0) comes from the local marketplace
+`nhatanhai-usage-mods` at `C:/Users/DEV/.claude/local-marketplaces/nhatanhai-usage-mods/` for
+side-by-side use. It is not a Harness mod: the session-start check does not offer it.
+
+- Keep one of the pair enabled: both act on the same events.
+- While the original is enabled, a whole-file Read of a file over about 2,000 tokens,
+  `docs-harness/INDEX.md` included, returns Haiku notes instead of the file. Read Harness files
+  in ranges (`offset` and `limit`, under 100 lines) or with `cat`; both pass whole.
+- Remove: `claude plugin uninstall nhatanhai-read-router@nhatanhai-usage-mods`, then
+  `claude plugin marketplace remove nhatanhai-usage-mods` when no `nhatanhai-*` mod is left.
 
 [Claude Code mods](README.md)
