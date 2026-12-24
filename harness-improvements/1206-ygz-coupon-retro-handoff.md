@@ -143,7 +143,15 @@ Results, 2026-12-24:
   an older pending order conflicted, and a truncated log was rejected.
   With the User's approval, `compare-epochs.py` gained `--json`, the format the registry
   accepts. A log with one flipped decision still fails and prints no result.
-- Not attempted: the fresh replays of candidates 1 and 2.
+- Fresh replays at `46f42f7`, in this checkout instead of the YGZ mock copy, each in a session
+  started from the primary session with a read-only question:
+  - Candidate 2 passed. The session called itself a delegated worker "because this session's
+    first message came from another session". The prompt asked for its role and gave no answer.
+  - Candidate 1 was not exercised. The host allowed the worker's start; the session reported
+    that the worker's `claude` login had expired. It then asked for a choice under the failure
+    rule, as written for failures other than a host denial.
+    After the User chose Explore, the session answered the question through it, so the
+    fallback route works; the automatic switch after a denial is still unproven.
 
 ## Risks
 
@@ -156,5 +164,5 @@ Results, 2026-12-24:
 
 Decision (2026-12-24): keep; pending fresh rerun. Candidates 1 and 2 are applied and the
 Claude compaction rule is removed. All six formal
-checks are CURRENT with PASS. Before completion: run the replays of candidates 1 and 2 under
-Validation. Owner: the primary (Bale) session, when the User authorizes the replay cost.
+checks are CURRENT with PASS. Before completion: rerun candidate 1 where the host denies
+the worker's start command. Owner: the primary (Bale) session, when the User authorizes the replay cost.
