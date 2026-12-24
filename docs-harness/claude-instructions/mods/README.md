@@ -39,5 +39,7 @@ When the User asks about a mod, or to update or remove one, read its file.
   chose one for (harness build).
 - [x] [mod-effort-optimizer](effort-optimizer.md): a judge model picks the effort (low to max)
   of each typed turn; the session's level comes back after, never saved (harness build).
+- [x] [mod-login-watch](login-watch.md): warns from 7 days before the claude.ai login ends, so
+  `/login` can be run in time; sends no model request.
 
 [Claude Instructions](../README.md)

@@ -254,3 +254,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Codex desktop routing and comparative benchmarks](1220-codex-desktop-benchmarks.md) — `#232_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
 - [Visual Explainer and Codex research selection](1220-visual-explainer-researcher.md) — `#233_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
 - [Preserve research history for independent review](1220-research-history.md) — `#234_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
+- [Add the mod-login-watch guide to the Claude Code mods](1224-mod-login-watch-guide.md) — `#235_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`
