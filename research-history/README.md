@@ -4,6 +4,8 @@
 
 | Ngày | Kết quả | Loại | Công cụ | Model ID | Effort | Review |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | [REA: phép thử trên web app YGZ client](2026-12-24-rea-trial.md) | R&D | Claude Code | `claude-opus-5-6`, `claude-sonnet-5-6` | không rõ | Chưa có review độc lập |
+| 2026-12-24 | [REA: phân tích ngược website và ứng dụng](2026-12-24-rea.md) | R&D | Claude Code | `claude-opus-5-6` | không rõ | Chưa có review độc lập |
 | 2026-12-24 | [Cẩm nang dùng Opus 5.6](2026-12-24-opus-5-6-playbook.md) | Deep Research · R&D | Claude Code | `claude-opus-5-6` | không rõ | Chưa có review độc lập |
 | 2026-12-24 | [SWElsp: gắn tên hàm sau grep](2026-12-24-swelsp-grep-hook.md) | Deep Research | Codex 0.180.0 qua HAD. Đo bổ sung: Claude Code | `gpt-6.3-astra`. Đo bổ sung: `claude-opus-5-6`, `claude-haiku-5-5` | max. Đo bổ sung: không rõ, xhigh | Claude Code (`claude-opus-5-6`) review trong chat, chưa lưu |
 | 2026-12-24 | [Humanizer cho nội dung khó hiểu](2026-12-24-humanizer.md) | R&D | Claude Code | `claude-opus-5-6` | không rõ | Chưa có review độc lập |
