@@ -8,6 +8,7 @@ Only this README is tracked; every clone here is ignored by Git.
 | :--- | :--- | :--- |
 | `YGZ-Microservices-Multitenancy/` | https://github.com/lxbachit03/YGZ-Microservices-Multitenancy | 2026-12-05, `main` at `b144931` |
 | `YGZ-harness-replay/` | the YGZ clone above, plus the Harness as a consumer repository receives it (`AGENTS.md`, `docs-harness/`, `.claude/`, `.agents/` from base `1756136`) | 2026-12-06, branch `harness-replay` at `b144931`; for end-to-end replays such as `matt-retro` ([#126](../harness-improvements/1206-add-wayfinder-and-retro-skills.md)) |
+| `gold-landing/` | our own DemoGold page, copied from `D:/repos/gold-landing`; not a clone, no Git history ([study](../research-history/2026-12-25-gold-landing-clone.md)) | 2026-12-25 |
 
 Reset a clone to its pinned commit after an experiment that changed it, and push
 nothing from here.
