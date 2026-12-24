@@ -26,11 +26,11 @@ drop each one. No Harness file changes until the User accepts a candidate.
 - [x] Test the `matt-retro` round trip end to end: a handoff written in a consumer
   repository becomes an `improve-harness` record here (User, 2026-12-06: "làm giúp tôi
   luôn", on the replay planned in #126).
-- [ ] Let a session that cannot run the search worker fall back without asking twice
+- [x] Let a session that cannot run the search worker fall back without asking twice
   (candidate 1).
-- [ ] Give a session started by another session a defined role at session start
+- [x] Give a session started by another session a defined role at session start
   (candidate 2).
-- [ ] Cut session-start reads that changed no action in a small ticket (candidate 3).
+- [x] Cut session-start reads that changed no action in a small ticket (candidate 3).
 
 ## Current State
 
@@ -80,8 +80,16 @@ Candidates kept here, with evidence copied from the handoff and owners rechecked
 
 ## Proposed Improvement
 
-None chosen yet. Each candidate above carries the handoff's proposal; the User picks
-which to apply.
+The User chose on 2026-12-24 ("Làm đề xuất 1, 2. Còn đề xuất 3 thì bỏ rule
+compact-before-task.md đi"):
+
+1. A denied worker start goes to a Haiku Explore subagent without a question and is
+   reported in one line. Other worker failures still ask the User (#205).
+2. A session whose first message came from another session is delegated; one the User
+   wrote to first is primary.
+3. Instead of a trigger pointer, the Claude rule `compact-before-task.md` is removed.
+   #207 already loads the coding guide by intent. `mods/README.md` stays a startup read,
+   because its check runs at every session start.
 
 ## Scope
 
@@ -94,6 +102,13 @@ beyond their messages, or settings.
 - 2026-12-06: record created from the handoff, up to `improve-harness` step 1, as the
   last step of the #126 replay. Owners of candidates 1-3 rechecked in base; candidates
   4-6 left for YGZ.
+- 2026-12-24: baseline `e64248a`, `main`, clean. On that day auto mode again denied the worker
+  start ("[Undermining Oversight]"), a second observation for candidate 1. Changed
+  `research-subagents.md`, `search-worker/README.md`, `#074` and `claude-instructions/README.md`;
+  deleted `docs-harness/claude-instructions/compact-before-task.md` (last present at `e64248a`);
+  unlinked it in the mattpocock-skills report and marked #080, #121 and #123 in the records list.
+  Out of scope and unchanged: the Antigravity file of the same name, and the search gate's
+  refusal text, which sends every worker failure to the failure rule.
 
 ## Validation
 
@@ -102,6 +117,33 @@ after copying the changed Harness files there: candidate 1 passes when a delegat
 auto-mode session with a denied worker uses the Explore fallback without messaging its
 parent; candidate 2 when such a session states its worker role at start; candidate 3
 when a small ticket's session-start reads drop and no routed rule is missed.
+
+Results, 2026-12-24:
+- Structure: `harness_check.py` full run passes every row except `formal`; the session read
+  list for `claude-opus-5-6` loses exactly one file (2,096 bytes) and keeps the rest.
+- Formal impact against the pre-edit registry: `worker-authority.tla`,
+  `worker-authority.replay` and `harness-permissions.z3` went from CURRENT to STALE, each
+  recorded PASS, because `#074` is their input.
+- `harness-permissions.z3` was rerun with Z3 5.1.0 after the User approved the download:
+  PASS, no conflict, recorded in the registry; see
+  [#171](1214-z3-constraints.md#rerun-after-127-2026-12-24). cvc5 1.3.4 ran later with the
+  same result and is recorded only here.
+- `worker-authority.tla` was rerun with the User's approval, using TLC 2.19 (1.7.4 JAR) on
+  Temurin JRE 21.0.13.1, both matched to the publishers' checksums: PASS, recorded in the
+  registry. `WorkerAuthority.cfg` completed with 224,261 states generated, 30,487 distinct and
+  0 queued; `EpochRegrant.cfg` completed with 19 distinct. Both distinct counts equal #174.
+  The control `scope-only.cfg` broke `RegrantNeedsNewOrder` as expected. #174 is unchanged,
+  since it is also the record of the Z3, Lean and Rocq checks.
+- `worker-authority.replay` was rerun with the User's approval and every comparison matched
+  #174: PASS, recorded in the registry; see
+  [#175](1214-formal-verification.md#replay-rerun-after-127-2026-12-24). Rocq 9.2 and OCaml 4.14.2 in the pinned image,
+  offline: 22 closed proofs, no axioms, 4,449 matching steps over 103 histories, and the same
+  normalized log SHA-256. Z3 5.1.0 and cvc5 1.3.4 matched 3,437 decisions; Lean 4.36.0 matched
+  3,359 with 78 missing rows excluded, and its audit checked 11 declarations. Controls: refusing
+  an older pending order conflicted, and a truncated log was rejected.
+  With the User's approval, `compare-epochs.py` gained `--json`, the format the registry
+  accepts. A log with one flipped decision still fails and prints no result.
+- Not attempted: the fresh replays of candidates 1 and 2.
 
 ## Risks
 
@@ -112,5 +154,7 @@ when a small ticket's session-start reads drop and no routed rule is missed.
 
 ## Decision and Result
 
-Decision: pending User acceptance of candidates 1-3 (owner: Bale session). No Harness
-file changed.
+Decision (2026-12-24): keep; pending fresh rerun. Candidates 1 and 2 are applied and the
+Claude compaction rule is removed. All six formal
+checks are CURRENT with PASS. Before completion: run the replays of candidates 1 and 2 under
+Validation. Owner: the primary (Bale) session, when the User authorizes the replay cost.

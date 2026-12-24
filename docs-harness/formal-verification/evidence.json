@@ -2,14 +2,14 @@
   "version": 1,
   "checks": {
     "worker-authority.tla": {
-      "revision": "f80a31d468e8a42fcaeaf9bb124ee151fccae478",
+      "revision": "e64248a9093a880b90773b524ade392cf074f1f6",
       "verdict": "PASS",
       "sha256": {
         "@definition": "ca2f20f7c73782f52ae803eb4b4098d7c563cda56d7004e11fc6a50b5c2f3632",
         ".agents/skills/tla-workflows/scripts/epoch.py": "93cb325ff745cd316f732386c506919df47a3192107d8586039768e9330227c4",
         ".agents/skills/tla-workflows/references/worker-orders.md": "a6069bdceb900de1974ca9095c0fd2e8086316198388e8250c05d318bfdc2d4f",
         "docs-harness/harness-constraints/0822-user-authority-operation-gate.md": "6a9ffaa8b8fab6f67b5655f1e5afc6ae91095f59eb5b48227e8010bc55ba6051",
-        "docs-harness/harness-constraints/1120-session-role-and-judgment.md": "21f4c8326c63aaaa28ab7acc20897f4aaf67a1ca85ad14734d05e742e04e8b18",
+        "docs-harness/harness-constraints/1120-session-role-and-judgment.md": "056dea8af9a1d01bfae6062bba8c2af8358be14459b2085b2549ffea828184eb",
         ".agents/skills/tla-workflows/assets/WorkerAuthority.tla": "b45809b03fd48c2f8320549e586ffd852a6b07fd3aba26d161a9d80b1248a7d1",
         ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg": "a1962d8c1238c886c1089e96d22760a2b9345911d89a8091f0ddbe2872b18704",
         ".agents/skills/tla-workflows/assets/scope-only.cfg": "1d2832fd1c4b683d5958147b31b51c1d625e00f6ab94d517a3ce4c4dec4c5475",
@@ -17,6 +17,15 @@
         "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/EpochRegrant.cfg": "529d3bc198181b4ef07107708da34cbc8b8bf018c480bbd101cf4bcff548894e",
         ".agents/skills/tla-workflows/scripts/tlc.py": "03156cb0e85f2acfd50d39d8bd8c7b06a7a541b1d5eca596f71f1e07bc8892ed",
         "harness-improvements/1214-permission-epoch-alignment.md": "3dfc0985445e523fc554e62fff476c5fd1041b9d720cde02e617a9465df63d12"
+      },
+      "run": {
+        "runner": ".agents/skills/tla-workflows/scripts/tlc.py",
+        "exit": 0,
+        "receipts": [
+          "49d8c85e0aeaee8a6635380347df23cbf6611181e6ddefa130469661f40e9831",
+          "4c2914f37e17bf969ae04aff0a6ca7772f0743aa6d4fc7fe96f14ead7ddd20b0"
+        ],
+        "checksum": "84e7000a901f08108198e68db0b49be448310c729b0a16e48b5edd1d5fcbbd82"
       }
     },
     "worker-authority.z3": {
@@ -59,7 +68,7 @@
       }
     },
     "worker-authority.replay": {
-      "revision": "5faf8ca6914e392861ca95f1fcd611cd43b50e04",
+      "revision": "e64248a9093a880b90773b524ade392cf074f1f6",
       "verdict": "PASS",
       "sha256": {
         "@definition": "2f90cfb8d09f9b7fec0822df9258e5430c2871866ed11751468aeeb7871e0aec",
@@ -69,28 +78,44 @@
         "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/adapter.ml": "7c8ad352219cbbf12ad2e741c58dc6b4ae29cc668ab9ba9b87be28e83c035520",
         "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/replay.py": "3c29c245d5e052a10fb05b0a75d0d6b85d76cfec56b30fa86515fb432d72dfa1",
         "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/README.md": "60bffa34a0536cd8f451e74eb8b563882cbcba451cd097cbf5964df7034b7ebe",
-        "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/compare-epochs.py": "e1e0d86cb08fbfddab98b43ce9455549b2b92aac5a175ac63d22a8ae2d2402a7",
-        "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/epoch-alignment.md": "b3b9885e1955fa4a34b4e1c5da1c933bc7ddf9292d2e8e6f35462af762e17b7e",
-        "harness-improvements/1214-formal-verification.md": "2436a24050b203e782b9d42ca3d6e194341bb4ebad887f247d252c63a66648bf",
-        "@worker-authority.tla": "a4ed0b6c96929ad27dd0e12faafb54fab60cb73f01b1af832150abcc3ef67089",
+        "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/compare-epochs.py": "a63af95fc1c8a87740166a39ee60573c8ca4274c14924ebb1198f33f8b19a059",
+        "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/epoch-alignment.md": "b4a115a5a98f2c84459c4503629d0773d7eb688db3405c6579f7b6f5c776cf54",
+        "harness-improvements/1214-formal-verification.md": "9124d602fd3acbbbc8bd7bffe149fb098cea354caa4b17d32e2220179fdebc92",
+        "@worker-authority.tla": "87a0afe15bfd66b9928f5d56d0da9df3bfb79b03308f6d775135b6c752dc3554",
         "@worker-authority.z3": "58e7703223cc623b72c22e0a380c070cbc8f63e96d41b9adfe89e40f0101f6ae",
         "@worker-authority.lean": "2f1a2418812afe6713adfbdf16c08f69ed39ddd4679f327121259bb39c423251",
         "@worker-authority.rocq": "12a53ac670f8534ee8aa131465ec7e4b5f99e01645d06ed285c504c0848f7e8c"
+      },
+      "run": {
+        "runner": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/compare-epochs.py",
+        "exit": 0,
+        "receipts": [
+          "3ec691c4a8fd99807092b51cc96c14201595d43dd7bbf1fd0290249c15f38395"
+        ],
+        "checksum": "a124f9504d3033977666ab2a0f66dea7a848817b49b83ffefb0ce95ed2495961"
       }
     },
     "harness-permissions.z3": {
-      "revision": "5bf68bcc62e19de7d3a5a83a54c839b8314f2e88",
+      "revision": "e64248a9093a880b90773b524ade392cf074f1f6",
       "verdict": "PASS",
       "sha256": {
         "@definition": "ffc5ee721b7e378484bc19364e721181ca2837d2af154cc9394c1603664c7819",
         "docs-harness/harness-constraints/0822-user-authority-operation-gate.md": "6a9ffaa8b8fab6f67b5655f1e5afc6ae91095f59eb5b48227e8010bc55ba6051",
         "docs-harness/project-constraints/1115-unit-test-authority.md": "42269f6ae241fb46b3ae6707092f01acf969e8a9455b1e5079d86ecb08285a18",
-        "docs-harness/harness-constraints/1120-session-role-and-judgment.md": "21f4c8326c63aaaa28ab7acc20897f4aaf67a1ca85ad14734d05e742e04e8b18",
+        "docs-harness/harness-constraints/1120-session-role-and-judgment.md": "056dea8af9a1d01bfae6062bba8c2af8358be14459b2085b2549ffea828184eb",
         "docs-harness/harness-constraints/1120-work-shape-proof-completion.md": "6546b1fb239bf1ad3ac2278923721db75d6b7e55dae105c9f444177c91f4296b",
-        ".agents/skills/z3-constraints/assets/permissions.json": "368f830180354e072b32153d903a9d24a55a67a57e32c4ec8dcd9e36ed070be8",
+        ".agents/skills/z3-constraints/assets/permissions.json": "3960a6098dd55835d6b4e7e59cd3a1de1613ce48e4dab3ee3e66e19895593f40",
         ".agents/skills/z3-constraints/scripts/check.py": "dd7ce11c80220e6752432efc62c53c528e390693103409a3985fb01db2f85074",
         ".agents/skills/z3-constraints/references/checking.md": "cd79b4c367dfb832e8095819ab0a9ed8a51f1aa4e79ee27e8dc3e16897cfe08d",
-        "harness-improvements/1214-z3-constraints.md": "2769c6c65398bac743e5f18c14bda150bc4d3c1fc2edda9912f04f6407d629fc"
+        "harness-improvements/1214-z3-constraints.md": "d266ea7a41b13590451b9f8a5f1e3887fc42d534e221dd6bc855bcb94df90c2c"
+      },
+      "run": {
+        "runner": ".agents/skills/z3-constraints/scripts/check.py",
+        "exit": 0,
+        "receipts": [
+          "5454f2f5cf9c2961f6a7314879411d6202ae512e6c090063da7c2b77f1bb9c7f"
+        ],
+        "checksum": "97588d42383fbfa40173735f66fba5bbfe491f8b2adcfec26405c20b8e859ff7"
       }
     }
   }

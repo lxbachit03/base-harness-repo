@@ -102,7 +102,7 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Run prd-research in a new Opus 5.5 high-effort sub-session when the User is on Claude](1120-prd-research-sub-session.md) — `#077_IMPROVE_HARNESS_1120`, `PRIORITY: [MEDIUM]`
 - [Run coding tasks in a Sonnet 5.5 sub-session with a User-selectable effort](1120-coding-sub-session.md) — `#078_IMPROVE_HARNESS_1120`, `PRIORITY: [MEDIUM]`
 - [Run code research in Haiku 5.5 subagents with a User-selectable effort](1120-research-subagents.md) — `#079_IMPROVE_HARNESS_1120`, `PRIORITY: [MEDIUM]`
-- [Ask the User about /compact before a task when context is above 50%](1121-claude-compact-before-task.md) — `#080_IMPROVE_HARNESS_1121`, `PRIORITY: [MEDIUM]`
+- [Ask the User about /compact before a task when context is above 50%](1121-claude-compact-before-task.md) — `#080_IMPROVE_HARNESS_1121`, `PRIORITY: [MEDIUM]` — Claude rule removed in #127
 - [Let the coding sub-session consult an Opus 5.5 advisor, with an on/off switch and an effort checklist](1121-coding-advisor-addon.md) — `#081_IMPROVE_HARNESS_1121`, `PRIORITY: [MEDIUM]`
 - [Add docs-harness/HERDR-TUI.md so Claude can open a Herdr pane and orchestrate other agents](1121-herdr-orchestration-instructions.md) — `#082_IMPROVE_HARNESS_1121`, `PRIORITY: [MEDIUM]`
 - [Tell Herdr TUI, the Herdr desktop app and herdr-core (hc) apart in HERDR-TUI.md, and test hc for orchestration](1121-herdr-app-hc-orchestration.md) — `#083_IMPROVE_HARNESS_1121`, `PRIORITY: [MEDIUM]`
@@ -143,9 +143,9 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Restore the blast-radius skill after the main rollback, retested on YGZ](1205-restore-blast-radius-skill.md) — `#118_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
 - [Herdr coordinators send a worker its open items, at most twice](1205-herdr-open-items-follow-up.md) — `#119_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
 - [Credit Matt Pocock's MIT license in the copied writing-for-agents skill](1205-writing-for-agents-mit-attribution.md) — `#120_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
-- [Date the /compact prompt, warn that its claims may be stale, point instead of copying, and redact secrets](1205-compact-prompt-handoff-rules.md) — `#121_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
+- [Date the /compact prompt, warn that its claims may be stale, point instead of copying, and redact secrets](1205-compact-prompt-handoff-rules.md) — `#121_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]` — Claude rule removed in #127
 - [Give improve-harness a checklist of seven places to look for friction in a session](1205-improve-harness-friction-checklist.md) — `#122_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
-- [Let a User's own request for /compact go straight to writing the prompt](1205-compact-on-user-request.md) — `#123_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
+- [Let a User's own request for /compact go straight to writing the prompt](1205-compact-on-user-request.md) — `#123_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]` — Claude rule removed in #127
 - [Add five code-product skills from mattpocock/skills, adapted to Harness rules](1205-add-five-code-product-skills.md) — `#124_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
 - [Name rnd report files and notes folders in English](1206-rnd-english-file-names.md) — `#125_IMPROVE_HARNESS_1206`, `PRIORITY: [NORMAL]`
 - [Add the wayfinder and retro skills from mattpocock/skills, adapted to Harness rules](1206-add-wayfinder-and-retro-skills.md) — `#126_IMPROVE_HARNESS_1206`, `PRIORITY: [NORMAL]`

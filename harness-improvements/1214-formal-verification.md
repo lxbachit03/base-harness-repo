@@ -120,6 +120,25 @@ Compared that decision with the phase 1 scope-only control and history
 102. At the first late submission, the control accepted A while SQLite
 preserved both pending rows. The control omits the epoch check.
 
+### Replay rerun after #127, 2026-12-24
+
+#127 edited #074, which made the TLC check and this dependent stale. TLC was
+rerun first and is recorded PASS. `compare-epochs.py` gained `--json`, the
+result format the Registry accepts. Its comparison logic did not change.
+
+- Rocq 9.2 and OCaml 4.14.2, pinned image, no network: 22 closed proofs, no
+  axioms. OCaml and SQLite matched on 4,449 steps of 103 histories. The
+  normalized log SHA-256 equals the one in #174.
+- Z3 5.1.0 and cvc5 1.3.4 matched 3,437 decisions. Lean 4.36.0 matched 3,359
+  and excluded 78 missing rows. Its audit checked 11 declarations.
+- TLC 2.19 completed at 30,487 distinct states, and at 19 for the two regrant
+  histories.
+- Controls: `scope-only.cfg` broke `RegrantNeedsNewOrder`, and refusing an
+  older pending order conflicted with fresh issuance.
+
+The JSON covers only the log comparison. The operator reviewed the Rocq,
+SQLite and TLC outputs separately. The limits above still apply.
+
 ## Risks
 
 - Four separate menus can repeatedly request the same decision. Pass a

@@ -1,4 +1,6 @@
 """Project matched Rocq/SQLite transitions onto Z3 guards and Lean decisions."""
+import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -104,11 +106,21 @@ def compare(log):
         if decisions[key] != expected or (expr and expressions[expr] != expected):
             raise ValueError((history, step, expected, key, decisions[key], expr, expressions.get(expr)))
         missing += expr is None
-    print(f"{report['solvers']}: {len(inputs)} decisions ({len(decisions)} distinct inputs). "
-          f"Lean: {len(inputs)-missing} decisions ({len(expressions)} distinct inputs), "
-          f"{missing} missing rows excluded.")
+    return (f"{report['solvers']}: {len(inputs)} decisions ({len(decisions)} distinct inputs). "
+            f"Lean: {len(inputs)-missing} decisions ({len(expressions)} distinct inputs), "
+            f"{missing} missing rows excluded.")
 
 
 if __name__ == "__main__":
-    with Path(sys.argv[1]).open(encoding="utf-8") as stream:
-        compare(stream)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("log", type=Path, help="matches.jsonl from rocq-pilot/replay.py")
+    parser.add_argument("--json", action="store_true", help="print the Registry adapter result")
+    args = parser.parse_args()
+    # A mismatch raises before this point, so only a full comparison prints a result.
+    data = args.log.read_text(encoding="utf-8")
+    summary = compare(iter(data.splitlines()))
+    if args.json:
+        print(json.dumps({"id": "worker-authority.replay", "verdict": "PASS", "evidence": {
+            "log_sha256": hashlib.sha256(data.encode()).hexdigest(), "comparison": summary}}))
+    else:
+        print(summary)
