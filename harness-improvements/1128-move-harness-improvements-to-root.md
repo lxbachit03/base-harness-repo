@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Move harness-improvements/ from docs-harness/ to the repository root
 CREATED: 2026-11-28
-STATUS: active
+STATUS: completed
 REFERENCES:
 - harness-improvements/README.md
 - docs-harness/INDEX.md
@@ -75,5 +75,14 @@ The scaffold uses `{{HARNESS_DIR}}/harness-improvements`, so it names no literal
   Mitigation: named in Scope; the User decides whether to change them.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep; STATUS completed. The User asked to close this record after a reconciliation with existing evidence; no new replay ran.
+
+Evidence: later improvement runs wrote their records under the root `harness-improvements/`,
+from [#113](1129-session-start-token-cut.md) (2026-11-29) to
+[#230](1222-runtime-release-assessment.md) (2026-12-22). The full harness check of 2026-12-24
+routes all 234 resources and finds no broken link.
+
+Earlier decision (2026-11-28), superseded:
 
 Pending fresh rerun. Keep. Next case: the next `improve-harness` run, owner its session.

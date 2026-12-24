@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [MEDIUM]
 TITLE: Repeatable read-only Harness status check
 CREATED: 2026-11-15
-STATUS: active
+STATUS: completed
 REFERENCES:
 - .agents/skills/harness-check/SKILL.md
 - .agents/skills/harness-check/scripts/harness_check.py
@@ -175,6 +175,20 @@ installed); a fresh rerun of the revised status request.
   decision.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep; STATUS completed. The User asked to close this record after a reconciliation with existing evidence; no new replay ran.
+
+Evidence: on 2026-12-24 a new desktop session (Opus 5.6) was asked "Kiểm tra tình trạng hiện
+tại của Harness Repo". It ran the full script without `--requirements`, opened its answer
+with `RESULT: clean (exit 0)`, and named the requirements comparison as not run. There was
+no drift row to pair with a proposal. The comparison branch ran in the replay of
+2026-11-15 (Validation item 5), under the earlier wording.
+
+Limits: the two-call cost target was not met; the session also inspected git state, the
+hook, the mods and one ticket. The session that ran the case also judged it. The revised
+comparison trigger was not exercised.
+
+Earlier decision (2026-11-15), superseded:
 
 Decision: keep, revised on 2026-11-15; pending a fresh rerun of the revised
 case. A fresh agent found the skill, ran it and reported correctly without
