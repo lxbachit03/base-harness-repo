@@ -274,6 +274,8 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
   luận nó có hợp harness không; output trong `R&D/<slug>-research/`.
 - **`lesson-path`**: dựng lộ trình học theo tư duy hệ thống cho người mới từ một
   nguồn (repo, codebase, tài liệu); output trong `Lessons/<slug>/`.
+- **`asset-design-3d-object`**: đưa mô hình 3D từ Blender qua tệp `.glb` đã kiểm tra lên trang
+  web bằng Three.js.
 - **`explain-clearly`**: giải thích lại một tệp, một đoạn hoặc câu trả lời khó hiểu mà
   giữ nguyên số liệu, điều kiện và mức chắc chắn.
 - **`blast-radius`**: tìm những gì một thay đổi có thể làm hỏng ngoài diff và chứng
