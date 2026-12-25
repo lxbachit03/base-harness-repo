@@ -1,6 +1,6 @@
 ---
 name: asset-design-3d-object
-description: Blender to web. Model in Blender, export a checked .glb and show it with Three.js. Use when a web page needs a 3D model, when a .glb looks wrong on a page, or when a page must match a Blender render.
+description: Blender to web. Model in Blender, export a checked .glb and show it with Three.js. Use when an object is designed or edited in Blender, when a web page needs a 3D model, when a .glb looks wrong on a page, or when a page must match a Blender render.
 ---
 
 # Asset Design: 3D Object
@@ -34,8 +34,14 @@ Tell the User the route and its reason in one line. Done when one row is chosen.
 
 ## 2. Model
 
-Work through `blender -b --factory-startup --python <script> -- <args>` unless the User
-models by hand; tell them it runs without a window. Save the `.blend` as the source.
+Design through **Blender MCP**: shape, proportions, materials, light and camera, in a window
+the User can watch and edit. Read [blender-mcp.md](references/blender-mcp.md) first; it has the
+start, the working rules and the known faults.
+
+Run `blender -b --factory-startup --python <script> -- <args>` for work that leaves no design
+choice (bakes, final renders, exports, checks), and for the design too when the
+`mcp__blender__*` tools are missing. In that case tell the User why, and that it runs without
+a window. Save the `.blend` as the source.
 
 - Real size in metres, base at height 0, origin at the turning point, scale applied.
 - One clear object name per part the page moves or recolours.
@@ -176,5 +182,5 @@ Put a Blender render and a page screenshot side by side, same angle. Name each v
 difference as fixed or accepted. Measure frame times while the model moves, in a visible
 tab.
 
-Report the route, the Three.js version, the rows of the step 4 check, accepted losses, frame
+Report the route, whether the design ran through Blender MCP or headless, the Three.js version, the rows of the step 4 check, accepted losses, frame
 times and what was not tested, such as real phones, other browsers and weak graphics cards.

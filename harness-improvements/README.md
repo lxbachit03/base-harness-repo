@@ -260,3 +260,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Run coding sub-sessions on Sonnet 5.6 at medium effort with an Opus 5.6 advisor](1224-coding-session-sonnet-5-6-medium.md) — `#238_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`
 - [Add the asset-design-3d-object skill for 3D models shown on a web page](1225-blender-to-web-skill.md) — `#239_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
 - [Add budgets, loading, controls and version notes to the asset-design-3d-object skill](1225-3d-object-skill-budgets-loading.md) — `#240_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
+- [Design in Blender through Blender MCP in the asset-design-3d-object skill](1225-blender-mcp-in-3d-object-skill.md) — `#241_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
