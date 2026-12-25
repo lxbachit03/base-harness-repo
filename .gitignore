@@ -10,3 +10,8 @@
 # .NET build and restore outputs for the Observer projects.
 /R&D/lauren-software-factory-research/ygz-*-runtime/Observer/bin/
 /R&D/lauren-software-factory-research/ygz-*-runtime/Observer/obj/
+
+# Motion Studio has no licence, so it stays on this computer until its author permits
+# publishing it (#247). Install steps: docs/tools/claude/README.md, section 7.
+/.agents/skills/motion-studio/
+/.claude/skills/motion-studio/

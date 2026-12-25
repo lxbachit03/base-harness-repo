@@ -281,6 +281,9 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
   (bản gốc của `wheresryan22/anatomy`, MIT).
 - **`visual-explainer-original`**: chỉ chạy khi User gọi tên: bản gốc của Visual Explainer, có cả
   video, PPTX và MCP; báo cáo HTML thông thường vẫn dùng `visual-explainer`.
+- **`motion-studio`**: làm video đồ họa chuyển động từ một phong cách đã chọn, trên HyperFrames.
+  Skill viết cho Claude Code, chưa thử trên Codex, và không nằm trong Git (#247). 21 skill
+  HyperFrames đi kèm chỉ chạy khi được gọi tên.
 - **`asset-design-3d-object`**: đưa mô hình 3D từ Blender qua tệp `.glb` đã kiểm tra lên trang
   web bằng Three.js.
 - **`explain-clearly`**: giải thích lại một tệp, một đoạn hoặc câu trả lời khó hiểu mà

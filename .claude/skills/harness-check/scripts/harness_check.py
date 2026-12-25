@@ -730,7 +730,8 @@ def folder_tree(index_text):
 def tree_files(base):
     files = {}
     for dirpath, dirnames, filenames in os.walk(base):
-        dirnames[:] = sorted(d for d in dirnames if d != "__pycache__")
+        dirnames[:] = sorted(
+            d for d in dirnames if d not in ("__pycache__", "node_modules", ".tools"))
         for name in filenames:
             path = os.path.join(dirpath, name)
             files[os.path.relpath(path, base).replace(os.sep, "/")] = path

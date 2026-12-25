@@ -1,4 +1,32 @@
 {
+  "env": {
+    "HYPERFRAMES_SKIP_SKILLS": "1",
+    "HYPERFRAMES_NO_UPDATE_CHECK": "1",
+    "HYPERFRAMES_NO_TELEMETRY": "1"
+  },
+  "skillOverrides": {
+    "embedded-captions": "name-only",
+    "faceless-explainer": "name-only",
+    "figma": "name-only",
+    "general-video": "name-only",
+    "hyperframes": "name-only",
+    "hyperframes-animation": "name-only",
+    "hyperframes-audio": "name-only",
+    "hyperframes-cli": "name-only",
+    "hyperframes-core": "name-only",
+    "hyperframes-creative": "name-only",
+    "hyperframes-keyframes": "name-only",
+    "hyperframes-registry": "name-only",
+    "hyperframes-studio": "name-only",
+    "media-use": "name-only",
+    "motion-graphics": "name-only",
+    "music-to-video": "name-only",
+    "pr-to-video": "name-only",
+    "product-launch-video": "name-only",
+    "remotion-to-hyperframes": "name-only",
+    "slideshow": "name-only",
+    "talking-head-recut": "name-only"
+  },
   "hooks": {
     "PreToolUse": [
       {
@@ -7,6 +35,17 @@
           {
             "type": "command",
             "command": "python -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/search_worker_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/motion_studio_env.sh\"",
             "timeout": 10
           }
         ]
