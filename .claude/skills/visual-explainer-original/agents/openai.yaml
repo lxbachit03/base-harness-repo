@@ -1,0 +1,5 @@
+interface:
+  display_name: "Visual Explainer (original)"
+  short_description: "Unmodified upstream Visual Explainer"
+policy:
+  allow_implicit_invocation: false

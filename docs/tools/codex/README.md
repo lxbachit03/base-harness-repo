@@ -275,6 +275,12 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
 - **`lesson-path`**: dựng lộ trình học theo tư duy hệ thống cho người mới từ một
   nguồn (repo, codebase, tài liệu) với trang có hình minh họa, hoặc dạy tiếp và ôn
   tập khóa học đã lưu theo `MENTOR.md`; output trong `Lessons/<slug>/`.
+- **`matt-teach`**: chỉ chạy khi User gọi tên: bản gốc của `teach` (từ `mattpocock/skills`, MIT),
+  dạy một chủ đề qua nhiều phiên trong một thư mục học riêng, ngoài repo.
+- **`anatomy`**: dựng hình isometric tương tác giải thích một ý kỹ thuật như một cỗ máy thật
+  (bản gốc của `wheresryan22/anatomy`, MIT).
+- **`visual-explainer-original`**: chỉ chạy khi User gọi tên: bản gốc của Visual Explainer, có cả
+  video, PPTX và MCP; báo cáo HTML thông thường vẫn dùng `visual-explainer`.
 - **`asset-design-3d-object`**: đưa mô hình 3D từ Blender qua tệp `.glb` đã kiểm tra lên trang
   web bằng Three.js.
 - **`explain-clearly`**: giải thích lại một tệp, một đoạn hoặc câu trả lời khó hiểu mà
