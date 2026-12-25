@@ -4,7 +4,7 @@
 
 - **Ngày:** 24 và 25/12/2026. **Loại:** R&D, làm sản phẩm thử.
 - **Câu hỏi:** dựng lại trang này giống nhất có thể bằng công nghệ nào, khi không dùng tài sản của trang gốc?
-- **Phạm vi:** trang chủ, hình cờ 3D, video cuối trang và quân vua `.glb` cho Blender.
+- **Phạm vi:** trang chủ, hình cờ 3D, video cuối trang, quân vua `.glb` cho Blender, bản kết xuất Cycles và ánh sáng của quân vua trên trang.
 - **Đối tượng:** phần công khai của https://wegolden.com/ xem ngày 24/12/2026. Mã lưu tại `mock-sources/gold-landing/`, Git bỏ qua nên chỉ có trên máy này.
 
 | Vai trò | Công cụ | Model ID | Effort |
@@ -16,16 +16,20 @@
 
 HTML, CSS và JavaScript thuần với GSAP, Lenis và Three.js là đủ. Không cần framework, bước build hay cài thêm công cụ. Hình ảnh là phần còn khác trang gốc nhiều nhất.
 
+Ba đèn của cảnh Blender Cycles chép được sang Three.js. Quân vua trên trang gần giống bản Cycles, trừ vùng dưới vành cổ còn tối hơn.
+
 ## Phương pháp và kiểm tra
 
 - Đo từng phần của trang gốc bằng trình duyệt, viết lại, rồi so bằng ảnh chụp.
 - Kiểm trang ở 1440×900, 1200×760 và 390×844.
 - Mở `king.glb` bằng Three.js và Blender 5.3.1, rồi kết xuất thử.
+- Kết xuất quân vua bằng Cycles, dựng lại đèn trong Three.js, rồi so ba bản cạnh nhau bằng mắt.
 
 ## Giới hạn và điều kiện đổi quyết định
 
 - Chưa thử Safari, Firefox, điện thoại thật, máy yếu và chế độ giảm chuyển động.
 - Việc so quân vua `.glb` với quân vua trên trang được làm bằng mắt.
+- Chưa đo ánh sáng cũ và mới trong cùng điều kiện. Khung hình có lúc khựng ngay sau khi tải trang, chưa rõ nguyên nhân.
 - Xét framework khi cần nhiều trang, nhiều ngôn ngữ hoặc đăng nhập thật.
 
 Cách kiểm chứng lại nằm ở mục "How to repeat" của ghi chú kỹ thuật.

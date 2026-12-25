@@ -24,7 +24,7 @@ Paths below are relative to `mock-sources/gold-landing/` (ignored by Git, local 
 
 - Made by `gpt-6.3-astra`, effort max, in Codex through HAD, read-only sandbox, built-in image tool. The final text reports were not visible on screen; every picture was reviewed by eye.
 - Eight PNG files and both briefs are in `ai-originals/`; names say which were used or rejected.
-- Marble pictures are 1254 x 1254, studio panoramas 1774 x 887.
+- Marble pictures are 1254 x 1254, studio panoramas 1774 x 887. The page stopped using the studio picture on 2026-12-25 (see "Live king lighting").
 
 ## Video (`tools/render-art.html?video`)
 
@@ -51,14 +51,53 @@ Paths below are relative to `mock-sources/gold-landing/` (ignored by Git, local 
 `king.glb`: 4,451,612 bytes, SHA-256 `dbe21468ba9812372cddc680e92157a59968fe0ea85385d8fc5a70fde519d3c0`.
 Blender import: size 2.04 x 2.04 x 6.35, bottom at 0, six images with correct colour spaces, Cycles render without errors.
 
+## Cycles trial (`cycles-trial/`)
+
+- `cycles_king.py` imports `king.glb`, adds three area lamps, a dim grey world and the page camera (14 degrees, 27.5 units away). White stone gets a subsurface weight of 0.08. No floor. View transform Khronos PBR Neutral, 1188 x 1785, transparent, denoised.
+- Chosen look `final`; looks `a`, `b` and `c` were tried and stay in the script.
+
+| Lamp | Place in Blender | Size | Power | Same lamp in three.js (`x, z, -y`) | Radiance |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Softbox | -10, -6, 8 | 4.5 x 6 | 1500 W | -10, 8, 6 | 17.7 |
+| Strip | 8, -3, 4.5 | 0.9 x 8 | 520 W | 8, 4.5, 3 | 23 |
+| Overhead | 0, 2, 13 | 5 x 3 | 330 W | 0, 13, -2 | 7 |
+
+Radiance is `power / (pi * area)`. World strength is 0.15 in both.
+
+- `king-studio.blend` (4,272,642 bytes) holds the scene with packed pictures, 192 samples. It reopened in Blender 5.3.1 in background mode and in a window.
+- F12 in the window, 192 samples, same scene: 44.80 s with Cycles Render Devices set to None, 10.48 s with OptiX on an RTX 3060. One run each. The device choice is a Blender preference on this machine, not part of the file.
+- `king-f12.png` is the 44.80 s render, saved from the window. `king-cycles.png` came from the script.
+
+## Live king lighting (`js/chess3d.js`)
+
+- `LAMPS` and `studio()` build a small scene with three bright planes and turn it into the environment map (PMREM). It replaces `studio.webp` and `brighten()`.
+- The environment map casts no shadows. `SOFT` scales its diffuse part by 0.62, and two directional lights at the Softbox and Strip places add shape: key 1.85 with shadows, rim 1 without.
+- White stone clearcoat 0.85; black stone clearcoat 0.6 and environment intensity 0.6, because the strip reflection on the plinth was too hard.
+- `lamps` is on only after `loadPhotos()`, so the other stills keep their old light. `hero.webp` and `hero-blur.webp` were rendered again; `king.glb` was not exported again.
+- Remaining difference from Cycles: no light bounces between surfaces, so the area under the collar is darker.
+
+Frame times at 1440 x 900 in the app's browser pane, RTX 3060, Blender also open, 150 frames per run:
+
+| Run after page load | King | Median | 95th percentile | Longest |
+| :--- | :--- | :--- | :--- | :--- |
+| Load 1 | turning | 33.4 ms | 483.7 ms | not recorded |
+| Load 2, run 1 | still | 33.4 ms | 366.9 ms | 517 ms |
+| Load 2, run 2 | turning | 33.4 ms | 33.5 ms | 34 ms |
+| Load 2, run 3 | still | 33.3 ms | 33.5 ms | 50 ms |
+| Load 2, run 4 | turning | 33.4 ms | 33.5 ms | 34 ms |
+
+The stalls also came with a still king. Their cause is not known. The old light reached about 60 frames per second in an earlier session; it was not measured again under these conditions.
+
 ## How to repeat
 
 1. Page: `python -m http.server 8080 --bind 127.0.0.1` in the project folder.
 2. Stills, video, model: `python tools/save_server.py`, then open `tools/render-art.html`, `tools/render-art.html?video` or `tools/export-glb.html` on port 5181.
 3. Model check: the Blender command in the project `README.md`.
+4. Cycles picture or scene: `blender -b --factory-startup --python cycles_king.py -- <king.glb> <out.png or out.blend> 192 final`, with full paths.
 
 ## Gaps
 
 - Not tested: Safari, Firefox, a real phone, weak GPUs, reduced motion.
-- The comparison between the page king and the exported king was visual, not measured.
+- The comparisons between the page king, the exported king and the Cycles king were visual, not measured.
+- Frame rate of the old and new light under equal conditions, and the cause of the stalls after page load.
 - Facts about the original site were read on 2026-12-24 and can change.

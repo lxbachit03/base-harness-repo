@@ -31,6 +31,7 @@ Chỉ xem phần công khai bằng trình duyệt có sẵn. Không đăng nhậ
 | Vân đá và vân vàng do GPT-6.3 Astra vẽ | Người dùng | Vân bằng công thức trông đều và "máy móc" |
 | Chỉ quân vua và hai tốt dùng đá mới | Người dùng | Các phần khác giữ đá cũ |
 | Giữ video cuối trang | Người dùng | Trang gốc cũng dùng video ở phần này |
+| Đưa kiểu ánh sáng Cycles vào quân vua 3D | Người dùng | Bản Cycles có vệt sáng rõ và vàng giống kim loại hơn |
 
 ## 3. Quá trình làm
 
@@ -46,6 +47,17 @@ Chỉ xem phần công khai bằng trình duyệt có sẵn. Không đăng nhậ
 
 *Ảnh kết xuất bằng Blender 5.3.1 từ `king.glb`, dùng đèn dựng riêng để kiểm tra.*
 
+8. **Kết xuất bằng Cycles:** Blender dựng lại quân vua từ `king.glb` với ba đèn: đèn lớn bên trái, đèn dải bên phải và đèn trên cao. Cảnh được lưu thành `king-studio.blend` để mở và chỉnh trong Blender.
+9. **Ánh sáng mới trên trang:** mã dựng lại ba đèn đó trong Three.js, cùng vị trí, kích thước và độ sáng. Đá và vàng phản chiếu ba đèn; hai nguồn sáng có hướng lo phần sáng tối và bóng đổ. Ảnh phòng chụp do Astra vẽ không còn dùng trên trang.
+
+![So sánh ánh sáng cũ, ánh sáng mới và Blender Cycles](../evidence/king-light-compare.webp)
+
+*Từ trái sang: ánh sáng cũ trên trang, ánh sáng mới trên trang, bản Blender Cycles. Hai bản đầu do Three.js vẽ.*
+
+Bản mới gần Cycles ở hai vệt sáng trên thân và ở vòng vàng. Vùng dưới vành cổ vẫn tối hơn, vì Cycles tính cả ánh sáng dội giữa các bề mặt còn cách này thì không.
+
+Cycles phù hợp để làm ảnh tĩnh. Quân vua xoay theo chuột phải vẽ lại liên tục, nên vẫn cần Three.js.
+
 ## 4. Lỗi gặp phải và cách sửa
 
 | Lỗi | Nguyên nhân | Cách sửa |
@@ -54,6 +66,9 @@ Chỉ xem phần công khai bằng trình duyệt có sẵn. Không đăng nhậ
 | Menu điện thoại lệch lên | Thanh đầu trang đang ẩn | Hiện thanh khi mở menu |
 | Quân vua tối khi dùng ảnh phòng chụp | Đèn nằm phía sau | Xoay đèn ra trước, thêm ánh sáng nền |
 | Đo được 30 khung hình/giây | Khung trình duyệt bị ẩn nên tự giảm tốc | Hiện khung rồi đo lại, được khoảng 60 |
+| Bản Cycles đầu tiên quá sáng và phẳng | Đèn quá mạnh, mặt sàn hứng bóng bị cắt ở mép ảnh | Giảm đèn, bỏ mặt sàn |
+| Kết xuất trong cửa sổ Blender mất 44,8 giây | Mục Cycles Render Devices để None nên dùng CPU | Chọn OptiX với RTX 3060, còn 10,5 giây |
+| Ánh sáng mới hơi vàng, bóng ở cổ quá đậm | Đèn phải ngả màu, ánh sáng nền bị giảm nhiều | Đổi màu đèn, tăng lại ánh sáng nền |
 | Video trên điện thoại quá tối | Khung hình rơi vào khoảng trống giữa hai hàng quân | Dời khung sang hàng bên phải |
 
 ## 5. Đã kiểm tra và chưa kiểm tra
@@ -61,13 +76,16 @@ Chỉ xem phần công khai bằng trình duyệt có sẵn. Không đăng nhậ
 **Đã kiểm tra**
 
 - Trang ở 1440×900, 1200×760 và 390×844: không tràn ngang, không có lỗi trong console.
-- Quân vua chạy khoảng 60 khung hình/giây trên máy có RTX 3060. Khi 3D bị ngắt, trang quay về ảnh.
+- Với ánh sáng cũ, quân vua chạy khoảng 60 khung hình/giây trên máy có RTX 3060. Khi 3D bị ngắt, trang quay về ảnh.
 - Video chạy, lặp và dừng khi cuộn đi. Khung cuối gần trùng khung đầu.
 - `king.glb` mở được bằng Three.js và Blender 5.3.1: 5 phần, 6 ảnh, đáy nằm ở độ cao 0. Hình trong Three.js trông giống quân vua của trang khi so bằng mắt.
+- Ánh sáng mới: đúng ở hai góc xoay ngoài cùng, console không báo lỗi. Ở cỡ 375×812 trang dùng ảnh tĩnh đã dựng lại.
+- Với ánh sáng mới, trang chạy khoảng 30 khung hình/giây khi xoay và cả khi đứng yên. Lúc đo, Blender cũng đang mở. Chưa đo bản cũ trong cùng điều kiện, nên chưa kết luận được ánh sáng mới có làm chậm hay không.
 
 **Chưa kiểm tra**
 
 - Safari, Firefox, điện thoại thật, máy có card đồ họa yếu và chế độ giảm chuyển động.
+- Nguyên nhân khung hình khựng tới khoảng 0,5 giây ở hai lần đo đầu sau khi tải trang. Có lần quân vua đang đứng yên; các lần đo sau không gặp lại.
 - Cỡ máy tính bảng mới xem vài phần.
 - In 3D: mô hình gồm nhiều phần chồng nhau, chưa ghép thành một khối kín.
 
@@ -75,10 +93,11 @@ Chỉ xem phần công khai bằng trình duyệt có sẵn. Không đăng nhậ
 
 Cách làm này đủ để dựng lại bố cục và chuyển động của một trang giới thiệu mà không cần framework. Khoảng cách còn lại nằm ở hình ảnh, rõ nhất là quân mã, và ở nội dung thật.
 
-Ba điều có thể dùng lại cho lần sau:
+Bốn điều có thể dùng lại cho lần sau:
 
 - Tìm hiểu trang bằng trình duyệt trước. Chỉ xét công cụ phân tích ngược khi mã bị nén quá khó đọc.
 - Vân đá bằng ảnh kết hợp mã nhận màu cho kết quả thật hơn vân bằng công thức.
 - Trình duyệt ghi được video và xuất được `.glb`, nên không cần cài thêm công cụ dựng hình.
+- Thử ánh sáng trong Blender Cycles trước, rồi chép vị trí, kích thước và độ sáng của đèn sang Three.js. Bản Cycles là mẫu để so.
 
 Trước khi đưa trang lên mạng, cần thay thương hiệu, giấy phép, địa chỉ và cảnh báo rủi ro bằng nội dung thật.
