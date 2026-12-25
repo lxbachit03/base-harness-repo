@@ -15,3 +15,9 @@
 # publishing it (#247). Install steps: docs/tools/claude/README.md, section 7.
 /.agents/skills/motion-studio/
 /.claude/skills/motion-studio/
+
+# HyperFrames working files (caches, logs with machine paths) and the style gallery page
+# that Motion Studio writes again on each use.
+/videos/*/.hyperframes/
+/videos/*/.thumbnails/
+/styles/gallery.html
