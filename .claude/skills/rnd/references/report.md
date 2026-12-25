@@ -16,10 +16,11 @@ bằng chứng độc lập về nó>. <Con số của repo harness quyết đ�
 Khuyến nghị: **<Adopt | Pilot | Borrow | Reject>: <hành động cụ thể>**.
 
 ## <Mục 1: cách nó hoạt động, tiêu đề là một nhận định>
-## <Mục 2: cài đặt, tích hợp, những gì nó ghi vào máy hoặc repo>
+## <Mục 2: cài đầy đủ và chạy thật: tính năng nào chạy, lỗi, chưa chạy được>
 ## <Mục 3: độ trưởng thành, giấy phép, quản trị>
 ## <Mục 4: tuyên bố so với kiểm chứng; các lựa chọn thay thế>
 ## <Mục: repo harness này, dựa trên số đo cục bộ và các mục fit>
+## <Mục: cách tích hợp trọn bộ; bảng phần đề nghị bỏ, khả năng mất đi, lý do>
 ## Kết luận
 ```
 
@@ -34,10 +35,11 @@ a side topic, such as governance under maturity.
 - Bold the few facts the verdict rests on.
 - Cite inline with Markdown links to the primary source, the same links as the notes.
   Keep code names, commands and file paths in backticks and in English.
-- Say what is self-reported, what is independent, and what is not determined.
+- Say what is self-reported, what is independent, what you saw in the trial, and what is
+  not determined.
 - The Harness section uses the step-2 figures and every fit check from `SKILL.md`
-  step 4. For Pilot, give the steps, the time box, what stays off (for example no
-  `install` or hook command), and the pass criterion.
+  step 5. For Pilot, give the open question, the steps, the time box and the pass
+  criterion.
 - The conclusion restates the verdict, the main reason, the next step, and any
   pattern worth borrowing or guarding against.
 - Follow `docs-harness/PERSONA.md` for tone.
