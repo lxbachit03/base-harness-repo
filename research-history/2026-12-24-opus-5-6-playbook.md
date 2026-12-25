@@ -18,6 +18,8 @@
 
 **Bổ sung cùng ngày:** đã so Sonnet 5.5 với 5.6 trên một tác vụ YGZ: hai lượt 5.5 high, hai lượt 5.6 high và hai lượt 5.6 medium. Cả sáu lượt đạt mọi tiêu chí. Sonnet 5.6 làm kỹ hơn nhưng dùng 2,0 lần token ở high và 1,68 lần ở medium, nên kết quả là **chưa kết luận** theo quy tắc đã định. Sau đó User chọn đổi phiên viết code sang Sonnet 5.6 medium (#238). Xem [kết quả so sánh](<../R&D/opus-5-6-playbook-research/reports/Sonnet 5.6 was more thorough on one YGZ task but used twice the tokens - inconclusive.md>).
 
+**Bổ sung ngày 25/12/2026:** đã so Opus 5.5 high với Opus 5.6 high trên một PRD, mỗi model hai lượt. Opus 5.6 đạt 16,75/17 điểm trung bình, Opus 5.5 đạt 15,5/17. Chi phí ước tính của 5.6 bằng 0,88 lần. Kết quả **đạt quy tắc đổi** đã định trước, nhưng mẫu nhỏ và đề do Opus 5.6 viết. Cùng ngày, User chọn đổi phiên nghiên cứu PRD sang Opus 5.6 high (#242). Xem [kết quả so sánh](<../R&D/opus-5-6-playbook-research/reports/Opus 5.6 beat Opus 5.5 on one PRD at lower cost - switch rule met.md>).
+
 ## Phương pháp và kiểm tra
 
 - Đọc toàn văn bài bằng trình duyệt. Tài liệu và mã nguồn chỉ được đọc, không cài và không chạy.
@@ -31,7 +33,7 @@
 - Mức tự kiểm tra: Anthropic nói nhiều hơn. Một số người dùng GitHub báo model bỏ qua kiểm tra. Các báo cáo này không có đối chứng.
 - Bài mới ra ba ngày. Chưa tìm thấy ai lặp lại các bản trình diễn.
 - Harness được đọc theo tệp chỉ định. Không tìm kiếm toàn repo, vì worker tìm kiếm cần đăng nhập Claude CLI.
-- Chưa chạy `prompt-audit`. Chưa đo Opus 5.6 trên việc của Harness.
+- Chưa chạy `prompt-audit`. Lúc viết báo cáo, chưa đo Opus 5.6 trên việc của Harness; phép đo đầu tiên nằm ở phần bổ sung ngày 25/12/2026.
 
 ## Điều kiện đổi quyết định
 

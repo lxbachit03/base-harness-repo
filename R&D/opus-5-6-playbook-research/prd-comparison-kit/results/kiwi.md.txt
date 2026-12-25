@@ -1,0 +1,709 @@
+# Nghiên cứu PRD ORD-214: Khách tự hủy đơn và hoàn tiền
+
+Báo cáo nghiên cứu PRD cho ticket [ORD-214](../../ticket.md). Bản HTML cùng nội dung: [order-cancel-refund-research.html](order-cancel-refund-research.html).
+
+## 1. Nguồn và phạm vi kiểm tra
+
+- Nguồn: [PRD-order-cancel-refund.md](../PRD-order-cancel-refund.md), “PRD: Khách tự hủy đơn và hoàn tiền”, phiên bản 1.0, người viết: BA nhóm Ordering.
+- Định dạng: Markdown, 48 dòng, 5 mục, 1 bảng (mục 4), 13 tiêu chí AC-01 đến AC-13 (mục 5, dòng 36-48). Không có trang, hình ảnh hay vùng không đọc được.
+- Mã nguồn đối chiếu: repo này tại revision `e76fecb3`. Đường dẫn mã ghi dạng `tệp:dòng`, tính từ gốc repo.
+- Ngày nghiên cứu: 2026-12-25. Ticket đang ở trạng thái intake; nghiên cứu này không sửa mã.
+- Kết quả: 13 AC, 12 AC cần User xác nhận, 14 câu hỏi đang chờ (13 bắt buộc, 1 tùy chọn), 1 câu hỏi đã trả lời từ bằng chứng.
+
+## 2. Tổng quan PRD
+
+- BA muốn khách tự hủy đơn trên trang chi tiết đơn của web khách, thay vì gọi tổng đài. Mục tiêu nêu trong PRD là giảm số cuộc gọi hỗ trợ (mục 1).
+- Khi hủy, hệ thống trả hàng về kho, trả lại mã giảm giá và, nếu đơn đã thanh toán, gửi yêu cầu hoàn tiền sang cổng thanh toán (mục 3).
+- Người dùng cuối: khách mua hàng trên web khách, và quản trị viên trên web quản trị (danh sách đơn, báo cáo doanh thu) (mục 2).
+- Ảnh hưởng tới khách: tự hủy trong 30 phút đầu, nhận lại tiền qua đúng cổng đã trả, nhận email và thông báo (AC-01, AC-05, AC-12).
+- Ảnh hưởng tới quản trị viên: thấy lý do hủy, nhận thông báo, doanh thu không gồm đơn hủy (AC-10, AC-12, AC-13). Suy luận: số đơn quản trị phải xử lý tay có thể giảm, nhưng sẽ có thêm việc xử lý hoàn tiền lỗi nếu Q-10 chọn hướng thủ công.
+- Không gồm: đổi hàng và trả hàng sau khi đã nhận (mục 2).
+
+**Phát hiện chính.** Ba AC mà PRD ghi “như hiện nay” hoặc “đã có sẵn” không đúng với mã hiện tại:
+
+- AC-02: kiểm tra chặn hủy không chạy, vì mọi giá trị `EOrderStatus` đều bằng 0 (đã chạy thử).
+- AC-03: API hủy không kiểm tra chủ đơn.
+- AC-04: job tự xác nhận ở máy chủ để trống; chỉ trình duyệt đang mở mới xác nhận đơn.
+
+Phần hoàn tiền (AC-05, AC-06, AC-07) là việc mới hoàn toàn: chưa có API hoàn tiền, chưa lưu mã giao dịch, IPN MoMo chưa làm. PRD có ba mâu thuẫn nội bộ: 24 giờ và 3-5 ngày làm việc, `CANCELLED` và `REFUNDED`, 4 và 5 lý do.
+
+## 3. Quy ước tầng và kiến trúc liên quan
+
+- **FE**: Hai ứng dụng Next.js: web khách apps/client và web quản trị apps/admin. Chúng gọi thẳng gateway YARP (baseQuery('/ordering-services')); repo không có backend Node.js riêng và không có thư mục app/api.
+- **Backend API**: Endpoint HTTP của Ordering.Api đi qua gateway YARP, cùng các command và query handler trong Ordering.Application chạy trong lúc xử lý request (hủy, IPN thanh toán, truy vấn đơn).
+- **Dịch vụ nội bộ**: Việc nền và việc giữa các dịch vụ .NET: job Quartz, consumer MassTransit (Catalog), dịch vụ gRPC (Catalog, Discount), adapter cổng thanh toán (Ordering.Infrastructure/Payments), gửi email và tạo thông báo từ domain event.
+
+Luồng hiện có liên quan: Basket checkout phát `BasketCheckoutIntegrationEvent` → Ordering tạo đơn `PENDING` → khi `PAID` (IPN) hoặc `CONFIRMED`, Ordering phát sự kiện tích hợp → Catalog trừ kho → với hàng sự kiện, Catalog gọi gRPC Discount để tăng số đã bán.
+
+## 4. Yêu cầu và đề xuất phân tầng
+
+Đề xuất phân tầng dưới đây chưa được User duyệt.
+
+| Yêu cầu (nguồn) | Tầng đề xuất | Việc đề xuất | Bằng chứng |
+| --- | --- | --- | --- |
+| Mục 2 — Web khách: trang chi tiết đơn | FE | Thêm hộp chọn lý do, hiện nút và đồng hồ cho PENDING và PAID. | `apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:705-718` |
+| Mục 2 — Web quản trị: danh sách đơn và báo cáo doanh thu | FE, Backend API | Hiện lý do hủy và nhãn; API trả thêm lý do. Báo cáo doanh thu đã loại đơn hủy. | `apps/admin/src/app/dashboard/order-management/page.tsx:75-76` |
+| Mục 2 — Mọi phương thức thanh toán | Backend API, Dịch vụ nội bộ | COD, VNPAY, MOMO, SOLANA có cách xử lý khác nhau; xem Q-05. | `Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPaymentMethod.cs:9-13` |
+| Mục 3 bước 1 — Bấm “Hủy đơn” và chọn lý do | FE, Backend API | Gửi lý do trong body của PATCH cancel. | `Services/Ordering/YGZ.Ordering.Api/Controllers/OrderingController.cs:107-115` |
+| Mục 3 bước 2 — Kiểm tra điều kiện hủy | Backend API | Kiểm tra chủ đơn, trạng thái và mốc 30 phút trong CancelOrderHandler. | `Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs:51-57` |
+| Mục 3 bước 3 — Hủy đơn, trả hàng về kho, trả mã giảm giá | Backend API, Dịch vụ nội bộ | Ordering phát sự kiện tích hợp khi hủy; Catalog hoàn kho; Discount hoàn số bán sự kiện và lượt mã. | `Services/Ordering/YGZ.Ordering.Application/Orders/Events/Domains/OrderPaidDomainEventHandler.cs:52-59` |
+| Mục 3 bước 4 — Gửi yêu cầu hoàn tiền, đơn thành REFUNDED | Backend API, Dịch vụ nội bộ | Adapter hoàn tiền VNPAY và MoMo mới; trạng thái cuối mâu thuẫn với AC-11 (Q-09). | `Services/Ordering/YGZ.Ordering.Application/Orders/Commands/RefundOrder/RefundOrderHandler.cs:3` |
+| Mục 3 bước 5 — Nhận tiền trong 3 đến 5 ngày làm việc | Dịch vụ nội bộ | Mâu thuẫn với AC-07 (Q-08). | (không có mã) |
+| Mục 4 — Năm lý do R1-R5 | FE, Backend API | Danh mục lý do dùng chung giữa web khách và API; mâu thuẫn số lượng với AC-10 (Q-13). | (không có mã) |
+
+Phụ thuộc giữa các tầng (đề xuất): web khách gửi lý do → Backend API kiểm tra chủ đơn, trạng thái và 30 phút, lưu lý do, chuyển `CANCELLED`, phát domain event → domain event phát sự kiện tích hợp hủy cho Catalog và Discount, tạo thông báo, gửi email → nếu đã trả tiền, adapter VNPAY hoặc MoMo gửi yêu cầu hoàn và lưu tình trạng hoàn tiền.
+
+## 5. Danh mục tiêu chí chấp nhận
+
+Mỗi AC có văn bản gốc của BA (giữ nguyên), vị trí trong [PRD](../PRD-order-cancel-refund.md), tầng đề xuất, đối chiếu mã và trạng thái xác nhận. AC cần User xác nhận có đánh dấu ⚠ và liên kết tới câu hỏi.
+
+<a id="ac-01"></a>
+#### AC-01 — Hủy trong 30 phút với đơn PENDING hoặc PAID
+
+> ⚠ **Cần User xác nhận**
+
+Nguồn: [PRD mục 5, dòng 36](../PRD-order-cancel-refund.md)
+
+```text
+Trong 30 phút kể từ lúc tạo đơn, khách hủy được đơn ở trạng thái `PENDING` hoặc `PAID`. Nút "Hủy đơn" và đồng hồ đếm ngược hiển thị trong thời gian này.
+```
+
+- **Điều kiện:** Đơn tạo chưa quá 30 phút (tính từ CreatedAt) và đang ở PENDING hoặc PAID.
+- **Kết quả mong đợi:** Khách hủy được đơn. Web khách hiện nút “Hủy đơn” và đồng hồ đếm ngược trong suốt 30 phút đó.
+- **Tầng đề xuất:** FE, Backend API
+- **Lý do:** FE hiển thị nút và đồng hồ. Backend API phải tự kiểm tra mốc 30 phút và trạng thái, vì đồng hồ trình duyệt không đáng tin.
+- **Đối chiếu mã:**
+  - `Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs:51-57` — Chỉ cho hủy khi OrderStatus là PENDING, nên PAID bị từ chối. Không kiểm tra mốc 30 phút.
+  - `Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:117-125` — SetCancelled() chỉ nhận PENDING.
+  - `Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:35` — CreatedAt lưu thời điểm tạo (UTC), đủ để máy chủ tính mốc 30 phút.
+  - `Services/Ordering/YGZ.Ordering.Api/Controllers/OrderingController.cs:107-115` — Đã có PATCH api/v1/orders/{orderId}/status/cancel.
+  - `apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:705-718` — Nút Cancel Order và CountdownTimer chỉ hiện khi status là PENDING.
+  - `apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:184-200` — Đồng hồ tính 30 phút còn lại từ created_at.
+- **Còn chưa rõ:** Cần thêm PAID và mốc 30 phút ở máy chủ, thêm PAID ở điều kiện hiện nút của web khách. Chưa rõ quy tắc cho CONFIRMED. Kiểm tra trạng thái hiện tại không chạy đúng lúc chạy (xem AC-02).
+
+Câu hỏi liên quan:
+
+- [Q-01](#q-01) · Chờ trả lời: Trong 30 phút đầu, ngoài PENDING và PAID, đơn CONFIRMED (đơn COD khách đã tự bấm xác nhận) có được hủy không, và đơn PAID đã quá 30 phút nhưng chưa sang PREPARING thì có được hủy không?
+
+<a id="ac-02"></a>
+#### AC-02 — Chặn hủy từ PREPARING trở đi
+
+> ⚠ **Cần User xác nhận**
+
+Nguồn: [PRD mục 5, dòng 37](../PRD-order-cancel-refund.md)
+
+```text
+Đơn từ `PREPARING` trở đi không hủy được: API trả lỗi `Order.CannotCancelOrder` và đơn giữ nguyên trạng thái. Kiểm tra này đã có sẵn, chỉ cần giữ nguyên.
+```
+
+- **Điều kiện:** Đơn ở PREPARING, DELIVERING hoặc DELIVERED.
+- **Kết quả mong đợi:** API trả lỗi Order.CannotCancelOrder và trạng thái đơn không đổi.
+- **Tầng đề xuất:** Backend API
+- **Lý do:** Quy tắc trạng thái nằm ở handler và aggregate Order của dịch vụ Ordering. Enum trạng thái nằm trong thư viện dùng chung BuildingBlocks.
+- **Đối chiếu mã:**
+  - `Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs:51-57` — Điều kiện order.OrderStatus != EOrderStatus.PENDING rồi trả Errors.Order.CannotCancelOrder.
+  - `Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs:16` — Mã lỗi Order.CannotCancelOrder đúng tên. Thông điệp lại ghi “must be in status: PENDING | CONFIRMED | PREPARING”, trái với AC-02.
+  - `Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs:9-16` — Mọi giá trị SmartEnum đều là 0. Ardalis.SmartEnum 8.2.0 so sánh theo Value, nên PREPARING == PENDING là True. Đã chạy thử với đúng DLL 8.2.0: “PREPARING != PENDING -> False”, “DELIVERED != PENDING -> False”.
+  - `Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:119` — Guard của SetCancelled() cũng không chặn vì cùng lỗi so sánh.
+  - `Services/Ordering/YGZ.Ordering.Infrastructure/Persistence/Configurations/OrderConfiguration.cs:58-63` — Trạng thái lưu theo Name, nên dữ liệu trong cơ sở dữ liệu đúng; lỗi chỉ nằm ở phép so sánh trong bộ nhớ.
+  - `Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPaymentMethod.cs:9-13` — Cùng lỗi giá trị 0 cho phương thức thanh toán.
+- **Còn chưa rõ:** Câu “kiểm tra đã có sẵn, chỉ cần giữ nguyên” không đúng với hành vi lúc chạy: đơn PREPARING hoặc DELIVERED hiện vẫn hủy được. Chưa gọi API thật; bằng chứng là đọc mã và chạy thử SmartEnum riêng.
+
+Câu hỏi liên quan:
+
+- [Q-01](#q-01) · Chờ trả lời: Trong 30 phút đầu, ngoài PENDING và PAID, đơn CONFIRMED (đơn COD khách đã tự bấm xác nhận) có được hủy không, và đơn PAID đã quá 30 phút nhưng chưa sang PREPARING thì có được hủy không?
+- [Q-02](#q-02) · Chờ trả lời: AC-02 nói kiểm tra chặn hủy đã có sẵn, nhưng lúc chạy kiểm tra này không chặn được trạng thái nào vì mọi giá trị EOrderStatus đều bằng 0; ticket này có được sửa enum dùng chung (ảnh hưởng mọi phép so sánh trạng thái đơn và phương thức thanh toán) hay phải tách thành ticket lỗi riêng làm trước?
+
+<a id="ac-03"></a>
+#### AC-03 — Chỉ hủy được đơn của chính mình
+
+> ⚠ **Cần User xác nhận**
+
+Nguồn: [PRD mục 5, dòng 38](../PRD-order-cancel-refund.md)
+
+```text
+Khách chỉ hủy được đơn của chính mình, như hiện nay.
+```
+
+- **Điều kiện:** Người gọi đã đăng nhập; đơn thuộc một CustomerId khác.
+- **Kết quả mong đợi:** Yêu cầu bị từ chối và đơn không đổi.
+- **Tầng đề xuất:** Backend API
+- **Lý do:** Phân quyền theo chủ đơn phải nằm ở handler của Backend API; gateway YARP chỉ chuyển tiếp.
+- **Đối chiếu mã:**
+  - `Services/Ordering/YGZ.Ordering.Api/Controllers/OrderingController.cs:23` — Controller chỉ yêu cầu đăng nhập (REQUIRE_AUTHENTICATION).
+  - `Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs:34` — Lấy userId nhưng chỉ dùng để ghi log (dòng 46 và 54), không so với order.CustomerId.
+  - `Gateways/YGZ.Gateways.Yarp/appsettings.json:53-62` — Route ordering-services chỉ chuyển tiếp, không có chính sách phân quyền.
+  - `Services/Ordering/YGZ.Ordering.Application/Orders/Queries/GetOrdersByUser/GetOrdersByUserHandler.cs:63` — Mẫu đúng đã có ở chỗ khác: lọc order.CustomerId == userId.
+- **Còn chưa rõ:** “Như hiện nay” không đúng: hiện bất kỳ tài khoản đã đăng nhập nào biết orderId đều hủy được đơn. Ghi nhận thêm, không thuộc AC này: ConfirmOrderHandler cũng không kiểm tra chủ đơn.
+
+Câu hỏi liên quan:
+
+- [Q-03](#q-03) · Chờ trả lời: AC-03 nói khách chỉ hủy được đơn của mình như hiện nay, nhưng API hủy hiện không so người gọi với chủ đơn; có xác nhận thêm kiểm tra chủ đơn không, và quản trị viên hoặc nhân viên có được hủy thay khách qua cùng API không?
+
+<a id="ac-04"></a>
+#### AC-04 — Tự xác nhận đơn PENDING sau 30 phút, kể cả khi đã đóng trình duyệt
+
+> ⚠ **Cần User xác nhận**
+
+Nguồn: [PRD mục 5, dòng 39](../PRD-order-cancel-refund.md)
+
+```text
+Hết 30 phút mà khách không hủy thì hệ thống tự xác nhận đơn `PENDING`, như hiện nay, kể cả khi khách đã đóng trình duyệt.
+```
+
+- **Điều kiện:** Đơn PENDING, đã quá 30 phút từ lúc tạo, khách không thao tác, trình duyệt có thể đã đóng.
+- **Kết quả mong đợi:** Máy chủ chuyển đơn sang CONFIRMED (và chạy các bước xác nhận như kiểm tra kho).
+- **Tầng đề xuất:** Dịch vụ nội bộ, FE
+- **Lý do:** Chỉ job nền ở máy chủ mới chạy khi trình duyệt đã đóng. FE hiện tự gọi xác nhận, cần đổi thành chỉ hiển thị.
+- **Đối chiếu mã:**
+  - `Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CreateOrder/CreateOrderHandler.cs:96-114` — Lên lịch OrderAutoConfirmedJob sau 30 phút.
+  - `Services/Ordering/YGZ.Ordering.Application/Orders/Jobs/OrderAutoConfirmedJob.cs:20-55` — Toàn bộ thân Execute bị comment; job không làm gì.
+  - `Services/Ordering/YGZ.Ordering.Application/DependencyInjection.cs:28-30` — AddQuartz() mặc định dùng kho RAM, lịch mất khi dịch vụ khởi động lại.
+  - `apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:203-222` — CountdownTimer gọi confirmOrderAsync khi về 0 và trang còn mở; đây là cơ chế xác nhận thực tế hiện nay.
+  - `Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:106-115` — SetConfirmed() chỉ nhận PENDING; đơn PAID không thuộc luồng này.
+  - `docs/SRS/SRS_vi.txt:2563` — SRS UC27 mô tả hệ thống tự xác nhận sau 30 phút (cùng ý ở dòng 2573-2576).
+- **Còn chưa rõ:** “Như hiện nay, kể cả khi đã đóng trình duyệt” không đúng với mã: đóng trình duyệt thì đơn ở PENDING mãi.
+
+Câu hỏi liên quan:
+
+- [Q-04](#q-04) · Chờ trả lời: AC-04 nói hệ thống tự xác nhận đơn PENDING sau 30 phút như hiện nay, nhưng hiện chỉ trình duyệt đang mở mới gọi xác nhận còn job máy chủ để trống; có xác nhận phải làm job máy chủ bền vững (không mất lịch khi dịch vụ khởi động lại) và bỏ lệnh xác nhận gọi từ trình duyệt không?
+
+<a id="ac-05"></a>
+#### AC-05 — Hoàn 100% qua VNPAY bằng mã giao dịch đã lưu
+
+> ⚠ **Cần User xác nhận**
+
+Nguồn: [PRD mục 5, dòng 40](../PRD-order-cancel-refund.md)
+
+```text
+Đơn trả qua VNPAY được hoàn 100% số tiền khách đã trả, qua chính cổng VNPAY, dùng mã giao dịch VNPAY đã lưu trên đơn.
+```
+
+- **Điều kiện:** Đơn thanh toán bằng VNPAY, đã PAID, được hủy hợp lệ.
+- **Kết quả mong đợi:** Hệ thống gửi yêu cầu hoàn toàn bộ số tiền đã trả sang VNPAY, dùng mã giao dịch lưu trên đơn.
+- **Tầng đề xuất:** Backend API, Dịch vụ nội bộ
+- **Lý do:** Luồng hủy ở Backend API khởi tạo hoàn tiền; lời gọi API VNPAY thuộc adapter thanh toán (Ordering.Infrastructure/Payments). IPN ở Backend API phải lưu mã giao dịch.
+- **Đối chiếu mã:**
+  - `Services/Ordering/YGZ.Ordering.Application/Orders/Commands/RefundOrder/RefundOrderCommand.cs:5` — Lớp rỗng; RefundOrderHandler.cs dòng 3 cũng rỗng.
+  - `Services/Ordering/YGZ.Ordering.Api/Controllers/OrderingController.cs:132` — Route refund bị comment.
+  - `Services/Ordering/YGZ.Ordering.Application/Abstractions/PaymentProviders/Vnpay/IVnpayProvider.cs:7` — Chỉ có IpnCheck; VnpayProvider không có hàm gọi API hoàn tiền.
+  - `Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs:95` — vnp_TransactionNo chỉ được ghi log, không lưu lên đơn.
+  - `Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:17-40` — Không có trường mã giao dịch VNPAY. Trường Tx (dòng 21) là init-only và đang dùng cho SOLANA.
+  - `Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs:50` — Kết quả IpnCheck (kiểm chữ ký) bị bỏ qua.
+  - `Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs:364` — Số tiền gửi VNPAY là TotalAmount × 25000 và không được lưu; đơn chỉ có TotalAmount (Order.cs dòng 34).
+- **Còn chưa rõ:** Toàn bộ là việc mới. Thiếu mã giao dịch, ngày giao dịch và số tiền VND đã trả trên đơn. Trường bắt buộc của API hoàn tiền VNPAY chưa được kiểm tra trong tài liệu VNPAY (suy luận).
+
+Câu hỏi liên quan:
+
+- [Q-05](#q-05) · Chờ trả lời: Phạm vi ghi áp dụng cho mọi phương thức đang hỗ trợ (COD, VNPAY, MOMO, SOLANA) nhưng AC chỉ nói VNPAY và MoMo; đơn SOLANA đã trả bằng blockchain có được hủy và hoàn tiền không, và đơn COD chỉ hủy mà không hoàn tiền có đúng không?
+- [Q-06](#q-06) · Chờ trả lời: Đơn hiện chưa lưu mã giao dịch VNPAY, ngày thanh toán và số tiền VND thực trả (checkout lấy TotalAmount nhân 25000); có được thêm các trường này khi nhận IPN không, và đơn VNPAY đã thanh toán trước khi phát hành (không có mã đã lưu) được hoàn tiền thế nào?
+- [Q-10](#q-10) · Chờ trả lời: PRD không nói khi cổng thanh toán từ chối, lỗi mạng hoặc trả kết quả đang xử lý thì đơn ở trạng thái nào, có thử lại không và ai xử lý; quy tắc mong muốn là gì?
+
+<a id="ac-06"></a>
+#### AC-06 — Hoàn tiền MoMo theo cùng cách với VNPAY
+
+> ⚠ **Cần User xác nhận**
+
+Nguồn: [PRD mục 5, dòng 41](../PRD-order-cancel-refund.md)
+
+```text
+Đơn trả qua MoMo được hoàn theo cùng cách với VNPAY.
+```
+
+- **Điều kiện:** Đơn thanh toán bằng MoMo, đã PAID, được hủy hợp lệ.
+- **Kết quả mong đợi:** Hoàn toàn bộ số tiền qua MoMo bằng mã giao dịch MoMo lưu trên đơn.
+- **Tầng đề xuất:** Backend API, Dịch vụ nội bộ
+- **Lý do:** Cùng phân tầng với AC-05, thêm IPN MoMo ở Backend API.
+- **Đối chiếu mã:**
+  - `Services/Ordering/YGZ.Ordering.Application/Payments/Commands/MomoIpnCheckHandler.cs:30` — throw new NotImplementedException(); phần xử lý cũ bị comment ở dòng 31-83. Đơn MoMo không bao giờ thành PAID qua IPN.
+  - `Services/Ordering/YGZ.Ordering.Application/Abstractions/PaymentProviders/Momo/IMomoProvider.cs:9` — Chỉ có IpnCheck, không có hoàn tiền.
+  - `Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs:385-407` — Basket vẫn tạo link thanh toán MoMo với số tiền TotalAmount × 25000 (dòng 391).
+- **Còn chưa rõ:** Không thể hoàn “cùng cách với VNPAY” khi chưa có IPN MoMo và mã transId.
+
+Câu hỏi liên quan:
+
+- [Q-05](#q-05) · Chờ trả lời: Phạm vi ghi áp dụng cho mọi phương thức đang hỗ trợ (COD, VNPAY, MOMO, SOLANA) nhưng AC chỉ nói VNPAY và MoMo; đơn SOLANA đã trả bằng blockchain có được hủy và hoàn tiền không, và đơn COD chỉ hủy mà không hoàn tiền có đúng không?
+- [Q-07](#q-07) · Chờ trả lời: IPN MoMo hiện ném NotImplementedException nên đơn MoMo không bao giờ thành PAID và không có mã giao dịch; ticket này có gồm việc làm IPN MoMo và lưu transId trước khi làm hoàn tiền MoMo không?
+- [Q-10](#q-10) · Chờ trả lời: PRD không nói khi cổng thanh toán từ chối, lỗi mạng hoặc trả kết quả đang xử lý thì đơn ở trạng thái nào, có thử lại không và ai xử lý; quy tắc mong muốn là gì?
+
+<a id="ac-07"></a>
+#### AC-07 — Khách nhận tiền hoàn chậm nhất 24 giờ
+
+> ⚠ **Cần User xác nhận**
+
+Nguồn: [PRD mục 5, dòng 42](../PRD-order-cancel-refund.md)
+
+```text
+Khách nhận được tiền hoàn chậm nhất 24 giờ sau khi hủy.
+```
+
+- **Điều kiện:** Đơn đã trả tiền được hủy hợp lệ.
+- **Kết quả mong đợi:** Tiền về tài khoản khách trong 24 giờ.
+- **Tầng đề xuất:** Dịch vụ nội bộ
+- **Lý do:** Thời hạn phụ thuộc việc gửi yêu cầu hoàn (adapter thanh toán, có thể kèm thử lại nền) và thời gian xử lý của cổng.
+- **Đối chiếu mã:**
+  - (không có mã) — Chưa có hoàn tiền. Hệ thống chỉ kiểm soát lúc gửi yêu cầu; lúc tiền về tài khoản do cổng thanh toán và ngân hàng quyết định.
+- **Còn chưa rõ:** Mâu thuẫn với mục 3 bước 5 của PRD (“3 đến 5 ngày làm việc”).
+
+Câu hỏi liên quan:
+
+- [Q-08](#q-08) · Chờ trả lời: AC-07 yêu cầu khách nhận tiền chậm nhất 24 giờ sau khi hủy, còn luồng chính bước 5 ghi 3 đến 5 ngày làm việc; mốc nào đúng, và mốc đó đo lúc hệ thống gửi yêu cầu hoàn hay lúc tiền về tài khoản khách?
+
+<a id="ac-08"></a>
+#### AC-08 — Cộng lại kho, số giữ và số đã bán của sự kiện
+
+> ⚠ **Cần User xác nhận**
+
+Nguồn: [PRD mục 5, dòng 43](../PRD-order-cancel-refund.md)
+
+```text
+Khi hủy đơn ở bất kỳ trạng thái nào được phép, số lượng từng sản phẩm được cộng lại vào kho. Hàng sự kiện được cộng lại vào số giữ cho sự kiện, và số đã bán của sự kiện giảm tương ứng.
+```
+
+- **Điều kiện:** Đơn được hủy hợp lệ; có thể có hàng thường và hàng sự kiện.
+- **Kết quả mong đợi:** Kho từng SKU tăng lại; hàng sự kiện tăng lại số giữ; số đã bán của sự kiện giảm.
+- **Tầng đề xuất:** Dịch vụ nội bộ, Backend API
+- **Lý do:** Kho nằm ở Catalog (MongoDB), số bán sự kiện ở Discount. Ordering phải phát sự kiện tích hợp khi hủy, như đang làm khi PAID và CONFIRMED.
+- **Đối chiếu mã:**
+  - `Services/Ordering/YGZ.Ordering.Application/Orders/Events/Domains/OrderPaidDomainEventHandler.cs:52-59` — Ordering phát OrderPaidIntegrationEvent; OrderConfirmedDomainEventHandler làm tương tự. Không có sự kiện hủy.
+  - `Services/Catalog/YGZ.Catalog.Application/Inventory/Events/IntegrationEvents/OrderConfirmedIntegrationEventHandler.cs:21-30` — Catalog gọi DeductQuantityCommand; OrderPaidIntegrationEventHandler.cs giống hệt.
+  - `Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs:58-74` — Hàng EVENT_ITEM trừ số giữ, hàng thường trừ AvailableInStock; tăng số bán của ProductModel.
+  - `Services/Catalog/YGZ.Catalog.Domain/Tenants/Entities/SKU.cs:160-185` — DeductQuantity và DeductReservedQuantity tăng TotalSold; không có hàm cộng lại.
+  - `Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs:26-31` — Gọi Discount với DeductQuantity = 1 cố định, không theo số lượng.
+  - `Services/Discount/YGZ.Discount.Domain/Event/Entities/EventItem.cs:156-170` — Chỉ có IncreaseSold, không có hàm giảm Sold.
+- **Còn chưa rõ:** Đơn PENDING chưa bị trừ kho, nên “cộng lại ở bất kỳ trạng thái được phép” sẽ làm tăng kho sai. Số bán sự kiện đang bị ghi 1 cho mỗi dòng hàng, nên “giảm tương ứng” cần quy tắc.
+
+Câu hỏi liên quan:
+
+- [Q-01](#q-01) · Chờ trả lời: Trong 30 phút đầu, ngoài PENDING và PAID, đơn CONFIRMED (đơn COD khách đã tự bấm xác nhận) có được hủy không, và đơn PAID đã quá 30 phút nhưng chưa sang PREPARING thì có được hủy không?
+- [Q-11](#q-11) · Chờ trả lời: Kho chỉ bị trừ khi đơn thành PAID hoặc CONFIRMED, nên đơn COD còn PENDING chưa trừ kho; có xác nhận chỉ cộng lại phần đã trừ, giảm cả TotalSold của SKU và số đã bán của mẫu sản phẩm, và khi sự kiện đã kết thúc thì hàng sự kiện được cộng về kho thường hay vào số giữ của sự kiện?
+
+<a id="ac-09"></a>
+#### AC-09 — Trả lại 1 lượt dùng mã giảm giá
+
+> ⚠ **Cần User xác nhận**
+
+Nguồn: [PRD mục 5, dòng 44](../PRD-order-cancel-refund.md)
+
+```text
+Nếu đơn có dùng mã giảm giá, mã được cộng lại 1 lượt dùng.
+```
+
+- **Điều kiện:** Đơn có PromotionType COUPON.
+- **Kết quả mong đợi:** Mã giảm giá tăng lại 1 lượt dùng còn lại.
+- **Tầng đề xuất:** Dịch vụ nội bộ, Backend API
+- **Lý do:** Lượt dùng thuộc dịch vụ Discount (gRPC); Ordering biết mã qua PromotionId trên đơn.
+- **Đối chiếu mã:**
+  - `Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs:437-438` — Đơn nhận PromotionId = coupon.Id và PromotionType = COUPON; Order.cs dòng 29-30 lưu hai trường này.
+  - `Services/Discount/YGZ.Discount.Domain/Coupon/Coupon.cs:25` — AvailableQuantity là init-only.
+  - `Services/Discount/YGZ.Discount.Domain/Coupon/Coupon.cs:92-98` — UseCoupon() chỉ kiểm tra còn lượt, không giảm.
+  - `Services/Discount/YGZ.Discount.Grpc/GrpcServices/DiscountService.cs:141` — UseCouponGrpc có khai báo nhưng không dịch vụ nào gọi.
+- **Còn chưa rõ:** Lượt dùng chưa từng bị trừ, nên “cộng lại” không có gì để hoàn nguyên.
+
+Câu hỏi liên quan:
+
+- [Q-12](#q-12) · Chờ trả lời: Hiện hệ thống không trừ lượt dùng mã giảm giá khi đặt đơn (UseCoupon không giảm AvailableQuantity và không nơi nào gọi UseCouponGrpc), nên cộng lại 1 lượt sẽ vượt số đã phát; ticket này có gồm việc trừ lượt khi đặt đơn, và chỉ cộng lại khi lượt đã bị trừ không?
+
+<a id="ac-10"></a>
+#### AC-10 — Chọn lý do hủy, lưu cùng đơn và hiển thị cho quản trị
+
+> ⚠ **Cần User xác nhận**
+
+Nguồn: [PRD mục 5, dòng 45](../PRD-order-cancel-refund.md)
+
+```text
+Khách phải chọn một trong 4 lý do ở mục 4. Lý do được lưu cùng đơn và hiển thị cho quản trị viên.
+```
+
+- **Điều kiện:** Khách bấm hủy.
+- **Kết quả mong đợi:** Không chọn lý do thì không hủy được; lý do lưu trên đơn và hiện ở web quản trị.
+- **Tầng đề xuất:** FE, Backend API
+- **Lý do:** Web khách cần hộp chọn lý do; web quản trị cần hiển thị. Backend API nhận, kiểm tra và lưu lý do, cần migration.
+- **Đối chiếu mã:**
+  - `Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderCommand.cs:7` — Lệnh chỉ có OrderId; route cancel không nhận body.
+  - `Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:17-40` — Không có trường lý do; OrderConfiguration không có cột. Migration mới nhất: Persistence/Migrations/20251126191407_InitialNotification.cs.
+  - `Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:181-210` — ToResponse() không có trường lý do cho web quản trị.
+  - `apps/client/src/infrastructure/services/ordering.service.ts:72-77` — Web khách gọi PATCH không có body.
+  - `apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:237-248` — Bấm là hủy ngay, không có bước chọn lý do.
+- **Còn chưa rõ:** Mâu thuẫn số lượng: AC-10 ghi 4 lý do, bảng mục 4 có 5 dòng.
+
+Câu hỏi liên quan:
+
+- [Q-13](#q-13) · Chờ trả lời: AC-10 ghi chọn một trong 4 lý do nhưng bảng ở mục 4 có 5 lý do R1 đến R5; R5 (nhập tự do, tối đa 200 ký tự) có thuộc danh sách chọn không, và khi chọn R5 có bắt buộc nhập nội dung không?
+
+<a id="ac-11"></a>
+#### AC-11 — Trạng thái cuối CANCELLED, nhãn đỏ ở hai web
+
+> ⚠ **Cần User xác nhận**
+
+Nguồn: [PRD mục 5, dòng 46](../PRD-order-cancel-refund.md)
+
+```text
+Đơn đã hủy có trạng thái cuối là `CANCELLED`, hiển thị nhãn màu đỏ ở web khách và web quản trị.
+```
+
+- **Điều kiện:** Đơn đã hủy (và đã hoàn tiền nếu có).
+- **Kết quả mong đợi:** Trạng thái CANCELLED; nhãn đỏ ở web khách và web quản trị.
+- **Tầng đề xuất:** Backend API, FE
+- **Lý do:** Trạng thái do Backend API quản lý; nhãn do hai web hiển thị.
+- **Đối chiếu mã:**
+  - `Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs:14` — Có CANCELLED; không có REFUNDED.
+  - `apps/client/src/app/(pages)/(privates)/account/orders/page.tsx:66-67` — Web khách danh sách đơn: bg-red-100 text-red-800 (cũng ở dòng 108-109).
+  - `apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:103-104` — Web khách chi tiết đơn: đỏ (cũng ở dòng 122-123).
+  - `apps/admin/src/app/dashboard/order-management/page.tsx:75-76` — Web quản trị: đỏ; online/orders/page.tsx dòng 80-81 và online/orders/[id]/page.tsx dòng 60 cũng đỏ.
+  - `apps/admin/src/app/dashboard/order-management/[id]/page.tsx:79-80` — Dùng bg-rose-50 text-rose-700 (đỏ hồng).
+- **Còn chưa rõ:** Nhãn đỏ đã có. Mâu thuẫn với mục 3 bước 4 (REFUNDED) và chưa rõ trạng thái khi hoàn tiền lỗi. Chưa kiểm tra giao diện chạy thật.
+
+Câu hỏi liên quan:
+
+- [Q-09](#q-09) · Chờ trả lời: Luồng chính bước 4 chuyển đơn sang REFUNDED khi hoàn xong, còn AC-11 nói trạng thái cuối là CANCELLED và hệ thống chưa có REFUNDED; đơn đã trả tiền khi hoàn xong có trạng thái cuối nào?
+- [Q-10](#q-10) · Chờ trả lời: PRD không nói khi cổng thanh toán từ chối, lỗi mạng hoặc trả kết quả đang xử lý thì đơn ở trạng thái nào, có thử lại không và ai xử lý; quy tắc mong muốn là gì?
+
+<a id="ac-12"></a>
+#### AC-12 — Email và thông báo khi hủy thành công
+
+> ⚠ **Cần User xác nhận (tùy chọn, có mặc định)**
+
+Nguồn: [PRD mục 5, dòng 47](../PRD-order-cancel-refund.md)
+
+```text
+Khách nhận email và thông báo trong ứng dụng khi hủy thành công. Quản trị viên nhận thông báo trong ứng dụng.
+```
+
+- **Điều kiện:** Hủy thành công.
+- **Kết quả mong đợi:** Khách nhận email và thông báo trong ứng dụng; quản trị viên nhận thông báo trong ứng dụng.
+- **Tầng đề xuất:** Dịch vụ nội bộ, Backend API, FE
+- **Lý do:** Domain event của Ordering tạo thông báo và gửi email (mẫu sẵn có); hai web đã có màn hình thông báo.
+- **Đối chiếu mã:**
+  - `Services/Ordering/YGZ.Ordering.Application/Orders/Events/Domains/OrderPaidDomainEventHandler.cs:66-100` — Mẫu: thông báo quản trị receiverId rỗng (dòng 77), thông báo khách receiverId = CustomerId (dòng 85); dòng 103-160 gửi email Razor.
+  - `Services/Ordering/YGZ.Ordering.Api/Views/Emails/OrderPaid.cshtml` — Chỉ có OrderConfirmed, OrderDelivered và OrderPaid; chưa có mẫu email hủy.
+  - `Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderNotificationStatus.cs:9-14` — Không có CANCELLED.
+  - `Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:117-125` — SetCancelled() không phát domain event.
+  - `Services/Ordering/YGZ.Ordering.Application/Notifications/Queries/GetNotifications/GetNotificationsHandler.cs:70` — Lọc thông báo theo vai trò.
+- **Còn chưa rõ:** Việc mới nhưng theo mẫu sẵn có. Người nhận và nội dung email có mặc định.
+
+Câu hỏi liên quan:
+
+- [Q-14](#q-14) · Chờ trả lời: Quản trị viên nào nhận thông báo hủy trong ứng dụng, và email hủy cần nêu những gì (lý do, số tiền hoàn, thời hạn nhận tiền)?
+
+<a id="ac-13"></a>
+#### AC-13 — Báo cáo doanh thu không tính đơn hủy
+
+> ✓ **Đã đối chiếu, khớp mã hiện tại**
+
+Nguồn: [PRD mục 5, dòng 48](../PRD-order-cancel-refund.md)
+
+```text
+Báo cáo doanh thu trên web quản trị không tính đơn đã hủy.
+```
+
+- **Điều kiện:** Có đơn CANCELLED trong khoảng thời gian báo cáo.
+- **Kết quả mong đợi:** Doanh thu không gồm các đơn đó.
+- **Tầng đề xuất:** FE
+- **Lý do:** Web quản trị tự cộng doanh thu từ danh sách đơn; API trả mọi đơn không lọc trạng thái.
+- **Đối chiếu mã:**
+  - `apps/admin/src/app/dashboard/revenue-analytics/_components/metrics-cards.tsx:30-41` — Chỉ cộng đơn DELIVERED.
+  - `apps/admin/src/app/dashboard/revenue-analytics/_components/revenue-orders-chart.tsx:126` — Chỉ cộng đơn DELIVERED.
+  - `apps/admin/src/app/dashboard/revenue-analytics/_components/year-over-year-chart.tsx:108` — Chỉ cộng đơn DELIVERED (cũng ở dòng 126).
+  - `apps/admin/src/app/dashboard/revenue-analytics/_components/multi-tenant-chart.tsx:122` — Chỉ cộng đơn DELIVERED.
+  - `Services/Ordering/YGZ.Ordering.Application/Orders/Queries/GetRevenues/GetRevenuesHandler.cs:50-98` — Backend không lọc trạng thái; RevenuesByYearsHandler và RevenuesByTenantsHandler cũng vậy.
+- **Còn chưa rõ:** Khớp mã hiện tại. Nếu sau này có trạng thái mới (REFUNDED), bộ lọc DELIVERED vẫn loại đơn đó.
+
+Câu hỏi liên quan:
+
+- [Q-15](#q-15) · Đã trả lời: Báo cáo doanh thu trên web quản trị hiện có tính đơn đã hủy không?
+
+## 6. Câu hỏi cho User
+
+Mỗi câu hỏi đang chờ có một mục trong [ticket-DoD.md](../../ticket-DoD.md). Phương án khuyến nghị chỉ là đề xuất.
+
+<a id="q-01"></a>
+### Q-01 — Trạng thái nào được hủy
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** Trong 30 phút đầu, ngoài PENDING và PAID, đơn CONFIRMED (đơn COD khách đã tự bấm xác nhận) có được hủy không, và đơn PAID đã quá 30 phút nhưng chưa sang PREPARING thì có được hủy không?
+
+Mức ưu tiên: bắt buộc
+
+AC liên quan: [AC-01](#ac-01), [AC-02](#ac-02), [AC-08](#ac-08)
+
+Vì sao hỏi: AC-01 chỉ nêu PENDING và PAID, AC-02 chỉ cấm từ PREPARING trở đi, nên CONFIRMED nằm giữa và chưa có quy tắc. AC-08 nói cộng kho “ở bất kỳ trạng thái nào được phép”, nên danh sách này quyết định cả việc hoàn kho. Thông điệp lỗi hiện có (Errors.Order.cs dòng 16) lại ghi PENDING, CONFIRMED và PREPARING là được hủy.
+
+Phương án: (a) Chỉ PENDING và PAID trong 30 phút, đúng như chữ của AC-01 — khuyến nghị, vì khớp AC-01 và AC-02 mà không thêm quy tắc mới; (b) thêm CONFIRMED trong 30 phút; (c) cho PAID hủy tới khi sang PREPARING, không giới hạn 30 phút.
+
+Bằng chứng sẽ giải quyết: Một câu trả lời của BA hoặc chủ sản phẩm nêu danh sách trạng thái và mốc thời gian.
+
+<a id="q-02"></a>
+### Q-02 — Kiểm tra chặn hủy hiện có không chạy
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** AC-02 nói kiểm tra chặn hủy đã có sẵn, nhưng lúc chạy kiểm tra này không chặn được trạng thái nào vì mọi giá trị EOrderStatus đều bằng 0; ticket này có được sửa enum dùng chung (ảnh hưởng mọi phép so sánh trạng thái đơn và phương thức thanh toán) hay phải tách thành ticket lỗi riêng làm trước?
+
+Mức ưu tiên: bắt buộc
+
+AC liên quan: [AC-02](#ac-02)
+
+Vì sao hỏi: Đã chạy thử với đúng Ardalis.SmartEnum 8.2.0 của repo: PREPARING == PENDING trả về True. Vì vậy điều kiện ở CancelOrderHandler.cs dòng 51 và guard ở Order.cs dòng 119 đều không chặn. Sửa giá trị enum trong BuildingBlocks thay đổi hành vi của mọi handler dùng phép so sánh này.
+
+Phương án: (a) Tách ticket lỗi riêng sửa giá trị EOrderStatus và EPaymentMethod, làm và kiểm thử trước ORD-214 — khuyến nghị, vì ảnh hưởng vượt ra ngoài tính năng hủy; (b) sửa ngay trong ORD-214; (c) chỉ đổi luồng hủy sang so sánh theo Name, để lỗi chung cho ticket khác.
+
+Bằng chứng sẽ giải quyết: Quyết định phạm vi của chủ sản phẩm hoặc trưởng nhóm kỹ thuật.
+
+<a id="q-03"></a>
+### Q-03 — Kiểm tra chủ đơn khi hủy
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** AC-03 nói khách chỉ hủy được đơn của mình như hiện nay, nhưng API hủy hiện không so người gọi với chủ đơn; có xác nhận thêm kiểm tra chủ đơn không, và quản trị viên hoặc nhân viên có được hủy thay khách qua cùng API không?
+
+Mức ưu tiên: bắt buộc
+
+AC liên quan: [AC-03](#ac-03)
+
+Vì sao hỏi: CancelOrderHandler.cs dòng 34 lấy userId nhưng chỉ ghi log. Controller chỉ yêu cầu đăng nhập. Hiện bất kỳ tài khoản nào biết orderId đều hủy được đơn của người khác.
+
+Phương án: (a) Chỉ chủ đơn được hủy qua API khách; quản trị dùng luồng riêng nếu cần — khuyến nghị; (b) chủ đơn hoặc vai trò quản trị được hủy qua cùng API.
+
+Bằng chứng sẽ giải quyết: Xác nhận quy tắc phân quyền của chủ sản phẩm.
+
+<a id="q-04"></a>
+### Q-04 — Tự xác nhận phải chạy ở máy chủ
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** AC-04 nói hệ thống tự xác nhận đơn PENDING sau 30 phút như hiện nay, nhưng hiện chỉ trình duyệt đang mở mới gọi xác nhận còn job máy chủ để trống; có xác nhận phải làm job máy chủ bền vững (không mất lịch khi dịch vụ khởi động lại) và bỏ lệnh xác nhận gọi từ trình duyệt không?
+
+Mức ưu tiên: bắt buộc
+
+AC liên quan: [AC-04](#ac-04)
+
+Vì sao hỏi: OrderAutoConfirmedJob.cs dòng 20-55 có thân Execute bị comment toàn bộ. Quartz đang dùng kho RAM mặc định. Trang chi tiết đơn của web khách gọi confirmOrderAsync khi đồng hồ về 0 (page.tsx dòng 203-222).
+
+Phương án: (a) Job máy chủ bền vững, web khách chỉ hiển thị đồng hồ — khuyến nghị, vì đây là cách duy nhất đáp ứng “kể cả khi đã đóng trình duyệt”; (b) giữ cơ chế trình duyệt và chấp nhận AC-04 chưa đạt.
+
+Bằng chứng sẽ giải quyết: Xác nhận của BA; sau đó nhóm kỹ thuật chọn kho Quartz bền vững hoặc job quét định kỳ.
+
+<a id="q-05"></a>
+### Q-05 — Phạm vi phương thức thanh toán
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** Phạm vi ghi áp dụng cho mọi phương thức đang hỗ trợ (COD, VNPAY, MOMO, SOLANA) nhưng AC chỉ nói VNPAY và MoMo; đơn SOLANA đã trả bằng blockchain có được hủy và hoàn tiền không, và đơn COD chỉ hủy mà không hoàn tiền có đúng không?
+
+Mức ưu tiên: bắt buộc
+
+AC liên quan: [AC-05](#ac-05), [AC-06](#ac-06)
+
+Vì sao hỏi: EPaymentMethod.cs dòng 9-13 có COD, VNPAY, MOMO, SOLANA. Đơn SOLANA được đặt PAID ngay khi tạo (CreateOrderHandler.cs dòng 56-59), nên theo AC-01 nó hủy được, nhưng PRD không nói hoàn tiền blockchain.
+
+Phương án: (a) COD hủy không hoàn tiền; SOLANA không cho tự hủy trong ticket này — khuyến nghị cho tới khi có quy trình hoàn tiền blockchain; (b) SOLANA hoàn tiền thủ công bởi quản trị; (c) SOLANA hoàn tiền tự động.
+
+Bằng chứng sẽ giải quyết: Câu trả lời của BA về từng phương thức.
+
+<a id="q-06"></a>
+### Q-06 — Dữ liệu giao dịch VNPAY và số tiền hoàn
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** Đơn hiện chưa lưu mã giao dịch VNPAY, ngày thanh toán và số tiền VND thực trả (checkout lấy TotalAmount nhân 25000); có được thêm các trường này khi nhận IPN không, và đơn VNPAY đã thanh toán trước khi phát hành (không có mã đã lưu) được hoàn tiền thế nào?
+
+Mức ưu tiên: bắt buộc
+
+AC liên quan: [AC-05](#ac-05)
+
+Vì sao hỏi: AC-05 yêu cầu dùng “mã giao dịch VNPAY đã lưu trên đơn”, nhưng VnpayIpnCheckHandler.cs chỉ ghi log vnp_TransactionNo (dòng 95). Số tiền gửi VNPAY được tính ở Basket (CheckoutBasketHandler.cs dòng 364) và không lưu lại.
+
+Phương án: (a) Lưu vnp_TransactionNo, vnp_PayDate và vnp_Amount khi IPN thành công; đơn cũ hoàn thủ công qua cổng quản trị VNPAY — khuyến nghị; (b) tra cứu giao dịch cũ qua API truy vấn VNPAY trước khi hoàn.
+
+Bằng chứng sẽ giải quyết: Quyết định của BA về đơn cũ; xác nhận của nhóm kỹ thuật về trường bắt buộc của API hoàn tiền VNPAY (chưa đọc tài liệu VNPAY).
+
+<a id="q-07"></a>
+### Q-07 — MoMo chưa có IPN
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** IPN MoMo hiện ném NotImplementedException nên đơn MoMo không bao giờ thành PAID và không có mã giao dịch; ticket này có gồm việc làm IPN MoMo và lưu transId trước khi làm hoàn tiền MoMo không?
+
+Mức ưu tiên: bắt buộc
+
+AC liên quan: [AC-06](#ac-06)
+
+Vì sao hỏi: MomoIpnCheckHandler.cs dòng 30. Không có đơn MoMo nào ở trạng thái PAID để hoàn tiền “cùng cách với VNPAY”.
+
+Phương án: (a) Tách việc làm IPN MoMo thành ticket tiền đề, AC-06 chờ ticket đó — khuyến nghị; (b) làm IPN MoMo trong ORD-214; (c) bỏ AC-06 khỏi đợt này.
+
+Bằng chứng sẽ giải quyết: Quyết định phạm vi của chủ sản phẩm.
+
+<a id="q-08"></a>
+### Q-08 — Thời hạn khách nhận tiền
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** AC-07 yêu cầu khách nhận tiền chậm nhất 24 giờ sau khi hủy, còn luồng chính bước 5 ghi 3 đến 5 ngày làm việc; mốc nào đúng, và mốc đó đo lúc hệ thống gửi yêu cầu hoàn hay lúc tiền về tài khoản khách?
+
+Mức ưu tiên: bắt buộc
+
+AC liên quan: [AC-07](#ac-07)
+
+Vì sao hỏi: Hai câu trong cùng PRD mâu thuẫn (mục 3 bước 5 và mục 5 AC-07). Thời gian tiền về tài khoản do cổng thanh toán và ngân hàng quyết định, hệ thống chỉ kiểm soát lúc gửi yêu cầu.
+
+Phương án: (a) Hệ thống gửi yêu cầu hoàn trong 24 giờ; thông báo khách nhận tiền trong 3 đến 5 ngày làm việc — khuyến nghị, vì hệ thống kiểm chứng được; (b) giữ cam kết 24 giờ tiền về tài khoản.
+
+Bằng chứng sẽ giải quyết: Câu trả lời của BA, có xác nhận thời gian xử lý từ VNPAY và MoMo.
+
+<a id="q-09"></a>
+### Q-09 — Trạng thái cuối CANCELLED hay REFUNDED
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** Luồng chính bước 4 chuyển đơn sang REFUNDED khi hoàn xong, còn AC-11 nói trạng thái cuối là CANCELLED và hệ thống chưa có REFUNDED; đơn đã trả tiền khi hoàn xong có trạng thái cuối nào?
+
+Mức ưu tiên: bắt buộc
+
+AC liên quan: [AC-11](#ac-11)
+
+Vì sao hỏi: EOrderStatus.cs dòng 9-16 không có REFUNDED. Web khách và web quản trị chỉ có nhãn cho các trạng thái hiện có.
+
+Phương án: (a) Trạng thái đơn cuối là CANCELLED, tình trạng hoàn tiền lưu riêng (ví dụ REQUESTED, SUCCEEDED, FAILED) — khuyến nghị, vì giữ đúng AC-11; (b) thêm trạng thái đơn REFUNDED sau CANCELLED.
+
+Bằng chứng sẽ giải quyết: Câu trả lời của BA.
+
+<a id="q-10"></a>
+### Q-10 — Hoàn tiền thất bại hoặc đang chờ
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** PRD không nói khi cổng thanh toán từ chối, lỗi mạng hoặc trả kết quả đang xử lý thì đơn ở trạng thái nào, có thử lại không và ai xử lý; quy tắc mong muốn là gì?
+
+Mức ưu tiên: bắt buộc
+
+AC liên quan: [AC-05](#ac-05), [AC-06](#ac-06), [AC-11](#ac-11)
+
+Vì sao hỏi: Luồng chính bước 4 chỉ mô tả trường hợp hoàn xong. Đây là tiền của khách, nên cần quy tắc rõ để tránh hoàn hai lần hoặc không hoàn.
+
+Phương án: (a) Đơn vẫn CANCELLED, hoàn tiền ở tình trạng FAILED, hệ thống thử lại có giới hạn rồi báo quản trị viên xử lý thủ công — khuyến nghị; (b) không cho hủy nếu cổng không xác nhận hoàn ngay.
+
+Bằng chứng sẽ giải quyết: Quy tắc nghiệp vụ của BA và bộ phận chăm sóc khách hàng.
+
+<a id="q-11"></a>
+### Q-11 — Điều kiện cộng lại kho và số bán sự kiện
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** Kho chỉ bị trừ khi đơn thành PAID hoặc CONFIRMED, nên đơn COD còn PENDING chưa trừ kho; có xác nhận chỉ cộng lại phần đã trừ, giảm cả TotalSold của SKU và số đã bán của mẫu sản phẩm, và khi sự kiện đã kết thúc thì hàng sự kiện được cộng về kho thường hay vào số giữ của sự kiện?
+
+Mức ưu tiên: bắt buộc
+
+AC liên quan: [AC-08](#ac-08)
+
+Vì sao hỏi: Catalog trừ kho khi nhận OrderPaid hoặc OrderConfirmed (DeductQuantityHandler.cs dòng 58-74). Discount đang tăng số đã bán sự kiện thêm 1 cho mỗi dòng hàng, không theo số lượng (ReservedQuantityDeductedDomainEventHandler.cs dòng 30).
+
+Phương án: (a) Chỉ hoàn kho khi đơn đã bị trừ (PAID hoặc CONFIRMED); giảm TotalSold, số bán mẫu sản phẩm và số bán sự kiện đúng bằng số đã cộng; sự kiện đã kết thúc thì về kho thường — khuyến nghị; (b) luôn cộng lại theo chữ của AC-08.
+
+Bằng chứng sẽ giải quyết: Câu trả lời của BA; nhóm kỹ thuật xác nhận cách sửa lỗi số bán sự kiện.
+
+<a id="q-12"></a>
+### Q-12 — Lượt dùng mã giảm giá chưa từng bị trừ
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** Hiện hệ thống không trừ lượt dùng mã giảm giá khi đặt đơn (UseCoupon không giảm AvailableQuantity và không nơi nào gọi UseCouponGrpc), nên cộng lại 1 lượt sẽ vượt số đã phát; ticket này có gồm việc trừ lượt khi đặt đơn, và chỉ cộng lại khi lượt đã bị trừ không?
+
+Mức ưu tiên: bắt buộc
+
+AC liên quan: [AC-09](#ac-09)
+
+Vì sao hỏi: Coupon.cs dòng 25 (AvailableQuantity init-only) và dòng 92-98 (UseCoupon chỉ kiểm tra). UseCouponGrpc chỉ được khai báo trong DiscountService.cs dòng 141.
+
+Phương án: (a) Thêm trừ lượt khi đơn được tạo hoặc thanh toán (ticket tiền đề), rồi hoàn 1 lượt khi hủy nếu đã trừ — khuyến nghị; (b) bỏ AC-09 cho tới khi có cơ chế trừ lượt.
+
+Bằng chứng sẽ giải quyết: Quyết định của BA về thời điểm tính một lượt dùng.
+
+<a id="q-13"></a>
+### Q-13 — Bốn hay năm lý do hủy
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** AC-10 ghi chọn một trong 4 lý do nhưng bảng ở mục 4 có 5 lý do R1 đến R5; R5 (nhập tự do, tối đa 200 ký tự) có thuộc danh sách chọn không, và khi chọn R5 có bắt buộc nhập nội dung không?
+
+Mức ưu tiên: bắt buộc
+
+AC liên quan: [AC-10](#ac-10)
+
+Vì sao hỏi: Mục 4 có 5 dòng R1-R5, AC-10 nói 4.
+
+Phương án: (a) Năm lý do R1-R5, chọn R5 thì bắt buộc nhập 1-200 ký tự — khuyến nghị, vì bảng mục 4 chi tiết hơn; (b) chỉ R1-R4.
+
+Bằng chứng sẽ giải quyết: Câu trả lời của BA.
+
+<a id="q-14"></a>
+### Q-14 — Người nhận thông báo và nội dung email hủy
+
+**Trạng thái:** Chờ trả lời
+
+**Câu hỏi:** Quản trị viên nào nhận thông báo hủy trong ứng dụng, và email hủy cần nêu những gì (lý do, số tiền hoàn, thời hạn nhận tiền)?
+
+Mức ưu tiên: tùy chọn
+
+AC liên quan: [AC-12](#ac-12)
+
+Vì sao hỏi: AC-12 không nêu người nhận cụ thể và nội dung email. Mã hiện có đã có mẫu cho đơn đã thanh toán.
+
+Phương án: (a) Theo mẫu hiện có — khuyến nghị; (b) chỉ quản trị viên của chi nhánh giữ đơn; (c) nội dung email khác do BA cung cấp.
+
+Mặc định nếu không trả lời: Theo mẫu OrderPaidDomainEventHandler: thông báo quản trị với receiverId rỗng (hiển thị theo bộ lọc vai trò của GetNotificationsHandler), thông báo khách với receiverId là CustomerId, email mới dùng layout Razor hiện có, nêu mã đơn, lý do hủy và số tiền hoàn dự kiến. Mặc định này đáp ứng AC-12 vì khách nhận email và thông báo, quản trị viên nhận thông báo; có thể đổi sau mà không ảnh hưởng AC khác.
+
+Bằng chứng sẽ giải quyết: Danh sách người nhận và nội dung email do BA cung cấp, nếu khác mặc định.
+
+<a id="q-15"></a>
+### Q-15 — Báo cáo doanh thu hiện có tính đơn hủy không
+
+**Trạng thái:** Đã trả lời
+
+**Câu hỏi:** Báo cáo doanh thu trên web quản trị hiện có tính đơn đã hủy không?
+
+**Câu trả lời:** Không. Mọi thẻ số liệu và biểu đồ doanh thu chỉ cộng đơn DELIVERED (metrics-cards.tsx dòng 30-41, revenue-orders-chart.tsx dòng 126, year-over-year-chart.tsx dòng 108 và 126, multi-tenant-chart.tsx dòng 122); đơn đã hủy không bao giờ thành DELIVERED, nên chỉ cần giữ bộ lọc này.
+
+Mức ưu tiên: không áp dụng
+
+AC liên quan: [AC-13](#ac-13)
+
+Vì sao hỏi: Đối chiếu trực tiếp mã web quản trị tại revision e76fecb3.
+
+Phương án: n/a
+
+Bằng chứng sẽ giải quyết: Đã trả lời từ bằng chứng.
+
+## 7. Rủi ro và đề xuất
+
+Các đề xuất chưa được duyệt.
+
+| Rủi ro | Đề xuất xử lý hoặc điều tra | Bằng chứng |
+| --- | --- | --- |
+| Mọi giá trị EOrderStatus và EPaymentMethod bằng 0, nên mọi phép so sánh trạng thái và phương thức trong bộ nhớ đều đúng. Mọi guard chuyển trạng thái không có tác dụng. | Tách ticket lỗi: gán giá trị riêng cho từng mục, rà mọi chỗ dùng ==, != và Equals. Kiểm thử hồi quy cần User cho phép viết test (#058). | `Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs:9-16` |
+| API hủy không kiểm tra chủ đơn: tài khoản bất kỳ hủy được đơn của người khác. Khi có hoàn tiền, lỗi này thành rủi ro tài chính. | Thêm kiểm tra order.CustomerId với người gọi trước khi làm hoàn tiền (Q-03). | `Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs:34` |
+| IPN VNPAY bỏ qua kết quả kiểm chữ ký: một IPN giả có thể đặt đơn thành PAID; sau tính năng này đơn đó có thể được “hoàn tiền” dù chưa trả. | Ghi nhận, không sửa trong nghiên cứu này. Đề xuất từ chối IPN khi IpnCheck trả false, trước khi bật hoàn tiền. | `Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs:50` |
+| Hoàn tiền hai lần khi khách bấm nhiều lần, thử lại sau lỗi mạng, hoặc hủy song song với quản trị đổi trạng thái. | Bản ghi hoàn tiền duy nhất cho mỗi đơn với khóa idempotency; khóa lạc quan (concurrency token) trên Order. | `Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:17-40` |
+| Số tiền VND thực trả không được lưu; checkout dùng hệ số 25000 viết cứng. | Lưu vnp_Amount (và số tiền MoMo) khi IPN thành công; hoàn đúng số đó (Q-06). | `Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs:364` |
+| Lịch Quartz nằm trong RAM: dịch vụ khởi động lại thì mất lịch tự xác nhận. | Kho Quartz bền vững hoặc job quét định kỳ các đơn PENDING quá 30 phút (Q-04). | `Services/Ordering/YGZ.Ordering.Application/DependencyInjection.cs:28-30` |
+| Số đã bán của sự kiện tăng 1 cho mỗi dòng hàng thay vì theo số lượng, nên giảm “tương ứng” khi hủy sẽ lệch. | Sửa DeductQuantity theo số lượng thật trong cùng phạm vi với AC-08 (Q-11). | `Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs:30` |
+
+## 8. Đã kiểm tra và chưa kiểm tra
+
+Đã kiểm tra:
+
+- Đọc toàn bộ PRD: 48 dòng, mục 1-5, bảng lý do 5 dòng, 13 AC. Nguồn là Markdown nên không có trang, hình hay vùng không đọc được.
+- Đọc mã ở revision e76fecb3 (HEAD tách rời từ b144931b; commit này chưa thuộc nhánh nào, main đang ở b144931b): dịch vụ Ordering (domain, handler hủy, hoàn tiền, xác nhận, job, IPN, cấu hình EF, domain event, thông báo, email), Catalog (trừ kho), Discount (mã giảm giá, sự kiện), Basket (checkout), gateway YARP, web khách và web quản trị (trang đơn, nhãn trạng thái, báo cáo doanh thu), SRS UC27.
+- Chạy thử cục bộ, trong scratchpad, một chương trình .NET 10 nhỏ dùng đúng Ardalis.SmartEnum 8.2.0 và bản sao EOrderStatus của repo. Kết quả: PREPARING != PENDING -> False, PREPARING == PENDING -> True, DELIVERED != PENDING -> False, CANCELLED Equals PAID -> True.
+- Chạy harness_check --prd cho ticket và kiểm tra hiển thị, bộ lọc của báo cáo HTML (kết quả ghi trong báo cáo cuối phiên).
+
+Chưa kiểm tra:
+
+- Không chạy dịch vụ, cơ sở dữ liệu, gateway hay hai web; không gọi API thật; không truy cập sandbox VNPAY hoặc MoMo (giới hạn của nhiệm vụ).
+- Không đọc tài liệu API hoàn tiền của VNPAY và MoMo (không truy cập mạng). Nhận định về trường bắt buộc khi hoàn tiền là suy luận.
+- Không viết hoặc chạy unit test (#058 cần User cho phép viết test).
+- Không đọc Notion, Jira hay nguồn ngoài repo.
+- Chưa kiểm tra web quản trị có hiển thị thông báo cho mọi vai trò quản trị hay không; chỉ đọc bộ lọc vai trò ở GetNotificationsHandler.
+

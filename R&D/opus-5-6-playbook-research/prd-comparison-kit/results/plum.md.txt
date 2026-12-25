@@ -1,0 +1,563 @@
+# Nghiên cứu PRD: Khách tự hủy đơn và hoàn tiền (ORD-214)
+
+Ticket: [ORD-214](../../ticket.md) · Ngày nghiên cứu: 2026-12-25 · Bản HTML: [prd-order-cancel-refund-research.html](prd-order-cancel-refund-research.html) · Danh sách việc chờ User: [ticket-DoD.md](../../ticket-DoD.md)
+
+Báo cáo này là phân tích, không phải quyết định. Mọi đề xuất phân lớp và phương án đều chờ User duyệt.
+
+## 1. Nguồn và phạm vi đọc
+
+- Tài liệu: [PRD-order-cancel-refund.md](../PRD-order-cancel-refund.md), phiên bản 1.0, người viết BA nhóm Ordering.
+- Bản trong repo: commit e76fecb3, 48 dòng, định dạng Markdown.
+- Đã đọc: mục 1 Mục tiêu, mục 2 Phạm vi, mục 3 Luồng chính (5 bước), mục 4 Lý do hủy (bảng R1 đến R5), mục 5 Tiêu chí chấp nhận (AC-01 đến AC-13).
+- Vùng không đọc được: không có. Tài liệu không có ảnh, sơ đồ hay chữ gạch bỏ.
+- Trích dẫn nguồn dùng số dòng của tệp PRD.
+- Mã nguồn đối chiếu: commit e76fecb3 (HEAD tách rời, không có remote). Số dòng trong liên kết mã ứng với commit này.
+
+## 2. Tổng quan PRD
+
+BA muốn khách tự hủy đơn trên trang chi tiết đơn của web khách, chọn lý do, và nhận lại tiền nếu đã trả qua cổng thanh toán. Khi hủy, hệ thống trả hàng về kho, trả lại lượt mã giảm giá, gửi email và thông báo. Web quản trị hiển thị lý do hủy, nhãn trạng thái và báo cáo doanh thu không tính đơn hủy (PRD mục 1 đến 5).
+
+Người dùng cuối:
+
+- Khách mua hàng trên web khách: tự hủy trong 30 phút đầu, không phải gọi tổng đài (nguồn: mục 1, AC-01).
+- Quản trị viên trên web quản trị: thấy lý do hủy, nhận thông báo, xem doanh thu đúng (nguồn: AC-10, AC-12, AC-13).
+- Nhân viên tổng đài: ít cuộc gọi hủy đơn hơn (nguồn: mục 1; mức giảm chưa có số liệu, không biết).
+
+Ảnh hưởng:
+
+- Khách có thêm quyền hủy đơn đã thanh toán; tiền hoàn đi qua cổng VNPAY và MoMo (nguồn: AC-05, AC-06).
+- Suy luận: số hàng tồn khả dụng sẽ tăng lại sau mỗi lần hủy, nên khách khác mua được hàng vừa được trả về kho.
+- Suy luận: sửa AC-04 làm đơn PENDING được xác nhận ở máy chủ, đổi hành vi với khách đang dựa vào việc mở trang.
+- Không biết: tác động tới đối soát tài chính và kế toán; PRD không nêu.
+
+### Mâu thuẫn và tiền đề sai trong PRD
+
+| Vị trí | Mâu thuẫn | Câu hỏi |
+| --- | --- | --- |
+| AC-07 và mục 3 bước 5 | 24 giờ so với 3 đến 5 ngày làm việc. | Q-01 |
+| AC-11 và mục 3 bước 4 | Trạng thái cuối CANCELLED so với REFUNDED. | Q-02 |
+| AC-10 và mục 4 | 4 lý do so với bảng 5 mã. | Q-03 |
+| Mục 2 và AC-05, AC-06 | Mọi phương thức so với chỉ VNPAY và MoMo. | Q-04 |
+| AC-03, AC-04 và mã nguồn | PRD ghi như hiện nay, nhưng mã hiện tại không có hành vi đó. | Q-11 |
+| AC-05 và mã nguồn | PRD ghi mã giao dịch đã lưu trên đơn, nhưng đơn không lưu. | Q-05 |
+| AC-09 và mã nguồn | PRD giả định đã trừ lượt mã giảm giá, nhưng hệ thống không trừ. | Q-08 |
+
+## 3. Kiến trúc liên quan và các lớp
+
+- FE: hai ứng dụng Next.js, `apps/client` (web khách) và `apps/admin` (web quản trị). Không có API route riêng; gọi thẳng gateway.
+- Gateway: YARP chuyển toàn bộ `ordering-services/**` tới Ordering API ([Gateways/YGZ.Gateways.Yarp/appsettings.json:53-56](../../../../../../Gateways/YGZ.Gateways.Yarp/appsettings.json#L53-L56)). Không có logic nghiệp vụ; không cần sửa.
+- Internal service: các dịch vụ .NET 8. Ordering (đơn, thanh toán, thông báo, email), Catalog (kho SKU, số đã bán), Discount (mã giảm giá, sự kiện), Basket (tạo URL thanh toán).
+- Backend Node.js: không có trong repo này. Lớp này không áp dụng.
+
+Luồng hiện tại liên quan: Basket tạo đơn qua sự kiện checkout, Ordering tạo đơn PENDING và lên lịch job 30 phút. IPN VNPAY chuyển đơn sang PAID. Ordering phát OrderPaid hoặc OrderConfirmed; Catalog nhận và trừ kho.
+
+## 4. Yêu cầu và đề xuất phân lớp
+
+| ID báo cáo | Nguồn | Yêu cầu | Lớp đề xuất | Ghi chú và bằng chứng |
+| --- | --- | --- | --- | --- |
+| YC-01 | Mục 1, dòng 7 | Khách tự hủy đơn đã thanh toán trên web và nhận lại tiền, để giảm cuộc gọi tổng đài. | FE, Internal service | Mục tiêu tổng; chia nhỏ ở các AC. |
+| YC-02 | Mục 2, dòng 11 | Web khách: trang chi tiết đơn hàng. | FE | Trang đã có nút hủy cho PENDING. [apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:705-718](../../../../../../apps/client/src/app/%28pages%29/%28privates%29/account/orders/%5Bid%5D/page.tsx#L705-L718) |
+| YC-03 | Mục 2, dòng 12 | Web quản trị: danh sách đơn và báo cáo doanh thu. | FE | Danh sách đơn và trang revenue-analytics đã có. [apps/admin/src/app/dashboard/order-management/page.tsx:75-76](../../../../../../apps/admin/src/app/dashboard/order-management/page.tsx#L75-L76); [apps/admin/src/app/dashboard/revenue-analytics/_components/metrics-cards.tsx:30-41](../../../../../../apps/admin/src/app/dashboard/revenue-analytics/_components/metrics-cards.tsx#L30-L41) |
+| YC-04 | Mục 2, dòng 13 | Áp dụng cho mọi phương thức thanh toán hệ thống đang hỗ trợ. | Internal service, FE | Hệ thống có COD, VNPAY, MOMO, SOLANA; AC chỉ nói VNPAY và MoMo. Cần User xác nhận (Q-04). [Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPaymentMethod.cs:9-13](../../../../../../Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPaymentMethod.cs#L9-L13) |
+| YC-05 | Mục 2, dòng 14 | Không gồm đổi hàng, trả hàng sau khi đã nhận. | Không áp dụng | Ngoài phạm vi; không cần đối chiếu. |
+| YC-06 | Mục 3 bước 1, dòng 18 | Khách mở chi tiết đơn, bấm Hủy đơn và chọn lý do. | FE, Internal service | Xem AC-01, AC-10. [apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:237-248](../../../../../../apps/client/src/app/%28pages%29/%28privates%29/account/orders/%5Bid%5D/page.tsx#L237-L248) |
+| YC-07 | Mục 3 bước 2, dòng 19 | Hệ thống kiểm tra điều kiện hủy. | Internal service | Xem AC-01 đến AC-03. [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs:41-57](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs#L41-L57) |
+| YC-08 | Mục 3 bước 3, dòng 20 | Hủy đơn, trả hàng về kho, trả lại mã giảm giá. | Internal service | Xem AC-08, AC-09; cần sự kiện hủy đơn giữa Ordering, Catalog và Discount. [Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:117-125](../../../../../../Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs#L117-L125) |
+| YC-09 | Mục 3 bước 4, dòng 21 | Đơn đã thanh toán: gửi yêu cầu hoàn sang cổng; hoàn xong thì đơn chuyển REFUNDED. | Internal service | Xem AC-05, AC-06, AC-11; mâu thuẫn trạng thái cuối (Q-02). [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/RefundOrder/RefundOrderHandler.cs:1-5](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/RefundOrder/RefundOrderHandler.cs#L1-L5) |
+| YC-10 | Mục 3 bước 5, dòng 22 | Khách nhận tiền trong 3 đến 5 ngày làm việc. | Internal service | Mâu thuẫn với AC-07 (Q-01). |
+| YC-11 | Mục 4, dòng 24-32 | Bảng 5 lý do R1 đến R5; R5 nhập tự do tối đa 200 ký tự. | FE, Internal service | Mâu thuẫn số lượng với AC-10 (Q-03). |
+
+Phụ thuộc giữa các lớp: việc hủy ở Ordering phải phát một sự kiện tích hợp mới (ví dụ OrderCancelledIntegrationEvent) để Catalog cộng lại kho và Discount trả lại lượt và số đã bán. FE web khách phụ thuộc API hủy mới nhận lý do. FE web quản trị phụ thuộc trường lý do trong OrderDetailsResponse.
+
+## 5. Danh mục AC
+
+| AC | Tiêu đề | Lớp đề xuất | Hiện trạng mã | Xác nhận | Câu hỏi |
+| --- | --- | --- | --- | --- | --- |
+| AC-01 | Hủy trong 30 phút với đơn PENDING hoặc PAID | FE, Internal service | Một phần | Cần User xác nhận | Q-09 |
+| AC-02 | Chặn hủy từ PREPARING trở đi | Internal service | Đã có | Cần User xác nhận | Q-09 |
+| AC-03 | Chỉ hủy được đơn của chính mình | Internal service | Lệch với mô tả | Có mặc định, chờ User (tùy chọn) | Q-11 |
+| AC-04 | Tự xác nhận đơn PENDING sau 30 phút | Internal service, FE | Lệch với mô tả | Có mặc định, chờ User (tùy chọn) | Q-11 |
+| AC-05 | Hoàn 100% qua VNPAY bằng mã giao dịch đã lưu | Internal service | Chưa có | Cần User xác nhận | Q-02, Q-04, Q-05, Q-10 |
+| AC-06 | Hoàn qua MoMo như VNPAY | Internal service | Chưa có | Cần User xác nhận | Q-02, Q-04, Q-06, Q-10 |
+| AC-07 | Khách nhận tiền hoàn trong 24 giờ | Internal service | Cần User xác nhận | Cần User xác nhận | Q-01 |
+| AC-08 | Cộng lại kho và số giữ cho sự kiện | Internal service | Chưa có | Cần User xác nhận | Q-07 |
+| AC-09 | Cộng lại 1 lượt mã giảm giá | Internal service | Chưa có | Cần User xác nhận | Q-08 |
+| AC-10 | Bắt buộc chọn lý do, lưu và hiển thị cho quản trị viên | FE, Internal service | Chưa có | Cần User xác nhận | Q-03 |
+| AC-11 | Trạng thái cuối CANCELLED, nhãn đỏ ở hai web | FE, Internal service | Một phần | Cần User xác nhận | Q-02, Q-10 |
+| AC-12 | Email và thông báo trong ứng dụng khi hủy | Internal service, FE | Chưa có | Không cần User xác nhận | — |
+| AC-13 | Báo cáo doanh thu không tính đơn hủy | FE | Đã có | Không cần User xác nhận | Q-12 |
+
+<a id="ac-01"></a>
+
+#### AC-01 — Hủy trong 30 phút với đơn PENDING hoặc PAID
+
+Nguồn: [PRD mục 5, dòng 36](../PRD-order-cancel-refund.md)
+
+```text
+Trong 30 phút kể từ lúc tạo đơn, khách hủy được đơn ở trạng thái `PENDING` hoặc `PAID`. Nút "Hủy đơn" và đồng hồ đếm ngược hiển thị trong thời gian này.
+```
+
+- Xác nhận: **Cần User xác nhận**
+- Điều kiện: Đơn tạo chưa quá 30 phút; trạng thái PENDING hoặc PAID; khách đang đăng nhập.
+- Kết quả mong đợi: Khách hủy thành công; nút Hủy đơn và đồng hồ đếm ngược hiển thị đúng 30 phút đầu.
+- Lớp đề xuất: FE, Internal service
+  - FE: Web khách: hiện nút Hủy đơn và đồng hồ cho cả PENDING và PAID trong 30 phút; mở hộp chọn lý do (AC-10).
+  - Internal service: Ordering: CancelOrderHandler và Order.SetCancelled phải cho phép PAID và kiểm tra mốc 30 phút ở máy chủ, không tin vào đồng hồ của trình duyệt.
+- Hiện trạng mã: Một phần. Máy chủ chỉ cho hủy PENDING (CancelOrderHandler dòng 51 và Order.SetCancelled dòng 119). Không có kiểm tra 30 phút ở máy chủ. Web khách chỉ hiện nút và đồng hồ khi PENDING. Chưa rõ đơn CONFIRMED trong 30 phút có được hủy không.
+- Bằng chứng: [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs:51-59](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs#L51-L59); [Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:117-125](../../../../../../Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs#L117-L125); [Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:35](../../../../../../Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs#L35); [apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:705-718](../../../../../../apps/client/src/app/%28pages%29/%28privates%29/account/orders/%5Bid%5D/page.tsx#L705-L718); [apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:188-200](../../../../../../apps/client/src/app/%28pages%29/%28privates%29/account/orders/%5Bid%5D/page.tsx#L188-L200); [Services/Ordering/YGZ.Ordering.Api/Controllers/OrderingController.cs:107-115](../../../../../../Services/Ordering/YGZ.Ordering.Api/Controllers/OrderingController.cs#L107-L115)
+- Câu hỏi liên quan:
+  - [Q-09](#q-09) · Chờ trả lời: Trong 30 phút đầu, đơn có thể đã ở CONFIRMED (khách bấm Xác nhận sớm hoặc đơn COD được xác nhận); khách có được hủy đơn CONFIRMED trong 30 phút không?
+
+<a id="ac-02"></a>
+
+#### AC-02 — Chặn hủy từ PREPARING trở đi
+
+Nguồn: [PRD mục 5, dòng 37](../PRD-order-cancel-refund.md)
+
+```text
+Đơn từ `PREPARING` trở đi không hủy được: API trả lỗi `Order.CannotCancelOrder` và đơn giữ nguyên trạng thái. Kiểm tra này đã có sẵn, chỉ cần giữ nguyên.
+```
+
+- Xác nhận: **Cần User xác nhận**
+- Điều kiện: Đơn ở PREPARING, DELIVERING hoặc DELIVERED.
+- Kết quả mong đợi: API trả Order.CannotCancelOrder; trạng thái đơn không đổi.
+- Lớp đề xuất: Internal service
+  - Internal service: Ordering: giữ kiểm tra hiện có khi mở rộng cho PAID; nên sửa thông báo lỗi cho khớp quy tắc mới.
+- Hiện trạng mã: Đã có. Đúng với mã: mọi trạng thái khác PENDING đều bị từ chối với Order.CannotCancelOrder và đơn không được lưu. Thông báo lỗi lại ghi được hủy ở PENDING, CONFIRMED, PREPARING, trái với AC-02. Khi mở rộng cho PAID cần giữ nhánh chặn này.
+- Bằng chứng: [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs:51-57](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs#L51-L57); [Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs:16](../../../../../../Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs#L16)
+- Câu hỏi liên quan:
+  - [Q-09](#q-09) · Chờ trả lời: Trong 30 phút đầu, đơn có thể đã ở CONFIRMED (khách bấm Xác nhận sớm hoặc đơn COD được xác nhận); khách có được hủy đơn CONFIRMED trong 30 phút không?
+
+<a id="ac-03"></a>
+
+#### AC-03 — Chỉ hủy được đơn của chính mình
+
+Nguồn: [PRD mục 5, dòng 38](../PRD-order-cancel-refund.md)
+
+```text
+Khách chỉ hủy được đơn của chính mình, như hiện nay.
+```
+
+- Xác nhận: **Có mặc định, chờ User (tùy chọn)**
+- Điều kiện: Người gọi API hủy không phải chủ đơn.
+- Kết quả mong đợi: API từ chối; đơn không đổi.
+- Lớp đề xuất: Internal service
+  - Internal service: Ordering: CancelOrderHandler phải so CustomerId của đơn với người dùng trong token và trả lỗi khi khác.
+- Hiện trạng mã: Lệch với mô tả. Mô tả như hiện nay không đúng: CancelOrderHandler lấy userId (dòng 34) nhưng chỉ dùng để ghi log, không so với CustomerId. Bất kỳ người dùng đã đăng nhập nào biết mã đơn đều gọi được API hủy. Danh sách đơn của khách thì có lọc theo CustomerId. Ý định của BA rõ; chỉ cách xếp việc còn mở (Q-11, tùy chọn).
+- Bằng chứng: [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs:33-59](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs#L33-L59); [Services/Ordering/YGZ.Ordering.Api/Controllers/OrderingController.cs:23](../../../../../../Services/Ordering/YGZ.Ordering.Api/Controllers/OrderingController.cs#L23); [Services/Ordering/YGZ.Ordering.Application/Orders/Queries/GetOrdersByUser/GetOrdersByUserHandler.cs:63](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Queries/GetOrdersByUser/GetOrdersByUserHandler.cs#L63)
+- Câu hỏi liên quan:
+  - [Q-11](#q-11) · Chờ trả lời: AC-03 và AC-04 ghi như hiện nay, nhưng mã hiện tại không kiểm tra chủ đơn khi hủy và việc tự xác nhận sau 30 phút do trình duyệt của khách gọi (job máy chủ đang rỗng); có đưa hai việc sửa này vào ORD-214 không?
+
+<a id="ac-04"></a>
+
+#### AC-04 — Tự xác nhận đơn PENDING sau 30 phút
+
+Nguồn: [PRD mục 5, dòng 39](../PRD-order-cancel-refund.md)
+
+```text
+Hết 30 phút mà khách không hủy thì hệ thống tự xác nhận đơn `PENDING`, như hiện nay, kể cả khi khách đã đóng trình duyệt.
+```
+
+- Xác nhận: **Có mặc định, chờ User (tùy chọn)**
+- Điều kiện: Đơn PENDING quá 30 phút; khách không hủy; trình duyệt có thể đã đóng.
+- Kết quả mong đợi: Máy chủ tự chuyển đơn sang CONFIRMED.
+- Lớp đề xuất: Internal service, FE
+  - Internal service: Ordering: hoàn thiện OrderAutoConfirmedJob (gọi SetConfirmed và phát OrderConfirmedDomainEvent) và dùng nơi lưu job bền vững nếu cần chịu được khởi động lại.
+  - FE: Web khách: bỏ lời gọi confirmOrderAsync khi đồng hồ về 0, chỉ tải lại trạng thái.
+- Hiện trạng mã: Lệch với mô tả. Mô tả như hiện nay không đúng: job được lên lịch sau 30 phút nhưng thân Execute bị comment toàn bộ nên không làm gì. Việc xác nhận hiện do trình duyệt của khách gọi confirmOrderAsync khi đồng hồ về 0, nên khi khách đóng trình duyệt thì đơn không được xác nhận. Quartz dùng cấu hình mặc định; theo hiểu biết chung đây là bộ lưu trong bộ nhớ, job mất khi dịch vụ khởi động lại (suy luận, chưa chạy thử).
+- Bằng chứng: [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CreateOrder/CreateOrderHandler.cs:96-114](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CreateOrder/CreateOrderHandler.cs#L96-L114); [Services/Ordering/YGZ.Ordering.Application/Orders/Jobs/OrderAutoConfirmedJob.cs:20-55](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Jobs/OrderAutoConfirmedJob.cs#L20-L55); [Services/Ordering/YGZ.Ordering.Application/DependencyInjection.cs:28-30](../../../../../../Services/Ordering/YGZ.Ordering.Application/DependencyInjection.cs#L28-L30); [apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:203-222](../../../../../../apps/client/src/app/%28pages%29/%28privates%29/account/orders/%5Bid%5D/page.tsx#L203-L222)
+- Câu hỏi liên quan:
+  - [Q-11](#q-11) · Chờ trả lời: AC-03 và AC-04 ghi như hiện nay, nhưng mã hiện tại không kiểm tra chủ đơn khi hủy và việc tự xác nhận sau 30 phút do trình duyệt của khách gọi (job máy chủ đang rỗng); có đưa hai việc sửa này vào ORD-214 không?
+
+<a id="ac-05"></a>
+
+#### AC-05 — Hoàn 100% qua VNPAY bằng mã giao dịch đã lưu
+
+Nguồn: [PRD mục 5, dòng 40](../PRD-order-cancel-refund.md)
+
+```text
+Đơn trả qua VNPAY được hoàn 100% số tiền khách đã trả, qua chính cổng VNPAY, dùng mã giao dịch VNPAY đã lưu trên đơn.
+```
+
+- Xác nhận: **Cần User xác nhận**
+- Điều kiện: Đơn VNPAY đã thanh toán (PAID) và được hủy hợp lệ.
+- Kết quả mong đợi: Gửi yêu cầu hoàn toàn bộ số tiền qua VNPAY với mã giao dịch gốc.
+- Lớp đề xuất: Internal service
+  - Internal service: Ordering: lưu dữ liệu giao dịch khi IPN thành công; cài RefundOrderCommand và hàm hoàn tiền trong IVnpayProvider; gọi hoàn sau khi hủy đơn PAID.
+- Hiện trạng mã: Chưa có. Chưa có luồng hoàn tiền: RefundOrderCommand và RefundOrderHandler là lớp rỗng, endpoint refund bị comment, IVnpayProvider chỉ có IpnCheck. Mã giao dịch vnp_TransactionNo chỉ được ghi log, không lưu trên đơn; Order không có trường nào cho nó. Số tiền VND đã trả (TotalAmount nhân 25000 lúc tạo URL) cũng không được lưu.
+- Bằng chứng: [Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs:44-95](../../../../../../Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs#L44-L95); [Services/Ordering/YGZ.Ordering.Application/Abstractions/PaymentProviders/Vnpay/IVnpayProvider.cs:5-8](../../../../../../Services/Ordering/YGZ.Ordering.Application/Abstractions/PaymentProviders/Vnpay/IVnpayProvider.cs#L5-L8); [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/RefundOrder/RefundOrderCommand.cs:5-7](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/RefundOrder/RefundOrderCommand.cs#L5-L7); [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/RefundOrder/RefundOrderHandler.cs:3-5](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/RefundOrder/RefundOrderHandler.cs#L3-L5); [Services/Ordering/YGZ.Ordering.Api/Controllers/OrderingController.cs:132](../../../../../../Services/Ordering/YGZ.Ordering.Api/Controllers/OrderingController.cs#L132); [Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs:364](../../../../../../Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs#L364)
+- Câu hỏi liên quan:
+  - [Q-02](#q-02) · Chờ trả lời: Đơn đã thanh toán rồi bị hủy có trạng thái cuối là CANCELLED (AC-11) hay REFUNDED (mục 3 bước 4); nếu dùng cả hai thì thứ tự chuyển trạng thái và nhãn hiển thị của REFUNDED là gì?
+  - [Q-04](#q-04) · Chờ trả lời: Mục 2 áp dụng cho mọi phương thức thanh toán, nhưng AC chỉ nói VNPAY và MoMo; hệ thống còn COD và SOLANA (đơn SOLANA được đánh dấu PAID ngay khi tạo): hai phương thức này được hủy và hoàn tiền thế nào, hay nằm ngoài phạm vi?
+  - [Q-05](#q-05) · Chờ trả lời: AC-05 nói dùng mã giao dịch VNPAY đã lưu trên đơn, nhưng hiện đơn không lưu mã giao dịch, ngày thanh toán hay số tiền VND đã trả; đội có được thêm các trường này khi nhận IPN không, và các đơn VNPAY đã thanh toán trước khi triển khai (không có mã) được hoàn bằng cách nào?
+  - [Q-10](#q-10) · Chờ trả lời: Nếu cổng thanh toán từ chối hoặc lỗi khi hoàn tiền thì đơn ở trạng thái nào, hệ thống có tự thử lại không, và ai (khách, quản trị viên) được báo?
+
+<a id="ac-06"></a>
+
+#### AC-06 — Hoàn qua MoMo như VNPAY
+
+Nguồn: [PRD mục 5, dòng 41](../PRD-order-cancel-refund.md)
+
+```text
+Đơn trả qua MoMo được hoàn theo cùng cách với VNPAY.
+```
+
+- Xác nhận: **Cần User xác nhận**
+- Điều kiện: Đơn MoMo đã thanh toán và được hủy hợp lệ.
+- Kết quả mong đợi: Hoàn 100% qua MoMo bằng mã giao dịch MoMo đã lưu.
+- Lớp đề xuất: Internal service
+  - Internal service: Ordering: hoàn thiện MomoIpnCheckHandler, lưu transId, thêm hàm hoàn tiền vào IMomoProvider.
+- Hiện trạng mã: Chưa có. Basket tạo được URL thanh toán MoMo, nhưng MomoIpnCheckHandler ném NotImplementedException nên đơn MoMo không chuyển sang PAID và không có mã giao dịch. Không có API hoàn tiền MoMo.
+- Bằng chứng: [Services/Ordering/YGZ.Ordering.Application/Payments/Commands/MomoIpnCheckHandler.cs:30](../../../../../../Services/Ordering/YGZ.Ordering.Application/Payments/Commands/MomoIpnCheckHandler.cs#L30); [Services/Ordering/YGZ.Ordering.Application/Abstractions/PaymentProviders/Momo/IMomoProvider.cs:1-10](../../../../../../Services/Ordering/YGZ.Ordering.Application/Abstractions/PaymentProviders/Momo/IMomoProvider.cs#L1-L10); [Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs:385-407](../../../../../../Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs#L385-L407)
+- Câu hỏi liên quan:
+  - [Q-02](#q-02) · Chờ trả lời: Đơn đã thanh toán rồi bị hủy có trạng thái cuối là CANCELLED (AC-11) hay REFUNDED (mục 3 bước 4); nếu dùng cả hai thì thứ tự chuyển trạng thái và nhãn hiển thị của REFUNDED là gì?
+  - [Q-04](#q-04) · Chờ trả lời: Mục 2 áp dụng cho mọi phương thức thanh toán, nhưng AC chỉ nói VNPAY và MoMo; hệ thống còn COD và SOLANA (đơn SOLANA được đánh dấu PAID ngay khi tạo): hai phương thức này được hủy và hoàn tiền thế nào, hay nằm ngoài phạm vi?
+  - [Q-06](#q-06) · Chờ trả lời: IPN của MoMo hiện chưa được cài đặt nên đơn MoMo không bao giờ chuyển sang PAID; ORD-214 có bao gồm việc hoàn thiện IPN MoMo và lưu mã giao dịch MoMo (transId) để hoàn tiền không?
+  - [Q-10](#q-10) · Chờ trả lời: Nếu cổng thanh toán từ chối hoặc lỗi khi hoàn tiền thì đơn ở trạng thái nào, hệ thống có tự thử lại không, và ai (khách, quản trị viên) được báo?
+
+<a id="ac-07"></a>
+
+#### AC-07 — Khách nhận tiền hoàn trong 24 giờ
+
+Nguồn: [PRD mục 5, dòng 42](../PRD-order-cancel-refund.md)
+
+```text
+Khách nhận được tiền hoàn chậm nhất 24 giờ sau khi hủy.
+```
+
+- Xác nhận: **Cần User xác nhận**
+- Điều kiện: Đơn đã thanh toán được hủy.
+- Kết quả mong đợi: Tiền hoàn đến khách không quá 24 giờ sau khi hủy.
+- Lớp đề xuất: Internal service
+  - Internal service: Ordering: gửi yêu cầu hoàn ngay hoặc qua hàng đợi có thời hạn; theo dõi kết quả hoàn.
+- Hiện trạng mã: Cần User xác nhận. Mâu thuẫn trong PRD: mục 3 bước 5 ghi 3 đến 5 ngày làm việc. Thời gian tiền về tài khoản do cổng và ngân hàng quyết định; hệ thống chỉ kiểm soát lúc gửi yêu cầu hoàn. Chưa có mã hoàn tiền để đối chiếu.
+- Bằng chứng: [PRD mục 3 bước 5, dòng 22](../PRD-order-cancel-refund.md)
+- Câu hỏi liên quan:
+  - [Q-01](#q-01) · Chờ trả lời: AC-07 ghi khách nhận tiền hoàn chậm nhất 24 giờ sau khi hủy, còn mục 3 bước 5 ghi 3 đến 5 ngày làm việc; mốc nào là cam kết đúng, và mốc này tính đến lúc hệ thống gửi yêu cầu hoàn hay lúc tiền về tài khoản khách?
+
+<a id="ac-08"></a>
+
+#### AC-08 — Cộng lại kho và số giữ cho sự kiện
+
+Nguồn: [PRD mục 5, dòng 43](../PRD-order-cancel-refund.md)
+
+```text
+Khi hủy đơn ở bất kỳ trạng thái nào được phép, số lượng từng sản phẩm được cộng lại vào kho. Hàng sự kiện được cộng lại vào số giữ cho sự kiện, và số đã bán của sự kiện giảm tương ứng.
+```
+
+- Xác nhận: **Cần User xác nhận**
+- Điều kiện: Đơn được hủy hợp lệ (PENDING hoặc PAID).
+- Kết quả mong đợi: Kho từng SKU tăng lại; hàng sự kiện tăng lại số giữ và giảm số đã bán của sự kiện.
+- Lớp đề xuất: Internal service
+  - Internal service: Ordering phát sự kiện hủy đơn; Catalog thêm lệnh cộng lại AvailableInStock hoặc ReservedForEvent và giảm TotalSold, OverallSold; Discount thêm lệnh giảm Sold của EventItem.
+- Hiện trạng mã: Chưa có. Order.SetCancelled không phát sự kiện nào nên không dịch vụ nào biết đơn bị hủy. Catalog chỉ có hàm trừ (DeductQuantity, DeductReservedQuantity, IncreaseSoldQuantity), không có hàm cộng lại. Kho chỉ bị trừ khi đơn CONFIRMED hoặc PAID, nên đơn PENDING chưa trừ kho. Discount tăng Sold 1 đơn vị mỗi dòng hàng (DeductQuantity = 1) bất kể số lượng.
+- Bằng chứng: [Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:117-125](../../../../../../Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs#L117-L125); [Services/Catalog/YGZ.Catalog.Application/Inventory/Events/IntegrationEvents/OrderConfirmedIntegrationEventHandler.cs:21-30](../../../../../../Services/Catalog/YGZ.Catalog.Application/Inventory/Events/IntegrationEvents/OrderConfirmedIntegrationEventHandler.cs#L21-L30); [Services/Catalog/YGZ.Catalog.Application/Inventory/Events/IntegrationEvents/OrderPaidIntegrationEventHandler.cs:21-29](../../../../../../Services/Catalog/YGZ.Catalog.Application/Inventory/Events/IntegrationEvents/OrderPaidIntegrationEventHandler.cs#L21-L29); [Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs:58-72](../../../../../../Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs#L58-L72); [Services/Catalog/YGZ.Catalog.Domain/Tenants/Entities/SKU.cs:160-185](../../../../../../Services/Catalog/YGZ.Catalog.Domain/Tenants/Entities/SKU.cs#L160-L185); [Services/Catalog/YGZ.Catalog.Domain/Products/ProductModels/ProductModel.cs:174-177](../../../../../../Services/Catalog/YGZ.Catalog.Domain/Products/ProductModels/ProductModel.cs#L174-L177); [Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs:26-31](../../../../../../Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs#L26-L31); [Services/Discount/YGZ.Discount.Domain/Event/Entities/EventItem.cs:156-170](../../../../../../Services/Discount/YGZ.Discount.Domain/Event/Entities/EventItem.cs#L156-L170)
+- Câu hỏi liên quan:
+  - [Q-07](#q-07) · Chờ trả lời: Kho chỉ bị trừ khi đơn chuyển sang PAID hoặc CONFIRMED, nên đơn PENDING chưa trừ kho; khi hủy đơn PENDING có cộng lại kho không, và với hàng sự kiện, số đã bán của sự kiện giảm theo số lượng sản phẩm hay theo đúng số đã tăng (hiện mỗi dòng hàng chỉ tăng 1)?
+
+<a id="ac-09"></a>
+
+#### AC-09 — Cộng lại 1 lượt mã giảm giá
+
+Nguồn: [PRD mục 5, dòng 44](../PRD-order-cancel-refund.md)
+
+```text
+Nếu đơn có dùng mã giảm giá, mã được cộng lại 1 lượt dùng.
+```
+
+- Xác nhận: **Cần User xác nhận**
+- Điều kiện: Đơn có PromotionType là mã giảm giá (COUPON) và được hủy.
+- Kết quả mong đợi: Mã giảm giá tăng lại 1 lượt dùng.
+- Lớp đề xuất: Internal service
+  - Internal service: Discount: thêm lệnh và RPC trả lại lượt; Ordering gọi khi hủy. Phụ thuộc việc trừ lượt có tồn tại (Q-08).
+- Hiện trạng mã: Chưa có. Coupon.UseCoupon chỉ kiểm tra AvailableQuantity, không giảm. Không dịch vụ nào gọi UseCouponGrpc. Vậy hiện không có lượt nào bị trừ để cộng lại.
+- Bằng chứng: [Services/Discount/YGZ.Discount.Domain/Coupon/Coupon.cs:92-98](../../../../../../Services/Discount/YGZ.Discount.Domain/Coupon/Coupon.cs#L92-L98); [Services/Discount/YGZ.Discount.Application/Coupons/Commands/UseCoupon/UseCouponHandler.cs:22-58](../../../../../../Services/Discount/YGZ.Discount.Application/Coupons/Commands/UseCoupon/UseCouponHandler.cs#L22-L58); [Services/Discount/YGZ.Discount.Grpc/GrpcServices/DiscountService.cs:141](../../../../../../Services/Discount/YGZ.Discount.Grpc/GrpcServices/DiscountService.cs#L141); [Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:29-32](../../../../../../Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs#L29-L32)
+- Câu hỏi liên quan:
+  - [Q-08](#q-08) · Chờ trả lời: Hiện hệ thống không trừ lượt dùng mã giảm giá khi đặt hàng (UseCoupon không giảm số lượt và không có nơi gọi); AC-09 có bao gồm việc trừ lượt khi đặt hàng không, hay chỉ cộng lại 1 lượt khi hủy dù trước đó chưa trừ?
+
+<a id="ac-10"></a>
+
+#### AC-10 — Bắt buộc chọn lý do, lưu và hiển thị cho quản trị viên
+
+Nguồn: [PRD mục 5, dòng 45](../PRD-order-cancel-refund.md)
+
+```text
+Khách phải chọn một trong 4 lý do ở mục 4. Lý do được lưu cùng đơn và hiển thị cho quản trị viên.
+```
+
+- Xác nhận: **Cần User xác nhận**
+- Điều kiện: Khách bấm Hủy đơn.
+- Kết quả mong đợi: Không chọn lý do thì không hủy được; lý do lưu trên đơn; web quản trị hiển thị lý do.
+- Lớp đề xuất: FE, Internal service
+  - FE: Web khách: hộp chọn lý do (và ô nhập cho R5). Web quản trị: hiển thị lý do ở chi tiết đơn.
+  - Internal service: Ordering: thêm trường lý do vào Order, migration, CancelOrderCommand nhận lý do, kiểm tra hợp lệ, trả lý do trong OrderDetailsResponse.
+- Hiện trạng mã: Chưa có. CancelOrderCommand chỉ có OrderId; Order không có trường lý do; API hủy không nhận thân yêu cầu. Số lý do trong AC-10 (4) khác bảng mục 4 (5).
+- Bằng chứng: [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderCommand.cs:7](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderCommand.cs#L7); [Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:13-40](../../../../../../Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs#L13-L40); [Services/Ordering/YGZ.Ordering.Api/Controllers/OrderingController.cs:107-115](../../../../../../Services/Ordering/YGZ.Ordering.Api/Controllers/OrderingController.cs#L107-L115); [apps/client/src/infrastructure/services/ordering.service.ts:72-74](../../../../../../apps/client/src/infrastructure/services/ordering.service.ts#L72-L74)
+- Câu hỏi liên quan:
+  - [Q-03](#q-03) · Chờ trả lời: AC-10 yêu cầu chọn một trong 4 lý do nhưng bảng mục 4 có 5 mã (R1 đến R5); danh sách đúng gồm những mã nào, và khi chọn R5 thì nội dung nhập tự do có bắt buộc không?
+
+<a id="ac-11"></a>
+
+#### AC-11 — Trạng thái cuối CANCELLED, nhãn đỏ ở hai web
+
+Nguồn: [PRD mục 5, dòng 46](../PRD-order-cancel-refund.md)
+
+```text
+Đơn đã hủy có trạng thái cuối là `CANCELLED`, hiển thị nhãn màu đỏ ở web khách và web quản trị.
+```
+
+- Xác nhận: **Cần User xác nhận**
+- Điều kiện: Đơn đã hủy.
+- Kết quả mong đợi: Trạng thái CANCELLED; nhãn đỏ trên web khách và web quản trị.
+- Lớp đề xuất: FE, Internal service
+  - FE: Hai web: giữ nhãn đỏ cho CANCELLED; thêm nhãn cho REFUNDED nếu Q-02 chọn có.
+  - Internal service: Ordering và BuildingBlocks: thêm REFUNDED vào EOrderStatus nếu Q-02 chọn có.
+- Hiện trạng mã: Một phần. CANCELLED đã có và đã hiển thị nhãn đỏ (red) ở web khách và hầu hết trang quản trị; trang order-management chi tiết dùng màu rose (đỏ hồng). Mâu thuẫn với mục 3 bước 4 (REFUNDED) chưa được giải quyết.
+- Bằng chứng: [Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs:14](../../../../../../Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs#L14); [apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:103-104](../../../../../../apps/client/src/app/%28pages%29/%28privates%29/account/orders/%5Bid%5D/page.tsx#L103-L104); [apps/client/src/app/(pages)/(privates)/account/orders/page.tsx:108-109](../../../../../../apps/client/src/app/%28pages%29/%28privates%29/account/orders/page.tsx#L108-L109); [apps/admin/src/app/dashboard/order-management/page.tsx:75-76](../../../../../../apps/admin/src/app/dashboard/order-management/page.tsx#L75-L76); [apps/admin/src/app/dashboard/online/orders/page.tsx:80-81](../../../../../../apps/admin/src/app/dashboard/online/orders/page.tsx#L80-L81); [apps/admin/src/app/dashboard/online/orders/[id]/page.tsx:60](../../../../../../apps/admin/src/app/dashboard/online/orders/%5Bid%5D/page.tsx#L60); [apps/admin/src/app/dashboard/order-management/[id]/page.tsx:79-82](../../../../../../apps/admin/src/app/dashboard/order-management/%5Bid%5D/page.tsx#L79-L82)
+- Câu hỏi liên quan:
+  - [Q-02](#q-02) · Chờ trả lời: Đơn đã thanh toán rồi bị hủy có trạng thái cuối là CANCELLED (AC-11) hay REFUNDED (mục 3 bước 4); nếu dùng cả hai thì thứ tự chuyển trạng thái và nhãn hiển thị của REFUNDED là gì?
+  - [Q-10](#q-10) · Chờ trả lời: Nếu cổng thanh toán từ chối hoặc lỗi khi hoàn tiền thì đơn ở trạng thái nào, hệ thống có tự thử lại không, và ai (khách, quản trị viên) được báo?
+
+<a id="ac-12"></a>
+
+#### AC-12 — Email và thông báo trong ứng dụng khi hủy
+
+Nguồn: [PRD mục 5, dòng 47](../PRD-order-cancel-refund.md)
+
+```text
+Khách nhận email và thông báo trong ứng dụng khi hủy thành công. Quản trị viên nhận thông báo trong ứng dụng.
+```
+
+- Xác nhận: **Không cần User xác nhận**
+- Điều kiện: Hủy đơn thành công.
+- Kết quả mong đợi: Khách nhận email và thông báo; quản trị viên nhận thông báo.
+- Lớp đề xuất: Internal service, FE
+  - Internal service: Ordering: thêm OrderCancelledDomainEvent và handler tạo hai thông báo (theo mẫu OrderPaidDomainEventHandler) và gửi email với mẫu OrderCancelled.cshtml mới.
+  - FE: Hai web: kiểm tra danh sách thông báo hiển thị đúng loại thông báo hủy (đã có khung thông báo).
+- Hiện trạng mã: Chưa có. CancelOrderHandler không phát sự kiện, không tạo thông báo, không gửi email. Thư mục Views/Emails chỉ có OrderConfirmed, OrderDelivered, OrderPaid. Mẫu nội dung thông báo hủy có trong Notification.cs nhưng hàm dùng nó đang bị comment. EOrderNotificationStatus không có giá trị cho hủy. Đã có mẫu làm theo ở OrderPaidDomainEventHandler.
+- Bằng chứng: [Services/Ordering/YGZ.Ordering.Application/Orders/Events/Domains/OrderPaidDomainEventHandler.cs:52-63](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Events/Domains/OrderPaidDomainEventHandler.cs#L52-L63); [Services/Ordering/YGZ.Ordering.Application/Orders/Events/Domains/OrderPaidDomainEventHandler.cs:77-85](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Events/Domains/OrderPaidDomainEventHandler.cs#L77-L85); [Services/Ordering/YGZ.Ordering.Application/Orders/Events/Domains/OrderPaidDomainEventHandler.cs:145](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Events/Domains/OrderPaidDomainEventHandler.cs#L145); [Services/Ordering/YGZ.Ordering.Domain/Notifications/Notification.cs:183-186](../../../../../../Services/Ordering/YGZ.Ordering.Domain/Notifications/Notification.cs#L183-L186); [Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderNotificationStatus.cs:9-14](../../../../../../Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderNotificationStatus.cs#L9-L14)
+- Câu hỏi liên quan: không có. Yêu cầu rõ, chỉ là tính năng mới.
+
+<a id="ac-13"></a>
+
+#### AC-13 — Báo cáo doanh thu không tính đơn hủy
+
+Nguồn: [PRD mục 5, dòng 48](../PRD-order-cancel-refund.md)
+
+```text
+Báo cáo doanh thu trên web quản trị không tính đơn đã hủy.
+```
+
+- Xác nhận: **Không cần User xác nhận**
+- Điều kiện: Có đơn CANCELLED trong khoảng thời gian báo cáo.
+- Kết quả mong đợi: Doanh thu không cộng đơn CANCELLED.
+- Lớp đề xuất: FE
+  - FE: Web quản trị: giữ bộ lọc DELIVERED; kiểm tra lại khi có trạng thái mới.
+- Hiện trạng mã: Đã có. Đã đúng: các thẻ và biểu đồ doanh thu chỉ cộng đơn DELIVERED. API GetRevenues, RevenuesByTenants và RevenuesByYears chỉ lọc IsDeleted và ngày, nên trả cả đơn hủy; nếu sau này có báo cáo khác dùng API này thì cần lọc ở máy chủ.
+- Bằng chứng: [apps/admin/src/app/dashboard/revenue-analytics/_components/metrics-cards.tsx:30-41](../../../../../../apps/admin/src/app/dashboard/revenue-analytics/_components/metrics-cards.tsx#L30-L41); [apps/admin/src/app/dashboard/revenue-analytics/_components/multi-tenant-chart.tsx:122](../../../../../../apps/admin/src/app/dashboard/revenue-analytics/_components/multi-tenant-chart.tsx#L122); [apps/admin/src/app/dashboard/revenue-analytics/_components/revenue-orders-chart.tsx:126](../../../../../../apps/admin/src/app/dashboard/revenue-analytics/_components/revenue-orders-chart.tsx#L126); [apps/admin/src/app/dashboard/revenue-analytics/_components/year-over-year-chart.tsx:108-126](../../../../../../apps/admin/src/app/dashboard/revenue-analytics/_components/year-over-year-chart.tsx#L108-L126); [Services/Ordering/YGZ.Ordering.Application/Orders/Queries/GetRevenues/GetRevenuesHandler.cs:50-98](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Queries/GetRevenues/GetRevenuesHandler.cs#L50-L98); [Services/Ordering/YGZ.Ordering.Application/Orders/Queries/RevenuesByTenants/RevenuesByTenantsHandler.cs:96-121](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Queries/RevenuesByTenants/RevenuesByTenantsHandler.cs#L96-L121); [Services/Ordering/YGZ.Ordering.Application/Orders/Queries/RevenuesByYears/RevenuesByYearsHandler.cs:101-122](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Queries/RevenuesByYears/RevenuesByYearsHandler.cs#L101-L122)
+- Câu hỏi liên quan:
+  - [Q-12](#q-12) · Đã trả lời: Báo cáo doanh thu hiện có trên web quản trị đã loại đơn đã hủy chưa?
+
+## 6. Câu hỏi cho User
+
+Mỗi câu hỏi chờ trả lời có đúng một mục trong [ticket-DoD.md](../../ticket-DoD.md). Q-11 là tùy chọn và có mặc định. Q-12 đã được trả lời từ bằng chứng trong mã.
+
+<a id="q-01"></a>
+
+### Q-01 — Thời hạn khách nhận tiền hoàn
+
+Trạng thái: Chờ trả lời
+Câu hỏi: AC-07 ghi khách nhận tiền hoàn chậm nhất 24 giờ sau khi hủy, còn mục 3 bước 5 ghi 3 đến 5 ngày làm việc; mốc nào là cam kết đúng, và mốc này tính đến lúc hệ thống gửi yêu cầu hoàn hay lúc tiền về tài khoản khách?
+
+- AC bị ảnh hưởng: [AC-07](#ac-07)
+- Mức độ: bắt buộc
+- Lý do hỏi: Hai mốc thời gian trong cùng PRD mâu thuẫn. Kết quả kiểm thử AC-07 đổi theo câu trả lời. Thời gian tiền về tài khoản do cổng thanh toán và ngân hàng quyết định, hệ thống không kiểm soát được.
+- Phương án: (a) 24 giờ kể từ khi hủy đến khi hệ thống gửi yêu cầu hoàn thành công sang cổng, còn thời gian tiền về tài khoản theo cổng (3 đến 5 ngày làm việc) — đề xuất, vì hệ thống chỉ kiểm soát được bước gửi yêu cầu; (b) 24 giờ đến khi tiền về tài khoản khách; (c) 3 đến 5 ngày làm việc, bỏ mốc 24 giờ.
+- Nguồn và bằng chứng: [PRD mục 3 bước 5, dòng 22](../PRD-order-cancel-refund.md); [PRD mục 5 AC-07, dòng 42](../PRD-order-cancel-refund.md)
+
+<a id="q-02"></a>
+
+### Q-02 — Trạng thái cuối của đơn đã thanh toán bị hủy
+
+Trạng thái: Chờ trả lời
+Câu hỏi: Đơn đã thanh toán rồi bị hủy có trạng thái cuối là CANCELLED (AC-11) hay REFUNDED (mục 3 bước 4); nếu dùng cả hai thì thứ tự chuyển trạng thái và nhãn hiển thị của REFUNDED là gì?
+
+- AC bị ảnh hưởng: [AC-05](#ac-05), [AC-06](#ac-06), [AC-11](#ac-11)
+- Mức độ: bắt buộc
+- Lý do hỏi: Mục 3 bước 4 và AC-11 nêu hai trạng thái cuối khác nhau. EOrderStatus hiện không có REFUNDED. Câu trả lời đổi mô hình trạng thái, nhãn ở hai web và báo cáo.
+- Phương án: (a) Đơn chuyển CANCELLED khi hủy, sau đó REFUNDED khi cổng báo hoàn xong; REFUNDED là trạng thái cuối của đơn đã thanh toán, nhãn đỏ như CANCELLED — đề xuất, vì khớp cả hai đoạn PRD và cho quản trị viên thấy tiền đã hoàn hay chưa; (b) chỉ CANCELLED, lưu trạng thái hoàn tiền ở trường riêng; (c) chỉ REFUNDED cho đơn đã thanh toán.
+- Nguồn và bằng chứng: [PRD mục 3 bước 4, dòng 21](../PRD-order-cancel-refund.md); [PRD mục 5 AC-11, dòng 46](../PRD-order-cancel-refund.md); [Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs:9-16](../../../../../../Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs#L9-L16)
+
+<a id="q-03"></a>
+
+### Q-03 — Danh sách lý do hủy
+
+Trạng thái: Chờ trả lời
+Câu hỏi: AC-10 yêu cầu chọn một trong 4 lý do nhưng bảng mục 4 có 5 mã (R1 đến R5); danh sách đúng gồm những mã nào, và khi chọn R5 thì nội dung nhập tự do có bắt buộc không?
+
+- AC bị ảnh hưởng: [AC-10](#ac-10)
+- Mức độ: bắt buộc
+- Lý do hỏi: Số lượng lý do trong AC-10 và bảng mục 4 không khớp. Câu trả lời đổi giao diện chọn lý do, kiểm tra dữ liệu và trường lưu trên đơn.
+- Phương án: (a) Dùng đủ 5 mã R1 đến R5; với R5 bắt buộc nhập 1 đến 200 ký tự — đề xuất, vì bảng mục 4 chi tiết hơn và có giới hạn độ dài; (b) chỉ R1 đến R4, bỏ R5; (c) 5 mã, nội dung R5 không bắt buộc.
+- Nguồn và bằng chứng: [PRD mục 4, dòng 24-32](../PRD-order-cancel-refund.md); [PRD mục 5 AC-10, dòng 45](../PRD-order-cancel-refund.md)
+
+<a id="q-04"></a>
+
+### Q-04 — Phương thức COD và SOLANA
+
+Trạng thái: Chờ trả lời
+Câu hỏi: Mục 2 áp dụng cho mọi phương thức thanh toán, nhưng AC chỉ nói VNPAY và MoMo; hệ thống còn COD và SOLANA (đơn SOLANA được đánh dấu PAID ngay khi tạo): hai phương thức này được hủy và hoàn tiền thế nào, hay nằm ngoài phạm vi?
+
+- AC bị ảnh hưởng: [AC-05](#ac-05), [AC-06](#ac-06)
+- Mức độ: bắt buộc
+- Lý do hỏi: Mục 2 nói mọi phương thức, nhưng AC chỉ quy định VNPAY và MoMo. Đơn SOLANA là PAID ngay khi tạo nên rơi vào AC-01. Câu trả lời đổi việc nút hủy có hiện cho đơn SOLANA hay không và đường đi của tiền.
+- Phương án: (a) COD được hủy, không cần hoàn tiền vì chưa thu tiền; SOLANA tạm không cho tự hủy (ẩn nút) đến khi có quy trình hoàn trên chuỗi — đề xuất, vì repo không có luồng hoàn tiền SOLANA; (b) SOLANA được hủy, quản trị viên hoàn thủ công; (c) SOLANA hoàn tự động trên chuỗi (cần thiết kế riêng).
+- Nguồn và bằng chứng: [PRD mục 2, dòng 13](../PRD-order-cancel-refund.md); [Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPaymentMethod.cs:9-13](../../../../../../Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPaymentMethod.cs#L9-L13); [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CreateOrder/CreateOrderHandler.cs:56-59](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CreateOrder/CreateOrderHandler.cs#L56-L59); [Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs:359-415](../../../../../../Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs#L359-L415)
+
+<a id="q-05"></a>
+
+### Q-05 — Dữ liệu giao dịch VNPAY để hoàn tiền
+
+Trạng thái: Chờ trả lời
+Câu hỏi: AC-05 nói dùng mã giao dịch VNPAY đã lưu trên đơn, nhưng hiện đơn không lưu mã giao dịch, ngày thanh toán hay số tiền VND đã trả; đội có được thêm các trường này khi nhận IPN không, và các đơn VNPAY đã thanh toán trước khi triển khai (không có mã) được hoàn bằng cách nào?
+
+- AC bị ảnh hưởng: [AC-05](#ac-05)
+- Mức độ: bắt buộc
+- Lý do hỏi: Tiền đề của AC-05 không đúng với mã hiện tại. Số tiền khách trả bằng VND được tính lúc thanh toán (TotalAmount nhân 25000) và không lưu lại. Đây là quyết định về tiền và dữ liệu khách.
+- Phương án: (a) Thêm trường lưu vnp_TransactionNo, vnp_PayDate và vnp_Amount khi IPN thành công; đơn cũ thiếu dữ liệu thì không cho tự hủy, chuyển quản trị viên hoàn thủ công — đề xuất, vì không thể hoàn tự động khi thiếu mã giao dịch; (b) đơn cũ tra cứu lại giao dịch qua API truy vấn của VNPAY rồi hoàn tự động (cần kiểm chứng API); (c) chỉ áp dụng cho đơn tạo sau khi triển khai.
+- Nguồn và bằng chứng: [Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs:44-95](../../../../../../Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs#L44-L95); [Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:13-40](../../../../../../Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs#L13-L40); [Services/Ordering/YGZ.Ordering.Infrastructure/Persistence/Configurations/OrderConfiguration.cs:47-66](../../../../../../Services/Ordering/YGZ.Ordering.Infrastructure/Persistence/Configurations/OrderConfiguration.cs#L47-L66); [Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs:364](../../../../../../Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs#L364)
+
+<a id="q-06"></a>
+
+### Q-06 — Phạm vi hoàn thiện MoMo
+
+Trạng thái: Chờ trả lời
+Câu hỏi: IPN của MoMo hiện chưa được cài đặt nên đơn MoMo không bao giờ chuyển sang PAID; ORD-214 có bao gồm việc hoàn thiện IPN MoMo và lưu mã giao dịch MoMo (transId) để hoàn tiền không?
+
+- AC bị ảnh hưởng: [AC-06](#ac-06)
+- Mức độ: bắt buộc
+- Lý do hỏi: AC-06 cần đơn MoMo ở trạng thái đã thanh toán và có mã giao dịch. Hiện MomoIpnCheckHandler ném NotImplementedException. Câu trả lời đổi phạm vi và thứ tự giao việc.
+- Phương án: (a) Có, đưa việc hoàn thiện IPN MoMo và lưu transId vào ORD-214 — đề xuất, vì AC-06 không kiểm thử được khi đơn MoMo không bao giờ là PAID; (b) tách thành ticket riêng làm trước ORD-214; (c) bỏ AC-06 khỏi đợt này.
+- Nguồn và bằng chứng: [Services/Ordering/YGZ.Ordering.Application/Payments/Commands/MomoIpnCheckHandler.cs:30](../../../../../../Services/Ordering/YGZ.Ordering.Application/Payments/Commands/MomoIpnCheckHandler.cs#L30); [Services/Ordering/YGZ.Ordering.Application/Abstractions/PaymentProviders/Momo/IMomoProvider.cs:1-10](../../../../../../Services/Ordering/YGZ.Ordering.Application/Abstractions/PaymentProviders/Momo/IMomoProvider.cs#L1-L10); [Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs:385-407](../../../../../../Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs#L385-L407)
+
+<a id="q-07"></a>
+
+### Q-07 — Cộng lại kho cho đơn chưa trừ kho và hàng sự kiện
+
+Trạng thái: Chờ trả lời
+Câu hỏi: Kho chỉ bị trừ khi đơn chuyển sang PAID hoặc CONFIRMED, nên đơn PENDING chưa trừ kho; khi hủy đơn PENDING có cộng lại kho không, và với hàng sự kiện, số đã bán của sự kiện giảm theo số lượng sản phẩm hay theo đúng số đã tăng (hiện mỗi dòng hàng chỉ tăng 1)?
+
+- AC bị ảnh hưởng: [AC-08](#ac-08)
+- Mức độ: bắt buộc
+- Lý do hỏi: AC-08 viết ở bất kỳ trạng thái nào được phép. Nếu cộng kho cho đơn PENDING thì kho tăng sai. Bên Discount hiện tăng số đã bán 1 đơn vị mỗi dòng hàng dù số lượng lớn hơn 1, nên giảm tương ứng có hai cách hiểu.
+- Phương án: (a) Chỉ cộng lại đúng những gì đã trừ: đơn PENDING chưa trừ thì không cộng; số đã bán của sự kiện giảm đúng bằng số đã tăng — đề xuất, vì tránh làm kho và số đã bán lệch; (b) luôn cộng theo số lượng trên đơn như AC-08 viết, chấp nhận lệch kho với đơn PENDING.
+- Nguồn và bằng chứng: [Services/Catalog/YGZ.Catalog.Application/Inventory/Events/IntegrationEvents/OrderConfirmedIntegrationEventHandler.cs:21-30](../../../../../../Services/Catalog/YGZ.Catalog.Application/Inventory/Events/IntegrationEvents/OrderConfirmedIntegrationEventHandler.cs#L21-L30); [Services/Catalog/YGZ.Catalog.Application/Inventory/Events/IntegrationEvents/OrderPaidIntegrationEventHandler.cs:21-29](../../../../../../Services/Catalog/YGZ.Catalog.Application/Inventory/Events/IntegrationEvents/OrderPaidIntegrationEventHandler.cs#L21-L29); [Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs:58-72](../../../../../../Services/Catalog/YGZ.Catalog.Application/Inventory/Commands/DeductQuantity/DeductQuantityHandler.cs#L58-L72); [Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs:26-31](../../../../../../Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs#L26-L31); [Services/Discount/YGZ.Discount.Application/Events/Commands/DeductEventItemQuantity/DeductEventItemQuantityHandler.cs:54](../../../../../../Services/Discount/YGZ.Discount.Application/Events/Commands/DeductEventItemQuantity/DeductEventItemQuantityHandler.cs#L54)
+
+<a id="q-08"></a>
+
+### Q-08 — Lượt dùng mã giảm giá
+
+Trạng thái: Chờ trả lời
+Câu hỏi: Hiện hệ thống không trừ lượt dùng mã giảm giá khi đặt hàng (UseCoupon không giảm số lượt và không có nơi gọi); AC-09 có bao gồm việc trừ lượt khi đặt hàng không, hay chỉ cộng lại 1 lượt khi hủy dù trước đó chưa trừ?
+
+- AC bị ảnh hưởng: [AC-09](#ac-09)
+- Mức độ: bắt buộc
+- Lý do hỏi: AC-09 giả định đã có trừ lượt. Coupon.UseCoupon chỉ kiểm tra AvailableQuantity mà không giảm, và không dịch vụ nào gọi UseCouponGrpc. Câu trả lời đổi số lượt còn lại mà khách thấy.
+- Phương án: (a) Bổ sung trừ 1 lượt khi đơn được xác nhận hoặc thanh toán, và cộng lại 1 lượt khi hủy đơn đã trừ — đề xuất, vì cộng lại khi chưa trừ sẽ làm số lượt tăng quá số phát hành; (b) không làm gì trong ORD-214, ghi nhận AC-09 là chưa áp dụng; (c) chỉ cộng lại khi hủy.
+- Nguồn và bằng chứng: [Services/Discount/YGZ.Discount.Domain/Coupon/Coupon.cs:92-98](../../../../../../Services/Discount/YGZ.Discount.Domain/Coupon/Coupon.cs#L92-L98); [Services/Discount/YGZ.Discount.Application/Coupons/Commands/UseCoupon/UseCouponHandler.cs:22-58](../../../../../../Services/Discount/YGZ.Discount.Application/Coupons/Commands/UseCoupon/UseCouponHandler.cs#L22-L58); [Services/Discount/YGZ.Discount.Grpc/GrpcServices/DiscountService.cs:141](../../../../../../Services/Discount/YGZ.Discount.Grpc/GrpcServices/DiscountService.cs#L141)
+
+<a id="q-09"></a>
+
+### Q-09 — Hủy đơn CONFIRMED trong 30 phút
+
+Trạng thái: Chờ trả lời
+Câu hỏi: Trong 30 phút đầu, đơn có thể đã ở CONFIRMED (khách bấm Xác nhận sớm hoặc đơn COD được xác nhận); khách có được hủy đơn CONFIRMED trong 30 phút không?
+
+- AC bị ảnh hưởng: [AC-01](#ac-01), [AC-02](#ac-02)
+- Mức độ: bắt buộc
+- Lý do hỏi: AC-01 chỉ nêu PENDING và PAID, AC-02 chặn từ PREPARING trở đi. CONFIRMED nằm giữa và không được nêu. Thông báo lỗi Order.CannotCancelOrder hiện lại liệt kê PENDING, CONFIRMED và PREPARING.
+- Phương án: (a) Không, chỉ PENDING và PAID như AC-01 — đề xuất, vì đơn CONFIRMED đã trừ kho và đã sang khâu chuẩn bị; (b) Có, cho hủy CONFIRMED trong 30 phút.
+- Nguồn và bằng chứng: [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/ConfirmOrder/ConfirmOrderHandler.cs:127-142](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/ConfirmOrder/ConfirmOrderHandler.cs#L127-L142); [apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:705-740](../../../../../../apps/client/src/app/%28pages%29/%28privates%29/account/orders/%5Bid%5D/page.tsx#L705-L740); [Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs:16](../../../../../../Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs#L16)
+
+<a id="q-10"></a>
+
+### Q-10 — Xử lý khi hoàn tiền thất bại
+
+Trạng thái: Chờ trả lời
+Câu hỏi: Nếu cổng thanh toán từ chối hoặc lỗi khi hoàn tiền thì đơn ở trạng thái nào, hệ thống có tự thử lại không, và ai (khách, quản trị viên) được báo?
+
+- AC bị ảnh hưởng: [AC-05](#ac-05), [AC-06](#ac-06), [AC-11](#ac-11)
+- Mức độ: bắt buộc
+- Lý do hỏi: PRD không mô tả trường hợp hoàn tiền thất bại. Đây là quyết định về tiền của khách và ảnh hưởng trạng thái cuối ở AC-11.
+- Phương án: (a) Đơn vẫn CANCELLED với cờ hoàn tiền thất bại; hệ thống thử lại tự động có giới hạn; quá giới hạn thì báo quản trị viên để hoàn thủ công, khách thấy trạng thái đang xử lý hoàn tiền — đề xuất; (b) chặn việc hủy nếu không gửi được yêu cầu hoàn; (c) chỉ báo quản trị viên, không thử lại.
+- Nguồn và bằng chứng: [PRD mục 3 bước 4, dòng 21](../PRD-order-cancel-refund.md); [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/RefundOrder/RefundOrderHandler.cs:1-5](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/RefundOrder/RefundOrderHandler.cs#L1-L5)
+
+<a id="q-11"></a>
+
+### Q-11 — Đưa việc sửa AC-03 và AC-04 vào ORD-214
+
+Trạng thái: Chờ trả lời
+Câu hỏi: AC-03 và AC-04 ghi như hiện nay, nhưng mã hiện tại không kiểm tra chủ đơn khi hủy và việc tự xác nhận sau 30 phút do trình duyệt của khách gọi (job máy chủ đang rỗng); có đưa hai việc sửa này vào ORD-214 không?
+
+- AC bị ảnh hưởng: [AC-03](#ac-03), [AC-04](#ac-04)
+- Mức độ: tùy chọn
+- Lý do hỏi: Ý định của BA đã rõ (chỉ chủ đơn hủy được; máy chủ tự xác nhận dù khách đóng trình duyệt). Chỉ cách xếp việc còn mở, nên mục này là tùy chọn có mặc định.
+- Phương án: (a) Có, đưa cả hai việc sửa vào ORD-214 — đề xuất; (b) tách thành ticket sửa lỗi riêng, làm trước ORD-214.
+- Mặc định nếu không trả lời: Đưa cả hai việc sửa vào ORD-214. Kết quả quan sát được của AC-03 và AC-04 đã rõ trong PRD; câu trả lời chỉ đổi cách tổ chức công việc, không đổi kết quả.
+- Nguồn và bằng chứng: [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs:33-59](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/CancelOrder/CancelOrderHandler.cs#L33-L59); [Services/Ordering/YGZ.Ordering.Application/Orders/Jobs/OrderAutoConfirmedJob.cs:20-55](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Jobs/OrderAutoConfirmedJob.cs#L20-L55); [apps/client/src/app/(pages)/(privates)/account/orders/[id]/page.tsx:203-222](../../../../../../apps/client/src/app/%28pages%29/%28privates%29/account/orders/%5Bid%5D/page.tsx#L203-L222)
+
+<a id="q-12"></a>
+
+### Q-12 — Báo cáo doanh thu đã loại đơn hủy chưa
+
+Trạng thái: Đã trả lời
+Câu hỏi: Báo cáo doanh thu hiện có trên web quản trị đã loại đơn đã hủy chưa?
+Câu trả lời: Đã loại. Các thẻ và biểu đồ ở trang revenue-analytics chỉ cộng đơn có trạng thái DELIVERED, nên đơn CANCELLED không được tính. API doanh thu của Ordering vẫn trả cả đơn hủy, việc lọc nằm ở web quản trị. Không cần User trả lời; khi thêm trạng thái mới như REFUNDED cần kiểm tra lại bộ lọc này.
+
+- AC bị ảnh hưởng: [AC-13](#ac-13)
+- Mức độ: bắt buộc (đã đóng)
+- Lý do hỏi: Bằng chứng trong mã trả lời được câu hỏi.
+- Nguồn và bằng chứng: [apps/admin/src/app/dashboard/revenue-analytics/_components/metrics-cards.tsx:30-41](../../../../../../apps/admin/src/app/dashboard/revenue-analytics/_components/metrics-cards.tsx#L30-L41); [apps/admin/src/app/dashboard/revenue-analytics/_components/multi-tenant-chart.tsx:122](../../../../../../apps/admin/src/app/dashboard/revenue-analytics/_components/multi-tenant-chart.tsx#L122); [apps/admin/src/app/dashboard/revenue-analytics/_components/revenue-orders-chart.tsx:126](../../../../../../apps/admin/src/app/dashboard/revenue-analytics/_components/revenue-orders-chart.tsx#L126); [apps/admin/src/app/dashboard/revenue-analytics/_components/year-over-year-chart.tsx:108-126](../../../../../../apps/admin/src/app/dashboard/revenue-analytics/_components/year-over-year-chart.tsx#L108-L126); [Services/Ordering/YGZ.Ordering.Application/Orders/Queries/GetRevenues/GetRevenuesHandler.cs:50-98](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Queries/GetRevenues/GetRevenuesHandler.cs#L50-L98)
+
+## 7. Rủi ro và đề xuất
+
+Các đề xuất dưới đây chưa được duyệt.
+
+| Rủi ro | Đề xuất xử lý hoặc điều tra |
+| --- | --- |
+| Mất tiền hoặc hoàn trùng khi gọi hoàn tiền nhiều lần (khách bấm lại, IPN lặp). | Đề xuất: một bản ghi hoàn tiền cho mỗi đơn với khóa chống lặp; chỉ gửi yêu cầu khi chưa có bản ghi thành công. |
+| IPN VNPAY hiện không dùng kết quả kiểm tra chữ ký (biến result ở dòng 50 không được dùng); nếu luồng hoàn tiền dựa vào trạng thái PAID thì một IPN giả có thể dẫn tới hoàn tiền cho đơn chưa trả. | Đề xuất: sửa IPN để từ chối khi chữ ký sai trước khi bật hoàn tiền; xử lý trong ORD-214 hoặc ticket bảo mật riêng. |
+| Kho và số đã bán lệch nếu cộng lại cho đơn chưa trừ (Q-07) hoặc cộng lượt mã chưa trừ (Q-08). | Đề xuất: cộng lại đúng phần đã trừ; ghi lại trên đơn những gì đã trừ. |
+| Job tự xác nhận dùng bộ lưu trong bộ nhớ (suy luận) nên mất khi dịch vụ khởi động lại; AC-04 sẽ không đạt sau mỗi lần triển khai. | Đề xuất: dùng job store bền vững hoặc một job định kỳ quét đơn PENDING quá 30 phút; chạy thử khởi động lại để chứng minh. |
+| Chạy đua giữa khách hủy và job tự xác nhận ở mốc 30 phút. | Đề xuất: kiểm tra trạng thái và thời điểm trong cùng giao dịch, dùng khóa lạc quan (concurrency token) trên Order. |
+| Thay đổi EOrderStatus (thêm REFUNDED) ảnh hưởng nhiều nơi: hai web, báo cáo, thông báo. Các giá trị SmartEnum hiện đều là 0 nên tra cứu theo giá trị có thể sai. | Đề xuất: tra cứu theo tên như mã hiện tại; liệt kê và kiểm tra mọi switch theo trạng thái ở hai web. |
+
+## 8. Ghi nhận ngoài phạm vi, chưa xử lý
+
+- Đơn PAID không thể sang PREPARING: SetConfirmed yêu cầu PENDING và SetPreparing yêu cầu CONFIRMED. [Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs:106-135](../../../../../../Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs#L106-L135)
+- ConfirmOrderHandler và GetOrderDetailsByIdHandler không kiểm tra chủ đơn. [Services/Ordering/YGZ.Ordering.Application/Orders/Commands/ConfirmOrder/ConfirmOrderHandler.cs:35-50](../../../../../../Services/Ordering/YGZ.Ordering.Application/Orders/Commands/ConfirmOrder/ConfirmOrderHandler.cs#L35-L50)
+- Thông báo lỗi Order.CannotCancelOrder liệt kê PENDING, CONFIRMED, PREPARING, không khớp kiểm tra thực tế. [Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs:16](../../../../../../Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs#L16)
+- Discount tăng Sold của EventItem 1 đơn vị mỗi dòng hàng, không theo số lượng. [Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs:30](../../../../../../Services/Catalog/YGZ.Catalog.Application/Inventory/Events/DomainEvents/ReservedQuantityDeductedDomainEventHandler.cs#L30)
+- IPN VNPAY không dùng kết quả kiểm tra chữ ký. [Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs:50-52](../../../../../../Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs#L50-L52)
+- Mọi giá trị SmartEnum của EOrderStatus và EPaymentMethod đều là 0. [Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs:9-16](../../../../../../Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs#L9-L16)
+
+## 9. Đã kiểm tra và chưa kiểm tra
+
+Đã kiểm tra:
+
+- Đọc toàn bộ PRD (48 dòng, mục 1 đến 5, bảng lý do mục 4). Nguồn là Markdown, không có ảnh, bảng ảnh hay vùng không đọc được.
+- Đọc mã Ordering: CancelOrder, ConfirmOrder, CreateOrder, UpdateOrderStatus, RefundOrder, OrderAutoConfirmedJob, IPN VNPAY và MoMo, các domain event handler, truy vấn doanh thu, Order và cấu hình EF.
+- Đọc mã Catalog (trừ kho), Discount (mã giảm giá, sự kiện), Basket (tạo URL thanh toán), BuildingBlocks (enum).
+- Đọc web khách (chi tiết và danh sách đơn, ordering.service.ts) và web quản trị (danh sách, chi tiết đơn, revenue-analytics).
+- Kiểm tra gateway YARP: route ordering-services chuyển toàn bộ, không có logic riêng.
+- Kiểm tra không có backend Node.js: hai app Next.js không có API route (app/api, route.ts) trong git.
+
+Chưa kiểm tra:
+
+- Không chạy dịch vụ, không build, không chạy test; mọi nhận định về hành vi dựa trên đọc mã tĩnh.
+- Không truy cập VNPAY, MoMo hay hệ thống thật; chưa kiểm chứng API hoàn tiền của cổng (tham số, thời gian xử lý).
+- Chưa xác minh hành vi lưu job mặc định của Quartz bằng chạy thử; ghi là suy luận.
+- Chưa đọc tài liệu SRS và use case trong docs/ vì PRD không dẫn chiếu tới; có thể chứa quy tắc cũ về hủy đơn.
+- Không đọc dữ liệu thật để biết bao nhiêu đơn VNPAY cũ thiếu mã giao dịch.
+
+[Docs manifest](../README.md)

@@ -30,7 +30,7 @@ take no ID. An instruction for one exact model and effort belongs in
 ## Workflow guides
 
 - [prd-research-sub-session.md](prd-research-sub-session.md): run `prd-research` in a
-  new Opus 5.5 high-effort session.
+  new Opus 5.6 high-effort session.
 - [coding-sub-session.md](coding-sub-session.md): run a coding task in a new Sonnet 5.6
   session, with a checklist for its effort and an optional Opus 5.6 advisor (on/off
   checkbox, effort checklist).
