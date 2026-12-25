@@ -20,6 +20,13 @@
 
 **Bổ sung ngày 25/12/2026:** đã so Opus 5.5 high với Opus 5.6 high trên một PRD, mỗi model hai lượt. Opus 5.6 đạt 16,75/17 điểm trung bình, Opus 5.5 đạt 15,5/17. Chi phí ước tính của 5.6 bằng 0,88 lần. Kết quả **đạt quy tắc đổi** đã định trước, nhưng mẫu nhỏ và đề do Opus 5.6 viết. Cùng ngày, User chọn đổi phiên nghiên cứu PRD sang Opus 5.6 high (#242). Xem [kết quả so sánh](<../R&D/opus-5-6-playbook-research/reports/Opus 5.6 beat Opus 5.5 on one PRD at lower cost - switch rule met.md>).
 
+**Kết thúc ngày 25/12/2026** theo quyết định của User:
+
+- Đã chạy `prompt-audit` và sửa năm mục (#236).
+- Đã so model: phiên viết code dùng Sonnet 5.6 medium (#238), phiên nghiên cứu PRD dùng Opus 5.6 high (#242).
+- Hoãn phép đo câu "thay đổi nhỏ nhất" của #075 trên Opus 5.6. Làm khi có phiên thật bỏ sót yêu cầu vì câu này.
+- Đã xóa các bản sao YGZ dùng để thử. Bộ đề, bản diff, báo cáo Markdown và bản chấm vẫn nằm trong [thư mục R&D](../R&D/opus-5-6-playbook-research/). Bản HTML và `ticket-DoD.md` của bốn lượt PRD không được giữ lại.
+
 ## Phương pháp và kiểm tra
 
 - Đọc toàn văn bài bằng trình duyệt. Tài liệu và mã nguồn chỉ được đọc, không cài và không chạy.
@@ -33,7 +40,7 @@
 - Mức tự kiểm tra: Anthropic nói nhiều hơn. Một số người dùng GitHub báo model bỏ qua kiểm tra. Các báo cáo này không có đối chứng.
 - Bài mới ra ba ngày. Chưa tìm thấy ai lặp lại các bản trình diễn.
 - Harness được đọc theo tệp chỉ định. Không tìm kiếm toàn repo, vì worker tìm kiếm cần đăng nhập Claude CLI.
-- Chưa chạy `prompt-audit`. Lúc viết báo cáo, chưa đo Opus 5.6 trên việc của Harness; phép đo đầu tiên nằm ở phần bổ sung ngày 25/12/2026.
+- Lúc viết báo cáo, chưa chạy `prompt-audit` và chưa đo Opus 5.6 trên việc của Harness. Hai việc này được làm sau đó, xem phần Kết quả.
 
 ## Điều kiện đổi quyết định
 
