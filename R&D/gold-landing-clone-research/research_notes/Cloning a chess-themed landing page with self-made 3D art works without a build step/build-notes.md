@@ -88,16 +88,63 @@ Frame times at 1440 x 900 in the app's browser pane, RTX 3060, Blender also open
 
 The stalls also came with a still king. Their cause is not known. The old light reached about 60 frames per second in an earlier session; it was not measured again under these conditions.
 
+## Trophy (`mock-sources/trader-trophy/`, first page version: `js/trophy.js`)
+
+The page now shows pre-rendered pictures; see "Trophy turntable". The page parts of this section describe the Three.js version, still reachable with `?trophy=3d`.
+
+Pictures: `gpt-6.3-astra`, effort medium, Codex 0.180.0 through HAD, read-only sandbox, built-in image tool. Four files for three requests; the bull was drawn twice. Brief: `build/astra-brief.txt`. The worker's final text was not visible; every picture was reviewed by eye.
+
+Blender 5.3.1 through Blender MCP 1.0.3. The session had no `mcp__blender__*` tools, so a standard MCP client (`build/run.py`) called the same server. This does not count as replay C of #241. Renders, exports and checks ran headless.
+
+- Lathe parts come from measured outlines with rounded corners. The medallion is a grid pushed along the bowl's surface normal by the height picture: 0.7 mm base, up to 9.5 mm more.
+- Weighted normals on the numeral and the candles keep the flat faces flat.
+- Cycles, view transform Khronos PBR Neutral, OptiX, 96 samples, 1000 x 1400: 8 to 10 s per picture.
+
+| Export | Size | Triangles | Draw calls | Note |
+| :--- | :--- | :--- | :--- | :--- |
+| First, all parts | 6.00 MB | 170,532 | 25 | PNG marble |
+| Joined, relief decimated to 0.35 | 2.86 MB | 134,177 | 8 | jagged streaks above the bull's head |
+| Final, relief rebuilt at 150 cells | 3.13 MB | 149,332 | 8 | `trophy.glb`; slightly over the skill's 3 MB limit |
+| Final with `EXT_meshopt_compression` | 1.25 MB | 149,332 | 8 | the page's file; needs `MeshoptDecoder` |
+
+SHA-256: `trophy.glb` `723d1e526f57ac385eff517c7c0f4a0da8c1b8ae7ba854bc398321ae5e4ee044`; page file `c7e30cbd48d841dc7c63794919e2da306b3b63b4e7c80f5ba3c2a1a64a5747f3`.
+
+Page light: seven Blender area lamps as bright planes in the environment map, radiance `power / (pi * area)`, no directional light and no shadow map. Two tall strips and a brighter floor are not in Blender; they stand in for bounced light. A radial gradient plane is the contact shadow.
+
+Behaviour: `trophy.webp` is the page's own first frame, 900 x 1080. The model loads within 600 px of the screen, not with reduced data. One greeting turn, skipped with reduced motion. Drawing stops when nothing moves.
+
+Checks on the page:
+
+- Emulated 1440 x 900, 768 x 1024 and 375 x 812; no sideways overflow and no console error from the final files.
+- Button turn and mouse drag at 1440 x 900. Forced context loss showed the picture; restore brought the model back.
+- Reduced motion in headless Chrome over DevTools (`build/reduced-motion-check.mjs`): two screenshots 0.7 s apart were identical, and a button press changed the picture.
+- Frame time 31.3 ms while turning and 31.2 ms with the trophy still, so the browser pane was the limit; the trophy's own cost is unknown.
+- `build/rebuild.py` steps gave the same object places, vertex counts and material slots as `trophy.blend`; lamps' power and pixels were not compared.
+
+Known limits: the numeral reads mirrored from behind, and the sample chat bubble can cover the right turn button at some scroll positions.
+
+## Trophy turntable (`js/trophy-frames.js`, current page version)
+
+- `build/turntable.py`: 72 pictures, 5 degrees apart, Cycles, 128 samples, 900 x 1080, transparent, floor as shadow catcher, same camera as the page. The trophy turns; lamps and camera stay.
+- `build/encode.py`: WebP quality 75 at 900 and 600 px wide. Shadow alpha below 0.1 is dropped, alpha has 32 levels, and edges fade. One tested picture at 900 px: 139 KB (quality 72) before this cleaning, 52 KB (quality 75) after.
+- Sets on disk: 3,144,500 bytes (900) and 2,160,756 bytes (600). The page takes the 900 set when stage width times pixel ratio, capped at 2, is over 660.
+- Loading: `900/00.webp` as a normal image, eight views near the screen, then the rest. At most 24 decoded pictures stay in memory. A failed picture gets one more try, then its neighbour shows. Reduced data keeps the first picture.
+- Checks in headless Chrome (`build/turn-check.mjs`): 1440 x 900 at pixel ratio 1 and 2, 375 x 812 at 2, 768 x 1024 with reduced motion. Button and drag changed the picture; no sideways overflow; no console errors. With 11 pictures blocked it still turned.
+- Trophy transfer: 2.23 MB, 3.22 MB at 1440 x 900 with pixel ratio 2. Three.js version: 1.37 MB without the library.
+- Median frame gap 31 ms, the same as with the trophy still, so the browser was the limit. Longest gap 94 to 125 ms in runs with the greeting turn (219 ms with blocked pictures); cause not studied.
+- Four browsers at once overloaded `save_server.py`; the parallel checks used a temporary server with a longer queue.
+
 ## How to repeat
 
 1. Page: `python -m http.server 8080 --bind 127.0.0.1` in the project folder.
 2. Stills, video, model: `python tools/save_server.py`, then open `tools/render-art.html`, `tools/render-art.html?video` or `tools/export-glb.html` on port 5181.
 3. Model check: the Blender command in the project `README.md`.
 4. Cycles picture or scene: `blender -b --factory-startup --python cycles_king.py -- <king.glb> <out.png or out.blend> 192 final`, with full paths.
+5. Trophy: the commands in `mock-sources/trader-trophy/README.md`.
 
 ## Gaps
 
-- Not tested: Safari, Firefox, a real phone, weak GPUs, reduced motion.
+- Not tested: Safari, Firefox, a real phone, weak GPUs. Reduced motion was tested for the trophy only.
 - The comparisons between the page king, the exported king and the Cycles king were visual, not measured.
 - Frame rate of the old and new light under equal conditions, and the cause of the stalls after page load.
 - Facts about the original site were read on 2026-12-24 and can change.
