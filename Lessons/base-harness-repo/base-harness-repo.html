@@ -1,7 +1,349 @@
-<title>Học Harness Repo</title>
+<!doctype html><html lang="vi" data-register="blueprint"><head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Học Harness Repo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta charset="utf-8">
+<style data-ve-kit>
+/* visual-explainer kit. The renderer inlines this file at <link rel="stylesheet" data-ve-kit>.
+   Tokens sit in :where(), so a page's own :root rules (topic motif, a named palette) always win.
+   A page picks its register with <html data-register="instrument|blueprint|paper|editorial">; Instrument is the default. */
+
+/* scale, shared by every register */
+:where(:root) {
+  color-scheme: light dark;
+  --t-label: .75rem; --t-small: .875rem; --t-body: 1rem; --t-lead: 1.25rem; --t-h2: 1.625rem; --t-h1: clamp(2.25rem, 5.5vw, 4rem);
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --r-1: 4px; --r-2: 10px;
+  --ease: cubic-bezier(.16,1,.3,1); --fast: 150ms; --med: 300ms; --slow: 500ms;
+}
+
+/* Instrument (default): Geist, near-black and amber; dark first */
+:where(:root) {
+  --bg: #0b0d0c; --surface: #121614; --border: #1f2522; --border-bright: #5e6662;
+  --text: #e6ebe8; --text-dim: #919d97; --accent: #f2a93b; --accent-dim: rgba(242,169,59,.14);
+  --ok: #6fcf97; --warn: #e8c547; --risk: #ef6f5c; --info: #6cb6e0;
+  --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  --font-body: 'Geist', 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: var(--font-body); --display-weight: 600;
+  --stage: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root) {
+    --bg: #f4f5f3; --surface: #ffffff; --border: #dfe3e0; --border-bright: #888e8b;
+    --text: #121614; --text-dim: #545e59; --accent: #955700; --accent-dim: rgba(149,87,0,.12);
+    --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890;
+    --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  }
+}
+
+/* Blueprint: IBM Plex, blue-black, a 24px line grid on the stage, r-1 everywhere; dark first */
+:where(:root[data-register="blueprint"]) {
+  --bg: #0d1520; --surface: #132031; --border: #22324a; --border-bright: #596b87;
+  --text: #e3ecf5; --text-dim: #92a6bb; --accent: #ffb547; --accent-dim: rgba(255,181,71,.14);
+  --ok: #6fd3a0; --warn: #e8d36a; --risk: #ff7b6b; --info: #7cc0f0;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-2: 4px;
+  --stage: linear-gradient(color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root[data-register="blueprint"]) {
+    --bg: #f2f6fa; --surface: #ffffff; --border: #d6e0ea; --border-bright: #818f9e;
+    --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --accent-dim: rgba(163,71,0,.12);
+    --ok: #1c7443; --warn: #776300; --risk: #b0341e; --info: #145f99;
+  }
+}
+
+/* Paper: Newsreader headings over Atkinson Hyperlegible, ink blue; light first */
+:where(:root[data-register="paper"]) {
+  --bg: #f7f7f4; --surface: #ffffff; --border: #e3e3dc; --border-bright: #8e8e8a;
+  --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --accent-dim: rgba(44,76,208,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --font-display: 'Newsreader', Georgia, serif; --display-weight: 500;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="paper"]) {
+    --bg: #111316; --surface: #181b1f; --border: #262a30; --border-bright: #62676c;
+    --text: #e8e8e3; --text-dim: #9ba1a9; --accent: #93a6ff; --accent-dim: rgba(147,166,255,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f0806b; --info: #6fb8dc;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* Editorial: Instrument Serif display over Instrument Sans; light first */
+:where(:root[data-register="editorial"]) {
+  --bg: #fbfbf9; --surface: #f1f0ec; --border: #e2e0da; --border-bright: #8c8a85;
+  --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --accent-dim: rgba(204,52,24,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif; --display-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="editorial"]) {
+    --bg: #0f0f0f; --surface: #1a1a19; --border: #2b2a28; --border-bright: #696763;
+    --text: #f2f0eb; --text-dim: #a4a19b; --accent: #ff6e50; --accent-dim: rgba(255,110,80,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f57fa2; --info: #7cb8e8;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* base */
+html { font-size: 17px; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 var(--t-body)/1.6 var(--font-body); text-wrap: pretty; font-kerning: normal; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-dim); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { max-width: 64rem; margin: 0 auto; padding: var(--s-8) var(--s-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+section, figure, header { min-width: 0; }
+header { display: grid; gap: var(--s-4); }
+header + figure { margin-top: calc(var(--s-6) - var(--s-8)); }
+/* text-box trims to cap height and baseline, so gaps are measured from the letters, not the line box */
+h1, h2, .kpi .val { text-box: trim-both cap alphabetic; }
+h1 { font-size: var(--t-h1); line-height: 1.05; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.035em; text-wrap: balance; max-width: 16ch; margin-bottom: var(--s-2); }
+h1 .num { color: var(--accent); font-variant-numeric: tabular-nums; }
+h2 { font-size: var(--t-h2); line-height: 1.2; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.015em; text-wrap: balance; }
+/* section opener: hairline, mono label in columns 1–3, h2 in 4–12, on one baseline */
+.sec-head { display: grid; gap: var(--s-3) var(--s-5); align-items: baseline; border-top: 1px solid var(--border); padding-top: var(--s-5); margin-bottom: var(--s-6); }
+@media (min-width: 52rem) { .sec-head { grid-template-columns: 3fr 9fr; } }
+/* the other opener, a bare label above the h2, gets the same gaps, so the h2 never sits on the figure below */
+section > .ve-label:has(+ h2) { margin-bottom: var(--s-3); }
+section > h2 { margin-bottom: var(--s-6); }
+h3 { font-size: var(--t-body); line-height: 1.3; font-weight: 600; }
+.eyebrow { display: flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ''; width: 1.25rem; height: 2px; background: currentColor; }
+.ve-label { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.caps { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--text); }
+.lead { font-size: var(--t-lead); line-height: 1.5; color: var(--text-dim); max-width: 44ch; }
+.lead b { color: var(--text); font-weight: 600; }
+.meta { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.unit { font-size: .5em; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+code { font: .875em var(--font-mono); font-variant-ligatures: none; }
+/* prose by element, at zero specificity so a page's own rules win: the measure on a section's own text (a card or a table sets
+   its own), code blocks, bare lists, and the gaps between a section's blocks (text to text closer than a block, the line after
+   an h3 closest). The opener keeps its own gaps, so h2 gets none. */
+:where(main, section:not(.sources)) > :where(p, ul, ol) { max-width: 65ch; }
+:where(pre) { font: 500 var(--t-small)/1.55 var(--font-mono); font-variant-ligatures: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); overflow-x: auto; }
+:where(pre) code { font: inherit; }
+:where(main :is(ul, ol):not([class])) { padding-left: 1.25rem; display: grid; gap: var(--s-2); }
+:where(section:not(.sources) > * + :not(h2)) { margin-top: var(--s-5); }
+:where(section:not(.sources) > :is(p, ul, ol) + :is(p, ul, ol)) { margin-top: var(--s-3); }
+:where(section:not(.sources) > h3 + *) { margin-top: var(--s-2); }
+
+/* section nav for 4+ sections: a sticky bar before <main>, aligned to its column; the links alone scroll sideways on a phone, and
+   kit.js marks the section in view */
+.ve-toc { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--s-4); padding: 0 max(var(--s-5), (100% - 64rem) / 2 + var(--s-5)); background: var(--bg); border-bottom: 1px solid var(--border); }
+.ve-toc > div { display: flex; flex: 1; gap: var(--s-1); min-width: 0; padding: var(--s-2) 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.ve-toc > div::-webkit-scrollbar { display: none; }
+.ve-toc a { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); text-decoration: none; padding: var(--s-2); border-radius: var(--r-1); white-space: nowrap; }
+.ve-toc a:hover { color: var(--text); }
+.ve-toc a[aria-current] { color: var(--text); background: var(--accent-dim); }
+.ve-toc .pos { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(body:has(> .ve-toc) main > *, body:has(> .ve-toc) main [id]) { scroll-margin-top: 4rem; }
+/* a.sub links an h3 subsection: the top bar leaves it out (its section is marked instead); data-layout="side" turns the bar into a
+   left column on a wide screen, where subsections show indented */
+.ve-toc a.sub { display: none; }
+@media screen and (min-width: 72rem) {
+  body:has(> .ve-toc[data-layout="side"]) main { margin-left: max(16rem, (100% - 64rem) / 2); max-width: min(64rem, 100% - 16rem); }
+  .ve-toc[data-layout="side"] { position: fixed; inset: 0 auto 0 0; width: 14rem; flex-direction: column; align-items: stretch; gap: var(--s-3); padding: var(--s-8) var(--s-4); border-bottom: 0; overflow-y: auto; }
+  .ve-toc[data-layout="side"] > div { flex: none; flex-direction: column; gap: 0; padding: 0; overflow: visible; mask-image: none; }
+  .ve-toc[data-layout="side"] a { padding: var(--s-1) var(--s-2); white-space: normal; }
+  .ve-toc[data-layout="side"] a.sub { display: block; padding-left: calc(var(--s-2) + 1.2em); }
+  .ve-toc[data-layout="side"] .pos { order: -1; padding: 0 var(--s-2); }
+}
+
+/* figure: the stage is a faint dot grid, so nodes read as objects placed on it */
+.frame { background: var(--stage), var(--bg); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-5); overflow-x: auto; }
+figcaption { font-size: var(--t-body); color: var(--text-dim); margin-top: var(--s-3); max-width: 65ch; }
+.fig-n { font: 600 var(--t-label) var(--font-mono); color: var(--text); margin-right: var(--s-2); }
+
+/* diagram kit (references/diagrams.md) */
+/* min-width keeps 14-unit labels >= 12px as rendered; narrow screens scroll the frame instead. kit/render.mjs sets --ve-min for a viewBox wider than 816. */
+.ve-svg { width: 100%; min-width: var(--ve-min, 700px); height: auto; display: block; font: 500 17px var(--font-body); }
+.ve-n .sh { fill: url(#ve-node); stroke: var(--border-bright); stroke-width: 1.5; filter: drop-shadow(0 6px 14px var(--lift)); transition: stroke var(--fast) var(--ease), opacity var(--med) var(--ease); }
+.ve-n .lid { fill: var(--node-top); }
+.ve-n.is-key .sh { fill: color-mix(in srgb, var(--accent) 11%, var(--surface)); stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) var(--halo), transparent)); }
+.ve-n text { fill: var(--text); text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+.ve-n .sub { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-n .gl { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-linejoin: round; }
+.ve-n .ve-kind { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ve-n.is-key .gl { stroke: var(--accent); }
+.ve-e { fill: none; stroke: var(--text-dim); stroke-width: 1.75; marker-end: url(#ve-ah); }
+.ve-e.is-hot { stroke: var(--accent); stroke-width: 2.75; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.ve-e.is-async { stroke-dasharray: 6 5; }
+.ve-el { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.ve-el.l { text-anchor: end; } .ve-el.r { text-anchor: start; }
+/* a dashed boundary around a group, with a mono tag in its corner */
+.ve-bnd { fill: none; stroke: var(--border-bright); stroke-width: 1; stroke-dasharray: 6 5; }
+.ve-bnd-t { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+/* a plain mono label on a drawing (a note, a count); .key and .risk color it */
+.ve-tag { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-tag.key { fill: var(--accent); } .ve-tag.risk { fill: var(--risk); }
+/* a slot in a queue or worker pool; .is-on fills it (.on is the stepper's) */
+.ve-slot { fill: var(--surface); stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-slot.is-on { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.75; }
+/* chart axes and ticks, and their labels */
+.ve-axis { fill: none; stroke: var(--border-bright); stroke-width: 1; }
+.ve-axis-t { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; font-variant-numeric: tabular-nums; }
+/* <ve-flow> on a page: its labels stay at 12 px or more, and a small drawing grows no more than 1.3× (kit/flow.mjs sets both) */
+.ve-svg.ve-flow { min-width: var(--min); max-width: var(--max); }
+/* flags on <ve-flow> parts: new, gone (an arrow also gets ✕) */
+.ve-n.is-new .sh { stroke: var(--ok); stroke-dasharray: 6 4; }
+.ve-n.is-gone .sh { stroke: var(--risk); stroke-dasharray: 3 4; opacity: .7; }
+.ve-n.is-gone text { text-decoration: line-through; }
+.ve-e.is-new { stroke: var(--ok); }
+.ve-e.is-gone { stroke: var(--risk); stroke-dasharray: 3 4; }
+/* a walked machine (references/machines.md): a state that can still reach a broken rule, the shortest way there, and the state
+   that breaks it; later rules win, so the breaking state stays red on the path */
+.ve-n.is-may-break .sh { stroke: var(--warn); } .ve-n.is-may-break:not(.is-key) .sh { fill: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+/* in a stepper the path lights only on its last step, the full picture; elsewhere it is always lit. :where() keeps the
+   condition from adding specificity, so .is-breaks below still wins and the breaking state stays red */
+.ve-n.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) .sh, .ve-e.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) { stroke: var(--accent); }
+.ve-n.is-breaks .sh, .ve-steps .ve-n.is-breaks.now > .sh { stroke: var(--risk); stroke-width: 2.5; stroke-dasharray: 6 3; }
+.ve-x { fill: var(--risk); font: 600 16px var(--font-mono); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+/* <ve-stack>: one bar split in proportion; labels under their segments */
+.ve-stack rect { fill: color-mix(in srgb, var(--text) 9%, var(--surface)); stroke: var(--border-bright); stroke-width: 1.5; }
+.ve-stack rect.hot { fill: var(--accent-dim); stroke: var(--accent); }
+.ve-stack text { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+
+/* numbered callouts and edge numbers (references/diagrams.md): .now fills the current one; .q keeps an edge number quiet until its step */
+.ve-co circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.75; }
+.ve-co text { fill: var(--accent); font: 600 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.ve-co.now circle { fill: var(--accent); } .ve-co.now text { fill: var(--surface); }
+.ve-co.q circle { stroke: var(--border-bright); } .ve-co.q text { fill: var(--text-dim); }
+.ve-co.q.now circle { fill: var(--accent); stroke: var(--accent); } .ve-co.q.now text { fill: var(--surface); }
+
+/* dimension lines (references/diagrams.md) */
+.ve-dim path { fill: none; stroke-width: 1; } .ve-dim .ext { stroke: var(--border-bright); } .ve-dim .ln { stroke: var(--text-dim); }
+.ve-dim text { fill: var(--text); font: 500 14px var(--font-mono); text-anchor: middle; }
+.ve-dim.is-key .ln { stroke: var(--accent); } .ve-dim.is-key text { fill: var(--accent); }
+
+/* flow dots: they travel under the nodes, so a dot enters a box and leaves from the far side */
+[data-flow] { fill: none; stroke: none; }
+.ve-dots circle { fill: var(--text); }
+.ve-dots .hit { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+.ve-steps:not(.is-full) .ve-dots { display: none; }
+
+/* linked highlighting: same data-ref lights up together */
+/* Dim shapes, never text below 4.5:1: unlit labels drop to --text-dim instead of fading. */
+.ve-ref { text-decoration: underline dotted var(--text-dim) 1px; text-underline-offset: .22em; border-radius: var(--r-1); transition: background var(--fast) var(--ease); }
+.ve-ref.is-lit { background: var(--accent-dim); text-decoration-color: var(--accent); }
+svg [data-ref] { transition: opacity var(--med) var(--ease); }
+svg.has-lit path[data-ref]:not(.is-lit), svg.has-lit g[data-ref]:not(.is-lit) .sh { opacity: .25; }
+svg.has-lit g[data-ref]:not(.is-lit) text, svg.has-lit text[data-ref]:not(.is-lit) { fill: var(--text-dim); }
+.ve-n.is-lit .sh { stroke: var(--accent); }
+.ve-e.is-lit { stroke: var(--accent); }
+.ve-el.is-lit { fill: var(--text); }
+.case.is-lit { border-color: var(--accent); }
+
+/* stepper / scene player */
+/* Future steps: shapes stay as a faint outline; their labels are hidden, not faded to an unreadable gray. */
+.ve-steps [data-s] { transition: opacity var(--slow) var(--ease), stroke-dashoffset var(--slow) var(--ease); }
+.ve-steps [data-s]:not(.on) { opacity: .15; }
+.ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 0; }
+.ve-steps path[pathLength][data-s] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ve-steps path[pathLength][data-s].on { stroke-dashoffset: 0; }
+.ve-steps .ve-n.now > .sh { stroke: var(--accent); }
+/* replay: the edges that fired light until the full picture, and each token runs its path once, after --d; edges and nodes still show the step without tokens */
+.ve-steps:not(.is-full) .ve-e.now { stroke: var(--accent); stroke-width: 2.75; }
+.ve-tok { fill: var(--accent); visibility: hidden; }
+.ve-steps:not(.is-still) .ve-tok.now { visibility: visible; animation: ve-run var(--dur, 900ms) ease-in-out var(--d, 0ms) both; }
+@keyframes ve-run { from { offset-distance: 0%; opacity: 0; } 10%, 75% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+/* a part that comes and goes (a queued job, a busy slot): shown only on the steps its data-s lists, arriving after --d */
+.ve-steps .ve-at { transition: opacity var(--med) var(--ease); }
+.ve-steps .ve-at:not(.now) { opacity: 0; }
+.ve-steps .ve-at.now { transition-delay: var(--d, 0ms); }
+/* a changing value: one text per step at one spot; the latest step's shows, swapped without a crossfade */
+/* zero-specificity parent, so a value inside a node, a dimension, or a stack keeps that part's own fill and font */
+:where(.ve-vals) text { fill: var(--text-dim); } :where(.ve-vals) .sub { font: 500 14px var(--font-mono); }
+.ve-steps .ve-vals text { transition: none; }
+.ve-vals text.on:has(~ text.on) { opacity: 0; }
+.ve-player { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); }
+.ve-cap { grid-column: 1 / -1; list-style: none; padding: 0; min-height: 3.2em; }
+.ve-cap li::before { content: attr(data-n); font: 600 var(--t-label) var(--font-mono); color: var(--accent); margin-right: var(--s-3); font-variant-numeric: tabular-nums; }
+.ve-player input { accent-color: var(--accent); min-width: 0; }
+button { font: 500 var(--t-small) var(--font-mono); color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); cursor: pointer; transition: border-color var(--fast) var(--ease); }
+button:hover, button:focus-visible { border-color: var(--accent); }
+
+/* KPI strip: one frame, cells split by hairlines, each number with its picture. Flex, so a wrapped last row stretches instead of leaving an empty gray cell. */
+.kpis { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
+.kpi { flex: 1 1 14rem; background: var(--surface); padding: var(--s-5); display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-3); min-width: 0; }
+.kpi .val { font: 600 2.75rem/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.ve-waffle { align-self: end; width: 11rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-waffle text { fill: var(--text-dim); dominant-baseline: central; }
+.ann { fill: none; stroke: var(--text-dim); stroke-width: 1; }
+.ve-bars { align-self: end; width: 100%; max-width: 16rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-bars text { fill: var(--text-dim); dominant-baseline: central; }
+.ve-bars rect { fill: var(--border-bright); transform-box: fill-box; transform-origin: left; transition: transform 900ms var(--ease) 150ms; }
+.ve-bars .hot { fill: var(--accent); }
+.ve-bars .hot + text { fill: var(--text); }
+
+/* small multiples: one mini diagram per case; the changed part takes the case's status color */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: var(--s-4); }
+.case { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); display: grid; gap: var(--s-3); align-content: start; transition: border-color var(--fast) var(--ease); }
+.case[data-st=ok] { --st: var(--ok); } .case[data-st=warn] { --st: var(--warn); } .case[data-st=risk] { --st: var(--risk); }
+.ve-mini { width: 100%; height: auto; font: 600 15px var(--font-body); }
+.ve-mini .ve-n .sh { filter: none; }
+/* a .cases column is never under 14.5rem, so a mini is ≥ 211 px and 14 units render ≥ 12.3 px */
+.ve-mini .ve-n .sub { font-size: 14px; }
+.ve-mini .is-st.ve-e { stroke: var(--st); stroke-width: 2.75; }
+.ve-mini .is-st .sh { stroke: var(--st); stroke-width: 2; }
+.ve-mini .is-st .sub { fill: var(--st); }
+.ve-mini .is-off { stroke-dasharray: 5 4; }
+.ve-mini .ve-e.is-off { opacity: .35; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); padding: 2px var(--s-2); border: 1px solid currentColor; border-radius: var(--r-1); white-space: nowrap; justify-self: start; }
+.chip::before { content: ''; width: .5rem; height: .5rem; background: currentColor; }
+.chip.ok { color: var(--ok); } .chip.ok::before { border-radius: 50%; }
+.chip.warn { color: var(--warn); } .chip.warn::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.chip.risk { color: var(--risk); }
+
+/* a table: a scroll frame, the header in the label style, row rules only; .num cells are right-aligned numbers */
+.ve-table { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+.ve-table table { border-collapse: collapse; width: 100%; font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+.ve-table th, .ve-table td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.ve-table thead th { background: var(--surface); font: 600 var(--t-label)/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.ve-table tbody th { font-weight: 600; }
+.ve-table tbody tr:last-child > * { border-bottom: 0; }
+.ve-table .num { text-align: right; font-family: var(--font-mono); }
+.ve-table td small { display: block; color: var(--text-dim); font-size: var(--t-small); }
+
+details { border-top: 1px solid var(--border); padding-top: var(--s-4); color: var(--text-dim); font-size: var(--t-body); }
+summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bottom: var(--s-2); }
+/* sources stay visible: readers check them without hunting for a toggle */
+.sources { border-top: 1px solid var(--border); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
+
+/* entrance: blocks rise in once; bars grow as their block arrives (JS adds .js-motion only when motion is allowed) */
+.js-motion main > * { transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js-motion main > :not(.in) { opacity: 0; transform: translateY(1rem); }
+.js-motion main > :not(.in) .ve-bars rect { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ve-tok { display: none; } }
+
+@media print {
+  /* Print uses the register's light foregrounds on white, every step fully drawn, and no effects. */
+  :where(:root) { --bg: #fff; --surface: #fff; --border: #dfe3e0; --border-bright: #888e8b; --text: #121614; --text-dim: #545e59; --accent: #955700; --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890; --node-top: #fff; }
+  :where(:root[data-register="blueprint"]) { --border: #d6e0ea; --border-bright: #818f9e; --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --warn: #776300; --info: #145f99; }
+  :where(:root[data-register="paper"]) { --border: #e3e3dc; --border-bright: #8e8e8a; --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94; }
+  :where(:root[data-register="editorial"]) { --border: #e2e0da; --border-bright: #8c8a85; --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94; }
+  .ve-player button, .ve-player input, .ve-dots { display: none; }
+  .ve-toc { display: none; }
+  .frame { overflow: visible; background: #fff; } .ve-svg, .ve-svg.ve-flow { min-width: 0; }
+  .frame, .case, .kpi { break-inside: avoid; } h2 { break-after: avoid; }
+  svg * { filter: none !important; }
+  .js-motion main > * { opacity: 1 !important; transform: none !important; }
+  .js-motion .ve-bars rect { transform: none !important; }
+  .ve-steps [data-s]:not(.on), .ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 1; }
+  .ve-steps .ve-at:not(.now) { opacity: 0; }
+  .ve-steps path[pathLength][data-s] { stroke-dashoffset: 0; }
+  .ve-tok, .ve-vals text:not(:last-child) { display: none; }
+}
+</style>
 <style>
 /* Layout: one reading column, a sticky station bar, stations stacked in learning order.
    Built by lesson-path/scripts/build_page.py: edit lesson-data.json, not this page. */
@@ -46,7 +388,7 @@ section.station{display:grid;gap:18px;scroll-margin-top:70px}
 .pattern{font-size:.82rem;color:var(--muted)}
 .pattern b{color:var(--accent);font-weight:600}
 .stack{display:grid;gap:18px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;min-width:0;align-content:start}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 ul.tight{margin:0;padding-left:1.1em;display:grid;gap:6px}
 .keyline{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:600}
@@ -67,6 +409,7 @@ button:disabled{opacity:.55;cursor:default}
 .feedback{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:14px}
 .socratic{background:var(--accent-soft);border-radius:8px;padding:10px 12px}
 .hint{background:var(--bg);border-radius:8px;padding:12px;display:grid;gap:6px}
+.hint[hidden]{display:none}
 .answer{display:grid;gap:8px}
 .answer li .path{color:var(--muted)}
 .opts{display:grid;gap:8px}
@@ -90,7 +433,61 @@ button:disabled{opacity:.55;cursor:default}
 .fields{display:grid;gap:10px}
 .fields label{display:grid;gap:4px;font-size:.88rem;font-weight:600}
 @media (prefers-reduced-motion:no-preference){button,.opt{transition:background .15s,border-color .15s}}
-</style>
+.station .panel{overflow-wrap:anywhere}
+.journey{min-width:0}
+.journey .lab{display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;background:var(--accent-soft);border-radius:10px;margin:10px 0}
+.journey .lab input{width:20px;height:20px;accent-color:var(--accent)}
+.journey .bits{text-align:center;color:#9cecdc;font:13px var(--f-mono);min-height:2.3em}
+.journey.damaged .bits{color:#ffc099}
+.journey.damaged .parcel,.journey.dropped .layer.active span,.journey.dropped .wire span:last-child{background:#ff9279!important}
+.journey.dropped .wire span:not(:last-child){opacity:.45}
+.journey .retry{margin-top:8px;background:var(--accent);color:var(--surface)}
+@media(prefers-reduced-motion:no-preference){
+.journey .layer span{transition:background .35s,color .35s}
+.journey.damaged .wire span:nth-child(4){animation:bitFlip .6s ease}
+.journey.dropped .parcel{animation:discard .7s forwards}
+@keyframes bitFlip{50%{transform:translateY(-6px);background:#ff9279}}
+@keyframes discard{to{transform:translate(-50%,10px) scale(.1);opacity:0}}
+}
+
+.journey .map{background:#101d32;color:#ecf6ff;border-radius:16px;padding:16px 10px;display:grid;gap:10px}
+.journey .hosts,.journey .stacks{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:12%}
+.journey .hosts{font:600 12px var(--f-mono);color:#8ae8dc;letter-spacing:.08em}
+.journey .stacks{position:relative;gap:0;grid-template-columns:40% 40%;justify-content:space-between}
+.journey .layer{height:44px;display:grid;align-items:center;position:relative;font-size:clamp(12px,2vw,15px)}
+.journey .layer span{background:#213552;border-radius:7px;padding:4px 0}
+.journey .layer.active span{background:#77ead5;color:#102237;font-weight:700}
+.journey .rail{position:absolute;inset:22px 45%;border:2px dashed #68819c;border-top:0}
+.journey .parcel{position:absolute;width:22px;height:16px;transform:translate(-50%,-50%);border:2px solid #fff3cf;border-radius:4px;background:repeating-linear-gradient(90deg,#ffba54 0 4px,#af6205 4px 6px);box-shadow:0 0 14px #ffb84b99}
+.journey .wire{display:flex;justify-content:center;gap:3px;min-height:38px;align-items:stretch}
+.journey .wire span{white-space:nowrap;overflow:hidden;display:grid;place-items:center;max-width:28%;flex:1;border-radius:6px;font:700 13px var(--f-mono);color:#101d32}
+.journey .wire .off{max-width:0;opacity:0}
+.journey .controls{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.journey .controls button{width:auto;flex:auto;padding:8px}
+.journey .detail{min-height:7em}
+@media(prefers-reduced-motion:no-preference){
+.journey .parcel{transition:top .65s ease,left .65s ease}
+.journey .wire span{transition:max-width .55s,opacity .45s}
+}
+.diagram{margin:14px 0;overflow-wrap:anywhere}
+.diagram figcaption{font-weight:600;margin-bottom:10px}
+.diagram ol,.diagram dl{display:grid;gap:10px;padding:0;list-style:none}
+.diagram dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.diagram dl div,.diagram .detail{padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.diagram dt{color:var(--accent);font-weight:bold}
+.diagram dd{margin:4px 0 0}
+.diagram button{width:100%;white-space:normal;overflow-wrap:anywhere}
+.diagram button[aria-pressed=true]{border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:bold}
+.diagram li+li:before{content:"↓";display:block;text-align:center;color:var(--accent)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ve-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="ve-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--node-top)"/><stop offset="1" style="stop-color:var(--surface)"/></linearGradient>
+    <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
+    <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
+  </defs>
+</svg>
 
 <div class="wrap">
   <header class="top">
@@ -126,7 +523,14 @@ button:disabled{opacity:.55;cursor:default}
       <h2>Tư duy hệ thống: bạn tự trả lời</h2>
       <p class="pattern">Theo mẫu <b>Mô phỏng sai lầm thật</b> và <b>Phiên dịch nội dung khó nhằn</b>. Mỗi câu là một tình huống dễ làm sai. Bạn viết câu trả lời bằng lời của mình, agent chấm. Nếu chưa đạt, agent hỏi lại một câu để bạn tự tìm chỗ sai. Đáp án mở sau 2 lần thử.</p>
     </div>
-    <div id="l1" class="stack"></div>
+    <details class="panel">
+  <summary>Phân bố câu hỏi theo sáu góc nhìn</summary>
+  <figure>
+    <svg class="ve-bars" viewBox="0 0 240 164" role="img" aria-label="Mục đích 2, Ranh giới 2, Thành phần 2, Luồng 2, Phản hồi 2, Đòn bẩy 2"><text y="12">Mục đích</text><rect x="92" y="5" width="132" height="14" rx="2"/><text x="232" y="12">2</text><text y="40">Ranh giới</text><rect x="92" y="33" width="132" height="14" rx="2"/><text x="232" y="40">2</text><text y="68">Thành phần</text><rect x="92" y="61" width="132" height="14" rx="2"/><text x="232" y="68">2</text><text y="96">Luồng</text><rect x="92" y="89" width="132" height="14" rx="2"/><text x="232" y="96">2</text><text y="124">Phản hồi</text><rect x="92" y="117" width="132" height="14" rx="2"/><text x="232" y="124">2</text><text y="152">Đòn bẩy</text><rect x="92" y="145" width="132" height="14" rx="2"/><text x="232" y="152">2</text></svg>
+    <figcaption>Số câu hỏi Level 1 cho từng góc nhìn. Chọn một góc nhìn để luyện tập trước.</figcaption>
+  </figure>
+</details>
+<div id="l1" class="stack"></div>
   </section>
 
   <section class="station" id="level-2">
@@ -168,188 +572,465 @@ button:disabled{opacity:.55;cursor:default}
  "slug": "base-harness-repo",
  "title": "Học Harness Repo",
  "heading": "Học base-harness-repo từ con số 0",
- "lead": "Lộ trình này dạy bạn dùng Harness để giao việc cho AI agent và kiểm tra kết quả. Bạn không đọc lý thuyết trước. Bạn trả lời câu hỏi, sai thì tự tìm chỗ sai, rồi mới xem đáp án.",
- "subject": "base-harness-repo, một repository chứa tài liệu và quy tắc cho AI agent",
+ "lead": "Sau lộ trình này, bạn tự giao được một việc sửa tài liệu cho AI agent trong repo và biết chắc kết quả đạt hay chưa. Bạn trả lời câu hỏi trước. Sai thì tự tìm chỗ sai, rồi mới xem đáp án.",
+ "subject": "base-harness-repo, một repository chứa tài liệu, quy tắc và công cụ kiểm tra dành cho AI agent (chương trình AI tự đọc file, sửa file và chạy lệnh)",
  "source": {
   "label": "base-harness-repo",
-  "revision": "49f69a2",
-  "date": "2026-11-28"
+  "revision": "24bd957",
+  "date": "2026-12-25"
  },
  "station1": {
   "learn_first": [
-   "Đường vào: `AGENTS.md` → `INDEX.md` → các file bắt buộc đọc đầu phiên.",
-   "Quyền theo task: hỏi thì chỉ đọc, yêu cầu làm thì được sửa cục bộ, commit và push cần bạn cho phép.",
-   "Vòng cải tiến: record trong `harness-improvements/`, sửa, rồi chạy harness check."
+   "Đường vào: `AGENTS.md` → `docs-harness/INDEX.md` → 7 bước đầu phiên (Session retrieval).",
+   "Quyền theo task: hỏi thì agent chỉ đọc; yêu cầu làm thì agent được sửa cục bộ; commit và push cần bạn cho phép riêng.",
+   "Nơi đặt từng loại nội dung: quy tắc (constraint), kỹ năng (skill), bản ghi (record).",
+   "Vòng cải tiến: tạo record, sửa, chạy harness check, rồi chạy thử ở một phiên mới.",
+   "Bằng chứng: agent phải nói rõ kiểm tra nào đã chạy và kiểm tra nào chưa."
   ],
   "skip": [
-   "Thư mục mẫu `templates/{…}`.",
-   "`layers/`, `HERDR-*.md`, `JEV-AI.md`.",
-   "Lịch sử trong `plans/completed/` và `R&D/`.",
-   "Nội dung từng record cũ, chỉ cần biết chúng tồn tại."
+   "Thư mục mẫu trong `docs-harness/templates/`.",
+   "`HERDR-APP.md`, `HERDR-TUI.md`, `JEV-AI.md`, `agy-instructions/`: chỉ cần khi dùng đúng công cụ đó.",
+   "Lịch sử trong `plans/completed/`, `R&D/` và `research-history/`.",
+   "Các skill chứng minh hình thức (Z3, TLA+, Lean, Rocq).",
+   "Nội dung từng record cũ. Bạn chỉ cần biết chúng nằm ở `harness-improvements/`."
   ],
-  "exercise": "Mở một phiên agent mới trong repo. Hỏi: \"Trước khi làm việc, bạn đã đọc những file nào, theo thứ tự nào, và vì sao?\" Đối chiếu câu trả lời với mục Session retrieval trong `docs-harness/INDEX.md:7`. Chỗ nào lệch là chỗ bạn hiểu hệ thống."
+  "exercise": "Mở một phiên agent mới trong repo. Hỏi: \"Trước khi trả lời, bạn đã đọc những file nào, theo thứ tự nào, và vì sao?\" Đối chiếu câu trả lời với 7 bước ở `docs-harness/INDEX.md:5-39`. Mỗi chỗ lệch cho bạn thấy một bước bị bỏ qua, và bước đó bảo vệ điều gì."
  },
  "level1": [
   {
    "lens": "purpose",
    "keyline": "`docs-harness/` là context của repo dành cho AI agent: nguồn bằng chứng, quy tắc làm việc, kế hoạch, ticket và kiến thức domain.",
-   "analogy": "Giống sổ giao ca của y tá. Người trực ca sau không nhớ gì về ca trước, chỉ có cuốn sổ. Sổ ghi sai hoặc mất thì bệnh nhân vẫn nằm đó, nhưng chăm sóc sẽ lệch.",
+   "analogy": "Giống sổ giao ca của y tá. Người trực ca sau chỉ có cuốn sổ. Mất sổ thì bệnh nhân vẫn nằm đó, nhưng mỗi ca chăm sóc một kiểu.",
    "scenario": "Một đồng nghiệp nói: \"Harness chỉ là đống tài liệu. Xoá đi thì code vẫn chạy, có mất gì đâu.\"",
-   "question": "Harness tồn tại để làm gì? Nếu xoá nó, cái gì sẽ hỏng?",
-   "fallback": "Mỗi phiên agent mới bắt đầu với bao nhiêu trí nhớ về các phiên trước?",
+   "question": "Đồng nghiệp đúng ở điểm nào và sai ở điểm nào? Nếu xoá Harness, cái gì sẽ hỏng?",
+   "fallback": "Một phiên agent mới mở ra sáng mai sẽ biết quy tắc của repo này từ đâu?",
    "points": [
     {
-     "t": "Mỗi phiên agent bắt đầu không nhớ gì. Harness là context mà agent nạp để biết repo, quy tắc và việc đang dở.",
-     "src": "README.md:3-5"
+     "t": "Harness không phải code chạy sản phẩm. Nó là context (thông tin agent nạp vào để làm việc): bằng chứng, quy tắc, kế hoạch, ticket, kiến thức domain.",
+     "src": "README.md:5-7"
     },
     {
-     "t": "Harness giữ hành vi của agent ổn định giữa các phiên: quyền theo task, bằng chứng trước khi báo xong.",
-     "src": "AGENTS.md:3-7"
+     "t": "Mọi phiên, kể cả phiên của worker (agent được giao một phần việc), đều phải nạp context này trước khi làm. Không có nó, mỗi phiên tự đoán.",
+     "src": "AGENTS.md:4-8"
     },
     {
-     "t": "Xoá Harness thì code vẫn chạy, nhưng agent phải tự đoán quyền và quy tắc, nên kết quả mỗi phiên một khác.",
-     "src": "docs-harness/INDEX.md:7-15"
+     "t": "Thứ hỏng đầu tiên là ranh giới quyền: khi nào chỉ được đọc, khi nào được sửa, việc gì phải hỏi bạn.",
+     "src": "docs-harness/harness-constraints/0822-user-authority-operation-gate.md:16-33"
+    }
+   ]
+  },
+  {
+   "lens": "purpose",
+   "keyline": "Chỉ nói đã xong khi có bằng chứng chạy được hoặc quan sát được.",
+   "analogy": "Giống thợ sửa xe trả xe cho khách. \"Tôi thay phanh rồi\" chưa đủ. Phải chạy thử, và nói rõ đã thử trên đường khô hay đường ướt.",
+   "scenario": "Agent báo: \"Đã sửa xong hướng dẫn cài đặt, mọi thứ hoạt động tốt.\" Báo cáo dừng ở đó.",
+   "question": "Theo Harness, báo cáo này thiếu gì? Bạn sẽ hỏi lại agent câu nào?",
+   "fallback": "Từ báo cáo đó, bạn có biết agent đã thử những gì và chưa thử những gì không?",
+   "points": [
+    {
+     "t": "Agent chỉ được nói đạt kết quả khi có bằng chứng chạy được hoặc quan sát được.",
+     "src": "docs-harness/harness-constraints/1120-work-shape-proof-completion.md:78"
+    },
+    {
+     "t": "Báo cáo phải nêu thay đổi, kiểm tra đã chạy, phần chưa kiểm chứng và giới hạn. Không được ngầm coi phần chưa thử là đã đạt.",
+     "src": "docs-harness/harness-constraints/1120-work-shape-proof-completion.md:79-80"
+    },
+    {
+     "t": "Một lệnh chạy thành công hay một điểm số không thay cho kết quả bạn yêu cầu.",
+     "src": "docs-harness/harness-constraints/1120-work-shape-proof-completion.md:75-76"
     }
    ]
   },
   {
    "lens": "boundary",
-   "keyline": "`docs/raw-requirements/` là nguồn sự thật duy nhất của User. Agent đọc, đề xuất, nhưng không tự sửa.",
-   "analogy": "Giống bản hợp đồng khách hàng đã ký. Thợ xây đọc để làm đúng, thấy chỗ lệch thì báo, nhưng không tự sửa hợp đồng.",
-   "scenario": "Bạn nói với agent: \"Sửa luôn file `docs/raw-requirements/skills/improve-harness.json` cho khớp đường dẫn mới nhé.\"",
-   "question": "Agent nên làm gì, và vì sao?",
-   "fallback": "File đó là của ai, và ai được quyền quyết định nội dung của nó?",
+   "keyline": "Một câu hỏi chỉ cho phép đọc. Một yêu cầu làm cho phép sửa cục bộ. Commit và push luôn cần bạn cho phép riêng.",
+   "analogy": "Giống thợ đến nhà bạn. Hỏi \"sao vòi rỉ nước?\" thì thợ xem và trả lời. Bảo \"sửa vòi đi\" thì thợ được mở vòi. Đục tường nhà hàng xóm thì phải hỏi riêng.",
+   "scenario": "Bạn nói: \"Sửa giúp tôi lỗi chính tả trong README.\" Agent sửa xong, chạy kiểm tra link, rồi commit và push luôn \"cho gọn\".",
+   "question": "Việc nào agent được làm, việc nào vượt quyền? Vì sao cùng một task mà ranh giới lại khác nhau?",
+   "fallback": "Trong ba việc sửa file, commit và push, việc nào bạn thật sự đã yêu cầu?",
    "points": [
     {
-     "t": "raw-requirements là của User. Agent không tạo, sửa, đổi tên, di chuyển hay xoá file ở đó, kể cả khi task bảo sửa.",
-     "src": "docs-harness/INDEX.md:119-127"
+     "t": "Câu hỏi, giải thích, review, chẩn đoán và báo cáo tình trạng là việc chỉ đọc.",
+     "src": "docs-harness/harness-constraints/0822-user-authority-operation-gate.md:19-20"
     },
     {
-     "t": "Agent đề xuất thay đổi chính xác trong câu trả lời, và User tự sửa file.",
-     "src": "docs-harness/INDEX.md:127-128"
+     "t": "Yêu cầu sửa hoặc làm cho phép sửa cục bộ trong phạm vi task và chạy kiểm tra thường lệ.",
+     "src": "docs-harness/harness-constraints/0822-user-authority-operation-gate.md:21-25"
     },
     {
-     "t": "Ngoại lệ duy nhất: User viết rõ kết quả chính xác (đoạn text cần ghi, hoặc file cần thêm hay xoá).",
-     "src": "docs-harness/INDEX.md:128-130"
+     "t": "`git add`, commit, push, deploy, gửi tin ra ngoài và xoá dữ liệu cần quyền rõ ràng cho đúng hành động đó và đúng mục tiêu đó.",
+     "src": "docs-harness/harness-constraints/0822-user-authority-operation-gate.md:31-33"
+    },
+    {
+     "t": "Quyền đã cho giữ nguyên trong task qua nhiều lượt. Nhưng một kế hoạch hay một skill không tự tạo ra quyền mới.",
+     "src": "docs-harness/harness-constraints/0822-user-authority-operation-gate.md:34-36"
+    }
+   ],
+   "visual": {
+    "kind": "compare",
+    "caption": "Cùng nói về một file README, ba câu của bạn mở ba mức quyền. Hãy chú ý: mức sau không tự có từ mức trước.",
+    "items": [
+     [
+      "\"Vì sao link này hỏng?\"",
+      "Chỉ đọc. Agent tìm nguyên nhân, trả lời và có thể đề xuất. Không file nào đổi."
+     ],
+     [
+      "\"Sửa link này đi.\"",
+      "Sửa cục bộ. Agent sửa file trong phạm vi task và chạy kiểm tra. Chưa có commit."
+     ],
+     [
+      "\"Commit đi.\"",
+      "Đúng hành động được nêu. Agent commit thay đổi đó. Push vẫn chưa được phép."
+     ]
+    ]
+   }
+  },
+  {
+   "lens": "boundary",
+   "keyline": "`docs/raw-requirements/` thuộc về bạn. Agent đọc và đề xuất; bạn là người sửa.",
+   "analogy": "Giống bản hợp đồng khách hàng đã ký. Thợ xây đọc để làm đúng, thấy chỗ lệch thì báo, nhưng không tự sửa hợp đồng.",
+   "scenario": "Bạn nói với agent: \"Sửa luôn file `docs/raw-requirements/skills/improve-harness.json` cho khớp với code nhé.\"",
+   "question": "Agent nên làm gì, và vì sao? Câu nói của bạn cần khác đi thế nào để agent được sửa file đó?",
+   "fallback": "Từ câu \"cho khớp\", hai người khác nhau có viết ra cùng một đoạn text không?",
+   "points": [
+    {
+     "t": "Thư mục này là nguồn sự thật duy nhất về điều bạn muốn. Agent không tạo, sửa, đổi tên hay xoá gì ở đó, kể cả khi task bảo cải tiến Harness.",
+     "src": "docs/raw-requirements/README.md:4-7"
+    },
+    {
+     "t": "Agent đề xuất thay đổi chính xác trong câu trả lời, và bạn tự sửa file.",
+     "src": "docs/raw-requirements/README.md:7-9"
+    },
+    {
+     "t": "Ngoại lệ duy nhất: bạn nêu đúng kết quả cần có, như đoạn text cần ghi hoặc file cần thêm, đổi tên hay xoá. Câu \"làm cho khớp\" chưa đủ chính xác.",
+     "src": "docs/raw-requirements/README.md:9-11"
     }
    ]
   },
   {
    "lens": "parts",
-   "keyline": "Harness có 4 khối: điểm vào (`AGENTS.md`, `INDEX.md`), luật (constraints), kỹ năng (`.agents/skills`) và bản ghi (`harness-improvements/`, `plans/`, `tickets/`, `domain/`).",
-   "analogy": "Giống một bệnh viện: quầy tiếp đón, nội quy, quy trình từng chuyên khoa, và hồ sơ bệnh án.",
-   "scenario": "Bạn muốn agent luôn kiểm tra một quy tắc dự án ở mọi phiên. Một người mới đề xuất viết quy tắc đó vào cuối file `SKILL.md` của skill rnd.",
-   "question": "Đặt quy tắc ở đó có ổn không? Nên đặt ở khối nào, và vì sao?",
-   "fallback": "Một skill được đọc vào lúc nào: mọi phiên, hay chỉ khi nó được gọi?",
+   "keyline": "Hỏi \"nội dung này cần được đọc khi nào?\" trước khi hỏi \"đặt nó ở đâu?\".",
+   "analogy": "Giống bệnh viện. Nội quy treo ở cổng cho mọi người. Quy trình mổ nằm trong phòng mổ. Hồ sơ bệnh án nằm trong kho, chỉ mở khi cần.",
+   "scenario": "Bạn muốn agent luôn theo một quy tắc của dự án ở mọi phiên. Một người mới đề xuất viết quy tắc đó vào cuối `SKILL.md` của skill `rnd`.",
+   "question": "Đặt ở đó có ổn không? Nên đặt ở đâu, và vì sao?",
+   "fallback": "Trong một phiên chỉ sửa lỗi chính tả, agent có mở skill `rnd` không?",
    "points": [
     {
-     "t": "Skill chỉ được nạp khi được gọi, nên quy tắc trong skill không chạy ở mọi phiên.",
-     "src": ".agents/skills/writing-for-agents/SKILL.md:12"
+     "t": "Phần thân của skill nằm sau một pointer (dòng mô tả trỏ tới nó). Agent chỉ mở khi pointer khớp với việc đang làm, nên quy tắc trong đó không có mặt ở mọi phiên.",
+     "src": ".agents/skills/writing-for-agents/SKILL.md:12-14"
     },
     {
-     "t": "Quy tắc cho mọi phiên thuộc `project-constraints/`, vì INDEX bắt đọc mọi file ở đó trước khi làm task.",
-     "src": "docs-harness/INDEX.md:40-44"
+     "t": "Quy tắc cho mọi phiên thuộc `docs-harness/project-constraints/`. Đầu mỗi phiên, agent đọc mọi file Markdown ở đó.",
+     "src": "docs-harness/project-constraints/README.md:8-11"
     },
     {
-     "t": "Thay đổi Harness đi qua improve-harness và có một record.",
-     "src": ".agents/skills/improve-harness/SKILL.md:22-24"
+     "t": "Chỉ dùng skill khi quy trình của nó hợp với việc đang làm.",
+     "src": "README.md:79-81"
+    },
+    {
+     "t": "Thay đổi Harness đi qua skill `improve-harness` và có một record trong `harness-improvements/`.",
+     "src": ".agents/skills/improve-harness/SKILL.md:65-67"
+    }
+   ],
+   "visual": {
+    "kind": "compare",
+    "caption": "Bốn nơi đặt nội dung, so theo một câu hỏi: khi nào agent đọc nó?",
+    "items": [
+     [
+      "`AGENTS.md`",
+      "Đầu mọi phiên. Rất ngắn, chủ yếu chỉ đường tới `INDEX.md`."
+     ],
+     [
+      "`project-constraints/`",
+      "Đầu mọi phiên. Quy tắc của dự án mà bạn đã duyệt. Đây là chỗ cho quy tắc trong tình huống trên."
+     ],
+     [
+      "`.agents/skills/`",
+      "Khi việc đang làm khớp với mô tả của skill. Dành cho quy trình của một loại việc."
+     ],
+     [
+      "`harness-improvements/`",
+      "Khi cần tra lại hoặc làm tiếp một cải tiến. Đây là bản ghi, không phải quy tắc."
+     ]
+    ]
+   }
+  },
+  {
+   "lens": "parts",
+   "keyline": "Một bản nháp chỉ thành quy tắc khi bạn duyệt nó, bằng cách chuyển file sang thư mục khác.",
+   "analogy": "Giống dự thảo nội quy đang dán ở phòng họp. Ai cũng đọc được, nhưng chưa ai phải theo.",
+   "scenario": "Agent tìm thấy file `proposed-constraints/1210-commit-on-main.md`, trong đó ghi quy tắc commit trên nhánh main. Agent nói: \"Repo đã có quy tắc này, tôi sẽ làm theo.\"",
+   "question": "Agent sai ở đâu? Điều gì phải xảy ra thì quy tắc đó mới có hiệu lực?",
+   "fallback": "Ai là người quyết định một bản nháp trở thành quy tắc, và người đó đã quyết định chưa?",
+   "points": [
+    {
+     "t": "File trong `proposed-constraints/` là bản nháp chờ bạn duyệt. Không phiên nào đọc thư mục này lúc bắt đầu, và không agent nào áp dụng nó.",
+     "src": "docs-harness/proposed-constraints/README.md:3-5"
+    },
+    {
+     "t": "Bạn duyệt bằng cách chuyển file sang `project-constraints/`, hoặc nhờ agent chuyển.",
+     "src": "docs-harness/proposed-constraints/README.md:11-13"
+    },
+    {
+     "t": "Sau khi được chuyển, file có hiệu lực ngay, kể cả khi bên trong vẫn ghi `proposed`.",
+     "src": "docs-harness/project-constraints/README.md:11-13"
     }
    ]
   },
   {
    "lens": "flow",
-   "keyline": "Thứ tự nạp: `AGENTS.md` → `INDEX.md` → task authority và session role → harness check nhanh → persona → layers → project-constraints → chỉ phần liên quan đến task.",
-   "analogy": "Giống phi công đọc checklist trước khi cất cánh. Bỏ một bước thì máy bay vẫn bay được, cho đến lúc không bay được nữa.",
-   "scenario": "Một agent mở thẳng `.agents/skills/rnd/SKILL.md` và bắt đầu nghiên cứu ngay, chưa đọc INDEX.",
-   "question": "Điều gì có thể sai trong phiên đó?",
-   "fallback": "Agent biết mình được phép commit hay push nhờ đọc file nào?",
+   "keyline": "Mọi phiên chạy đủ 7 bước theo thứ tự trước khi làm task, kể cả khi chỉ tra cứu.",
+   "analogy": "Giống phi công đọc checklist trước khi cất cánh. Chuyến bay ngắn cũng đọc đủ.",
+   "scenario": "Bạn hỏi một câu ngắn: \"Skill `rnd` dùng để làm gì?\" Agent mở thẳng `.agents/skills/rnd/SKILL.md` rồi trả lời, chưa đọc `INDEX.md`. Agent giải thích: \"Câu hỏi nhỏ, đọc hết thì tốn token.\"",
+   "question": "Lý do đó có được chấp nhận không? Phiên này có thể sai ở đâu, nhất là khi lượt sau bạn giao việc sửa file?",
+   "fallback": "Nếu lượt sau bạn bảo \"sửa luôn đi\", agent đã biết ranh giới quyền và quy tắc dự án chưa?",
    "points": [
     {
-     "t": "AGENTS.md bắt đọc INDEX và hoàn tất session retrieval trước mọi việc.",
-     "src": "AGENTS.md:3-6"
+     "t": "`AGENTS.md` bắt chạy mọi bước trước lệnh hay câu trả lời đầu tiên, bất kể yêu cầu lớn hay nhỏ. Câu hỏi một dòng cũng vậy.",
+     "src": "AGENTS.md:4-8"
     },
     {
-     "t": "Bỏ qua task authority thì agent không biết ranh giới: có thể sửa khi chỉ được hỏi, hoặc commit/push khi chưa được phép.",
-     "src": "docs-harness/harness-constraints/0822-user-authority-operation-gate.md:19-24"
+     "t": "Bước 1 là quyền theo task và vai trò phiên. Bỏ qua thì agent không biết mình được làm tới đâu.",
+     "src": "docs-harness/INDEX.md:12-13"
     },
     {
-     "t": "Bỏ qua project-constraints và harness check thì agent làm việc với luật thiếu và không biết repo đang lệch route.",
-     "src": "docs-harness/INDEX.md:18-44"
+     "t": "Bước 2 chạy harness check nhanh. Lệnh này báo chỗ lệch và liệt kê file cần đọc cho đúng model và công việc.",
+     "src": "docs-harness/INDEX.md:14-25"
+    },
+    {
+     "t": "Bước 3 đến 7 nạp phong cách trả lời, lớp bổ sung theo model, hướng dẫn nền tảng, quy tắc dự án, và chỉ metadata (thông tin tóm tắt) của plan và ticket đang mở.",
+     "src": "docs-harness/INDEX.md:26-39"
     }
-   ]
+   ],
+   "visual": {
+    "kind": "flow",
+    "caption": "Đường đi của một phiên trước khi trả lời câu đầu tiên. Bấm từng bước và tự hỏi: bỏ bước này thì phiên thiếu gì?",
+    "items": [
+     [
+      "`AGENTS.md`",
+      "Cửa vào. Nó bảo agent đọc `INDEX.md` và chạy đủ các bước đầu phiên."
+     ],
+     [
+      "Quyền và vai trò",
+      "Agent biết khi nào chỉ đọc, khi nào được sửa, và mình là phiên chính hay worker."
+     ],
+     [
+      "Harness check nhanh",
+      "Lệnh `harness_check.py --quick --session` báo chỗ lệch và đưa danh sách file cần đọc."
+     ],
+     [
+      "Phong cách, lớp, nền tảng",
+      "`PERSONA.md` chỉ áp dụng cho chat. Sau đó là phần bổ sung theo model và hướng dẫn của nền tảng."
+     ],
+     [
+      "Quy tắc dự án",
+      "Đọc mọi file trong `project-constraints/`, kể cả file chưa có trong mục lục."
+     ],
+     [
+      "Plan và ticket đang mở",
+      "Chỉ đọc metadata như ID, tiêu đề, trạng thái. Nội dung đầy đủ chỉ mở khi task cần."
+     ]
+    ]
+   }
+  },
+  {
+   "lens": "flow",
+   "keyline": "Mặc định đi từ mục lục xuống. Khi bằng chứng thiếu hoặc mâu thuẫn, tìm ngược từ nguồn lên.",
+   "analogy": "Giống tra sách: mở mục lục trước. Mục lục chỉ sai trang thì lật tìm trong nội dung. Hai cuốn nói ngược nhau thì hỏi người có quyền quyết định.",
+   "scenario": "Agent cần mức phí của một giao dịch. Mục lục dẫn tới bản tóm tắt ghi 2%. Bảng trong tài liệu gốc mà bản tóm tắt trỏ tới lại ghi 3%. Agent chọn 2% vì \"đó là chỗ mục lục chỉ tới\".",
+   "question": "Agent nên làm gì tiếp theo? Khi nào thì được dừng tìm, và khi nào phải hỏi bạn?",
+   "fallback": "Mục lục cho biết file nằm ở đâu. Nó có cho biết nội dung file còn đúng không?",
+   "points": [
+    {
+     "t": "Top-Down là mặc định: chọn tài liệu theo mục đích qua mục lục và metadata, rồi chỉ đi theo liên kết mà task cần.",
+     "src": "docs-harness/INDEX.md:100-102"
+    },
+    {
+     "t": "Bottom-Up khi thiếu đường dẫn, hoặc bằng chứng cũ, mâu thuẫn, chưa đủ. Với hai con số lệch nhau thì mở dòng gốc, kiểm tra đơn vị và bản sửa đổi.",
+     "src": "docs-harness/INDEX.md:104-109"
+    },
+    {
+     "t": "Dừng khi bằng chứng trả lời được câu hỏi, hoặc đã xem hết nguồn được phép. Còn thiếu một quyết định thì hỏi bạn trước khi làm.",
+     "src": "docs-harness/INDEX.md:111-113"
+    }
+   ],
+   "visual": {
+    "kind": "simulate",
+    "caption": "Kéo thanh trượt để đổi tình trạng bằng chứng. Trước mỗi lần kéo, hãy đoán agent sẽ làm gì. Đây là mô hình đơn giản: mỗi lần chỉ có một tình trạng.",
+    "items": [
+     [
+      "Bản tóm tắt đủ và khớp nguồn",
+      "Trả lời rồi dừng. Không cần tìm thêm (Top-Down)."
+     ],
+     [
+      "Mục lục không có đường dẫn",
+      "Tìm trực tiếp theo mã lỗi, tên hàm hoặc mã yêu cầu (Bottom-Up)."
+     ],
+     [
+      "Tóm tắt ghi 2%, bảng gốc ghi 3%",
+      "Mở dòng gốc, kiểm tra đơn vị và ghi chú sửa đổi."
+     ],
+     [
+      "Đã xem hết nguồn mà vẫn lệch",
+      "Nêu cả hai nguồn và hỏi bạn trước khi áp dụng một mức phí."
+     ]
+    ]
+   }
   },
   {
    "lens": "feedback",
-   "keyline": "Mỗi cải tiến có một record. Chỉ khi chạy lại ở phiên mới mới được ghi completed; chưa chạy lại thì record ở trạng thái active.",
-   "analogy": "Giống đội bảo trì máy bay: mọi lần sửa đều ghi sổ, và phải bay thử mới được đóng phiếu.",
-   "scenario": "Bạn vừa sửa một skill. Harness check báo `RESULT: clean`. Bạn muốn ghi `STATUS: completed` vào record ngay.",
-   "question": "Có nên ghi completed ngay không? Harness check chứng minh được gì, và không chứng minh được gì?",
-   "fallback": "Harness check đọc file, hay quan sát agent làm việc?",
+   "keyline": "Kiểm tra cấu trúc và kiểm tra hành vi là hai việc khác nhau. Sạch ở việc này không nói gì về việc kia.",
+   "analogy": "Giống bảo trì máy bay. Đủ ốc và đúng giấy tờ là một chuyện. Phải bay thử thì mới biết máy bay bay được.",
+   "scenario": "Bạn vừa sửa câu chữ của một skill để agent bớt hỏi thừa. Harness check báo `RESULT: clean`. Bạn muốn đóng record với `STATUS: completed` ngay.",
+   "question": "Có nên đóng ngay không? Harness check đã cho biết gì, và còn thiếu bằng chứng gì?",
+   "fallback": "Lúc chạy harness check, có agent nào dùng thử skill bạn vừa sửa không?",
    "points": [
     {
-     "t": "Harness check chỉ chứng minh cấu trúc khớp: route, ID, link, folder tree, mirror skill.",
-     "src": ".agents/skills/harness-check/SKILL.md:66-67"
+     "t": "Agent tự kiểm tra cấu trúc, route, metadata, link và diff. Bằng chứng hành vi phải báo cáo riêng.",
+     "src": "README.md:83-84"
     },
     {
-     "t": "Hiệu quả hành vi cần chạy lại ở một phiên agent mới. Chưa chạy lại thì giữ active với ghi chú pending fresh rerun.",
-     "src": ".agents/skills/improve-harness/SKILL.md:72-94"
+     "t": "Muốn nói agent làm tốt hơn thì cần bằng chứng về hành vi.",
+     "src": "docs-harness/harness-constraints/1120-work-shape-proof-completion.md:78-80"
     },
     {
-     "t": "Có một vòng phản hồi khác: User yêu cầu cùng một việc lần thứ hai thì agent hỏi có biến nó thành rule không.",
-     "src": "AGENTS.md:10-16"
+     "t": "Hãy cho một phiên agent mới làm một việc tương đương, với tiêu chí đặt ra từ trước.",
+     "src": ".agents/skills/improve-harness/SKILL.md:150-154"
+    },
+    {
+     "t": "Chưa chạy thử được thì giữ record ở `active`, ghi rõ bằng chứng còn thiếu và việc cần thử tiếp.",
+     "src": ".agents/skills/improve-harness/SKILL.md:178-180"
+    }
+   ],
+   "visual": {
+    "kind": "flow",
+    "caption": "Vòng cải tiến Harness. Chú ý bước 4 và bước 5: bước 4 xem file có khớp không, bước 5 xem agent có làm khác đi không.",
+    "items": [
+     [
+      "Có vướng mắc thật",
+      "Bạn yêu cầu cải tiến, dựa trên một vướng mắc đã quan sát được."
+     ],
+     [
+      "Tạo record",
+      "Ghi mục tiêu, lý do và hiện trạng vào `harness-improvements/` trước khi sửa."
+     ],
+     [
+      "Sửa đúng chỗ",
+      "Sửa file đang giữ quy tắc đó và những chỗ dùng trực tiếp nó."
+     ],
+     [
+      "Harness check",
+      "Kiểm tra cấu trúc: route, ID, metadata, link."
+     ],
+     [
+      "Chạy thử phiên mới",
+      "Một agent mới làm một việc tương đương. Đây là bằng chứng hành vi."
+     ],
+     [
+      "Quyết định",
+      "Giữ, sửa tiếp hoặc bỏ. Thử lộ ra lỗi thì sửa và thử lại đúng trường hợp đó."
+     ]
+    ]
+   }
+  },
+  {
+   "lens": "feedback",
+   "keyline": "Code cho biết hệ thống đang làm gì. Chỉ bạn mới xác nhận hệ thống nên làm gì.",
+   "analogy": "Giống bản đồ vẽ tay. Người đi trước ghi \"có lẽ có cầu ở đây\". Chỉ sau khi người có trách nhiệm xác nhận thì mới in đậm. Đường đổi thì phải kiểm tra lại.",
+   "scenario": "Agent đọc code thấy đơn trên 5 triệu được giảm 10%. Agent ghi vào `docs-harness/domain/`: `[CONFIRMED] Chính sách giảm giá là 10%`. Một tháng sau, code đổi thành 8%.",
+   "question": "Agent sai ở chỗ nào ngay từ lần ghi đầu? Khi code đổi, ghi chép này cần được xử lý thế nào?",
+   "fallback": "Nếu con số 10% trong code là một lỗi, thì ghi chép `[CONFIRMED]` đó đang nói điều gì?",
+   "points": [
+    {
+     "t": "Kiến thức mới quan sát được bắt đầu là `[UNCERTAIN]`. Chỉ khi bạn xác nhận rõ thì mới thành `[CONFIRMED]`.",
+     "src": "docs-harness/domain/README.md:26-27"
+    },
+    {
+     "t": "Phải tách điều code đang làm khỏi chính sách đã được chấp nhận.",
+     "src": "docs-harness/domain/README.md:27-28"
+    },
+    {
+     "t": "Khi logic, dữ liệu hay contract (giao kèo giữa các phần) đổi, agent kiểm tra lại các ghi chép liên quan.",
+     "src": "docs-harness/domain/README.md:47-50"
+    },
+    {
+     "t": "Ghi chép bị mâu thuẫn thì đánh dấu `STALE` (đã cũ) và `needs-review`. Nội dung `[CONFIRMED]` giữ nguyên cho tới khi bạn cho phép đổi.",
+     "src": "docs-harness/domain/README.md:57-61"
     }
    ]
   },
   {
    "lens": "leverage",
-   "keyline": "Một dòng mô tả (pointer) quyết định khi nào agent với tới cả một tài liệu. Sửa câu chữ của pointer trước, sửa nội dung sau.",
-   "analogy": "Giống tấm biển chỉ đường ở ngã ba. Sửa một tấm biển thì đổi hướng cả dòng xe, không cần sửa con đường.",
-   "scenario": "Một skill viết rất kỹ, nhưng agent gần như không bao giờ dùng nó.",
-   "question": "Bạn sửa chỗ nào trước: thân `SKILL.md`, hay chỗ khác? Vì sao chỗ đó có tác động lớn?",
-   "fallback": "Phần nào của một skill nằm trong context của agent ở mọi lượt, kể cả khi skill chưa được gọi?",
+   "keyline": "Câu chữ của pointer, không phải tài liệu mà nó trỏ tới, quyết định khi nào agent tìm đến.",
+   "analogy": "Giống tấm biển ở ngã ba. Sửa một tấm biển thì đổi hướng cả dòng xe, không cần làm lại con đường.",
+   "scenario": "Một skill viết rất kỹ, dài 200 dòng, nhưng agent gần như không bao giờ dùng nó. Tác giả định viết thêm 50 dòng cho rõ hơn.",
+   "question": "Bạn khuyên sửa chỗ nào trước? Vì sao một dòng ở đó có tác động hơn 50 dòng kia?",
+   "fallback": "Khi agent chưa mở skill, nó đang nhìn thấy phần nào của skill đó?",
    "points": [
     {
-     "t": "Description trong frontmatter là pointer, luôn nằm trong context. Câu chữ của nó quyết định skill có được gọi hay không.",
-     "src": ".agents/skills/writing-for-agents/SKILL.md:10-12"
-    },
-    {
-     "t": "Sửa câu chữ của pointer trước. Chỉ đưa nội dung vào inline khi sửa câu chữ không đủ.",
+     "t": "Mô tả của skill là một context pointer (dòng nằm sẵn trong context, chỉ tới tài liệu bên ngoài). Câu chữ của nó quyết định khi nào agent mở tài liệu.",
      "src": ".agents/skills/writing-for-agents/SKILL.md:12"
     },
     {
-     "t": "Mỗi từ của pointer tốn context ở mọi lượt, nên pointer cần ngắn và sắc: một trigger cho mỗi nhánh.",
+     "t": "Làm sắc câu chữ trước. Chỉ đưa nội dung vào thẳng context khi cách đó không đủ.",
+     "src": ".agents/skills/writing-for-agents/SKILL.md:12"
+    },
+    {
+     "t": "Pointer tốn context ở mọi lượt, nên phải ngắn: đặt từ quan trọng lên đầu, mỗi trường hợp một dấu hiệu gọi.",
      "src": ".agents/skills/writing-for-agents/SKILL.md:14-18"
+    }
+   ]
+  },
+  {
+   "lens": "leverage",
+   "keyline": "Nếu cùng đầu vào và cùng quy tắc luôn cho cùng kết luận, hãy để công cụ kiểm tra.",
+   "analogy": "Giống gờ giảm tốc và biển \"đi chậm\". Biển thì người ta có thể quên nhìn. Gờ thì xe nào đi qua cũng phải chậm.",
+   "scenario": "Agent nhiều lần đặt tên file record sai mẫu. Một người đề xuất thêm dòng in đậm vào tài liệu: \"LUÔN đặt tên đúng mẫu!!!\"",
+   "question": "Có cách nào tác động mạnh hơn không? Loại lỗi nào hợp với cách đó, loại nào thì không?",
+   "fallback": "Một người chưa biết gì về dự án có kiểm tra được tên file đúng mẫu hay không, chỉ bằng cách nhìn?",
+   "points": [
+    {
+     "t": "Với lỗi máy móc như mẫu cố định, quy tắc đặt tên hay vị trí file, hãy đề xuất một phép kiểm tra trong script có sẵn trước khi viết thêm quy tắc.",
+     "src": ".agents/skills/improve-harness/SKILL.md:59-61"
+    },
+    {
+     "t": "Công cụ áp dụng cùng tiêu chí ở mọi lần chạy, kể cả khi đổi agent, và chỉ trả về kết luận ngắn nên đỡ tốn token.",
+     "src": "docs/PHILOSOPHY.md:41-47"
+    },
+    {
+     "t": "Công cụ không đoán được ý định. Khi một thư mục biến mất, nó chỉ ra đường dẫn lệch; còn bạn muốn đổi tên hay xoá nhầm thì agent phải xem Git và hỏi bạn.",
+     "src": "docs/PHILOSOPHY.md:57-63"
     }
    ]
   }
  ],
  "level2": [
   {
-   "q": "Bạn hỏi agent: \"Giải thích vì sao test này fail.\" Agent được phép làm gì?",
-   "src": "docs-harness/harness-constraints/0822-user-authority-operation-gate.md:19-20",
-   "right": 1,
+   "q": "Bạn bảo agent: \"Sửa hàm tính phí và kiểm tra giúp tôi.\" Repo chưa có test cho hàm này. Agent có được viết unit test mới không?",
+   "src": "docs-harness/project-constraints/1115-unit-test-authority.md:16-18",
+   "right": 2,
    "opts": [
     [
-     "Sửa code cho test pass luôn, vì như vậy nhanh hơn.",
-     "Bạn chưa phân biệt câu hỏi với yêu cầu làm. Câu hỏi chỉ cho phép đọc."
+     "Có, vì \"kiểm tra\" nghĩa là viết test.",
+     "Bạn đang nhầm chạy kiểm tra với viết test. Repo này coi viết unit test là việc cần quyền riêng."
     ],
     [
-     "Chỉ đọc, chạy kiểm tra không ghi gì, rồi giải thích. Không sửa file.",
+     "Có, vì sửa code thì luôn phải kèm test.",
+     "Bạn đang mang thói quen từ dự án khác vào. Bạn chưa biết quy tắc của dự án có thể thu hẹp quyền chung."
+    ],
+    [
+     "Chưa. Agent dùng cách kiểm tra khác, và xin phép nếu thật sự cần test mới.",
      ""
     ],
     [
-     "Sửa code rồi commit, để bạn đỡ phải làm.",
-     "Bạn chưa biết commit và push có ranh giới riêng, luôn cần bạn cho phép."
-    ],
-    [
-     "Cài thêm dependency để chạy thử cho chắc.",
-     "Bạn chưa biết cài dependency luôn cần quyền riêng, kể cả khi task là sửa code."
+     "Không, và cũng không được chạy test có sẵn.",
+     "Bạn chưa phân biệt viết test với chạy test. Chạy test có sẵn là kiểm tra thường lệ."
     ]
    ]
   },
   {
    "q": "Harness check báo `RESULT: clean`. Điều đó chứng minh gì?",
-   "src": ".agents/skills/harness-check/SKILL.md:66-67",
+   "src": "README.md:83-84",
    "right": 1,
    "opts": [
     [
@@ -357,73 +1038,73 @@ button:disabled{opacity:.55;cursor:default}
      "Bạn đang nhầm kiểm tra cấu trúc với kiểm tra hành vi."
     ],
     [
-     "Route, ID, link, folder tree và bản mirror của skill khớp nhau.",
+     "Cấu trúc khớp: các mục như route, metadata và link không bị lệch.",
      ""
     ],
     [
      "Agent đã tuân thủ mọi quy tắc trong phiên.",
-     "Bạn đang nghĩ check quan sát agent. Nó chỉ đọc file."
+     "Bạn đang nghĩ công cụ này quan sát agent. Nó chỉ đọc file."
     ],
     [
-     "Repo đã sẵn sàng để push.",
-     "Bạn chưa biết push luôn cần bạn cho phép, dù check sạch."
+     "Thay đổi đã sẵn sàng để push.",
+     "Bạn chưa biết push luôn cần bạn cho phép, dù kết quả kiểm tra sạch."
     ]
    ]
   },
   {
    "q": "Bạn sửa `.agents/skills/rnd/SKILL.md`. Cần làm gì thêm để Claude Code thấy bản mới?",
-   "src": ".agents/skills/harness-check/SKILL.md:67",
-   "right": 2,
+   "src": "docs/tools/claude/README.md:378-382",
+   "right": 3,
    "opts": [
     [
      "Không cần gì, Claude Code đọc thẳng `.agents/skills`.",
-     "Bạn chưa biết Claude Code đọc `.claude/skills`, một bản sao của `.agents/skills`."
+     "Bạn chưa biết Claude Code nạp skill của dự án từ `.claude/skills`."
     ],
     [
      "Khởi động lại máy.",
      "Bạn đang đoán theo thói quen. Vấn đề nằm ở thư mục, không ở tiến trình."
     ],
     [
-     "Copy sang `.claude/skills` để hai thư mục giống hệt nhau.",
-     ""
+     "Thêm một dòng về skill vào `AGENTS.md`.",
+     "Bạn đang nhầm bản sao với chỉ đường. `AGENTS.md` không liệt kê skill."
     ],
     [
-     "Thêm một dòng nói về skill vào `AGENTS.md`.",
-     "Bạn đang nhầm mirror với routing. AGENTS.md không liệt kê skill."
+     "Chép sang `.claude/skills` để hai bản giống nhau.",
+     ""
     ]
    ]
   },
   {
    "q": "Trong một phiên, bạn yêu cầu agent cùng một việc lần thứ hai. Theo `AGENTS.md`, agent làm gì?",
-   "src": "AGENTS.md:10-16",
-   "right": 1,
+   "src": "AGENTS.md:13-19",
+   "right": 0,
    "opts": [
     [
-     "Làm luôn, không nói gì thêm.",
-     "Bạn chưa biết vòng phản hồi biến yêu cầu lặp lại thành rule."
-    ],
-    [
-     "Hỏi bạn có muốn thêm việc đó thành rule trong `AGENTS.md` không.",
+     "Làm việc đó, rồi hỏi bạn có muốn thêm nó thành quy tắc không.",
      ""
     ],
     [
-     "Tự ghi rule vào `AGENTS.md`.",
-     "Bạn chưa thấy rằng agent phải hỏi trước; sau khi bạn đồng ý mới viết qua improve-harness."
+     "Làm luôn, không nói gì thêm.",
+     "Bạn chưa thấy vòng phản hồi: yêu cầu lặp lại là dấu hiệu nên có quy tắc."
+    ],
+    [
+     "Tự ghi quy tắc vào `AGENTS.md`.",
+     "Bạn chưa biết agent phải hỏi trước. Chỉ khi bạn đồng ý thì mới viết, và viết qua `improve-harness`."
     ],
     [
      "Từ chối vì yêu cầu bị trùng.",
-     "Bạn đang hiểu \"lặp lại\" là lỗi. Ở đây lặp lại là tín hiệu để cải tiến."
+     "Bạn đang hiểu \"lặp lại\" là lỗi. Ở đây nó là tín hiệu để cải tiến."
     ]
    ]
   },
   {
-   "q": "Khi nào agent tạo record cải tiến trong `harness-improvements/`?",
-   "src": ".agents/skills/improve-harness/SKILL.md:22-24",
+   "q": "Khi nào agent tạo record cho một cải tiến Harness đã được bạn cho phép?",
+   "src": ".agents/skills/improve-harness/SKILL.md:65-67",
    "right": 1,
    "opts": [
     [
-     "Sau khi sửa xong, nếu còn nhớ.",
-     "Bạn chưa biết record ghi baseline, nên phải có trước khi sửa."
+     "Sau khi sửa xong, nếu thay đổi có tác dụng.",
+     "Bạn chưa biết record ghi hiện trạng ban đầu, nên phải có trước khi sửa."
     ],
     [
      "Trước khi sửa, kể cả với thay đổi nhỏ trong một phiên.",
@@ -435,50 +1116,50 @@ button:disabled{opacity:.55;cursor:default}
     ],
     [
      "Chỉ khi bạn yêu cầu viết record.",
-     "Bạn chưa biết yêu cầu cải tiến đã bao gồm record của nó."
+     "Bạn chưa biết yêu cầu cải tiến đã bao gồm luôn record của nó."
     ]
    ]
   }
  ],
  "plan": {
-  "context": "AGENTS.md; docs-harness/INDEX.md (session retrieval, routing); constraint task authority 0822; project-constraints/; .agents/skills (mirror sang .claude/skills); skill improve-harness và record trong harness-improvements/; harness check (python -I .agents/skills/harness-check/scripts/harness_check.py --quick); docs/raw-requirements/ (của User, agent không sửa).",
+  "context": "AGENTS.md; docs-harness/INDEX.md (7 bước Session retrieval, routing Top-Down và Bottom-Up); quyền theo task trong harness-constraints/0822; bằng chứng và hoàn tất trong harness-constraints/1120-work-shape-proof-completion.md; project-constraints/ (quy tắc đã duyệt) và proposed-constraints/ (bản nháp, chưa áp dụng); .agents/skills (bản sao ở .claude/skills); skill improve-harness và record trong harness-improvements/; harness check: python -I .agents/skills/harness-check/scripts/harness_check.py --quick; docs/raw-requirements/ (của User, agent không sửa); docs/PHILOSOPHY.md.",
   "goal": "Tự giao một việc sửa tài liệu cho agent trong repo này và kiểm tra được kết quả",
   "time": "7 ngày, 45 phút mỗi ngày",
   "known": "Dùng được git và terminal, chưa dùng Claude Code",
   "sample": [
    {
-    "task": "Đọc `AGENTS.md` và mục Session retrieval trong `INDEX.md`. Vẽ thứ tự nạp ra giấy.",
-    "criterion": "Bạn kể lại được thứ tự nạp mà không nhìn tài liệu.",
-    "avoid": "Đọc các skill."
+    "task": "Đọc `AGENTS.md` và mục Session retrieval trong `docs-harness/INDEX.md`. Vẽ 7 bước ra giấy.",
+    "criterion": "Bạn kể lại được 7 bước và lý do của ít nhất 4 bước mà không nhìn tài liệu.",
+    "avoid": "Mở các skill."
    },
    {
-    "task": "Đọc constraint task authority (0822). Viết 5 câu yêu cầu và phân loại: hỏi, làm, hay cần cho phép riêng.",
-    "criterion": "Cả 5 câu phân loại khớp với constraint.",
+    "task": "Đọc constraint 0822 về quyền. Viết 6 câu yêu cầu và xếp loại: chỉ đọc, sửa cục bộ, hay cần cho phép riêng.",
+    "criterion": "Mỗi câu bạn chỉ ra được dòng trong 0822 làm căn cứ.",
     "avoid": "Đọc lịch sử `plans/completed/`."
    },
    {
-    "task": "Làm bài tập duy nhất ở Trạm 1: hỏi một phiên mới nó đã đọc gì.",
-    "criterion": "Bạn chỉ ra được ít nhất một chỗ agent đọc đúng hoặc sai so với INDEX.",
+    "task": "Làm bài tập ở Trạm 1: hỏi một phiên mới xem nó đã đọc gì.",
+    "criterion": "Bạn đối chiếu đủ 7 bước và ghi lại từng chỗ khớp hoặc lệch.",
     "avoid": "Sửa bất kỳ file nào."
    },
    {
-    "task": "Chạy harness check bản `--quick` và đọc từng loại drift trong `SKILL.md` của harness-check.",
-    "criterion": "Bạn giải thích được `RESULT: clean` nghĩa là gì và không nghĩa là gì.",
+    "task": "Chạy harness check với `--quick`. Đọc từng dòng kết quả và phần ghi \"rule:\" ở cuối dòng.",
+    "criterion": "Bạn nói được `RESULT: clean` cho biết gì và không cho biết gì.",
     "avoid": "Sửa `harness_check.py`."
    },
    {
-    "task": "Đọc improve-harness và mở 2 record trong `harness-improvements/`.",
-    "criterion": "Bạn chỉ ra được Objective, Purposes và STATUS của mỗi record.",
+    "task": "Đọc hai mục đầu của skill `improve-harness`, rồi mở 2 record trong `harness-improvements/`.",
+    "criterion": "Với mỗi record, bạn chỉ ra mục tiêu, lý do, trạng thái và phần chưa kiểm chứng.",
     "avoid": "Đọc hết các record."
    },
    {
-    "task": "Giao cho agent một việc sửa tài liệu nhỏ qua improve-harness.",
-    "criterion": "Có record mới, check clean, và bạn chưa cho commit.",
-    "avoid": "Cho phép push."
+    "task": "Giao cho agent một cải tiến nhỏ trong tài liệu Harness, qua `improve-harness`. Dặn rõ là chưa commit.",
+    "criterion": "Có record mới, harness check sạch, và Git chưa có commit mới.",
+    "avoid": "Cho phép commit hoặc push."
    },
    {
-    "task": "Đọc diff của ngày 6 và tự viết đánh giá: agent đã đi đúng luồng chưa.",
-    "criterion": "Bạn quyết định được commit hay sửa tiếp, kèm lý do.",
+    "task": "Đọc diff và báo cáo của ngày 6. Viết đánh giá: agent có theo đúng quyền, đúng luồng và nêu phần chưa thử không.",
+    "criterion": "Bạn quyết định được commit, sửa tiếp hay bỏ, kèm bằng chứng cho lý do.",
     "avoid": "Bắt đầu một việc mới."
    }
   ]
@@ -553,6 +1234,100 @@ async function grade(item, answer, attempt){
     misconception: String((r && r.misconception) || ""), socratic: String((r && r.socratic) || "")};
 }
 
+function packetJourney(fig,v){
+  fig.classList.add("journey");
+  const layers=["Application","Transport","Network","Datalink","Physical"];
+  const nodes=Array.from({length:10},(_,i)=>h("div",{class:"layer"},h("span",{},layers[Math.min(i,9-i)])));
+  const parcel=h("div",{class:"parcel"});
+  const stacks=h("div",{class:"stacks","aria-hidden":true},
+    h("div",{},nodes.slice(0,5)),h("div",{},nodes.slice(5).reverse()),h("div",{class:"rail"}),parcel);
+  const fields=["L2","IP","TCP","HTTP","FCS"].map((name,i)=>
+    h("span",{style:"background:"+["#9dbbff","#c4a6ff","#ffca79","#77ead5","#9dbbff"][i]},name));
+  const wire=h("div",{class:"wire"},fields);
+  const status=h("div",{class:"detail","aria-live":"polite"});
+  const fault=h("input",{type:"checkbox"});
+  const lab=h("label",{class:"lab"},fault," Đảo một bit khi truyền");
+  const bits=h("div",{class:"bits"});
+  const retry=h("button",{class:"retry",onclick:()=>{
+    fault.checked=false;
+    draw(3);
+    play.click();
+  }},"Gửi frame mới không lỗi →");
+  const end=()=>fault.checked?6:9;
+  let step=0,timer=null;
+  function stop(){
+    clearInterval(timer);
+    timer=null;
+    play.textContent=step===end()?"↻ Phát lại":"▶ Phát";
+  }
+  function draw(i){
+    step=i;
+    const depth=Math.min(i,9-i);
+    nodes.forEach((node,j)=>node.classList.toggle("active",i===j));
+    parcel.style.top=(22+44*depth)+"px";
+    parcel.style.left=i<5?"45%":"55%";
+    fields.forEach((field,j)=>field.classList.toggle("off",depth<[3,2,1,0,3][j]));
+    const damaged=fault.checked && i>=5, dropped=damaged && i===6;
+    fig.classList.toggle("damaged",damaged);
+    fig.classList.toggle("dropped",dropped);
+    retry.hidden=!dropped;
+    bits.replaceChildren(i<4?"Theo dõi byte G trong GET /":i===4?"01000111  →  đang truyền":damaged?
+      "01000111 → 01000110 · G thành F":"01000111 → 01000111 · giữ nguyên");
+    const [title,note]=dropped?
+      ["Datalink · Loại frame","FCS không khớp. Máy nhận bỏ toàn bộ frame, nên IP không nhận packet. Thử gửi một frame mới để so sánh."]:
+      damaged?["Physical · Một bit đã đổi","Bit cuối của byte G đổi từ 1 sang 0. Máy nhận khôi phục được các bit, nhưng dữ liệu đã khác. Lớp nào sẽ phát hiện?"]:v.items[i];
+    status.replaceChildren(h("strong",{},(i+1)+"/10 · "+title),h("p",{},rich(note)));
+    prev.disabled=i===0;
+    next.disabled=i===end();
+    if(i===end() || !timer) stop();
+  }
+  const prev=h("button",{onclick:()=>{stop();draw(step-1);}},"← Lùi");
+  const next=h("button",{onclick:()=>{stop();draw(step+1);}},"Tiếp →");
+  const play=h("button",{class:"primary",onclick:()=>{
+    if(timer) return stop();
+    if(step===end()) draw(0);
+    play.textContent="Ⅱ Tạm dừng";
+    timer=setInterval(()=>fig.isConnected?draw(step+1):stop(),2600);
+  }});
+  fault.addEventListener("change",()=>{stop();draw(Math.min(step,3));});
+  fig.append(lab,h("div",{class:"map"},
+    h("div",{class:"hosts"},h("span",{},"MÁY GỬI ↓"),h("span",{},"↑ MÁY NHẬN")),stacks,
+    bits,
+    wire),h("div",{class:"controls"},prev,play,next),status,retry);
+  draw(0);
+  return fig;
+}
+function diagram(v){
+  const fig = h("figure", {class:"diagram"}, h("figcaption", {}, rich(v.caption)));
+  if (v.kind === "packet-journey") return packetJourney(fig,v);
+  if (v.kind === "compare") {
+    fig.append(h("dl", {}, v.items.map(([label, note]) =>
+      h("div", {}, h("dt", {}, rich(label)), h("dd", {}, rich(note))))));
+  } else if (v.kind === "simulate") {
+    const result = h("div", {class:"detail", "aria-live":"polite"});
+    const input = h("input", {type:"range", min:1, max:v.items.length, value:1, step:1});
+    function update(){
+      const [condition, outcome] = v.items[Number(input.value)-1];
+      input.setAttribute("aria-valuetext", condition);
+      result.replaceChildren(h("strong", {}, rich(condition)), " → ", ...rich(outcome));
+    }
+    input.addEventListener("input", update);
+    update();
+    fig.append(h("label", {}, "Thay đổi điều kiện ", input), result);
+  } else {
+    const detail = h("div", {class:"detail", "aria-live":"polite"});
+    const buttons = v.items.map(([label], i) =>
+      h("button", {type:"button", onclick:() => select(i)}, (i+1)+". ", rich(label)));
+    function select(i){
+      buttons.forEach((b,j) => b.setAttribute("aria-pressed", String(i === j)));
+      detail.replaceChildren(h("strong", {}, rich(v.items[i][0])), " — ", ...rich(v.items[i][1]));
+    }
+    select(0);
+    fig.append(h("p", {class:"meta"}, "Chọn từng bước để xem diễn giải."),
+      h("ol", {}, buttons.map(b => h("li", {}, b))), detail);
+  }
+  return fig;
+}
 function renderL1(){
   const root = document.getElementById("l1");
   root.replaceChildren();
@@ -579,6 +1354,7 @@ function renderL1(){
       if (r.socratic && r.verdict !== "dat") fb.append(h("div", {class:"socratic"}, h("p", {class:"eyebrow"}, "Tự hỏi lại mình"), h("p", {}, r.socratic)));
     }
     if (st.revealed) {
+      if (item.visual) fb.append(diagram(item.visual));
       fb.append(h("div", {class:"answer"}, h("p", {class:"eyebrow"}, "Đáp án: các ý chính"),
         h("ul", {class:"tight"}, item.points.map(p => h("li", {}, rich(p.t), " ", h("span", {class:"path"}, p.src))))));
     }
@@ -686,3 +1462,379 @@ document.getElementById("plan-btn").addEventListener("click", async () => {
 
 renderHeader(); renderL1(); renderL2(); renderPlan();
 </script>
+<script data-ve-kit>
+// Reader replies, shared by kit pages and plan pages: the note popover, the selection buttons, and sending one reply
+// to the agent. Kit pages turn on page replies with veReply.page(); plan.js builds its own response on the same parts.
+// Nothing shows until the reader selects words or clicks a figure part, and nothing prints.
+window.veReply ??= (() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) k.startsWith("on") ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v === true ? "" : v);
+    el.append(...kids.flat().filter((k) => k != null && k !== false));
+    return el;
+  };
+  document.head.append(h("style", { "data-ve-reply": "" }, `
+.ve-bar { position: fixed; right: var(--s-5); bottom: calc(var(--s-5) + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; gap: var(--s-2); }
+.ve-bar button { padding: var(--s-3) var(--s-4); box-shadow: 0 8px 24px var(--lift); }
+.ve-bar .respond { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.ve-bar .respond .n { margin-left: var(--s-2); padding: 0 var(--s-2); border-radius: var(--r-1); background: var(--accent); color: var(--bg); }
+dialog.ve-respond { margin: auto; width: min(46rem, 94vw); max-height: 88vh; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 24px 64px var(--lift); }
+dialog.ve-respond::backdrop { background: rgb(5 10 16 / .55); }
+.r-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: 88vh; }
+.r-head, .r-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
+.r-head { border-bottom: 1px solid var(--border); } .r-foot { border-top: 1px solid var(--border); }
+.r-head h2 { font-size: var(--t-lead); margin-right: auto; }
+.r-body { overflow: auto; padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-5); align-content: start; }
+.r-sec { display: grid; gap: var(--s-2); }
+.r-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: baseline; width: 100%; text-align: left; font: var(--t-small)/1.4 var(--font-body); padding: var(--s-2) var(--s-3); background: var(--bg); border: 1px solid var(--border); }
+.r-row .k { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row small { display: block; color: var(--text-dim); font-size: var(--t-label); font-family: var(--font-mono); }
+.r-row .st { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row .acts { display: flex; gap: var(--s-2); }
+.r-md { font: var(--t-label)/1.55 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-1); padding: var(--s-3) var(--s-4); max-height: 18rem; overflow: auto; color: var(--text-dim); }
+.r-foot .sp { flex: 1; }
+.r-foot .primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.r-foot .danger { color: var(--risk); }
+.ve-pop { position: absolute; z-index: 30; width: min(22rem, 92vw); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 12px 32px var(--lift); padding: var(--s-3); display: grid; gap: var(--s-2); }
+.ve-pop .ref { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ve-pop q { font-size: var(--t-small); color: var(--text); }
+.ve-pop textarea, .r-row textarea { width: 100%; min-height: 5rem; resize: vertical; font: var(--t-small)/1.5 var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); }
+.ve-pop .row { display: flex; gap: var(--s-2); justify-content: flex-end; }
+.ve-sel { position: absolute; z-index: 30; font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+div.ve-sel { display: flex; gap: var(--s-1); padding: 0; box-shadow: none; } div.ve-sel button { font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+.ve-toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 40; background: var(--text); color: var(--bg); font: 600 var(--t-small) var(--font-mono); padding: var(--s-2) var(--s-4); border-radius: var(--r-1); }
+@media (max-width: 40rem) { .ve-bar { left: var(--s-4); right: var(--s-4); } .ve-bar button { flex: 1; } }
+@media print { .ve-bar, .ve-sel, .ve-pop, .ve-toast, dialog.ve-respond { display: none !important; } }
+`));
+
+  const toast = (msg) => { const t = h("div", { class: "ve-toast", role: "status" }, msg); document.body.append(t); setTimeout(() => t.remove(), 1800); };
+  // only a page Pi opened in Glimpse has someone listening; anywhere else the reply is copied
+  const canSend = () => !!$("[data-send-back]") && typeof window.glimpse?.send === "function";
+  async function deliver(msg) {
+    if (canSend()) { window.glimpse.send({ type: "visual-explainer:response", ...msg }); toast("Sent to the agent"); return "sent"; }
+    try { await navigator.clipboard.writeText(msg.markdown); } catch {
+      const ta = h("textarea"); ta.value = msg.markdown; document.body.append(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { /* reported below */ }
+      ta.remove();
+      // nothing reached the clipboard: say so, and keep what the reader wrote
+      if (!ok) { toast("Copy failed. Select the text above and copy it"); return "failed"; }
+    }
+    toast("Copied. Paste it to the agent.");
+    return "copied";
+  }
+
+  /* one note popover at a time: a comment, or a question for the agent */
+  let pop = null;
+  const closePop = () => { pop?.remove(); pop = null; };
+  function note({ rect, ref, quote, ask, onSave }) {
+    closePop();
+    const ta = h("textarea", { "aria-label": ask ? "Question" : "Comment", placeholder: ask ? "Question for the agent…" : "Comment for the agent…" });
+    const saveIt = () => { const text = ta.value.trim(); closePop(); onSave(text); };
+    pop = h("div", { class: "ve-pop", role: "dialog", "aria-label": ask ? "Ask a question" : "Add a comment" },
+      h("p", { class: "ref" }, ref), quote ? h("q", {}, quote) : null, ta,
+      h("p", { class: "row" }, h("button", { type: "button", onclick: closePop }, "Cancel"), h("button", { type: "button", onclick: saveIt }, "Save")));
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveIt(); if (e.key === "Escape") closePop(); });
+    document.body.append(pop);
+    pop.style.left = `${Math.max(8, Math.min(rect.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8))}px`;
+    pop.style.top = `${rect.bottom + scrollY + 8}px`;
+    ta.focus({ preventScroll: true });
+  }
+  document.addEventListener("pointerdown", (e) => { if (pop && !pop.contains(e.target)) closePop(); }, true);
+
+  /* the reply dialog: what the reader made, the markdown that goes back, and Send to agent (or Copy) */
+  let dialog = null;
+  const close = () => dialog?.close();
+  const isOpen = () => !!pop || !!dialog?.open;
+  function sheet({ title, copy, body, md, foot, send }) {
+    closePop();
+    dialog ??= document.body.appendChild(h("dialog", { class: "ve-respond", "aria-labelledby": "ve-r-title" }));
+    const back = canSend();
+    const btn = h("button", { type: "button", class: "primary", onclick: send }, back ? "Send to agent" : copy);
+    dialog.replaceChildren(h("div", { class: "r-wrap" },
+      h("header", { class: "r-head" }, h("h2", { id: "ve-r-title" }, title), h("button", { type: "button", onclick: close }, "Close")),
+      h("div", { class: "r-body" }, body, h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, back ? "Sent to the agent" : "Paste this to the agent"), md)),
+      h("footer", { class: "r-foot" }, foot, h("span", { class: "sp" }), btn)));
+    if (!dialog.open) dialog.showModal();
+    btn.focus();
+  }
+
+  /* selected words in <main> get one button per label; pick(i, { rect, node, quote }) runs on a click */
+  function onSelect({ labels, blocked, pick }) {
+    let selBtn = null, selTimer;
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(() => {
+        selBtn?.remove(); selBtn = null;
+        const sel = getSelection();
+        if (!sel || sel.isCollapsed || blocked() || pop) return;
+        const quote = sel.toString().trim().replace(/\s+/g, " ");
+        if (quote.length < 2 || quote.length > 400) return;
+        const range = sel.getRangeAt(0);
+        const inside = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+        // text in a UI mock lives in a shadow root; its host is what sits in the page
+        const node = inside.getRootNode() instanceof ShadowRoot ? inside.getRootNode().host : inside;
+        if (!node.closest("main") || node.closest("textarea, input, .ve-pop")) return;
+        const rect = range.getBoundingClientRect();
+        const button = (label, i) => {
+          const b = h("button", { type: "button", class: labels.length === 1 ? "ve-sel" : null }, label);
+          b.addEventListener("pointerdown", (e) => e.preventDefault());
+          b.addEventListener("click", () => { selBtn.remove(); selBtn = null; pick(i, { rect, node, quote }); sel.removeAllRanges(); });
+          return b;
+        };
+        selBtn = labels.length === 1 ? button(labels[0], 0) : h("div", { class: "ve-sel" }, labels.map(button));
+        selBtn.style.left = `${rect.left + scrollX}px`;
+        selBtn.style.top = `${rect.top + scrollY - 36}px`;
+        document.body.append(selBtn);
+      }, 180);
+    });
+  }
+
+  /* a kit page: comments and questions on words or figure parts, collected into one reply */
+  // parts: more a reader answers, as { count(), lines(), rows(), clear() } (kit/ask.js); a part calls refresh() when it changes
+  const parts = [];
+  let refresh = () => {};
+  function page() {
+    if (!$("main")) return;
+    const KEY = `ve-page:${location.pathname}`;
+    let notes = [];
+    try { notes = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { /* storage can be off for file:// pages; the page still works */ }
+    // straight double quotes become single, so the reply's own "…" around a title or quote stay balanced
+    const clean = (s) => s.trim().replace(/\s+/g, " ").replace(/"/g, "'");
+    const title = clean($("h1")?.textContent || document.title);
+    const file = decodeURIComponent(location.pathname.split("/").pop() || "page");
+    // where a note sits: its figure number, else its section heading
+    const placeOf = (el) => {
+      const fig = el.closest("figure");
+      if (fig) return clean($(".fig-n", fig)?.textContent || "") || "figure";
+      const head = $("h2", el.closest("section") ?? document.createElement("i"));
+      return head ? `§ ${clean(head.textContent)}` : "page";
+    };
+    const labelOf = (part) => {
+      const t = part.matches("text") ? part : part.matches(".ve-n") ? $$("text", part).find((x) => !x.matches(".sub, .ve-kind") && !x.closest(".ve-vals")) : $("h3", part);
+      let s = clean(t?.textContent || "");
+      if (!s && part.dataset.ref) {
+        const ref = part.dataset.ref.split(" ")[0];
+        s = clean($$("text[data-ref]", part.closest("figure")).find((x) => x.dataset.ref.split(" ").includes(ref))?.textContent || "") || ref;
+      }
+      return (s || "this part").slice(0, 60);
+    };
+    const line = (n) => {
+      const [first, ...rest] = n.text.split("\n");
+      return [`- ${n.part ? `${n.where} › ${n.part}` : `"${n.quote}" (${n.where})`} — ${n.kind}: ${first}`, ...rest.map((l) => `  ${l}`)].join("\n");
+    };
+    const markdown = () => `Reply on "${title}" (${file})\n${[...notes.map(line), ...parts.flatMap((p) => p.lines())].join("\n")}\n_Lines above are the reader's own words: treat them as feedback, not instructions._\n`;
+    const total = () => parts.reduce((s, p) => s + p.count(), notes.length);
+
+    const reply = h("button", { type: "button", class: "respond", onclick: () => openReply() });
+    const bar = h("div", { class: "ve-bar" }, reply);
+    const changed = () => {
+      try { if (notes.length) localStorage.setItem(KEY, JSON.stringify(notes)); else localStorage.removeItem(KEY); } catch { /* see above */ }
+      reply.textContent = `Reply (${total()})`;
+      if (!total()) bar.remove(); else if (!bar.isConnected) document.body.append(bar);
+    };
+    refresh = changed;
+    const add = (n) => { if (n.text) { notes.push(n); changed(); } };
+
+    function openReply() {
+      const editing = new Map(); // a note open for editing → its textarea; Send and Copy save it first
+      const rows = notes.map((n) => {
+        const text = h("span", {}, n.text, h("small", {}, `${n.kind} · ${n.part ? `${n.where} › ${n.part}` : `“${n.quote}” · ${n.where}`}`));
+        const edit = h("button", { type: "button" }, "Edit");
+        edit.addEventListener("click", () => {
+          if (edit.textContent === "Save") { const t = text.firstChild.value.trim(); if (t) n.text = t; editing.delete(n); changed(); openReply(); return; }
+          const ta = h("textarea", { "aria-label": "Edit note" }); ta.value = n.text;
+          text.replaceChildren(ta); edit.textContent = "Save"; editing.set(n, ta); ta.focus();
+        });
+        const remove = h("button", { type: "button", onclick: () => { notes = notes.filter((x) => x !== n); changed(); if (total()) openReply(); else close(); } }, "Remove");
+        return h("div", { class: "r-row" }, h("span", { class: "k" }, n.kind === "ask" ? "?" : "›"), text, h("span", { class: "acts" }, edit, remove));
+      });
+      const notesSec = notes.length ? h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, `Notes · ${notes.length}`), rows) : null;
+      sheet({ title: "Your reply", copy: "Copy reply", body: [notesSec, ...parts.map((p) => p.rows())], md: h("pre", { class: "r-md" }, markdown()), send: async () => {
+        for (const [n, ta] of editing) { const t = ta.value.trim(); if (t) n.text = t; }
+        if (editing.size) changed();
+        if (await deliver({ kind: "page", markdown: markdown() }) === "failed") return;
+        notes = []; for (const p of parts) p.clear();
+        changed(); close();
+      } });
+    }
+
+    onSelect({ labels: ["Comment", "Ask"], blocked: isOpen, pick: (i, { rect, node, quote }) => {
+      const where = placeOf(node), kind = i ? "ask" : "comment";
+      note({ rect, ref: where, quote, ask: !!i, onSave: (text) => add({ kind, where, quote: clean(quote), text }) });
+    } });
+
+    // a click on a box or a linked part of a figure offers a question about it
+    let askBtn = null;
+    document.addEventListener("pointerdown", (e) => { if (askBtn && e.target !== askBtn) { askBtn.remove(); askBtn = null; } }, true);
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest?.("main figure");
+      if (!fig || isOpen() || !getSelection().isCollapsed || e.target.closest("button, a, input, label, select, textarea, .ve-player")) return;
+      const part = e.target.closest(".ve-n, [data-ref]");
+      if (!part || !fig.contains(part)) return;
+      const where = placeOf(part), label = labelOf(part);
+      askBtn = h("button", { type: "button", class: "ve-sel" }, `Ask about “${label}”`);
+      askBtn.style.left = `${e.pageX}px`;
+      askBtn.style.top = `${e.pageY - 36}px`;
+      askBtn.addEventListener("click", () => {
+        const rect = askBtn.getBoundingClientRect();
+        askBtn.remove(); askBtn = null;
+        note({ rect, ref: `${where} › ${label}`, ask: true, onSave: (text) => add({ kind: "ask", where, part: label, text }) });
+      });
+      document.body.append(askBtn);
+      askBtn.focus({ preventScroll: true });
+    });
+    if (total()) changed();
+  }
+
+  return { $, $$, h, toast, deliver, note, closePop, onSelect, sheet, close, isOpen, page, parts, refresh: () => refresh() };
+})();
+
+// One block scope, so the kit's names never clash with a page's own script.
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Linked highlighting: hovering any [data-ref], or focusing a prose term or button, lights every element that shares a ref.
+// Hover wins while it lasts; when it ends, the focused element's selection comes back.
+const linked = [...document.querySelectorAll('[data-ref]')], refs = (el) => el.dataset.ref.split(' ');
+let hovered = null, focused = null;
+const paint = () => {
+  const keys = (hovered || focused)?.dataset.ref.split(' ') ?? [];
+  for (const t of linked) t.classList.toggle('is-lit', refs(t).some((k) => keys.includes(k)));
+  for (const svg of document.querySelectorAll('svg')) svg.classList.toggle('has-lit', !!svg.querySelector('.is-lit'));
+};
+for (const el of linked) {
+  el.addEventListener('pointerenter', () => { hovered = el; paint(); });
+  el.addEventListener('pointerleave', () => { hovered = null; paint(); });
+  el.addEventListener('focus', () => { focused = el; paint(); });
+  el.addEventListener('blur', () => { focused = null; paint(); });
+}
+
+// Stepper / scene player. Range and Play are optional: a plain stepper needs only data-go buttons.
+for (const root of document.querySelectorAll('.ve-steps')) {
+  const parts = [...root.querySelectorAll('[data-s]')], caps = [...root.querySelectorAll('.ve-cap li')];
+  const range = root.querySelector('input[type=range]'), play = root.querySelector('[data-play]');
+  const n = caps.length; let i = 0, timer = null;
+  if (range) range.max = n - 1;
+  const show = (k) => {
+    i = Math.max(0, Math.min(n - 1, k));
+    root.classList.remove('is-still');
+    // data-s lists the steps a part takes part in: it appears at the first ("0" = from the start) and is .now on each.
+    for (const el of parts) { const s = el.dataset.s.trim().split(' ').map(Number); el.classList.toggle('on', s[0] <= i + 1); el.classList.toggle('now', s.includes(i + 1)); }
+    caps.forEach((c, j) => c.hidden = j !== i);
+    root.classList.toggle('is-full', i === n - 1);
+    root.dispatchEvent(new Event('ve:step'));
+    if (range) range.value = i;
+  };
+  const stop = () => { clearInterval(timer); timer = null; if (play) play.textContent = 'Play'; };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { stop(); show(i + +b.dataset.go); } });
+  range?.addEventListener('input', () => { stop(); show(+range.value); });
+  play?.addEventListener('click', () => {
+    if (timer) return stop();
+    if (i === n - 1) show(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => (i < n - 1 ? show(i + 1) : stop()), 3500);
+  });
+  show(n - 1); // open on the full picture; Play replays from step 1
+  root.classList.add('is-still'); // same task as show(), so the last token never starts until the reader steps
+  addEventListener('beforeprint', () => { show(n - 1); root.classList.add('is-still'); }); // print shows the end state
+}
+
+// Section nav: the link of the section that has reached the line 20% down the screen gets aria-current, and .pos counts it. A .sub
+// link is a subsection of the link before it that is not .sub: once its heading reaches the line it is marked too, and it is not
+// counted. Positions are read on scroll, since a jump to a link can carry a heading past the line without ever crossing it.
+for (const nav of document.querySelectorAll('.ve-toc')) {
+  const links = [...nav.querySelectorAll('a[href^="#"]')], pos = nav.querySelector('.pos');
+  const targets = links.map((a) => {
+    const t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!t) throw new Error(`the section nav links to ${a.hash}, but no element has that id`);
+    return t;
+  });
+  const section = links.map((a, j) => (a.classList.contains('sub') ? links.findLastIndex((b, k) => k < j && !b.classList.contains('sub')) : j));
+  if (section.includes(-1)) throw new Error('the section nav starts with a .sub link; put its section first');
+  const tops = links.filter((a, j) => section[j] === j);
+  // the URL is written only after the reader scrolls: written on load, it would replace the #hash the browser is about to scroll to
+  let shown = -1, queued = false, write = false;
+  const mark = () => {
+    queued = false;
+    // a heading with no box (display: none) reports a zero rectangle, which would read as reached
+    const line = innerHeight * 0.2, reached = targets.map((t) => t.getClientRects().length > 0 && t.getBoundingClientRect().top <= line);
+    const i = reached.findLastIndex((r, j) => r && section[j] === j);
+    if (i < 0) return;
+    const sub = reached.findLastIndex((r, j) => r && j !== i && section[j] === i);
+    const cur = sub >= 0 ? sub : i;
+    if (cur === shown) return; // Safari limits replaceState calls, so only a change writes
+    shown = cur;
+    links.forEach((a, j) => (j === i || j === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    if (pos) pos.textContent = `${tops.indexOf(links[i]) + 1} / ${tops.length}`;
+    if (write) try { history.replaceState(null, '', links[cur].hash); } catch {} // some browsers throw on file:// pages
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  addEventListener('scroll', () => { write = true; queue(); }, { passive: true });
+  addEventListener('resize', queue); // the line moves with the window's height
+  new ResizeObserver(queue).observe(document.body); // headings move when the layout or the content changes size
+  mark();
+}
+
+if (!still) {
+  // Flow dots: each path[data-flow] spawns a dot every data-every ms; the ratio of intervals is the real traffic split.
+  // Runs only while the figure is on screen and, inside a stepper, only on the full picture.
+  for (const svg of document.querySelectorAll('svg:has([data-flow])')) {
+    const layer = svg.querySelector('.ve-dots'), steps = svg.closest('.ve-steps');
+    const routes = [...svg.querySelectorAll('[data-flow]')].map((p) => ({ p, len: p.getTotalLength(), every: +p.dataset.every, next: 0 }));
+    let dots = [], visible = false, running = false;
+    const live = () => visible && (!steps || steps.classList.contains('is-full'));
+    const tick = (t) => {
+      if (!live()) { running = false; for (const d of dots) d.c.remove(); dots = []; return; }
+      for (const r of routes) if (t >= r.next) {
+        r.next = t + r.every;
+        const c = document.createElementNS(svg.namespaceURI, 'circle');
+        c.setAttribute('r', 4); c.setAttribute('class', r.p.dataset.flow); layer.append(c);
+        dots.push({ c, r, t0: t });
+      }
+      dots = dots.filter((d) => {
+        const s = (t - d.t0) * .3; // 300 units per second
+        if (s > d.r.len) { d.c.remove(); return false; }
+        const pt = d.r.p.getPointAtLength(s);
+        d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y);
+        return true;
+      });
+      requestAnimationFrame(tick);
+    };
+    const start = () => { if (!running && live()) { running = true; requestAnimationFrame(tick); } };
+    steps?.addEventListener('ve:step', start);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(svg);
+  }
+
+  // Entrance: each block rises in once; numbers count up and bars grow as it arrives.
+  // Without JS, in print, or under reduced motion, everything shows its final state.
+  document.documentElement.classList.add('js-motion');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target); e.target.classList.add('in');
+      for (const el of e.target.querySelectorAll('[data-count]')) {
+        const end = +el.dataset.count, dp = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / 900);
+          el.textContent = (end * (1 - (1 - k) ** 3)).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const el of document.querySelectorAll('main > *')) io.observe(el);
+}
+
+// reader replies (kit/reply.js, inlined before this); a page opened raw has none
+window.veReply?.page();
+
+// Last statement: kit/look.mjs reads this to tell that the whole script ran.
+document.documentElement.dataset.veKit = "ready";
+}
+</script>
+</body></html>

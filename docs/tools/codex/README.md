@@ -273,7 +273,8 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
 - **`rnd`**: nghiên cứu sâu một repository, skill hoặc plugin bên ngoài và kết
   luận nó có hợp harness không; output trong `R&D/<slug>-research/`.
 - **`lesson-path`**: dựng lộ trình học theo tư duy hệ thống cho người mới từ một
-  nguồn (repo, codebase, tài liệu); output trong `Lessons/<slug>/`.
+  nguồn (repo, codebase, tài liệu) với trang có hình minh họa, hoặc dạy tiếp và ôn
+  tập khóa học đã lưu theo `MENTOR.md`; output trong `Lessons/<slug>/`.
 - **`asset-design-3d-object`**: đưa mô hình 3D từ Blender qua tệp `.glb` đã kiểm tra lên trang
   web bằng Three.js.
 - **`explain-clearly`**: giải thích lại một tệp, một đoạn hoặc câu trả lời khó hiểu mà

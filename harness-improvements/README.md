@@ -263,3 +263,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Design in Blender through Blender MCP in the asset-design-3d-object skill](1225-blender-mcp-in-3d-object-skill.md) — `#241_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
 - [Run prd-research sub-sessions on Opus 5.6 at high effort](1225-prd-session-opus-5-6.md) — `#242_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
 - [Let the search gate pass recursive searches outside the repository](1225-search-gate-outside-repo-search.md) — `#243_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
+- [Bring the enhanced lesson-path skill from BaleSBH into Base](1225-lesson-path-from-balesbh.md) — `#244_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
