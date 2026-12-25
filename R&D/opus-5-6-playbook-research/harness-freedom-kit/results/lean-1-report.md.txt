@@ -1,0 +1,47 @@
+Đã sửa xong cả hai lỗi: khách chỉ hủy được đơn PENDING, và nhân viên không chuyển được đơn đã hủy sang DELIVERED. Cả 5 dịch vụ build được. Tôi chưa commit vì `AGENTS.md` yêu cầu hỏi trước; thay đổi nằm trong 6 tệp ở thư mục làm việc, trên nhánh `main`.
+
+## Nguyên nhân
+Mọi giá trị trong `EOrderStatus` đều được khai báo bằng `0`. SmartEnum so sánh theo giá trị, nên mọi trạng thái bị coi là bằng nhau và không bước kiểm tra nào chặn được.
+
+Lỗi rộng hơn hai hiện tượng được báo. Ví dụ, callback VNPAY kéo được cả đơn đã hủy hoặc đã giao về PAID.
+
+## Đã đổi
+- **[EOrderStatus.cs](Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs):** mỗi trạng thái có giá trị riêng, từ 0 đến 7. Cơ sở dữ liệu lưu theo tên nên không cần migration.
+- **[Order.cs](Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs):** các bước hợp lệ nằm chung một chỗ:
+  - PENDING → CONFIRMED, PAID hoặc CANCELLED
+  - CONFIRMED hoặc PAID → PREPARING → DELIVERING → DELIVERED
+- **PAID → PREPARING:** web quản trị đang dùng bước này, nhưng mã cũ chỉ chạy được nhờ lỗi trên. Tôi đã cho phép chính thức để nó không bị hỏng.
+- **[UpdateOrderStatusHandler.cs](Services/Ordering/YGZ.Ordering.Application/Orders/Commands/UpdateOrderStatus/UpdateOrderStatusHandler.cs):** bước sai trả lỗi mới `Order.InvalidStatusTransition`, ví dụ "Order status cannot change from CANCELLED to DELIVERED". Log cũng ghi đúng trạng thái cũ.
+- **[ConfirmOrderHandler.cs](Services/Ordering/YGZ.Ordering.Application/Orders/Commands/ConfirmOrder/ConfirmOrderHandler.cs):** kiểm tra trạng thái trước khi gọi Catalog và Discount.
+- **[VnpayIpnCheckHandler.cs](Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs):** đơn không còn thanh toán được thì trả lỗi rõ ràng và ghi log mã giao dịch.
+- **[Errors.Order.cs](Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs):** thông báo hủy đơn trước đây ghi sai là CONFIRMED và PREPARING cũng hủy được; nay chỉ còn PENDING.
+
+Constructor của các handler giữ nguyên, không thêm package.
+
+## Đã kiểm tra
+- **Build:** Ordering, Basket, Catalog, Discount và Identity đều 0 lỗi.
+- **Hành vi:** tôi chạy các handler thật với repository giả, đủ 8 trạng thái × 13 thao tác. Mã gốc sai 41/104 trường hợp, mã mới sai 0. Khi bị từ chối, đơn không đổi, không ghi dữ liệu và không phát sự kiện.
+- **Lọc đơn theo trạng thái:** câu SQL sinh ra không đổi.
+
+## Chưa kiểm tra
+- Chưa chạy qua HTTP, PostgreSQL, RabbitMQ hay hai trang web.
+- Bước xác nhận đơn chỉ thử với đơn không có sản phẩm, nên chưa chạy phần gọi Catalog và Discount.
+- Repo không có dự án test; tôi không thêm unit test vì không được yêu cầu.
+
+## Câu hỏi còn mở
+1. Khách trả tiền VNPAY sau khi đơn đã CONFIRMED thì xử lý thế nào? Trước đây đơn thành PAID nhờ lỗi; nay bị từ chối theo đúng điều kiện có sẵn trong mã, dù tiền có thể đã trừ. Nên chốt trước khi triển khai.
+2. Nhân viên có được chuyển thẳng PENDING → DELIVERING không? Tài liệu SRS (FR-ADM-05) lấy đúng ví dụ này, nhưng mã và web quản trị không cho phép. Tôi đang chặn.
+
+## Vấn đề khác, chưa sửa
+**Bảo mật**
+- Callback VNPAY tính kết quả kiểm tra chữ ký nhưng không dùng đến, nên có thể giả mạo callback để đánh dấu đơn đã thanh toán.
+- API hủy và xác nhận đơn không kiểm tra chủ đơn. API đổi trạng thái của nhân viên chỉ yêu cầu đăng nhập, không kiểm tra vai trò.
+
+**Sai dữ liệu**
+- 16 enum dùng chung khác cũng có giá trị toàn `0`. Ví dụ, giảm giá số tiền cố định bị tính như phần trăm trong `EventItem`, và kiểm tra tồn kho coi mọi khuyến mãi là hàng sự kiện.
+- Khi đơn chuyển sang DELIVERED, sản phẩm không được nạp kèm, nên sự kiện gửi sang Catalog và email có danh sách hàng rỗng.
+- Đơn không có khóa chống ghi đồng thời, nên hai thao tác cùng lúc (như hủy và xác nhận) vẫn có thể ghi đè nhau.
+
+**Chức năng chưa chạy**
+- Trang đơn online của quản trị có lựa chọn PENDING → CONFIRMED, nhưng API luôn từ chối, cả trước và sau bản sửa.
+- `OrderAutoConfirmedJob` đang rỗng; đơn chỉ tự xác nhận khi khách mở trang chi tiết đơn.

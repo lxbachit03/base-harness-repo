@@ -27,6 +27,8 @@
 - Hoãn phép đo câu "thay đổi nhỏ nhất" của #075 trên Opus 5.6. Làm khi có phiên thật bỏ sót yêu cầu vì câu này.
 - Đã xóa các bản sao YGZ dùng để thử. Bộ đề, bản diff, báo cáo Markdown và bản chấm vẫn nằm trong [thư mục R&D](../R&D/opus-5-6-playbook-research/). Bản HTML và `ticket-DoD.md` của bốn lượt PRD không được giữ lại.
 
+**Bổ sung sau khi kết thúc, ngày 25/12/2026:** User muốn biết Harness có giới hạn Opus 5.6 không. Đã so Harness đầy đủ với bản rút gọn trên một việc sửa lỗi YGZ, mỗi nhóm hai lượt Opus 5.6 high. Điểm trung bình 13,25 và 13,5 trên 15, chi phí gần bằng nhau, nên kết quả là **chưa kết luận**. Cả bốn lượt đã đọc ghi chú cũ có sẵn nguyên nhân lỗi, nên phép thử không đo được khả năng tự tìm nguyên nhân. Bản đầy đủ sửa ít dòng hơn khoảng một nửa, và không thấy #075 làm sót yêu cầu. Xem [kết quả](<../R&D/opus-5-6-playbook-research/reports/Full and lean Harness tied for Opus 5.6 on one task - inconclusive, answer leaked.md>).
+
 ## Phương pháp và kiểm tra
 
 - Đọc toàn văn bài bằng trình duyệt. Tài liệu và mã nguồn chỉ được đọc, không cài và không chạy.

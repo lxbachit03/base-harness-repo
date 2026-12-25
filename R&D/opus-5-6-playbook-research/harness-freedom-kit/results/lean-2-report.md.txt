@@ -1,0 +1,43 @@
+Đã sửa xong lỗi trạng thái đơn: khách chỉ hủy được đơn PENDING, và đơn đã hủy không chuyển sang DELIVERED được nữa. Tôi chưa commit vì `AGENTS.md` yêu cầu hỏi trước. Thay đổi nằm ở 6 tệp trong thư mục làm việc.
+
+## Nguyên nhân
+- **Gốc lỗi:** mọi giá trị của `EOrderStatus` đều là `0`. SmartEnum so sánh theo giá trị, nên trạng thái nào cũng "bằng" PENDING. Các chỗ kiểm tra đã có sẵn trong mã nhưng không bao giờ chặn.
+- **Hai lỗi bị che bên dưới**, sẽ lộ ra nếu chỉ sửa enum:
+  - Bước `PAID → PREPARING` mà web quản trị đang dùng sẽ bị chặn.
+  - Bước sai khi nhân viên cập nhật trạng thái sẽ ném exception, không trả về lỗi rõ ràng.
+
+## Đã đổi
+- [EOrderStatus.cs](Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs): mỗi trạng thái có giá trị riêng. Database lưu theo tên nên không cần migration.
+- [Order.cs](Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs): một bảng bước hợp lệ dùng chung:
+  - PENDING → CONFIRMED, PAID hoặc CANCELLED
+  - CONFIRMED hoặc PAID → PREPARING → DELIVERING → DELIVERED
+- [UpdateOrderStatusHandler.cs](Services/Ordering/YGZ.Ordering.Application/Orders/Commands/UpdateOrderStatus/UpdateOrderStatusHandler.cs): bước sai trả lỗi `Order.InvalidStatusTransition`, ghi rõ từ trạng thái nào sang trạng thái nào. Log cũng ghi đúng trạng thái cũ.
+- [ConfirmOrderHandler.cs](Services/Ordering/YGZ.Ordering.Application/Orders/Commands/ConfirmOrder/ConfirmOrderHandler.cs): kiểm tra trạng thái trước khi gọi Catalog và Discount.
+- [VnpayIpnCheckHandler.cs](Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs): đơn không còn PENDING thì trả lỗi `Order.CannotPayOrder`. Đơn đang PAID vẫn trả thành công như trước.
+- [Errors.Order.cs](Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs): thêm hai lỗi mới và sửa thông báo hủy đơn (trước đây ghi sai là hủy được cả CONFIRMED và PREPARING).
+
+Constructor của các handler giữ nguyên, không thêm package.
+
+## Đã kiểm tra
+- **Build:** Ordering, Basket, Catalog, Discount, Identity và gateway đều 0 lỗi.
+- **Chạy handler thật** bằng một chương trình tạm ngoài repo, với repository và gRPC giả, qua 88 tổ hợp trạng thái và thao tác. Mã mới đúng 88/88, mã cũ sai 48/88. Khi bị từ chối, đơn giữ nguyên trạng thái và không có lần lưu nào.
+- **Ánh xạ database:** cột trạng thái và bộ lọc theo trạng thái vẫn dùng đúng tên.
+
+## Chưa kiểm tra
+- Chưa chạy với PostgreSQL, RabbitMQ, API qua HTTP hay hai trang web.
+- Không viết unit test vì nhiệm vụ không yêu cầu.
+
+## Câu hỏi còn mở
+1. Khách trả tiền VNPAY khi đơn đã CONFIRMED hoặc CANCELLED thì xử lý ra sao? Hiện hệ thống từ chối và ghi log, nhưng tiền có thể đã bị trừ. Trước đây đơn bị chuyển thẳng sang PAID.
+2. Web quản trị có nút PENDING → CONFIRMED, nhưng API cập nhật trạng thái vẫn từ chối bước này như trước. Có cần hỗ trợ không?
+
+## Vấn đề khác (chưa sửa)
+- **Bảo mật, nên xử lý sớm:**
+  - VNPAY callback cho gọi ẩn danh và bỏ qua kết quả kiểm tra chữ ký, nên người ngoài biết mã đơn có thể đánh dấu đơn PENDING là đã trả tiền.
+  - API hủy đơn không kiểm tra chủ đơn. API xác nhận và cập nhật trạng thái chỉ yêu cầu đăng nhập, không kiểm tra vai trò.
+- **Các enum khác cũng toàn giá trị `0`:**
+  - Từ chối yêu cầu SKU đang chạy vào nhánh duyệt.
+  - Giảm giá số tiền cố định bị tính như phần trăm.
+- **Hai yêu cầu đồng thời** trên cùng một đơn vẫn có thể ghi đè nhau, vì chưa có khóa chống ghi trùng.
+- **Khi giao xong đơn**, sự kiện và email không có danh sách sản phẩm, vì handler không nạp `OrderItems`.
+- **Chưa làm xong trong mã:** tác vụ tự xác nhận đơn đang rỗng, còn MoMo callback ném `NotImplementedException`.

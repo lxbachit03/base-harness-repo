@@ -1,0 +1,244 @@
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs
+index f39a23ad..7cb57bf7 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs
+@@ -6,12 +6,13 @@ public class EOrderStatus : SmartEnum<EOrderStatus>
+ {
+     public EOrderStatus(string name, int value) : base(name, value) { }
+ 
++    // SmartEnum compares by value, so every status must have its own value
+     public static readonly EOrderStatus UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EOrderStatus PENDING = new(nameof(PENDING), 0);
+-    public static readonly EOrderStatus CONFIRMED = new(nameof(CONFIRMED), 0);
+-    public static readonly EOrderStatus PREPARING = new(nameof(PREPARING), 0);
+-    public static readonly EOrderStatus DELIVERING = new(nameof(DELIVERING), 0);
+-    public static readonly EOrderStatus CANCELLED = new(nameof(CANCELLED), 0);
+-    public static readonly EOrderStatus PAID = new(nameof(PAID), 0);
+-    public static readonly EOrderStatus DELIVERED = new(nameof(DELIVERED), 0);
++    public static readonly EOrderStatus PENDING = new(nameof(PENDING), 1);
++    public static readonly EOrderStatus CONFIRMED = new(nameof(CONFIRMED), 2);
++    public static readonly EOrderStatus PREPARING = new(nameof(PREPARING), 3);
++    public static readonly EOrderStatus DELIVERING = new(nameof(DELIVERING), 4);
++    public static readonly EOrderStatus CANCELLED = new(nameof(CANCELLED), 5);
++    public static readonly EOrderStatus PAID = new(nameof(PAID), 6);
++    public static readonly EOrderStatus DELIVERED = new(nameof(DELIVERED), 7);
+ }
+diff --git a/Services/Ordering/YGZ.Ordering.Application/Orders/Commands/ConfirmOrder/ConfirmOrderHandler.cs b/Services/Ordering/YGZ.Ordering.Application/Orders/Commands/ConfirmOrder/ConfirmOrderHandler.cs
+index fd496acf..66f3b419 100644
+--- a/Services/Ordering/YGZ.Ordering.Application/Orders/Commands/ConfirmOrder/ConfirmOrderHandler.cs
++++ b/Services/Ordering/YGZ.Ordering.Application/Orders/Commands/ConfirmOrder/ConfirmOrderHandler.cs
+@@ -48,6 +48,14 @@ public class ConfirmOrderHandler : ICommandHandler<ConfirmOrderCommand, bool>
+             return Errors.Order.DoesNotExist;
+         }
+ 
++        if (order.OrderStatus != EOrderStatus.PENDING)
++        {
++            _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                nameof(Handle), "Cannot confirm order - order is not in PENDING status", new { orderId = request.OrderId, currentStatus = order.OrderStatus.Name });
++
++            return Errors.Order.CannotConfirmOrder;
++        }
++
+         foreach (var item in order.OrderItems)
+         {
+             EPromotionType promotionType = EPromotionType.UNKNOWN;
+@@ -124,11 +132,6 @@ public class ConfirmOrderHandler : ICommandHandler<ConfirmOrderCommand, bool>
+             }
+         }
+ 
+-        if (order.OrderStatus != EOrderStatus.PENDING)
+-        {
+-            return Errors.Order.CannotConfirmOrder;
+-        }
+-
+         order.SetConfirmed();
+ 
+         var updateResult = await _repository.UpdateAsync(order, cancellationToken);
+diff --git a/Services/Ordering/YGZ.Ordering.Application/Orders/Commands/UpdateOrderStatus/UpdateOrderStatusHandler.cs b/Services/Ordering/YGZ.Ordering.Application/Orders/Commands/UpdateOrderStatus/UpdateOrderStatusHandler.cs
+index 01d1fac3..fb8aaedd 100644
+--- a/Services/Ordering/YGZ.Ordering.Application/Orders/Commands/UpdateOrderStatus/UpdateOrderStatusHandler.cs
++++ b/Services/Ordering/YGZ.Ordering.Application/Orders/Commands/UpdateOrderStatus/UpdateOrderStatusHandler.cs
+@@ -46,6 +46,25 @@ public class UpdateOrderStatusHandler : ICommandHandler<UpdateOrderStatusCommand
+             return Errors.Order.InvalidOrderStatus;
+         }
+ 
++        // Only fulfilment statuses can be set here; confirm, cancel and payment have their own commands
++        if (newStatus != EOrderStatus.PREPARING && newStatus != EOrderStatus.DELIVERING && newStatus != EOrderStatus.DELIVERED)
++        {
++            _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                nameof(Handle), "Invalid order status transition", new { orderId = request.OrderId, updateStatus = request.UpdateStatus, currentStatus = order.OrderStatus.Name, userId = _userContext.GetUserId() });
++
++            return Errors.Order.InvalidOrderStatus;
++        }
++
++        var oldStatus = order.OrderStatus;
++
++        if (!order.CanTransitionTo(newStatus))
++        {
++            _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                nameof(Handle), "Order status transition is not allowed", new { orderId = request.OrderId, updateStatus = newStatus.Name, currentStatus = oldStatus.Name, userId = _userContext.GetUserId() });
++
++            return Errors.Order.InvalidStatusTransition(oldStatus, newStatus);
++        }
++
+         switch (newStatus.Name)
+         {
+             case nameof(EOrderStatus.PREPARING):
+@@ -57,11 +76,6 @@ public class UpdateOrderStatusHandler : ICommandHandler<UpdateOrderStatusCommand
+             case nameof(EOrderStatus.DELIVERED):
+             order.SetDelivered();
+             break;
+-            default:
+-            _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
+-                nameof(Handle), "Invalid order status transition", new { orderId = request.OrderId, updateStatus = request.UpdateStatus, currentStatus = order.OrderStatus.Name, userId = _userContext.GetUserId() });
+-
+-            return Errors.Order.InvalidOrderStatus;
+         }
+ 
+         order.UpdatedBy = _userContext.GetUserId();
+@@ -78,7 +92,7 @@ public class UpdateOrderStatusHandler : ICommandHandler<UpdateOrderStatusCommand
+         }
+ 
+         _logger.LogInformation("::[Operation Information]:: Method: {MethodName}, Information message: {InformationMessage}, Parameters: {@Parameters}",
+-            nameof(Handle), "Successfully updated order status", new { orderId = request.OrderId, oldStatus = order.OrderStatus.Name, newStatus = newStatus.Name, userId = _userContext.GetUserId() });
++            nameof(Handle), "Successfully updated order status", new { orderId = request.OrderId, oldStatus = oldStatus.Name, newStatus = newStatus.Name, userId = _userContext.GetUserId() });
+ 
+         return updateResult;
+ 
+diff --git a/Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs b/Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs
+index e565201f..f76e9e3d 100644
+--- a/Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs
++++ b/Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs
+@@ -107,6 +107,11 @@ public class VnpayIpnCheckHandler : ICommandHandler<VnpayIpnCheckCommand, OrderD
+ 
+                 return response;
+             }
++
++            _logger.LogError(":::[Handler Error]::: Method: {MethodName}, Error message: {ErrorMessage}, Parameters: {@Parameters}",
++                nameof(Handle), "VNPay payment received for an order that cannot be paid", new { orderId, currentStatus = order!.OrderStatus.Name, responseCode = request.ResponseCode, transactionNo = request.TransactionNo });
++
++            return Errors.Order.InvalidStatusTransition(order.OrderStatus, EOrderStatus.PAID);
+         }
+ 
+         _logger.LogWarning("::[Operation Warning]:: Method: {MethodName}, Warning message: {WarningMessage}, Parameters: {@Parameters}",
+diff --git a/Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs b/Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs
+index fb027ed3..ba084e65 100644
+--- a/Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs
++++ b/Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs
+@@ -13,8 +13,9 @@ public static partial class Errors
+         public static Error AlreadyExists = Error.BadRequest(code: "Order.AlreadyExists", message: "Order already exists", serviceName: "OrderingService");
+         public static Error CannotBeCreated = Error.BadRequest(code: "Order.CannotBeCreated", message: "Order cannot be created", serviceName: "OrderingService");
+         public static Error CannotConfirmOrder = Error.BadRequest(code: "Order.CannotConfirmOrder", message: $"Order cannot be confirmed, must be in status: {EOrderStatus.PENDING.Name}", serviceName: "OrderingService");
+-        public static Error CannotCancelOrder = Error.BadRequest(code: "Order.CannotCancelOrder", message: $"Order cannot be cancelled, must be in status: {EOrderStatus.PENDING.Name} | {EOrderStatus.CONFIRMED.Name} | {EOrderStatus.PREPARING.Name}", serviceName: "OrderingService");
++        public static Error CannotCancelOrder = Error.BadRequest(code: "Order.CannotCancelOrder", message: $"Order cannot be cancelled, must be in status: {EOrderStatus.PENDING.Name}", serviceName: "OrderingService");
+         public static Error InvalidOrderStatus = Error.BadRequest(code: "Order.InvalidOrderStatus", message: "Invalid order status", serviceName: "OrderingService");
++        public static Error InvalidStatusTransition(EOrderStatus currentStatus, EOrderStatus newStatus) => Error.BadRequest(code: "Order.InvalidStatusTransition", message: $"Order status cannot change from {currentStatus.Name} to {newStatus.Name}", serviceName: "OrderingService");
+         public static Error InsufficientStock = Error.BadRequest(code: "Order.InsufficientStock", message: "Insufficient stock", serviceName: "OrderingService");
+     }
+ }
+\ No newline at end of file
+diff --git a/Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs b/Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs
+index 37dbf11e..47de0560 100644
+--- a/Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs
++++ b/Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs
+@@ -91,12 +91,24 @@ public class Order : AggregateRoot<OrderId>, IAuditable, ISoftDelete
+         TotalAmount = CalculateTotalAmount();
+     }
+ 
+-    public void SetPaid()
++    public bool CanTransitionTo(EOrderStatus newStatus)
+     {
+-        if (OrderStatus != EOrderStatus.PENDING)
++        return OrderStatus.Name switch
+         {
+-            throw new InvalidOperationException($"Order is not in status {EOrderStatus.PENDING.Name}");
+-        }
++            nameof(EOrderStatus.PENDING) => newStatus == EOrderStatus.CONFIRMED
++                                            || newStatus == EOrderStatus.PAID
++                                            || newStatus == EOrderStatus.CANCELLED,
++            nameof(EOrderStatus.CONFIRMED) => newStatus == EOrderStatus.PREPARING,
++            nameof(EOrderStatus.PAID) => newStatus == EOrderStatus.PREPARING,
++            nameof(EOrderStatus.PREPARING) => newStatus == EOrderStatus.DELIVERING,
++            nameof(EOrderStatus.DELIVERING) => newStatus == EOrderStatus.DELIVERED,
++            _ => false
++        };
++    }
++
++    public void SetPaid()
++    {
++        EnsureCanTransitionTo(EOrderStatus.PAID);
+ 
+         OrderStatus = EOrderStatus.PAID;
+ 
+@@ -105,10 +117,8 @@ public class Order : AggregateRoot<OrderId>, IAuditable, ISoftDelete
+ 
+     public void SetConfirmed()
+     {
+-        if (OrderStatus != EOrderStatus.PENDING)
+-        {
+-            throw new InvalidOperationException($"Order is not in status {EOrderStatus.PENDING.Name}");
+-        }
++        EnsureCanTransitionTo(EOrderStatus.CONFIRMED);
++
+         OrderStatus = EOrderStatus.CONFIRMED;
+ 
+         this.AddDomainEvent(new OrderConfirmedDomainEvent(this));
+@@ -116,46 +126,42 @@ public class Order : AggregateRoot<OrderId>, IAuditable, ISoftDelete
+ 
+     public void SetCancelled()
+     {
+-        if (OrderStatus != EOrderStatus.PENDING)
+-        {
+-            throw new InvalidOperationException($"Order is not in status {EOrderStatus.PENDING.Name}");
+-        }
++        EnsureCanTransitionTo(EOrderStatus.CANCELLED);
+ 
+         OrderStatus = EOrderStatus.CANCELLED;
+     }
+ 
+     public void SetPreparing()
+     {
+-        if (OrderStatus != EOrderStatus.CONFIRMED)
+-        {
+-            throw new InvalidOperationException($"Order is not in status {EOrderStatus.CONFIRMED.Name}");
+-        }
++        EnsureCanTransitionTo(EOrderStatus.PREPARING);
+ 
+         OrderStatus = EOrderStatus.PREPARING;
+     }
+     //{
+     public void SetDelivering()
+     {
+-        if (OrderStatus != EOrderStatus.PREPARING)
+-        {
+-            throw new InvalidOperationException($"Order is not in status {EOrderStatus.PREPARING.Name}");
+-        }
++        EnsureCanTransitionTo(EOrderStatus.DELIVERING);
+ 
+         OrderStatus = EOrderStatus.DELIVERING;
+     }
+ 
+     public void SetDelivered()
+     {
+-        if (OrderStatus != EOrderStatus.DELIVERING)
+-        {
+-            throw new InvalidOperationException($"Order is not in status {EOrderStatus.DELIVERING.Name}");
+-        }
++        EnsureCanTransitionTo(EOrderStatus.DELIVERED);
+ 
+         OrderStatus = EOrderStatus.DELIVERED;
+ 
+         this.AddDomainEvent(new OrderDeliveredDomainEvent(this));
+     }
+ 
++    private void EnsureCanTransitionTo(EOrderStatus newStatus)
++    {
++        if (!CanTransitionTo(newStatus))
++        {
++            throw new InvalidOperationException($"Order status cannot change from {OrderStatus.Name} to {newStatus.Name}");
++        }
++    }
++
+     private decimal CalculateSubTotalAmount()
+     {
+         return OrderItems.Sum(item => item.SubTotalAmount);
