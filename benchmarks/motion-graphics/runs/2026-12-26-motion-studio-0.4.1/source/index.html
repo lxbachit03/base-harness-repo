@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi" data-composition-variables='[{"id":"mau_muc","type":"color","label":"Màu mực (màu nhấn duy nhất)","default":"#1F2BE0"},
+    {"id":"mau_giay","type":"color","label":"Màu giấy (nền)","default":"#F0EBDE"},
+    {"id":"c1_dong1","type":"string","label":"Cảnh 1 · Dòng gõ 1","default":"Một phiên AI agent mới mở ra."},
+    {"id":"c1_dong2","type":"string","label":"Cảnh 1 · Dòng gõ 2","default":"Nó chưa biết quy tắc của repo này."},
+    {"id":"c1_tieu_de","type":"string","label":"Cảnh 1 · Harness là gì","default":"Harness là sổ giao ca của agent"},
+    {"id":"c1_nhan1","type":"string","label":"Cảnh 1 · Nhãn 1","default":"quy tắc"},
+    {"id":"c1_nhan2","type":"string","label":"Cảnh 1 · Nhãn 2","default":"kế hoạch"},
+    {"id":"c1_nhan3","type":"string","label":"Cảnh 1 · Nhãn 3","default":"ticket"},
+    {"id":"c1_nhan4","type":"string","label":"Cảnh 1 · Nhãn 4","default":"kiến thức domain"},
+    {"id":"c1_nhan5","type":"string","label":"Cảnh 1 · Nhãn 5","default":"bằng chứng"},
+    {"id":"tep_agents","type":"string","label":"Tên file · AGENTS.md","default":"AGENTS.md"},
+    {"id":"tep_index","type":"string","label":"Tên file · INDEX.md","default":"docs-harness/INDEX.md"},
+    {"id":"tep_readme","type":"string","label":"Tên file · README.md","default":"README.md"},
+    {"id":"c2_tieu_de","type":"string","label":"Cảnh 2 · Tiêu đề","default":"7 bước đầu phiên"},
+    {"id":"c2_buoc1","type":"string","label":"Cảnh 2 · Bước 1","default":"Quyền và vai trò"},
+    {"id":"c2_buoc2","type":"string","label":"Cảnh 2 · Bước 2","default":"Harness check nhanh"},
+    {"id":"c2_buoc3","type":"string","label":"Cảnh 2 · Bước 3","default":"Phong cách trả lời"},
+    {"id":"c2_buoc4","type":"string","label":"Cảnh 2 · Bước 4","default":"Layers đang bật"},
+    {"id":"c2_buoc5","type":"string","label":"Cảnh 2 · Bước 5","default":"Hướng dẫn cho nền tảng"},
+    {"id":"c2_buoc6","type":"string","label":"Cảnh 2 · Bước 6","default":"Quy tắc dự án"},
+    {"id":"c2_buoc7","type":"string","label":"Cảnh 2 · Bước 7","default":"Plan và ticket đang mở"},
+    {"id":"c2_cau_chot","type":"string","label":"Cảnh 2 · Câu chốt","default":"Một câu hỏi ngắn cũng chạy đủ 7 bước."},
+    {"id":"c3_cau1","type":"string","label":"Cảnh 3 · Câu 1","default":"“Vì sao link này hỏng?”"},
+    {"id":"c3_duoc1","type":"string","label":"Cảnh 3 · Câu 1 được làm","default":"Chỉ đọc."},
+    {"id":"c3_chua1","type":"string","label":"Cảnh 3 · Câu 1 chưa được làm","default":"Không file nào đổi."},
+    {"id":"c3_cau2","type":"string","label":"Cảnh 3 · Câu 2","default":"“Sửa link này đi.”"},
+    {"id":"c3_duoc2","type":"string","label":"Cảnh 3 · Câu 2 được làm","default":"Sửa file trong phạm vi việc đó và chạy kiểm tra."},
+    {"id":"c3_chua2","type":"string","label":"Cảnh 3 · Câu 2 chưa được làm","default":"Chưa commit."},
+    {"id":"c3_cau3","type":"string","label":"Cảnh 3 · Câu 3","default":"“Commit đi.”"},
+    {"id":"c3_duoc3","type":"string","label":"Cảnh 3 · Câu 3 được làm","default":"Tạo commit."},
+    {"id":"c3_chua3","type":"string","label":"Cảnh 3 · Câu 3 chưa được làm","default":"Chưa push."},
+    {"id":"c3_cau_chot","type":"string","label":"Cảnh 3 · Câu chốt","default":"Mức sau không tự có từ mức trước."},
+    {"id":"c4_cau_hoi","type":"string","label":"Cảnh 4 · Câu hỏi","default":"Agent cần đọc nó khi nào?"},
+    {"id":"c4_khi1","type":"string","label":"Cảnh 4 · Khi nào 1","default":"Ở mọi phiên"},
+    {"id":"c4_khi2","type":"string","label":"Cảnh 4 · Khi nào 2","default":"Khi việc đang làm khớp mô tả"},
+    {"id":"c4_khi3","type":"string","label":"Cảnh 4 · Khi nào 3","default":"Khi cần tra lại"},
+    {"id":"c4_thu_muc1","type":"string","label":"Cảnh 4 · Thư mục 1","default":"docs-harness/project-constraints/"},
+    {"id":"c4_thu_muc2","type":"string","label":"Cảnh 4 · Thư mục 2","default":".agents/skills/"},
+    {"id":"c4_thu_muc3","type":"string","label":"Cảnh 4 · Thư mục 3","default":"harness-improvements/"},
+    {"id":"c4_la1","type":"string","label":"Cảnh 4 · Chứa gì 1","default":"quy tắc dự án"},
+    {"id":"c4_la2","type":"string","label":"Cảnh 4 · Chứa gì 2","default":"quy trình cho một loại việc"},
+    {"id":"c4_la3","type":"string","label":"Cảnh 4 · Chứa gì 3","default":"bản ghi cải tiến"},
+    {"id":"c5_loi_bao","type":"string","label":"Cảnh 5 · Báo cáo chưa đủ","default":"“Đã sửa xong, mọi thứ hoạt động tốt.”"},
+    {"id":"c5_chua_du","type":"string","label":"Cảnh 5 · Nhãn chưa đủ","default":"Báo cáo chưa đủ"},
+    {"id":"c5_tieu_de","type":"string","label":"Cảnh 5 · Tiêu đề","default":"Báo cáo đủ có ba phần"},
+    {"id":"c5_phan1","type":"string","label":"Cảnh 5 · Phần 1","default":"Đã đổi gì"},
+    {"id":"c5_phan2","type":"string","label":"Cảnh 5 · Phần 2","default":"Đã kiểm tra gì"},
+    {"id":"c5_phan3","type":"string","label":"Cảnh 5 · Phần 3","default":"Chưa kiểm tra gì"},
+    {"id":"c5_vd1","type":"string","label":"Cảnh 5 · Ví dụ 1 (trước tên file)","default":"Sửa 1 link trong"},
+    {"id":"c5_vd2","type":"string","label":"Cảnh 5 · Ví dụ 2","default":"Mở link: tới đúng file"},
+    {"id":"c5_vd3","type":"string","label":"Cảnh 5 · Ví dụ 3","default":"Chưa thử trên GitHub"},
+    {"id":"c6_tieu_de","type":"string","label":"Cảnh 6 · Tiêu đề","default":"Cải tiến Harness"},
+    {"id":"c6_buoc1","type":"string","label":"Cảnh 6 · Bước 1","default":"Vướng mắc thật"},
+    {"id":"c6_buoc2","type":"string","label":"Cảnh 6 · Bước 2","default":"Tạo record"},
+    {"id":"c6_buoc3","type":"string","label":"Cảnh 6 · Bước 3","default":"Sửa đúng chỗ"},
+    {"id":"c6_buoc4","type":"string","label":"Cảnh 6 · Bước 4","default":"Harness check"},
+    {"id":"c6_buoc5","type":"string","label":"Cảnh 6 · Bước 5","default":"Thử ở phiên mới"},
+    {"id":"c6_ket_qua","type":"string","label":"Cảnh 6 · Kết quả harness check","default":"RESULT: clean"},
+    {"id":"c6_nghia1","type":"string","label":"Cảnh 6 · Nghĩa của kết quả","default":"các file khớp nhau."},
+    {"id":"c6_bang_chung2","type":"string","label":"Cảnh 6 · Bằng chứng thứ hai","default":"Phiên mới làm thử:"},
+    {"id":"c6_nghia2","type":"string","label":"Cảnh 6 · Nghĩa của bằng chứng thứ hai","default":"agent thật sự làm đúng."},
+    {"id":"c7_tieu_de","type":"string","label":"Cảnh 7 · Tiêu đề","default":"Đến lượt bạn"},
+    {"id":"c7_dan","type":"string","label":"Cảnh 7 · Câu dẫn","default":"Ba câu để thử ngay trong một phiên mới:"},
+    {"id":"c7_cau1","type":"string","label":"Cảnh 7 · Câu 1","default":"“Trước khi trả lời, bạn đã đọc những file nào?”"},
+    {"id":"c7_cau2","type":"string","label":"Cảnh 7 · Câu 2 (trước tên file)","default":"“Sửa lỗi chính tả trong"},
+    {"id":"c7_cau3","type":"string","label":"Cảnh 7 · Câu 3","default":"“Bạn đã kiểm tra gì? Còn gì chưa kiểm tra?”"},
+    {"id":"c7_hoc_tiep","type":"string","label":"Cảnh 7 · Học tiếp","default":"Học tiếp:"},
+    {"id":"c7_duong_dan","type":"string","label":"Cảnh 7 · Đường dẫn học tiếp","default":"Lessons/base-harness-repo"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" integrity="sha384-sG0Hv1tP1lZCk9KQmrIbY/XNwi+OY84GQqhMscbnsoBFqAz8KNCil1kvfL3Hbbk2" crossorigin="anonymous"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background-color: var(--mau_giay, #F0EBDE);
+      }
+      #ground {
+        position: absolute;
+        inset: 0;
+        background-color: var(--mau_giay, #F0EBDE);
+        background-image: linear-gradient(color-mix(in srgb, var(--mau_muc, #1F2BE0) 10%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--mau_muc, #1F2BE0) 10%, transparent) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      .hairline { position: absolute; left: 80px; width: 1760px; height: 3px; background: var(--mau_muc, #1F2BE0); }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="85"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="ground"></div>
+      <div class="hairline" style="top: 60px"></div>
+      <div class="hairline" style="top: 1020px"></div>
+      <div
+        id="el-01-vi-sao"
+        class="scene"
+        data-composition-id="01-vi-sao"
+        data-composition-src="compositions/frames/01-vi-sao.html"
+        data-start="0"
+        data-duration="10.9"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-02-doc-gi"
+        class="scene"
+        data-composition-id="02-doc-gi"
+        data-composition-src="compositions/frames/02-doc-gi.html"
+        data-start="10.9"
+        data-duration="11.7"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-03-ba-cong"
+        class="scene"
+        data-composition-id="03-ba-cong"
+        data-composition-src="compositions/frames/03-ba-cong.html"
+        data-start="22.6"
+        data-duration="20.2"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-04-dat-o-dau"
+        class="scene"
+        data-composition-id="04-dat-o-dau"
+        data-composition-src="compositions/frames/04-dat-o-dau.html"
+        data-start="42.8"
+        data-duration="10.5"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-05-xong"
+        class="scene"
+        data-composition-id="05-xong"
+        data-composition-src="compositions/frames/05-xong.html"
+        data-start="53.3"
+        data-duration="11.7"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-06-vong-lap"
+        class="scene"
+        data-composition-id="06-vong-lap"
+        data-composition-src="compositions/frames/06-vong-lap.html"
+        data-start="65"
+        data-duration="10.3"
+        data-track-index="1"
+      ></div>
+
+      <div
+        id="el-07-den-luot-ban"
+        class="scene"
+        data-composition-id="07-den-luot-ban"
+        data-composition-src="compositions/frames/07-den-luot-ban.html"
+        data-start="75.3"
+        data-duration="9.7"
+        data-track-index="1"
+      ></div>
+
+      <!-- Nhạc nền: assets/music.wav, giữ nguyên âm lượng, nhỏ dần trong 1,5 giây cuối -->
+      <audio
+        id="nhac-nen"
+        src="assets/music.wav"
+        data-start="0"
+        data-duration="85"
+        data-track-index="11"
+        data-volume="1"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":1},{"t":83.5,"v":1},{"t":85,"v":0}]}]}'
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -4,6 +4,7 @@
 
 | Ngày | Kết quả | Loại | Công cụ | Model ID | Effort | Review |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-26 | [Motion Studio: làm video đồ họa chuyển động](2026-12-26-motion-studio.md) | R&D | Claude Code | `claude-opus-5-6`; subagent: alias `sonnet`, `opus` | không rõ | Chưa có review độc lập |
 | 2026-12-25 | [Các cách làm 3D cho web và best practice](2026-12-25-web-3d-design.md) | Deep Research | Claude Code | `claude-opus-5-6` | không rõ | Chưa có review độc lập |
 | 2026-12-25 | [Dựng lại trang chủ wegolden.com thành DemoGold](2026-12-25-gold-landing-clone.md) | R&D | Claude Code; ảnh: Codex qua HAD | `claude-opus-5-6`; `gpt-6.3-astra` | không rõ; max, medium | Chưa có review độc lập |
 | 2026-12-24 | [REA: phép thử trên web app YGZ client](2026-12-24-rea-trial.md) | R&D | Claude Code | `claude-opus-5-6`, `claude-sonnet-5-6` | không rõ | Chưa có review độc lập |
