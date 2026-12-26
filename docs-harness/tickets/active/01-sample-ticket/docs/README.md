@@ -4,7 +4,7 @@
 
 - Canonical ticket record: **TBD** — thư mục mẫu chưa có ticket.md.
 - Ticket owner: **TBD**.
-- Last reviewed: 2026-12-17.
+- Last reviewed: 2026-12-26.
 - Tài liệu nguồn: [FRD_Package with multi currency.pdf](../FRD_Package%20with%20multi%20currency.pdf), giữ nguyên tại ticket root.
 
 ## Artifact Inventory
@@ -16,6 +16,10 @@
 | [frd-package-with-multi-currency-research.html](prd-research/frd-package-with-multi-currency-research.html) | artifact | TBD | Bản HTML ngoại tuyến có bộ lọc của cùng phân tích. | $prd-research; FRD 97 trang | Manifest này | draft — cần User xác nhận |
 | [frd-package-with-multi-currency-research-markitdown.md](prd-research/frd-package-with-multi-currency-research-markitdown.md) | artifact | TBD | Bản đối chiếu có 31 user story, 158 nhóm AC và 16 câu hỏi chờ. | MarkItDown 0.1.10 + prd_evidence.py tại d3b6c60, FRD 97 trang | Manifest này | comparison |
 | [frd-package-with-multi-currency-research-markitdown.html](prd-research/frd-package-with-multi-currency-research-markitdown.html) | artifact | TBD | Bản HTML ngoại tuyến tra AC, lớp và chủ đề. | MarkItDown 0.1.10 + prd_evidence.py tại d3b6c60, FRD 97 trang | Manifest này | comparison |
+| [formal-verification/](formal-verification/) | supporting folder | TBD | Khung mẫu cho kết quả của `/formal-verification`. | $formal-verification; FRD research trong ticket | Manifest này | draft — khung mẫu, chưa kiểm |
+| [business-rules.md](formal-verification/business-rules.md) | artifact | TBD | Quy tắc, yếu tố bên ngoài, câu hỏi và lựa chọn của User. | $formal-verification; FRD research trong ticket | Manifest này | draft — khung mẫu, chưa kiểm |
+| [models/](formal-verification/models/) | supporting folder | TBD | Mô hình của quy tắc được chọn; hiện là một khung chưa điền. | $formal-verification; FRD research trong ticket | Manifest này | draft — khung mẫu, chưa kiểm |
+| [results.md](formal-verification/results.md) | artifact | TBD | Kết quả từng quy tắc; hiện đều chưa kiểm. | $formal-verification; FRD research trong ticket | Manifest này | draft — khung mẫu, chưa kiểm |
 
 Cặp có hậu tố `-research-markitdown` dùng để so sánh. Cặp `*-research.md` và `*-research.html` gốc vẫn là cặp chính mà công cụ #202 tự nhận diện.
 

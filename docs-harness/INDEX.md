@@ -76,6 +76,8 @@ docs-harness/
 │   ├── active/
 │   │   └── 01-sample-ticket/
 │   │       └── docs/
+│   │           ├── formal-verification/
+│   │           │   └── models/
 │   │           └── prd-research/
 │   └── completed/
 │       └── TBD-code-graph-pilot-ygz/

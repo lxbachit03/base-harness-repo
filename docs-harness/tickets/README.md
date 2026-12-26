@@ -158,6 +158,10 @@ initial and final freshness, method, actual result, evidence, bounds and
 gaps in `ticket.md` under Validation. Keep material choices in `decision/`.
 Use the existing manifest only for retained artifacts. A temporary
 registry report needs no new ticket folder. Keep prior evidence intact.
+When the User calls `formal-verification` for a ticket, it keeps the rule
+list, the User's choice, the models and the results under the ticket's
+`docs/formal-verification/`, as its
+[ticket files](../../.agents/skills/formal-verification/references/ticket-files.md) describe.
 
 Check the criterion against the implementation too. A matching fingerprint
 only describes the recorded result. A stale snapshot can coexist with a
