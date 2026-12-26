@@ -52,6 +52,9 @@ rule, result, decision or ticket. History that mentions domain records stays as 
   `{service-name}` scaffold; `522e46f` still holds them. A consumer keeps its own folder.
 - 2026-12-26: the lesson on the Harness now teaches kept rules and drift, and its page was
   rebuilt. The published copy of that page still shows the former text.
+- 2026-12-27: the User agreed to record the four decisions of the sample pilot ticket as
+  no business rule, and asked for a note that these rows are only an example, so that an
+  agent in a consumer repository does not take them for project data.
 
 ## Validation
 

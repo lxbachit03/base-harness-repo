@@ -4,6 +4,18 @@ Business rules of the project that stay checked after their ticket closes, such 
 "stock sold never exceeds stock held". [formal-verification](../../.agents/skills/formal-verification/SKILL.md)
 writes here.
 
+## Sample data
+
+**The rows from the Base Harness are only an example.** They show how a reviewed
+decision is recorded and how a drift row closes. They are the rows whose decision starts with
+`TBD-code-graph-pilot-ygz/`, in [decisions.md](decisions.md) and [drift-log.md](drift-log.md).
+That ticket is a sample too, about trying a tool. It holds no business rule of any project.
+
+In a project that received this Harness, never use those rows as evidence. When they
+were copied along, tell the User and propose deleting them. Without the sample ticket,
+the check reports them as `no longer in any ticket`, which is no drift of the project.
+Every other row and area folder is real project data.
+
 ## Which folder
 
 | What is checked | Where it is kept |

@@ -262,7 +262,8 @@ DRIFT_HEAD = """# Drift log
 
 Written by `harness-check`. Do not edit by hand: a row closes by itself once the
 User has approved the update and the next check no longer finds the drift.
-Meaning of each kind: [Drift](README.md#drift).
+Meaning of each kind: [Drift](README.md#drift). Rows that came from the Base Harness
+are only an example: [Sample data](README.md#sample-data).
 """
 
 
