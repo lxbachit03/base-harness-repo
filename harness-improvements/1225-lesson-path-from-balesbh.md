@@ -14,7 +14,8 @@ REFERENCES:
 - .agents/skills/lesson-path/scripts/review.py
 - .agents/skills/visual-explainer/SKILL.md
 - harness-improvements/1128-lesson-path-skill.md
-- research-history/2026-12-23-teach-anatomy.md
+- research-history/2026-12-26-teach.md
+- research-history/2026-12-26-anatomy.md
 
 ## Objective
 

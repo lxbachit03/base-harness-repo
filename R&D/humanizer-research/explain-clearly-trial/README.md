@@ -2,7 +2,7 @@
 
 **Bản nháp 2 giải thích tốt hơn câu nhắn ở cả ba nội dung theo Agent chấm, nhưng có một chỗ dẫn sai nguồn.** Bản nháp 1 không tốt hơn câu nhắn. Người dùng chọn bản của skill ở nội dung 3. Skill đã được thêm vào Harness trong [hồ sơ #235](../../../harness-improvements/1224-explain-clearly-skill.md).
 
-Phép thử ngày 24/12/2026 tiếp nối [nghiên cứu humanizer](../../../research-history/2026-12-24-humanizer.md), tại Base `a263d6f` với bản nháp chưa commit.
+Phép thử ngày 24/12/2026 tiếp nối [nghiên cứu humanizer](<../reports/Humanizer fixes AI tone, not hard text - borrow its safeguards.md>), tại Base `a263d6f` với bản nháp chưa commit.
 
 ## Cách thử
 
@@ -73,7 +73,7 @@ Hai Agent mới lần lượt giải thích lại nội dung 4. Cả hai đều 
 - Mỗi cách chỉ có một lượt. Người chấm là AI và dùng chung nền tảng với Agent viết.
 - Nháp 2 được sửa sau khi xem kết quả trên chính ba nội dung này, nên có lợi thế. Nội dung 4 là nội dung mới duy nhất.
 - Lời giao việc cho nháp 2 có thêm vị trí gốc của tệp để mở liên kết. Hai cách kia không có.
-- Điều kiện chính của [nghiên cứu](../../../research-history/2026-12-24-humanizer.md) là người dùng nói lại được ý chính của cả ba nội dung. Người dùng mới chọn bản dễ hiểu hơn ở nội dung 3.
+- Điều kiện chính của [nghiên cứu](<../reports/Humanizer fixes AI tone, not hard text - borrow its safeguards.md>) là người dùng nói lại được ý chính của cả ba nội dung. Người dùng mới chọn bản dễ hiểu hơn ở nội dung 3.
 - Bảy Agent dùng khoảng 631.000 token, tính cả ngữ cảnh khởi động.
 
 Trong các bản lưu ở `outputs/`, liên kết nội bộ được đổi thành chữ thường. Phần chữ giữ nguyên.

@@ -10,7 +10,7 @@ REFERENCES:
 - .agents/skills/explain-clearly/SKILL.md
 - .claude/skills/explain-clearly/SKILL.md
 - R&D/humanizer-research/explain-clearly-trial/README.md
-- research-history/2026-12-24-humanizer.md
+- R&D/humanizer-research/reports/Humanizer fixes AI tone, not hard text - borrow its safeguards.md
 - docs-harness/PERSONA.md
 
 ## Objective
