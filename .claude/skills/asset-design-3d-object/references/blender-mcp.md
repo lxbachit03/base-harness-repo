@@ -110,16 +110,10 @@ security holes (CVE-2026-10661, CVE-2026-10688).
 Everything goes under `~/.blender-mcp/v1.0.3/`, so removing that folder and the `.mcp.json`
 entry uninstalls it. Keep it out of `%APPDATA%`.
 
-1. Download `mcp-1.0.3.zip` (add-on) and `blender-1.0.3.mcpb` (server). SHA-256:
-   `a7a9da816192502e5a0a202a396444e266b47d8fc4f74ad4698048bd43040707` and
-   `d6fe04dd17767f7c7fb452142f1f0e6787db575db49f3976a166142683b5b97e`.
-2. Unpack the `.mcpb` as a zip into `server/`, make a Python environment in `venv/`, and
-   install `docutils "mcp[cli]>=1.2.0,<2" pyyaml setuptools`, then
-   `--no-deps --no-build-isolation ./server`.
-3. With `BLENDER_USER_RESOURCES` set to `~/.blender-mcp/v1.0.3/profile`:
-   `blender --command extension install-file -r user_default -e <mcp-1.0.3.zip>`. The separate
-   profile matters: the add-on opens its port every time Blender starts.
-4. Add to the project's `.mcp.json`:
+1. Run [install.ps1](../setup/install.ps1); [its guide](../setup/README.md) has the command and the
+   check. It verifies both SHA-256 values, builds the Python environment and installs the add-on into
+   a separate Blender profile. That profile matters: the add-on opens its port every time Blender starts.
+2. Add to the project's `.mcp.json`:
 
    ```json
    {

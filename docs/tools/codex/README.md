@@ -279,8 +279,8 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
   dạy một chủ đề qua nhiều phiên trong một thư mục học riêng, ngoài repo.
 - **`anatomy`**: dựng hình isometric tương tác giải thích một ý kỹ thuật như một cỗ máy thật
   (bản gốc của `wheresryan22/anatomy`, MIT).
-- **`visual-explainer-original`**: chỉ chạy khi User gọi tên: bản gốc của Visual Explainer, có cả
-  video, PPTX và MCP; báo cáo HTML thông thường vẫn dùng `visual-explainer`.
+- **`visual-explainer`**: dựng trang HTML giải thích bằng hình khi User yêu cầu: báo cáo, sơ đồ, so
+  sánh, review, slide, video. PPTX, MCP, video và bước tự nhìn trang cần cài gói npm (#248).
 - **`motion-studio`**: làm video đồ họa chuyển động từ một phong cách đã chọn, trên HyperFrames.
   Skill viết cho Claude Code, chưa thử trên Codex, và không nằm trong Git (#247). 21 skill
   HyperFrames đi kèm chỉ chạy khi được gọi tên.

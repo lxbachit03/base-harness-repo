@@ -31,7 +31,7 @@ def main(args):
         print("MISSING: Blender. Set BLENDER_PATH to blender.exe.")
         return 2
     if not (profile / "extensions" / "user_default" / "mcp").is_dir():
-        print(f"MISSING: the MCP add-on in {profile}. See references/blender-mcp.md, Install.")
+        print(f"MISSING: the MCP add-on in {profile}. See setup/README.md.")
         return 2
     if args and not Path(args[0]).is_file():
         print(f"MISSING: {args[0]}")

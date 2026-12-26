@@ -59,7 +59,7 @@ command costs about 0.6k tokens of context instead of 1.7k (pilot, 2026-12-06).
 
 1. `agent-desktop --version` (1.3.1 is installed globally). When it is missing,
    report it; installing, an MCP entry or `npx skills add` needs the User's
-   authority.
+   authority. Steps: [setup](../.agents/skills/desktop-control/setup/README.md).
 2. Read `agent-desktop skills get desktop` once per session: the binary's own
    guide to the snapshot and ref loop, matched to its version.
 3. Run each command from the code tool, parse its JSON there, and print only what

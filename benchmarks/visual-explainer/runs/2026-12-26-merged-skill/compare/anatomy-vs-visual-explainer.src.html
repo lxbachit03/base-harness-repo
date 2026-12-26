@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi" data-register="blueprint">
+<head>
+<title>Anatomy vẽ một cỗ máy, Visual Explainer dựng cả trang</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--s-5)}
+.duo>figure{margin:0}
+</style>
+</head>
+<body><main>
+<header>
+  <p class="eyebrow">Chọn skill</p>
+  <h1>Anatomy vẽ một cỗ máy. Visual Explainer dựng cả trang.</h1>
+  <p class="lead">Mặc định dùng <b>visual-explainer</b>. Dùng <b>anatomy</b> khi một ý kỹ thuật cần thành một vật thật để người đọc nhận ra.</p>
+  <p class="meta">base-harness-repo · hai file SKILL.md · 2026-12-26</p>
+</header>
+
+<figure>
+  <ve-flow label="Một ý kỹ thuật cần một vật thật thì dùng anatomy và nhận hình isometric. Các nội dung cần giải thích khác thì dùng visual-explainer và nhận trang HTML.">
+    <ve-node id="q1" at="1 1" sub="một cơ chế">Một ý cần hiểu</ve-node>
+    <ve-node id="an" at="1 2" sub="isometric SVG" key>anatomy</ve-node>
+    <ve-node id="o1" at="1 3" sub="chuyển động được">Một cỗ máy</ve-node>
+    <ve-node id="q2" at="2 1" sub="diff, số">Nhiều nội dung</ve-node>
+    <ve-node id="ve" at="2 2" sub="HTML tự chứa" key>visual-explainer</ve-node>
+    <ve-node id="o2" at="2 3" sub="nhiều hình">Một trang</ve-node>
+    <ve-edge from="q1" to="an" label="chọn"/>
+    <ve-edge from="an" to="o1" label="vẽ"/>
+    <ve-edge from="q2" to="ve" label="chọn"/>
+    <ve-edge from="ve" to="o2" label="render"/>
+  </ve-flow>
+  <figcaption><span class="fig-n"></span>Sản phẩm cần giao quyết định skill: một hình máy, hay một trang giải thích.</figcaption>
+</figure>
+
+<section>
+  <div class="sec-head"><p class="ve-label caps">Khác biệt</p><h2>Một bên chế ra vật thể, một bên sắp xếp các hình</h2></div>
+  <div class="duo">
+    <figure>
+      <ve-flow label="Anatomy lấy số thật, chế ra một vật, liệt kê chi tiết, vẽ từ sau ra trước, rồi soi ảnh chụp.">
+        <ve-node id="a1" at="1 1" sub="ngưỡng">Số thật</ve-node>
+        <ve-node id="a2" at="1 2" sub="ổ khóa" key>Vật thật</ve-node>
+        <ve-node id="a3" at="1 3" sub="≥ 40">Chi tiết</ve-node>
+        <ve-node id="a4" at="1 4" sub="zoom 4×">Hình đã soi</ve-node>
+        <ve-edge from="a1" to="a2" label="ánh xạ"/>
+        <ve-edge from="a2" to="a3" label="tách ra"/>
+        <ve-edge from="a3" to="a4" label="vẽ, kiểm"/>
+      </ve-flow>
+      <figcaption><span class="fig-n"></span>Anatomy: vật thể chính là lời giải thích, không dùng hộp và mũi tên.</figcaption>
+    </figure>
+    <figure>
+      <ve-flow label="Visual explainer lấy nguồn, chọn register và kiểu hình, viết file nguồn, render, rồi sửa lỗi kiểm hình.">
+        <ve-node id="v1" at="1 1" sub="code, số">Nguồn</ve-node>
+        <ve-node id="v2" at="1 2" sub="flow, bảng" key>Kiểu hình</ve-node>
+        <ve-node id="v3" at="1 3" sub="kit lo font, màu">File .src.html</ve-node>
+        <ve-node id="v4" at="1 4" sub="sửa mọi ✗">Trang đã kiểm</ve-node>
+        <ve-edge from="v1" to="v2" label="phân loại"/>
+        <ve-edge from="v2" to="v3" label="viết"/>
+        <ve-edge from="v3" to="v4" label="render"/>
+      </ve-flow>
+      <figcaption><span class="fig-n"></span>Visual Explainer: mỗi nội dung nhận một kiểu hình có sẵn hoặc SVG vẽ tay.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="ve-label caps">Tình huống</p><h2>Sáu yêu cầu, sáu lựa chọn</h2></div>
+  <div class="cases">
+    <div class="case" data-st="ok"><span class="chip ok">anatomy</span><h3>“Vẽ cho tôi cách cache key hoạt động, kiểu kỹ thuật cao cấp”</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Chọn anatomy"><g class="ve-n is-st"><rect class="sh" x="8" y="40" width="96" height="48"/><text x="56" y="68">anatomy</text></g><g class="ve-n is-off"><rect class="sh" x="128" y="40" width="104" height="48"/><text x="180" y="68">explainer</text></g></svg>
+      <p>Cỗ máy tương ứng là ổ khóa chốt.</p></div>
+    <div class="case" data-st="ok"><span class="chip ok">anatomy</span><h3>“In hình đó ra poster A4”</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Chọn anatomy"><g class="ve-n is-st"><rect class="sh" x="8" y="40" width="96" height="48"/><text x="56" y="68">anatomy</text></g><g class="ve-n is-off"><rect class="sh" x="128" y="40" width="104" height="48"/><text x="180" y="68">explainer</text></g></svg>
+      <p>Có poster, bản vẽ và tài liệu chi tiết.</p></div>
+    <div class="case" data-st="ok"><span class="chip ok">visual-explainer</span><h3>“Review diff này” hoặc “so sánh hai phương án”</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Chọn visual-explainer"><g class="ve-n is-off"><rect class="sh" x="8" y="40" width="96" height="48"/><text x="56" y="68">anatomy</text></g><g class="ve-n is-st"><rect class="sh" x="128" y="40" width="104" height="48"/><text x="180" y="68">explainer</text></g></svg>
+      <p>Có sẵn lệnh <code>compare</code> và <code>diff-review</code>.</p></div>
+    <div class="case" data-st="ok"><span class="chip ok">visual-explainer</span><h3>“Vẽ kiến trúc hệ thống”</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Chọn visual-explainer"><g class="ve-n is-off"><rect class="sh" x="8" y="40" width="96" height="48"/><text x="56" y="68">anatomy</text></g><g class="ve-n is-st"><rect class="sh" x="128" y="40" width="104" height="48"/><text x="180" y="68">explainer</text></g></svg>
+      <p>Hộp, mũi tên và động từ trên mỗi mũi tên.</p></div>
+    <div class="case" data-st="ok"><span class="chip ok">visual-explainer</span><h3>“Làm slide” hoặc “video MP4 giải thích”</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Chọn visual-explainer"><g class="ve-n is-off"><rect class="sh" x="8" y="40" width="96" height="48"/><text x="56" y="68">anatomy</text></g><g class="ve-n is-st"><rect class="sh" x="128" y="40" width="104" height="48"/><text x="180" y="68">explainer</text></g></svg>
+      <p>PPTX và MP4 chỉ làm khi được yêu cầu.</p></div>
+    <div class="case" data-st="warn"><span class="chip warn">cả hai đều không</span><h3>“Làm video quảng cáo”</h3>
+      <svg class="ve-mini" viewBox="0 0 240 128" aria-label="Chuyển sang motion-studio"><g class="ve-n is-off"><rect class="sh" x="8" y="12" width="96" height="40"/><text x="56" y="36">anatomy</text></g><g class="ve-n is-off"><rect class="sh" x="128" y="12" width="104" height="40"/><text x="180" y="36">explainer</text></g><g class="ve-n is-st"><rect class="sh" x="48" y="76" width="144" height="40"/><text x="120" y="100">motion-studio</text></g></svg>
+      <p>Quảng cáo và video không giải thích thuộc motion-studio.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="ve-label caps">Công sức</p><h2>Anatomy tốn nhiều giờ khi hình lớn lên</h2></div>
+  <figure>
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 800 250" aria-label="Figure có ngân sách tối đa 1 giờ và 40 đến 80 chi tiết. Hero mất 2 đến 4 giờ và 80 đến 150 chi tiết. Epic mất từ 6 giờ.">
+      <path class="ve-axis" d="M150 200H750"/>
+      <text class="ve-axis-t" x="150" y="224">0</text><text class="ve-axis-t" x="300" y="224">2</text><text class="ve-axis-t" x="450" y="224">4</text><text class="ve-axis-t" x="600" y="224">6</text><text class="ve-axis-t" x="725" y="224">giờ</text>
+      <text class="ve-tag" x="20" y="54">Figure</text><rect class="ve-slot" x="150" y="38" width="75" height="24"/><text class="ve-tag" x="240" y="54">≤ 1 giờ · 40–80 chi tiết</text>
+      <text class="ve-tag" x="20" y="108">Hero</text><rect class="ve-slot is-on" x="300" y="92" width="150" height="24"/><text class="ve-tag" x="465" y="108">2–4 giờ · 80–150 chi tiết</text>
+      <text class="ve-tag" x="20" y="162">Epic</text><path class="ve-e is-async" d="M600 158H740"/><text class="ve-tag" x="240" y="162">≥ 6 giờ · chỉ làm khi bạn chọn</text>
+    </svg></div>
+    <figcaption><span class="fig-n"></span>Cỡ của hình Anatomy quyết định số giờ, còn Visual Explainer không nêu ước lượng thời gian.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="sec-head"><p class="ve-label caps">Đánh đổi</p><h2>Anatomy đổi tốc độ lấy chi tiết</h2></div>
+  <div class="ve-table"><table>
+    <thead><tr><th>Tiêu chí</th><th>anatomy</th><th>visual-explainer</th></tr></thead>
+    <tbody>
+      <tr><td>Đầu ra</td><td>Hình SVG isometric, trang HTML, React, PDF</td><td>Trang HTML, slide, PPTX, MP4</td></tr>
+      <tr><td>Phạm vi nội dung</td><td><span class="chip warn">hẹp</span> một ý, một vật</td><td><span class="chip ok">rộng</span> hệ thống, diff, kế hoạch, số liệu</td></tr>
+      <tr><td>Độ chi tiết</td><td><span class="chip ok">rất cao</span> soi ở 4×</td><td>Đủ để hiểu trong mười giây</td></tr>
+      <tr><td>Công sức</td><td><span class="chip risk">cao</span> Hero mất 2–4 giờ</td><td>Không nêu</td></tr>
+      <tr><td>Cần có</td><td>Node.js 20.10+, Chrome hoặc Chromium</td><td>Node.js, Chrome, gói npm cho kiểm hình, PPTX, video</td></tr>
+      <tr><td>Đăng công khai</td><td>Chỉ khi bạn yêu cầu</td><td>Chỉ khi bạn yêu cầu</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="ve-label caps">Đề xuất</p><h2>Bắt đầu với visual-explainer</h2></div>
+  <p>Chuyển sang anatomy khi bạn muốn một hình “như thiết bị đo”, có chi tiết để khám phá. Hai mô tả đều nhận yêu cầu “sơ đồ giải thích”. Hai file không nhắc đến nhau, nên ranh giới này là suy luận của trang.</p>
+  <ve-ask id="pick" q="Với việc sắp tới, bạn chọn skill nào?">
+    <ve-opt value="visual-explainer" default>visual-explainer: một trang giải thích</ve-opt>
+    <ve-opt value="anatomy">anatomy: một hình máy isometric</ve-opt>
+  </ve-ask>
+</section>
+
+<section class="sources" aria-label="Sources"><p class="ve-label caps">Nguồn</p>
+  <p><code>.claude/skills/anatomy/SKILL.md</code>: dòng 3, 5, 27–65, 162–185.</p>
+  <p><code>.claude/skills/visual-explainer/SKILL.md</code>: dòng 3, 5, 13, 21, 23, 27–29, 49–72, 93.</p>
+</section>
+</main></body>
+</html>

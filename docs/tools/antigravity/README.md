@@ -160,7 +160,7 @@ Danh sách đầy đủ và mới nhất nằm trong thư mục `.agents/skills/
 | Quy trình Harness | `goal-griller`, `improve-harness`, `prompt-leverage`, `sequence-execution-plan`, `writing-for-agents`, `xia`, `onboarding`, `prd-research`, `rnd`, `lesson-path`, `explain-clearly`, `blast-radius`, `matt-wayfinder`, `matt-retro`, `matt-teach` |
 | Code sản phẩm | `matt-diagnosing-bugs`, `matt-codebase-design`, `matt-improve-codebase-architecture`, `matt-prototype`, `matt-wizard` |
 | Chọn công cụ theo nền tảng | `utilizing-tools-agy`, `utilizing-tools-claude`, `utilizing-tools-codex`, `utilizing-tools-opencode`, `utilizing-tools-orca-ade` |
-| Thiết kế và AI có kiểu | `anatomy`, `visual-explainer-original`, `asset-design-systems`, `asset-design-systems-hallmark`, `asset-design-systems-uiux-promax`, `asset-design-3d-object`, `typesafe-ai`, `motion-studio` (chưa thử trên Antigravity, không nằm trong Git) và 21 skill HyperFrames |
+| Thiết kế và AI có kiểu | `anatomy`, `visual-explainer`, `asset-design-systems`, `asset-design-systems-hallmark`, `asset-design-systems-uiux-promax`, `asset-design-3d-object`, `typesafe-ai`, `motion-studio` (chưa thử trên Antigravity, không nằm trong Git) và 21 skill HyperFrames |
 | Ẩn khỏi model (`disable-model-invocation: true`), chỉ chạy khi User gọi tên | `cross-review`, `domain-audit`, `harness-check`, `init-harness-repo`, `ticket-solving` |
 
 ---

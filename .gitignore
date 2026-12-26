@@ -12,12 +12,20 @@
 /R&D/lauren-software-factory-research/ygz-*-runtime/Observer/obj/
 
 # Motion Studio has no licence, so it stays on this computer until its author permits
-# publishing it (#247). Install steps: docs/tools/claude/README.md, section 7.
-/.agents/skills/motion-studio/
-/.claude/skills/motion-studio/
+# publishing it (#247). Install steps: its setup/README.md.
+/.agents/skills/motion-studio/*
+!/.agents/skills/motion-studio/setup/
+/.agents/skills/motion-studio/setup/*.zip
+/.claude/skills/motion-studio/*
+!/.claude/skills/motion-studio/setup/
+/.claude/skills/motion-studio/setup/*.zip
 
 # HyperFrames working files (caches, logs with machine paths) and the style gallery page
 # that Motion Studio writes again on each use.
 /videos/*/.hyperframes/
 /videos/*/.thumbnails/
 /styles/gallery.html
+
+# npm packages of the visual-explainer skill (#248). Install: its setup/README.md.
+/.agents/skills/visual-explainer/node_modules/
+/.claude/skills/visual-explainer/node_modules/

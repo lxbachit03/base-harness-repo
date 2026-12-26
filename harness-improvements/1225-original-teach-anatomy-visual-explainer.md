@@ -9,10 +9,11 @@ STATUS: completed
 REFERENCES:
 - .agents/skills/matt-teach/SKILL.md
 - .agents/skills/anatomy/SKILL.md
-- .agents/skills/visual-explainer-original/SKILL.md
 - .agents/skills/lesson-path/references/teach.md
 - .agents/skills/visual-explainer/SKILL.md
-- research-history/2026-12-23-teach-anatomy.md
+- research-history/2026-12-26-teach.md
+- research-history/2026-12-26-anatomy.md
+- research-history/2026-12-26-visual-explainer.md
 - harness-improvements/1225-lesson-path-from-balesbh.md
 
 ## Objective
@@ -93,4 +94,5 @@ The User was offered user-invoked only for `anatomy` and chose to keep automatic
 (2026-12-26: "Giữ tự kích hoạt").
 
 The User also chose to keep both `visual-explainer` (adapted) and `visual-explainer-original`
-under these names (2026-12-26: "Giữ cả hai").
+under these names (2026-12-26: "Giữ cả hai"). Later that day the User asked for one skill:
+[#248](1226-merge-visual-explainer-skills.md) merged both into `visual-explainer`.

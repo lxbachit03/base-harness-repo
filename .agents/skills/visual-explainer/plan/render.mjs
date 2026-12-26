@@ -55,7 +55,7 @@ function dedent(text) {
 const EDITORS = { vscode: "vscode://file", cursor: "cursor://file", windsurf: "windsurf://file", zed: "zed://file" };
 
 /* ── the renderer ── */
-export function renderPlan(source, { root = process.cwd(), editor = process.env.VISUAL_EXPLAINER_EDITOR || "vscode", sendBack = false, models = false } = {}) {
+export function renderPlan(source, { root = process.cwd(), editor = process.env.VISUAL_EXPLAINER_EDITOR || "vscode", sendBack = false, models = true } = {}) {
   const errors = [], warnings = [];
   const lineOf = (pos) => source.slice(0, pos).split("\n").length;
   const where = (n) => `line ${lineOf(n.pos)} <${n.name}${n.attrs.id ? `#${n.attrs.id}` : ""}>`;
@@ -454,6 +454,9 @@ export function renderPlan(source, { root = process.cwd(), editor = process.env.
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(textOf(titleNode).trim())}</title>
 ${hasIcon ? "" : FAVICON}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style data-ve-plan>
 ${css}
 </style>
@@ -488,7 +491,7 @@ ${js}
  * The plan step shared by the Pi tool and the MCP server. Returns null for an ordinary page. A plan source becomes the
  * page, renamed from <name>.src.html, with the source kept beside it. A page already rendered passes through untouched.
  */
-export function renderPlanForHost(html, { root, filename, sendBack = false, models = false }) {
+export function renderPlanForHost(html, { root, filename, sendBack = false, models = true }) {
   if (!hasPlan(html)) return /<script data-ve-plan>/.test(html) ? { html, filename, note: "" } : null;
   const r = renderPlan(html, { root, sendBack, models });
   if (r.errors.length) throw new Error(`The plan has ${r.errors.length} error(s); nothing was written:\n${r.errors.map((e) => `- ${e}`).join("\n")}`);

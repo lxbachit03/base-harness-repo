@@ -424,22 +424,13 @@ model-invoked: `anatomy`, `asset-design-systems`, `asset-design-systems-hallmark
 `asset-design-systems-uiux-promax`, `asset-design-3d-object`, `explain-clearly`, `goal-griller`, `improve-harness`, `lesson-path`, `onboarding`, `prd-research`,
 `prompt-leverage`, `rnd`, `sequence-execution-plan`, `typesafe-ai`,
 `utilizing-tools-agy`, `utilizing-tools-claude`, `utilizing-tools-codex`,
-`utilizing-tools-opencode`, `utilizing-tools-orca-ade`, `writing-for-agents`,
+`utilizing-tools-opencode`, `utilizing-tools-orca-ade`, `visual-explainer`, `writing-for-agents`,
 `xia`; user-invoked: `cross-review`, `desktop-control`, `domain-audit`, `harness-check`, `harness-retro`, `matt-improve-codebase-architecture`,
-`matt-retro`, `matt-teach`, `matt-wayfinder`, `visual-explainer-original`, `init-harness-repo`, `ticket-solving`. 21 skill HyperFrames ([danh sách](../../../.agents/skills/hyperframes/UPSTREAM.md)) là model-invoked nhưng đặt `"name-only"` trong `.claude/settings.json` (#247). Bốn skill `utilizing-tools-*` khác Claude bị `skillOverrides`
+`matt-retro`, `matt-teach`, `matt-wayfinder`, `init-harness-repo`, `ticket-solving`. 21 skill HyperFrames ([danh sách](../../../.agents/skills/hyperframes/UPSTREAM.md)) là model-invoked nhưng đặt `"name-only"` trong `.claude/settings.json` (#247). Bốn skill `utilizing-tools-*` khác Claude bị `skillOverrides`
 tắt trong phiên của repo này (mục 7.2).
 
-**`motion-studio` không nằm trong Git** vì bản gốc không có giấy phép (#247). Trên máy khác:
-
-1. Tải `motion-studio-0.4.1.zip` từ [bài viết của tác giả](https://nhatanh.ai/video-minh-hoa/). SHA-256:
-   `2c697e8a4a22d960dfdcb3faec19aa40ec4c47e2ab62b93d905d4a86dec647ee`.
-2. Giải nén vào `.agents/skills/motion-studio`. Trong `SKILL.md`, đổi cặp dấu `"` bao ngoài
-   `description` thành `'`. Chép cả thư mục sang `.claude/skills/motion-studio`.
-3. Chạy `npm install --no-audit --no-fund` trong `.claude/skills/motion-studio`, chép
-   `package-lock.json` về `.agents/skills/motion-studio`, rồi mở phiên mới.
-
-Không chạy `install.sh` hay `setup.mjs`: chúng ghi đường dẫn riêng của máy vào
-`.claude/settings.json`. Hook `.claude/hooks/motion_studio_env.sh` làm phần đó mà không cần đường dẫn máy.
+**`motion-studio` không nằm trong Git** vì bản gốc không có giấy phép (#247). Cài trên máy
+khác theo [hướng dẫn](../../../.agents/skills/motion-studio/setup/README.md); không chạy `install.sh` hay `setup.mjs` của bản gốc.
 
 **Skill cấp user** (`~/.claude/skills/`, 2026-11-23): `computer-use`,
 `find-skills`, `orca-cli`, `orchestration` (symlink tới `~/.agents/skills/`) và

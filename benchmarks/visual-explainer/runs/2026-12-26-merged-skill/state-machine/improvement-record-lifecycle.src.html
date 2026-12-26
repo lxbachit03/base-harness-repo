@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi" data-register="blueprint">
+<head>
+<title>Một bản ghi có thể đóng khi bản sửa cuối chưa được chạy lại</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">Vòng đời bản ghi harness-improvements</p>
+    <h1>Một bản ghi có thể đóng khi bản sửa cuối chưa được chạy lại</h1>
+    <p class="lead">Bản ghi đi từ lúc tạo tới <code>completed</code>. Sửa thêm sau một lần replay đạt làm bằng chứng cũ đi, nhưng <b>không bước nào chặn việc hoàn tất</b>.</p>
+    <p class="meta">improve-harness/SKILL.md · harness_check.py --record · 2026-12-26</p>
+  </header>
+  <figure class="ve-steps">
+    <ve-flow label="Vòng đời một bản ghi cải tiến: tạo, sửa, kiểm tra, replay, hoàn tất.">
+      <ve-region id="file" label="Bản ghi">
+        <ve-node id="none" at="1 1" sub="chưa có file">Trống</ve-node>
+        <ve-node id="active" at="2 1" sub="STATUS">active</ve-node>
+        <ve-node id="completed" at="4 1" sub="STATUS" key>completed</ve-node>
+      </ve-region>
+      <ve-region id="text" label="Bản sửa">
+        <ve-node id="untouched" at="1 2">Chưa sửa</ve-node>
+        <ve-node id="raw" at="4 2">Đã sửa</ve-node>
+        <ve-node id="checked" at="2 2">Đã kiểm</ve-node>
+      </ve-region>
+      <ve-region id="replay" label="Replay">
+        <ve-node id="norun" at="1 3">Chưa chạy</ve-node>
+        <ve-node id="pass" at="4 3">Đạt</ve-node>
+        <ve-node id="stale" at="2 3" sub="có bản sửa mới">Đã cũ</ve-node>
+        <ve-node id="blocked" at="1 4" sub="pending">Hoãn</ve-node>
+      </ve-region>
+      <script type="text/plain" model>
+        init   = { status: "none", text: "none", replay: "none" }
+        events = {
+          "tạo": { when: s => s.status === "none", then: s => ({ ...s, status: "active" }), at: ".claude/skills/improve-harness/SKILL.md:65" },
+          "sửa": { when: s => s.status === "active", then: s => ({ ...s, text: "raw", replay: s.replay === "pass" || s.replay === "stale" ? "stale" : "none" }), at: ".claude/skills/improve-harness/SKILL.md:120" },
+          "kiểm": { when: s => s.status === "active" && s.text === "raw", then: s => ({ ...s, text: "checked" }), at: ".claude/skills/improve-harness/SKILL.md:138" },
+          "đạt": { when: s => s.status === "active" && s.text === "checked" && s.replay !== "pass", then: s => ({ ...s, replay: "pass" }), at: ".claude/skills/improve-harness/SKILL.md:150" },
+          "lỗi": { when: s => s.status === "active" && s.text === "checked" && s.replay !== "pass", then: s => ({ ...s, text: "raw", replay: s.replay === "stale" ? "stale" : "none" }), at: ".claude/skills/improve-harness/SKILL.md:204" },
+          "hoãn": { when: s => s.status === "active" && s.text === "checked" && s.replay === "none", then: s => ({ ...s, replay: "blocked" }), at: ".claude/skills/improve-harness/SKILL.md:178" },
+          "đóng": { when: s => s.status === "active" && s.text === "checked" && (s.replay === "pass" || s.replay === "stale"), then: s => ({ ...s, status: "completed" }), at: ".claude/skills/improve-harness/SKILL.md:190" },
+        }
+        rules = {
+          "bản đóng đã được replay": { holds: s => !(s.status === "completed" && s.replay !== "pass"), fails: { status: "completed", text: "checked", replay: "stale" } },
+          "có bản ghi trước khi sửa": { holds: s => !(s.status === "none" && s.text !== "none"), fails: { status: "none", text: "raw", replay: "none" } },
+          "chờ replay thì chưa đóng": { holds: s => !(s.status === "completed" && s.replay === "blocked"), fails: { status: "completed", text: "checked", replay: "blocked" } },
+        }
+        state = s => ({
+          file: s.status,
+          text: s.text === "none" ? "untouched" : s.text,
+          replay: s.replay === "none" ? "norun" : s.replay,
+        })
+      </script>
+    </ve-flow>
+    <div class="ve-player">
+      <ol class="ve-cap">
+        <li data-n="1/7">Chưa có bản ghi nào.</li>
+        <li data-n="2/7">Tạo bản ghi trước mọi chỉnh sửa (SKILL.md:65–67).</li>
+        <li data-n="3/7">Sửa hợp đồng tại chỗ sở hữu nó (SKILL.md:120).</li>
+        <li data-n="4/7">Chạy kiểm tra cục bộ cho tới khi đạt (SKILL.md:138).</li>
+        <li data-n="5/7">Replay bằng phiên mới: đạt, lỗi, hoặc hoãn với <code>pending</code> (SKILL.md:150, 178, 204).</li>
+        <li data-n="6/7">Từ đây có thể đóng bản ghi, hoặc sửa thêm và làm replay cũ đi.</li>
+        <li data-n="7/7">Luật “bản đóng đã được replay” vỡ sau 7 sự kiện: tạo → sửa → kiểm → đạt → sửa → kiểm → đóng.</li>
+      </ol>
+      <button data-go="-1">Trước</button><button data-play>Chạy</button><input type="range" aria-label="Bước"><button data-go="1">Sau</button>
+    </div>
+    <figcaption><span class="fig-n"></span>Đường đi vỡ luật: sửa thêm sau một lần replay đạt, kiểm lại, rồi đóng. Khung đỏ nét đứt là trạng thái vỡ luật. Mô hình chép tay từ SKILL.md.</figcaption>
+  </figure>
+  <section>
+    <p class="ve-label caps">Bằng chứng</p>
+    <h2>Bản ghi #246 đã đi đúng đường này</h2>
+    <p>Bản ghi #246 ghi rằng các điểm “Added after them” được thêm sau replay, và “Not run: the skill after those additions”. Bộ kiểm tra vẫn báo sạch, vì nó chỉ so <code>STATUS</code> với phần <code>Decision and Result</code>.</p>
+    <pre>python -I .agents/skills/harness-check/scripts/harness_check.py --record harness-improvements/1226-rnd-install-and-run-in-full.md
+[ok] record-status: STATUS completed fits Decision and Result
+RESULT: clean (exit 0)</pre>
+  </section>
+  <section>
+    <p class="ve-label caps">Các luật đã thử</p>
+    <h2>Hai luật giữ được, một luật vỡ</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>Luật đề xuất</th><th>Kết quả</th><th>Căn cứ</th></tr></thead>
+      <tbody>
+        <tr><td>Bản đóng đã được replay</td><td><span class="chip risk">vỡ</span></td><td>SKILL.md:190–192 cho đóng sau “the relevant replay decision”, không nói tới bản sửa đến sau replay</td></tr>
+        <tr><td>Có bản ghi trước khi sửa</td><td><span class="chip ok">giữ</span></td><td>SKILL.md:67</td></tr>
+        <tr><td>Chờ replay thì chưa đóng</td><td><span class="chip ok">giữ</span></td><td>SKILL.md:178, 194</td></tr>
+      </tbody>
+    </table></div>
+    <p>Ba luật này là đề xuất; người dùng chưa chốt. Mô hình bỏ qua bản ghi cũ dưới <code>plans/</code>, kiểm chứng hình thức, sao lưu file ngoài git, việc mở lại bản ghi đã đóng và hai phiên cùng sửa một bản ghi.</p>
+  </section>
+  <section class="sources" aria-label="Nguồn"><p class="ve-label caps">Nguồn</p><p><code>.claude/skills/improve-harness/SKILL.md:65–204</code> · <code>docs-harness/templates/README.md:57–80</code> · <code>.agents/skills/harness-check/scripts/harness_check.py:1313–1324</code> · <code>harness-improvements/1226-rnd-install-and-run-in-full.md:59–64</code></p></section>
+</main></body>
+</html>
