@@ -2,6 +2,8 @@
 
 **Trên bản build của app YGZ client, agent chỉ dùng công cụ có sẵn đã đúng 9 và 10 trên 10 câu. Agent dùng thêm REA cũng đúng 9 và 10 trên 10 câu, nhưng tốn nhiều hơn.** Phép thử không đạt ngưỡng đã đặt trong [báo cáo nghiên cứu](<REA reads bundles and apps well but not web style - pilot it in a container.md>). Vì vậy kết luận cho phần logic web chuyển từ Pilot thành **Borrow**: không cài REA, chỉ mượn cách làm. Phần phân tích app (Electron, Android, .NET, file nhị phân) chưa được thử.
 
+Ngày 24/12/2026. Claude Code (`claude-opus-5-6`, effort không rõ) ra đề, chấm và viết báo cáo.
+
 ## Cách thử
 
 - **Đối tượng.** `apps/client` của YGZ (Next.js 14.2.14) tại commit `b144931`. App được build trong Docker, không có source map. Agent chỉ nhận JavaScript, CSS và HTML đã build: 117 file, 2,97 MB.
@@ -47,6 +49,10 @@ A1 và B1 mất điểm ở câu 5, cùng một lỗi. Hai bài nói trang kết
 - Không lượt nào dùng trình duyệt, khác với kế hoạch ban đầu. App cần backend mới có dữ liệu.
 - Tôi vừa ra đề, vừa chấm, và biết bài nào dùng REA.
 - App YGZ giữ nguyên nhiều chuỗi dễ tìm, như tên action, log và thông báo lỗi. App khác có thể khó hơn.
+
+## Cách chạy lại
+
+Dùng [Dockerfile của REA](../trial/rea.Dockerfile) và [Dockerfile của app](../trial/ygz-client.Dockerfile). Đưa cho mỗi agent file câu hỏi, thư mục `.next/static` và HTML đã build. Bài làm của bốn lượt: [A1](../trial/answers/a1.md), [A2](../trial/answers/a2.md), [B1](../trial/answers/b1.md), [B2](../trial/answers/b2.md).
 
 ## Dọn dẹp
 

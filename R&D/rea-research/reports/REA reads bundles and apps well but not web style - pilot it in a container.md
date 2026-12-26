@@ -4,6 +4,8 @@
 
 **REA (`morluto/rea`, "Reverse Engineer Anything") là một MCP server kiêm CLI chạy trên máy, giúp agent thu bằng chứng từ website, ứng dụng JavaScript/Electron, Android, .NET và file nhị phân.** Ngày 24/12/2026, dự án có 509.647 sao ([GitHub API](https://api.github.com/repos/morluto/rea)), bản npm 7.2.0 ([npm](https://registry.npmjs.org/rea-agents)), giấy phép MIT và mới 8 tháng tuổi. Một bài thử độc lập xác nhận REA dựng lại được cấu trúc một app Electron và đọc đúng hằng số trong một file nhị phân ([jacar.es](https://jacar.es/en/rea-reverse-engineering-mcp-coding-agents/), 18/10/2026, bản 6.7.0). Tôi chưa tìm thấy bài thử độc lập nào cho phần website. Trong năm nhu cầu của bạn, REA mạnh ở logic front-end và phân tích app, yếu ở nhận diện công nghệ, và không làm phần style. Trình duyệt có sẵn của Claude Code đã làm được phần lớn việc xem luồng, công nghệ và style.
 
+Nghiên cứu ngày 24/12/2026 bằng Claude Code (`claude-opus-5-6`, effort không rõ), không dùng subagent. Mã REA đọc tại commit `2dc96f4`, Harness đo tại `1086b28`.
+
 Khuyến nghị: **Pilot: thử REA bằng CLI trong một container Linux dùng xong xóa, chỉ cho logic trong mã đóng gói và app. Không chạy `rea setup`, không đăng ký MCP.**
 
 ## REA thu bằng chứng, còn agent phải tự hiểu và viết mã mới

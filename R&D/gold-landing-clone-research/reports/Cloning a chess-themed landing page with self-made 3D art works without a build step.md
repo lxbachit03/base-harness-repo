@@ -1,8 +1,8 @@
 # Dựng lại trang chủ chủ đề cờ vua bằng hình 3D tự làm, không cần bước build
 
-[Ghi chú kỹ thuật](<../research_notes/Cloning a chess-themed landing page with self-made 3D art works without a build step/build-notes.md>) · [Lịch sử](../../../research-history/2026-12-25-gold-landing-clone.md)
+[Ghi chú kỹ thuật](<../research_notes/Cloning a chess-themed landing page with self-made 3D art works without a build step/build-notes.md>)
 
-Ngày 24 và 25/12/2026. Người dùng muốn có một trang giống trang chủ wegolden.com nhất có thể. Kết quả là trang DemoGold viết bằng HTML, CSS và JavaScript thuần. Bố cục và nhịp chuyển động theo trang gốc; tên, logo, chữ, số liệu và hình đều là bản tạm tự làm.
+Ngày 24 và 25/12/2026. Claude Code (`claude-opus-5-6`, effort không rõ) phân tích, viết mã, dựng hình và kiểm tra. Codex qua HAD (`gpt-6.3-astra`) vẽ ảnh: effort `max` cho trang, `medium` cho chiếc cúp. Người dùng muốn có một trang giống trang chủ wegolden.com nhất có thể. Kết quả là trang DemoGold viết bằng HTML, CSS và JavaScript thuần. Bố cục và nhịp chuyển động theo trang gốc; tên, logo, chữ, số liệu và hình đều là bản tạm tự làm.
 
 Bản lưu nằm ở `mock-sources/gold-landing/`, tệp gốc của chiếc cúp nằm ở `mock-sources/trader-trophy/`. Git bỏ qua hai thư mục này, nên chúng chỉ có trên máy này.
 
@@ -142,5 +142,7 @@ Sáu điều có thể dùng lại cho lần sau:
 - Thử ánh sáng trong Blender Cycles trước, rồi chép vị trí, kích thước và độ sáng của đèn sang Three.js. Bản Cycles là mẫu để so.
 - Với vật thể mới, nhờ AI vẽ một bản phác nhìn thẳng rồi đo tỷ lệ từ đó. Ảnh độ cao do AI vẽ dùng được để dập nổi chi tiết khó.
 - Vật bóng như vàng, chỉ cần xoay ngang: dùng ảnh kết xuất sẵn theo từng góc. Dùng Three.js khi cần xoay tự do hoặc đổi vật liệu trực tiếp.
+
+Xét dùng framework khi cần nhiều trang, nhiều ngôn ngữ hoặc đăng nhập thật. Cách kiểm chứng lại nằm ở mục "How to repeat" của ghi chú kỹ thuật.
 
 Trước khi đưa trang lên mạng, cần thay thương hiệu, giấy phép, địa chỉ và cảnh báo rủi ro bằng nội dung thật.

@@ -14,7 +14,7 @@ REFERENCES:
 - docs-harness/claude-instructions/mods/harness-usage-mods.md
 - docs-harness/PERSONA.md
 - docs-harness/HERDR-APP.md
-- research-history/2026-12-24-opus-5-6-playbook.md
+- R&D/opus-5-6-playbook-research/reports/Opus 5.6 playbook mostly matches existing harness rules - borrow the audit, skip its CLAUDE.md lines.md
 
 ## Objective
 

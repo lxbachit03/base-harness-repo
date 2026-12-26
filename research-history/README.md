@@ -4,10 +4,8 @@
 
 | Ngày | Kết quả | Loại | Công cụ | Model ID | Effort | Review |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-25 | [Dựng lại trang chủ wegolden.com thành DemoGold](2026-12-25-gold-landing-clone.md) | R&D | Claude Code; ảnh: Codex qua HAD | `claude-opus-5-6`; `gpt-6.3-astra` | không rõ; max, medium | Chưa có review độc lập |
-| 2026-12-24 | [REA: phép thử trên web app YGZ client](2026-12-24-rea-trial.md) | R&D | Claude Code | `claude-opus-5-6`, `claude-sonnet-5-6` | không rõ | Chưa có review độc lập |
-| 2026-12-24 | [REA: phân tích ngược website và ứng dụng](2026-12-24-rea.md) | R&D | Claude Code | `claude-opus-5-6` | không rõ | Chưa có review độc lập |
-| 2026-12-24 | [Cẩm nang dùng Opus 5.6](2026-12-24-opus-5-6-playbook.md) | Deep Research · R&D | Claude Code | `claude-opus-5-6` | không rõ | Chưa có review độc lập |
+
+Hiện chưa có mục nào. Các nghiên cứu của Opus 5.6 nằm trong `R&D/`.
 
 ## Lưu kết quả
 

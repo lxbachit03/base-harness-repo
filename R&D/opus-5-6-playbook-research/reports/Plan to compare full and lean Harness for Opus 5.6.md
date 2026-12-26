@@ -2,7 +2,7 @@
 
 Ngày lập: 2026-12-25. Trạng thái: **đã chạy ngày 2026-12-25**, xem [kết quả](<Full and lean Harness tied for Opus 5.6 on one task - inconclusive, answer leaked.md>).
 
-**Giả thuyết của User:** Opus 5.6 làm tốt hơn khi được tự do, và Harness có thể đang giới hạn nó. Phép thử này cũng đo quy tắc "thay đổi nhỏ nhất" của #075, phần đang hoãn trong [nghiên cứu Opus 5.6](../../../research-history/2026-12-24-opus-5-6-playbook.md).
+**Giả thuyết của User:** Opus 5.6 làm tốt hơn khi được tự do, và Harness có thể đang giới hạn nó. Phép thử này cũng đo quy tắc "thay đổi nhỏ nhất" của #075, phần đang hoãn trong [nghiên cứu Opus 5.6](<Opus 5.6 playbook mostly matches existing harness rules - borrow the audit, skip its CLAUDE.md lines.md>).
 
 ## Hai nhóm
 

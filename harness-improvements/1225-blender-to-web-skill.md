@@ -9,7 +9,7 @@ STATUS: completed
 REFERENCES:
 - .agents/skills/asset-design-3d-object/SKILL.md
 - .claude/skills/asset-design-3d-object/SKILL.md
-- research-history/2026-12-25-gold-landing-clone.md
+- R&D/gold-landing-clone-research/reports/Cloning a chess-themed landing page with self-made 3D art works without a build step.md
 
 ## Objective
 

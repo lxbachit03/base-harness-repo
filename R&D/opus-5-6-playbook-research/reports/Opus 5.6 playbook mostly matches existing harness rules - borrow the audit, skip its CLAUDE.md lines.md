@@ -87,3 +87,15 @@ Số đo tại commit `135583b`, ngày 24/12/2026: 2.128 tệp được theo dõ
 3. **Đo #075 trên Opus 5.6** trong cùng lượt so sánh đó. Đếm yêu cầu bị bỏ sót khi có và không có câu "thay đổi nhỏ nhất".
 
 Không nên thêm lúc này: giới hạn số lần chạy test, dòng "đừng nghe bot khác" và mức "khoảng 60 phút" cố định. Xem lại nếu phiên thật cho thấy Opus 5.6 kiểm tra thừa hoặc dừng việc vì agent khác phản đối.
+
+## Cập nhật ngày 25/12/2026: những gì đã làm sau báo cáo
+
+Nghiên cứu do Claude Code với `claude-opus-5-6` thực hiện, effort không rõ. Bản Markdown của bài tải ngày 24/12/2026 có SHA-256 `38c61d83cecb75c4909968501f73004f4fdc1066a1f301ab165527420d8cd3da`.
+
+- **Đề xuất 1, đã làm:** chạy `prompt-audit` và sửa năm mục (#236).
+- **Đề xuất 2, đã làm:** [so Sonnet 5.5 với 5.6](<Sonnet 5.6 was more thorough on one YGZ task but used twice the tokens - inconclusive.md>), chưa kết luận. User chọn Sonnet 5.6 medium cho phiên viết code (#238). [So Opus 5.5 với 5.6 trên một PRD](<Opus 5.6 beat Opus 5.5 on one PRD at lower cost - switch rule met.md>), đạt quy tắc đổi. User chọn Opus 5.6 high cho phiên nghiên cứu PRD (#242).
+- **Đề xuất 3, hoãn:** đo câu "thay đổi nhỏ nhất" của #075 khi có phiên thật bỏ sót yêu cầu vì câu này.
+- **Làm thêm:** [so Harness đầy đủ với bản rút gọn](<Full and lean Harness tied for Opus 5.6 on one task - inconclusive, answer leaked.md>), chưa kết luận vì các lượt đọc được ghi chú có sẵn nguyên nhân lỗi.
+- Các bản sao YGZ dùng để thử đã xóa. Bản HTML và `ticket-DoD.md` của bốn lượt PRD không được giữ lại.
+
+**Khi nào đổi quyết định:** thêm quy tắc riêng cho Opus 5.6 nếu phiên thật cho thấy kiểm tra thừa hoặc dừng việc vì agent khác phản đối. Sửa #075 nếu phép đo cho thấy câu trên làm sót yêu cầu.
