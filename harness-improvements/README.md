@@ -270,3 +270,6 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Merge the two Visual Explainer skills into one complete skill](1226-merge-visual-explainer-skills.md) — `#248_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
 - [Keep each skill's setup inside that skill](1226-setup-inside-skills.md) — `#249_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
 - [Record only other models' studies in research-history](1226-research-history-other-models.md) — `#250_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Report vacuous TLC runs as inconclusive](1226-flag-vacuous-tlc-runs.md) — `#251_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Record a formal PASS only after planted faults are caught](1226-require-caught-controls.md) — `#252_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Compare theorem statements before and after a proof repair](1226-lock-theorem-statements.md) — `#253_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`

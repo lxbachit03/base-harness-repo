@@ -90,7 +90,8 @@ registry only when recording them is in scope.
 
 When asked to save or update evidence, follow
 [capture and review](../../../docs-harness/formal-verification/README.md#register-or-reverify-a-check)
-**before running** the verifier. Check the registered claim and prerequisites,
+**before running** the verifier. Declare a [control](../../../docs-harness/formal-verification/README.md#controls)
+for each property: a wrong edit that must make it fail. Check the registered claim and prerequisites,
 capture the reviewed command, then inspect its output and preview the
 verdict. Use `--write` only for the authorized check. Report affected
 dependents. Never copy hashes from a status report into evidence.
