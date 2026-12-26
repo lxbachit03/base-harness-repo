@@ -937,25 +937,25 @@ button:disabled{opacity:.55;cursor:default}
    "lens": "feedback",
    "keyline": "Code cho biết hệ thống đang làm gì. Chỉ bạn mới xác nhận hệ thống nên làm gì.",
    "analogy": "Giống bản đồ vẽ tay. Người đi trước ghi \"có lẽ có cầu ở đây\". Chỉ sau khi người có trách nhiệm xác nhận thì mới in đậm. Đường đổi thì phải kiểm tra lại.",
-   "scenario": "Agent đọc code thấy đơn trên 5 triệu được giảm 10%. Agent ghi vào `docs-harness/domain/`: `[CONFIRMED] Chính sách giảm giá là 10%`. Một tháng sau, code đổi thành 8%.",
-   "question": "Agent sai ở chỗ nào ngay từ lần ghi đầu? Khi code đổi, ghi chép này cần được xử lý thế nào?",
-   "fallback": "Nếu con số 10% trong code là một lỗi, thì ghi chép `[CONFIRMED]` đó đang nói điều gì?",
+   "scenario": "Agent đọc code thấy đơn trên 5 triệu được giảm 10%. Agent tự ghi vào `docs-harness/business-verification/` như một quy tắc cần giữ: \"Đơn trên 5 triệu được giảm 10%\". Một tháng sau, một commit của người khác đổi thành 8%.",
+   "question": "Agent sai ở chỗ nào ngay từ lần ghi đầu? Khi code đổi, ai phát hiện và ai được sửa quy tắc này?",
+   "fallback": "Nếu con số 10% trong code là một lỗi, thì quy tắc vừa ghi đang bảo vệ điều gì?",
    "points": [
     {
-     "t": "Kiến thức mới quan sát được bắt đầu là `[UNCERTAIN]`. Chỉ khi bạn xác nhận rõ thì mới thành `[CONFIRMED]`.",
-     "src": "docs-harness/domain/README.md:26-27"
+     "t": "Chỉ giữ quy tắc khi bạn yêu cầu hoặc đã xác nhận. Quy tắc chưa xác nhận thì ở lại ticket.",
+     "src": "docs-harness/business-verification/README.md:49-52"
     },
     {
-     "t": "Phải tách điều code đang làm khỏi chính sách đã được chấp nhận.",
-     "src": "docs-harness/domain/README.md:27-28"
+     "t": "Phải tách điều code đang làm khỏi quy tắc: chỉ ghi điều code không tự nói được, như ai đã quyết định và đã kiểm gì.",
+     "src": "docs-harness/business-verification/README.md:54-55"
     },
     {
-     "t": "Khi logic, dữ liệu hay contract (giao kèo giữa các phần) đổi, agent kiểm tra lại các ghi chép liên quan.",
-     "src": "docs-harness/domain/README.md:47-50"
+     "t": "Mỗi lần `harness-check` chạy đầy đủ, nó dò commit và quyết định trong ticket để tìm drift (quy tắc đã lệch so với dự án).",
+     "src": "docs-harness/business-verification/README.md:59-65"
     },
     {
-     "t": "Ghi chép bị mâu thuẫn thì đánh dấu `STALE` (đã cũ) và `needs-review`. Nội dung `[CONFIRMED]` giữ nguyên cho tới khi bạn cho phép đổi.",
-     "src": "docs-harness/domain/README.md:57-61"
+     "t": "Drift được ghi vào `drift-log.md`. Chỉ bạn quyết định có cập nhật quy tắc hay không.",
+     "src": "docs-harness/business-verification/README.md:80-84"
     }
    ]
   },

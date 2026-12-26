@@ -2,7 +2,7 @@
 
 This file owns template selection and resource identity. docs-harness/harness-constraints/0822-user-authority-operation-gate.md
 owns task authority; workflow guides own behavior. Read the matching template
-before creating a resource. Templates contain placeholders and are not domain truth.
+before creating a resource. Templates contain placeholders, not facts.
 
 ## Catalog
 
@@ -12,8 +12,6 @@ before creating a resource. Templates contain placeholders and are not domain tr
   for each improvement record; follow ../../harness-improvements/README.md for its lifecycle.
 - [constraint.md](constraint.md): file/folder/task boundaries.
 - [decision.md](decision.md): one dated, ticket-local solution decision.
-- [domain.md](domain.md): canonical date-prefixed domain README.
-- [domain-entity.md](domain-entity.md): relevant schema/field evidence.
 - [activity-diagram.md](activity-diagram.md): cited flow diagrams.
 - [risk.md](risk.md) and [proposal.md](proposal.md): inline risk and proposal
   scaffolding for an authorized ticket or plan.
@@ -24,12 +22,10 @@ before creating a resource. Templates contain placeholders and are not domain tr
 - [ticket-docs-README.md](ticket-docs-README.md): manifest when artifacts exist.
 - [folder-readme.md](folder-readme.md): short README for a folder whose rules,
   record or manifest live in another file.
-- [{service-name}/README.md]({service-name}/README.md): E2E service-flow scaffold.
 - [{ticket-number}-{single-ticket}/README.md]({ticket-number}-{single-ticket}/README.md)
   and [{sample-big-ticket}/README.md]({sample-big-ticket}/README.md): layout examples.
 
-Follow ../domain/README.md for capture, confirmation, tracing, and freshness;
-follow ../tickets/README.md for optional ticket artifacts.
+Follow ../tickets/README.md for optional ticket artifacts.
 
 ## Common metadata
 
@@ -38,11 +34,9 @@ and REFERENCES before their first level-two heading. Use exactly one priority:
 [CRITIAL], [MEDIUM], or [NORMAL]. The existing CRITIAL spelling is retained for
 compatibility. Choose it from evidenced impact; do not fill an empty index.
 
-Use one TAG line per classification: [IMPROVE_HARNESS], [CONSTRAINTS], or
-[DOMAIN]. A domain resource also needs exactly one [CONFIRMED]/[UNCERTAIN]
-line; an improvement record needs no domain confirmation state. Combined legacy
-domain tags remain readable. A supporting plan with no applicable classification
-may omit TAG; the folder supplies the route. Do not invent a product domain or
+Use one TAG line per classification: [IMPROVE_HARNESS] or [CONSTRAINTS].
+A supporting plan with no applicable classification
+may omit TAG; the folder supplies the route. Do not invent
 a new TAG solely to file a plan.
 
 A canonical file is stored once and linked from every applicable classification
@@ -50,9 +44,7 @@ and lifecycle route. Improvement records are listed in
 ../../harness-improvements/README.md and completed plans, legacy improvement plans
 included, in ../plans/completed/README.md; INDEX routes both lists. Templates, ordinary tickets, and child evidence artifacts
 do not receive independent resource IDs. Ticket-local decision filenames follow
-../tickets/README.md rather than the canonical resource naming rule below. A
-schema may remain supporting evidence linked from its canonical domain; give it
-an ID only when separately promoted.
+../tickets/README.md rather than the canonical resource naming rule below.
 
 ## Immutable identity
 
@@ -62,15 +54,12 @@ max + 1, padded to at least three digits. Use #<sequence>_<creation-kind>_<MMDD>
 `python -I .agents/skills/harness-check/scripts/harness_check.py --next-id <KIND> --slug <meaning>`
 applies this section: it prints the ID, CREATED and a free file name after
 rechecking IDs. Without Python, apply it by hand.
-Creation kind is the applicable classification (DOMAIN_UNCERTAIN or
-DOMAIN_CONFIRMED for a domain); an unclassified supporting plan may use PLAN.
-Creation kind records origin, not current classification.
-A confirmation changes TAG and routing without changing the ID.
+Creation kind is the applicable classification; an unclassified supporting plan
+may use PLAN. Creation kind records origin, not current classification.
 
 CREATED uses YYYY-MM-DD and MMDD uses the creation date in Asia/Bangkok.
 Preserve creation date and ID after moves, promotion, and content updates.
 Name ordinary resources <MMDD>-<lowercase-kebab-case-meaning>.md, without ID.
-A domain uses <MMDD>-<name>/README.md instead.
 
 Recheck IDs and target existence immediately before creation. Allocate IDs in
 one sequence when coordinating writers, then check the merged result for
@@ -102,8 +91,8 @@ different routes is intentional. Ordinary tickets and supporting artifacts are
 reached through their owner README.
 
 Resolve relative links and duplicate IDs before completion. Before claiming
-routing consistency, inspect the affected folder tree, route metadata, links, IDs,
-domain state and final diff, and report the evidence and any unattempted proof.
+routing consistency, inspect the affected folder tree, route metadata, links, IDs
+and final diff, and report the evidence and any unattempted proof.
 Static checks do not confirm business facts.
 
 After deleting, moving or renaming a file under `docs-harness/`, run

@@ -274,3 +274,5 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Record a formal PASS only after planted faults are caught](1226-require-caught-controls.md) — `#252_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
 - [Compare theorem statements before and after a proof repair](1226-lock-theorem-statements.md) — `#253_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
 - [List a ticket's business rules before formal verification](1226-ask-business-rules-for-ticket.md) — `#254_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Keep business checks in their own folder](1226-separate-business-verification-folder.md) — `#255_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Replace domain records with a drift scan of business rules](1226-replace-domain-with-drift-scan.md) — `#256_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`

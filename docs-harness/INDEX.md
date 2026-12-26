@@ -53,11 +53,11 @@ an experiment, check its scope and decision. Current policy governs.
 ```text
 docs-harness/
 ├── agy-instructions/
+├── business-verification/
 ├── harness-constraints/
 ├── claude-instructions/
 │   ├── mods/
 │   └── search-worker/
-├── domain/
 ├── formal-verification/
 ├── layers/
 │   ├── layer-1/
@@ -86,10 +86,6 @@ docs-harness/
     ├── {sample-big-ticket}/
     │   ├── {ticket-number}-{ticket-1}/
     │   └── {ticket-number}-{ticket-2}/
-    ├── {service-name}/
-    │   ├── data-flows/
-    │   │   └── {data-flow-name}/
-    │   └── schemas/
     └── {ticket-number}-{single-ticket}/
 ```
 
@@ -131,8 +127,9 @@ alone grants no authority to edit code.
 - Read [work shape, proof and completion](harness-constraints/1120-work-shape-proof-completion.md)
   before any change and before reporting results, including self-review.
 - Look up unfamiliar terms and abbreviations in [Ubiquitous language](UBIQUITOUS-LANGUAGES.md).
-- Follow [harness-check](../.agents/skills/harness-check/SKILL.md) for Harness
-  status or User requirements checks.
+- A User who asks for a harness check wants the **full check with its drift scan**. Read
+  and follow [harness-check](../.agents/skills/harness-check/SKILL.md) then; the `--quick`
+  run at session start does not answer it. The same skill covers User requirements checks.
 - Use [outside reviewers](AGENTS-CODE-REVIEW.md) for `cross-review` or reviewer selection.
 - See [Jev](JEV-AI.md) for project context, semantic scripts and criteria.
 - Read [UI controls](DESKTOP-CONTROL.md) before driving a web page or Windows app.
@@ -156,18 +153,13 @@ They await approval and do not apply.
 
 - [Commit on main; branch or open a pull request only when the User asks](proposed-constraints/1210-commit-on-main.md) — `#143_CONSTRAINTS_1210`, `PRIORITY: [MEDIUM]`
 
-## TAG: [DOMAIN]
-
-Read [capture and freshness](domain/README.md) for project vocabulary,
-domain behavior or User-confirmed context. No `[CONFIRMED]` or
-`[UNCERTAIN]` entries yet.
-
 ## Folder routes
 
 | Folder | Read when |
 | :--- | :--- |
 | [harness-improvements/](../harness-improvements/README.md) `[IMPROVE_HARNESS]` | Changing Harness guidance, tools, routing or workflows, or locating a record from `#015`. See completed plans for `#002`–`#014`. |
 | [formal-verification/](formal-verification/README.md) | Selecting checks for a rule, algorithm or workflow, finding models, reviewing freshness or registering evidence. |
+| [business-verification/](business-verification/README.md) | Keeping, finding or rechecking a business rule of the project, reviewing drift, or changing code that a kept rule lists. |
 | [runtime-verification/](runtime-verification/README.md) | Checking an environment or a measured effect, replaying saved observations or reviewing their freshness. |
 | [plans/](plans/README.md) | Work spans sessions, contributors or dependencies, or needs recovery. |
 | [plans/active/](plans/active/README.md) | Resuming or coordinating work. None indexed. |

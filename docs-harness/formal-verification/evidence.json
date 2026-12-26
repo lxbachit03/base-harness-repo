@@ -2,14 +2,14 @@
   "version": 1,
   "checks": {
     "worker-authority.tla": {
-      "revision": "25ade21280b3e5eae9f336c80f99670e0e1f640b",
+      "revision": "522e46f3759ca7e739ae925d7a8c6b49fbcf8cd2",
       "verdict": "PASS",
       "sha256": {
         "@definition": "0af4720812e5197b03ebc7747785acc8ad5a88275368f04afb2255dd86f70ad0",
         ".agents/skills/tla-workflows/scripts/epoch.py": "93cb325ff745cd316f732386c506919df47a3192107d8586039768e9330227c4",
         ".agents/skills/tla-workflows/references/worker-orders.md": "a6069bdceb900de1974ca9095c0fd2e8086316198388e8250c05d318bfdc2d4f",
-        "docs-harness/harness-constraints/0822-user-authority-operation-gate.md": "6a9ffaa8b8fab6f67b5655f1e5afc6ae91095f59eb5b48227e8010bc55ba6051",
-        "docs-harness/harness-constraints/1120-session-role-and-judgment.md": "056dea8af9a1d01bfae6062bba8c2af8358be14459b2085b2549ffea828184eb",
+        "docs-harness/harness-constraints/0822-user-authority-operation-gate.md": "92268b0a03db14d16a245c01d7e79497233208a65d9bcb59dd52b98582382d93",
+        "docs-harness/harness-constraints/1120-session-role-and-judgment.md": "45503fb2a9d1985f006125aa345eed45b8dce6ca691e34ac7b728b3106344b8e",
         ".agents/skills/tla-workflows/assets/WorkerAuthority.tla": "2fcca6812c346e3941556bb03e519767930c3b930be8f48074fbab0570966710",
         ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg": "f1eee96eb701b131fd046788d7419124e7e6acf06431f737e17aa3098a398a47",
         ".agents/skills/tla-workflows/assets/scope-only.cfg": "d8c0397349004d64849d548cbc8347148b0e7f4a92bca26d020ca5da31facedf",
@@ -22,10 +22,10 @@
         "runner": ".agents/skills/tla-workflows/scripts/tlc.py",
         "exit": 0,
         "receipts": [
-          "446ee69cce679218a2727660e212b3c31b36e9c16756d6ae1790c13374c203a0",
-          "aa60a345db64a8023ae0f15283bd7395d69461528a5b824225ca0b8aa77b66c5"
+          "168ea24283a8c3d016aadd2a31dc2eaa26b19e48187e65e5599aa228bdc0312d",
+          "ab622b7c94e95dc8f6007b2d75f26af7c1baa78cf7b65b50ba8d49c14649cb52"
         ],
-        "checksum": "c9506e3133d82ae545f639e0fea913916520db69e909fc06f83bcd6c50c012c9"
+        "checksum": "b9623856ec50cd37b44fc148008ec67e6996a6996e8eef9ef93816a98cd9fd84"
       }
     },
     "worker-authority.z3": {
@@ -92,7 +92,7 @@
       }
     },
     "worker-authority.replay": {
-      "revision": "25ade21280b3e5eae9f336c80f99670e0e1f640b",
+      "revision": "522e46f3759ca7e739ae925d7a8c6b49fbcf8cd2",
       "verdict": "PASS",
       "sha256": {
         "@definition": "b5eae6c75eabfb911c0640198404eb82184794cd2dec2f6e80a0225cf9002702",
@@ -105,7 +105,7 @@
         "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/compare-epochs.py": "a63af95fc1c8a87740166a39ee60573c8ca4274c14924ebb1198f33f8b19a059",
         "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/epoch-alignment.md": "b4a115a5a98f2c84459c4503629d0773d7eb688db3405c6579f7b6f5c776cf54",
         "harness-improvements/1214-formal-verification.md": "9124d602fd3acbbbc8bd7bffe149fb098cea354caa4b17d32e2220179fdebc92",
-        "@worker-authority.tla": "e385dc823c3e00164bbdb660a55414bf53c0772f69636e00b311bd8f82640c12",
+        "@worker-authority.tla": "12a271e8040b0d09bc59672d66a48d4912981d7123831dd9b2e382fd14b62595",
         "@worker-authority.z3": "0a202cf65e8dcfaaa45dda8bad3fc985b24198f93a643680f0d0431dea10ec2e",
         "@worker-authority.lean": "780ad17bb5fa85d780b7ba3ffc26554516bfa458be9ab18f6ebf2584238e1c3b",
         "@worker-authority.rocq": "27846c7855c00bbe3e6fefa4598f8f14b560ed3b596da9fcf5a260756ed5f79e"
@@ -114,21 +114,21 @@
         "runner": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/compare-epochs.py",
         "exit": 0,
         "receipts": [
-          "f8bc3c4093b442e42c675602b088599f16c2c947678a800036515ae9b712edfc"
+          "ad84ba9375fc23563efda0f6ae69eea4776e14e3e7e0b85b9ad9fb0fdcb648d1"
         ],
-        "checksum": "eddb214b3b9d918852d066de79b0a27c75fd715baf18cb0b4b91a0f6a30ec5ec"
+        "checksum": "024ec6891241f47b21686629e42839a9702ef7283a8480895b3e0f90f3405241"
       }
     },
     "harness-permissions.z3": {
-      "revision": "25ade21280b3e5eae9f336c80f99670e0e1f640b",
+      "revision": "522e46f3759ca7e739ae925d7a8c6b49fbcf8cd2",
       "verdict": "PASS",
       "sha256": {
         "@definition": "25c17f5194fa107ee6f77ba1a2d1b8f9b8e63431197be4c04506f7c078a81d50",
-        "docs-harness/harness-constraints/0822-user-authority-operation-gate.md": "6a9ffaa8b8fab6f67b5655f1e5afc6ae91095f59eb5b48227e8010bc55ba6051",
+        "docs-harness/harness-constraints/0822-user-authority-operation-gate.md": "92268b0a03db14d16a245c01d7e79497233208a65d9bcb59dd52b98582382d93",
         "docs-harness/project-constraints/1115-unit-test-authority.md": "42269f6ae241fb46b3ae6707092f01acf969e8a9455b1e5079d86ecb08285a18",
-        "docs-harness/harness-constraints/1120-session-role-and-judgment.md": "056dea8af9a1d01bfae6062bba8c2af8358be14459b2085b2549ffea828184eb",
-        "docs-harness/harness-constraints/1120-work-shape-proof-completion.md": "6546b1fb239bf1ad3ac2278923721db75d6b7e55dae105c9f444177c91f4296b",
-        ".agents/skills/z3-constraints/assets/permissions.json": "3960a6098dd55835d6b4e7e59cd3a1de1613ce48e4dab3ee3e66e19895593f40",
+        "docs-harness/harness-constraints/1120-session-role-and-judgment.md": "45503fb2a9d1985f006125aa345eed45b8dce6ca691e34ac7b728b3106344b8e",
+        "docs-harness/harness-constraints/1120-work-shape-proof-completion.md": "ef6ecaf19676c4ec648b08c60f1c927df29cb6ae2f7b5ec856570fe79b5640ed",
+        ".agents/skills/z3-constraints/assets/permissions.json": "daba8fbd50461f07c7de8b27071b1f30b46a46151366dae31b0f8760eb0087b3",
         ".agents/skills/z3-constraints/scripts/check.py": "3de204e96483483d94efd59525e13de7a5288fef98e74020022ed07966db8e1a",
         ".agents/skills/z3-constraints/references/checking.md": "cd79b4c367dfb832e8095819ab0a9ed8a51f1aa4e79ee27e8dc3e16897cfe08d",
         "harness-improvements/1214-z3-constraints.md": "d266ea7a41b13590451b9f8a5f1e3887fc42d534e221dd6bc855bcb94df90c2c"
@@ -137,9 +137,9 @@
         "runner": ".agents/skills/z3-constraints/scripts/check.py",
         "exit": 0,
         "receipts": [
-          "8a5e82a3a82c93fe687420e1d9311830764be8b680575f98d23c372a16e4c8e4"
+          "0c41e720e776f11396a938860bc660eef5e317f19030e84f55c3ef1c2b090cc0"
         ],
-        "checksum": "313013ccaed4fddec29c77f797cb49c947a852652013d88c4f00d28e63df431f"
+        "checksum": "2db616dc92d914d6ef12341d394d5f346aa2bc415c712e6c10277a96b351520a"
       }
     }
   }

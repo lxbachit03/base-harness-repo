@@ -403,7 +403,7 @@ liệt kê field khác (`when_to_use`, `user-invocable`, `allowed-tools`, `paths
 | **Model-invoked** | Bỏ `disable-model-invocation` | Agent tự gọi được; skill khác gọi được; `description` luôn chiếm context. |
 | **User-invoked** | `disable-model-invocation: true` | Chỉ User gõ `/<tên>` mới gọi; **không** xuất hiện trong danh sách available-skills; context load bằng 0; không preload được vào subagent và không chạy được từ scheduled task theo phiên. |
 
-Trong repo này `domain-audit`, `harness-check`, `init-harness-repo` và
+Trong repo này `harness-check`, `init-harness-repo` và
 `ticket-solving` là user-invoked, nên **không** hiện trong danh sách skill tự
 động — đó là thiết kế, không phải lỗi.
 
@@ -418,14 +418,14 @@ frontmatter rồi đến `skillOverrides` và deny rule `Skill(...)`.
 
 ### 7.3 Skill có sẵn theo nhóm (phiên tham chiếu)
 
-**Skill của repo Harness** (36; `.claude/skills/` + `.agents/skills/`),
+**Skill của repo Harness** (35; `.claude/skills/` + `.agents/skills/`),
 model-invoked: `anatomy`, `asset-design-systems`, `asset-design-systems-hallmark`,
 `blast-radius`, `matt-codebase-design`, `matt-diagnosing-bugs`, `matt-prototype`, `matt-wizard`, `motion-studio`,
 `asset-design-systems-uiux-promax`, `asset-design-3d-object`, `explain-clearly`, `goal-griller`, `improve-harness`, `lesson-path`, `onboarding`, `prd-research`,
 `prompt-leverage`, `rnd`, `sequence-execution-plan`, `typesafe-ai`,
 `utilizing-tools-agy`, `utilizing-tools-claude`, `utilizing-tools-codex`,
 `utilizing-tools-opencode`, `utilizing-tools-orca-ade`, `visual-explainer`, `writing-for-agents`,
-`xia`; user-invoked: `cross-review`, `desktop-control`, `domain-audit`, `harness-check`, `harness-retro`, `matt-improve-codebase-architecture`,
+`xia`; user-invoked: `cross-review`, `desktop-control`, `harness-check`, `harness-retro`, `matt-improve-codebase-architecture`,
 `matt-retro`, `matt-teach`, `matt-wayfinder`, `init-harness-repo`, `ticket-solving`. 21 skill HyperFrames ([danh sách](../../../.agents/skills/hyperframes/UPSTREAM.md)) là model-invoked nhưng đặt `"name-only"` trong `.claude/settings.json` (#247). Bốn skill `utilizing-tools-*` khác Claude bị `skillOverrides`
 tắt trong phiên của repo này (mục 7.2).
 

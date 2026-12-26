@@ -34,9 +34,9 @@ action and continue independent authorized work. Every risk reported carries a
 proposal ([#001](0812-risk-proposal-suggestion-cross-link.md)).
 
 **Documentation.** Owners: `plans/README.md` (plan lifecycle), `templates/README.md`
-(metadata, IDs, templates), `domain/README.md` (evidence capture, confirmation,
-freshness: after a runtime or contract change check affected claims and report or
-record stale ones within authority), `tickets/README.md` (ticket layout),
+(metadata, IDs, templates), `business-verification/README.md` (kept business
+rules and their drift: report it, and update a rule only when the User approves),
+`tickets/README.md` (ticket layout),
 [#075](1120-work-shape-proof-completion.md) (work shape, proof). `docs-harness/` is the
 agent context router. Read consumer documents, including `docs/`, when linked or
 needed; edit them only when the request includes their content; never create `docs/`

@@ -48,7 +48,8 @@ because its subject overlaps:
 
 - `harness-constraints/`: rules that constrain files, folders, or a specific task.
 - `project-constraints/`: project rules read at the start of every session.
-- `domain/`: confirmed or uncertain project/domain knowledge.
+- [business-verification/](business-verification/README.md) keeps checked
+  business rules of the project, by business area, and logs their drift.
 - [formal-verification/](formal-verification/README.md) tracks models and
   the inputs covered by previous verification results.
 - [runtime-verification/](runtime-verification/README.md) compares local

@@ -83,7 +83,7 @@ Every ticket is either **HITL** (human in the loop, worked _with_ a human who sp
 
 - **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a subagent that calls the Skill tool with "xia". Use when knowledge outside the current working directory is required.
 - **Prototype** (HITL): Call the Skill tool with "matt-prototype". Links the prototype as an asset. Use when "how should it look" or "how should it behave" is the key question.
-- **Grilling** (HITL): Conversation. The default case. Always **interview** the user one question at a time, each with your recommended answer, and read the domain resources that `docs-harness/INDEX.md` routes.
+- **Grilling** (HITL): Conversation. The default case. Always **interview** the user one question at a time, each with your recommended answer, and read the kept business rules and ticket decisions that `docs-harness/INDEX.md` routes.
 - **Task** (HITL or AFK): Manual work that must happen before a _decision_ can be made: nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that _does_ rather than decides, and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later tickets depend on.
 
 ## Fog of war

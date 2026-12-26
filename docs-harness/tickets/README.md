@@ -285,7 +285,9 @@ Read the ticket and applicable inventories/manifest before solving. Record
 evidence after meaningful progress; do not report resolution from folder
 creation. Missing tool access is distinct from failing acceptance criteria.
 
-Domain discovery and freshness follow domain/README.md. Record each risk and
+Settled decisions and User answers of active and completed tickets are compared with
+the project's [kept business rules](../business-verification/README.md#drift) at each
+harness check. Record each risk and
 its proposed response together inline in ticket.md under the task's authority;
 follow harness-constraints/0812-risk-proposal-suggestion-cross-link.md. A
 proposal remains a suggestion until accepted by the relevant authority.

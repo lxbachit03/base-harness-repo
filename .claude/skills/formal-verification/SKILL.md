@@ -49,7 +49,7 @@ criteria and continue without this question.
 
 1. **Read.** Read the whole ticket with its attachments, `ticket-DoD.md`,
    decisions and PRD research, then the code and
-   [domain entries](../../../docs-harness/domain/README.md) it touches. If the
+   [kept business rules](../../../docs-harness/business-verification/README.md) it touches. If the
    ticket cannot be found or read, ask for its text. When the ticket already has
    `docs/formal-verification/`, read [ticket files](references/ticket-files.md) and
    continue from the recorded state.
@@ -105,6 +105,33 @@ criteria and continue without this question.
    [runtime verification](../runtime-verification/SKILL.md) when the User allows
    it. Report per rule number, and list unconfirmed rules and unsettled factors as
    unchecked. Save the User's choice, the models and the results in the ticket files.
+
+When the User asks to keep a business rule for the project, or to save one checked
+without a ticket, write it under
+[business verification](../../../docs-harness/business-verification/README.md).
+Before relying on a rule kept there, check it for open drift.
+
+## Review drift
+
+For a request about drift, or when a harness check reported it. The first three steps
+only read.
+
+1. **Find.** Run `harness_check.py --business` from
+   [harness-check](../harness-check/SKILL.md). It scans the commits since each kept
+   rule was checked and the decisions of active and completed tickets, and updates the
+   [drift log](../../../docs-harness/business-verification/README.md#drift).
+2. **Read each finding.** For `code`, read the changes since the recorded commit and say
+   whether they touch what the rule or its model rests on. For `decision` and
+   `unreviewed`, read the decision and compare it with every kept rule: it repeats a
+   rule, adds one, **contradicts** one, or is not a business rule. Also compare the
+   decisions with each other, since two tickets can settle one matter differently.
+3. **Report** one numbered table: finding, what it means for which rule, evidence as
+   `path:line`, proposed update. Contradictions come first. Ask which numbers to update,
+   then stop. Code that breaks a kept rule may be the fault, so name both ways out.
+4. **Update only the numbers the User approved.** Rerun the model when the code it rests
+   on changed, then write the rule, the result, the compared commit and the row in
+   `decisions.md`. Run the check again and confirm that those rows closed. The others
+   stay open in the log.
 
 ## Decide the scope
 

@@ -161,7 +161,7 @@ Danh sách đầy đủ và mới nhất nằm trong thư mục `.agents/skills/
 | Code sản phẩm | `matt-diagnosing-bugs`, `matt-codebase-design`, `matt-improve-codebase-architecture`, `matt-prototype`, `matt-wizard` |
 | Chọn công cụ theo nền tảng | `utilizing-tools-agy`, `utilizing-tools-claude`, `utilizing-tools-codex`, `utilizing-tools-opencode`, `utilizing-tools-orca-ade` |
 | Thiết kế và AI có kiểu | `anatomy`, `visual-explainer`, `asset-design-systems`, `asset-design-systems-hallmark`, `asset-design-systems-uiux-promax`, `asset-design-3d-object`, `typesafe-ai`, `motion-studio` (chưa thử trên Antigravity, không nằm trong Git) và 21 skill HyperFrames |
-| Ẩn khỏi model (`disable-model-invocation: true`), chỉ chạy khi User gọi tên | `cross-review`, `domain-audit`, `harness-check`, `init-harness-repo`, `ticket-solving` |
+| Ẩn khỏi model (`disable-model-invocation: true`), chỉ chạy khi User gọi tên | `cross-review`, `harness-check`, `init-harness-repo`, `ticket-solving` |
 
 ---
 
@@ -189,7 +189,7 @@ Gõ `/` trong `agy` mở menu **80 mục** (đọc trực tiếp từ một phi�
 
 **c) `/swarm`**: chạy swarm nhiều agent song song trên một việc; menu ghi nhãn *Preview & Quota Heavy*. `/swarm board` mở bảng chung.
 
-**d) Mỗi skill là một slash command** (`/<skill>`), gồm cả skill ẩn khỏi model như `/harness-check`, `/domain-audit`, `/init-harness-repo`, `/ticket-solving` (User gọi được dù model không tự chọn). Skill của plugin hiện **kèm tiền tố**: `/chrome-devtools-plugin:chrome-devtools`, `/modern-web-guidance-plugin:modern-web-guidance`, `/google-antigravity-sdk:google-antigravity-sdk`. Menu đọc được 78 mục (38 + 9 + `/swarm` + 30 skill); hai mục còn lại chưa hiện khi cuộn (có thể là hai skill repo như `/xia`, `/writing-for-agents`).
+**d) Mỗi skill là một slash command** (`/<skill>`), gồm cả skill ẩn khỏi model như `/harness-check`, `/init-harness-repo`, `/ticket-solving` (User gọi được dù model không tự chọn). Skill của plugin hiện **kèm tiền tố**: `/chrome-devtools-plugin:chrome-devtools`, `/modern-web-guidance-plugin:modern-web-guidance`, `/google-antigravity-sdk:google-antigravity-sdk`. Menu đọc được 78 mục (38 + 9 + `/swarm` + 30 skill); hai mục còn lại chưa hiện khi cuộn (có thể là hai skill repo như `/xia`, `/writing-for-agents`).
 
 - Có thể xếp chuỗi nhiều slash command (`/plan /grill-me ...`, từ 1.1.5). Frontmatter `disable-slash-command: true` ẩn skill khỏi menu `/` nhưng model vẫn gọi được; cờ `--disable-slash-commands` dùng với `agy -p`.
 - Phím tắt đáng nhớ trong `/help`: `Shift+Tab` đổi chế độ, `Ctrl+O` xem trajectory, `Alt+J` quản lý subagent, `Ctrl+K` duyệt nhanh subagent, `Ctrl+G` mở prompt trong `$EDITOR`, `Ctrl+R` xem artifact.
