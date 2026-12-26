@@ -2,7 +2,7 @@
 
 Máy: Windows 11, Node.js 24.18, Google Chrome. Các tệp nguồn do agent Claude viết. Trang so sánh là
 trang duy nhất viết bằng skill đã gộp; năm nguồn còn lại có từ
-[nghiên cứu cùng ngày](../../../../research-history/2026-12-26-visual-explainer.md) và được dựng lại.
+[nghiên cứu cùng ngày](<../../../../R&D/visual-explainer-research/reports/Keep the full Visual Explainer - the installed copy needs its packages.md>) và được dựng lại.
 
 | Sản phẩm | Nguồn | Nhận xét |
 | :--- | :--- | :--- |

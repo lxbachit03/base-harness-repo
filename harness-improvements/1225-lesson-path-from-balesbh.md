@@ -14,8 +14,8 @@ REFERENCES:
 - .agents/skills/lesson-path/scripts/review.py
 - .agents/skills/visual-explainer/SKILL.md
 - harness-improvements/1128-lesson-path-skill.md
-- research-history/2026-12-26-teach.md
-- research-history/2026-12-26-anatomy.md
+- R&D/teach-research/reports/Keep the full teach skill - a new session resumes the course from files.md
+- R&D/anatomy-research/reports/Keep the full Anatomy skill for real mechanisms - not as the default diagram.md
 
 ## Objective
 

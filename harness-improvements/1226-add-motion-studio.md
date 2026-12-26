@@ -12,7 +12,7 @@ REFERENCES:
 - .claude/settings.json
 - .agents/skills/harness-check/scripts/harness_check.py
 - docs/tools/claude/README.md
-- research-history/2026-12-26-motion-studio.md
+- R&D/motion-studio-research/reports/Motion Studio makes good Vietnamese explainers here - adopt the whole set with three fixes.md
 - harness-improvements/1226-rnd-install-and-run-in-full.md
 
 ## Objective

@@ -11,9 +11,9 @@ REFERENCES:
 - .agents/skills/anatomy/SKILL.md
 - .agents/skills/lesson-path/references/teach.md
 - .agents/skills/visual-explainer/SKILL.md
-- research-history/2026-12-26-teach.md
-- research-history/2026-12-26-anatomy.md
-- research-history/2026-12-26-visual-explainer.md
+- R&D/teach-research/reports/Keep the full teach skill - a new session resumes the course from files.md
+- R&D/anatomy-research/reports/Keep the full Anatomy skill for real mechanisms - not as the default diagram.md
+- R&D/visual-explainer-research/reports/Keep the full Visual Explainer - the installed copy needs its packages.md
 - harness-improvements/1225-lesson-path-from-balesbh.md
 
 ## Objective

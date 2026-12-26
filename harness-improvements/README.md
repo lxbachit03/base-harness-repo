@@ -269,3 +269,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Add Motion Studio and its 21 HyperFrames skills](1226-add-motion-studio.md) — `#247_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
 - [Merge the two Visual Explainer skills into one complete skill](1226-merge-visual-explainer-skills.md) — `#248_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
 - [Keep each skill's setup inside that skill](1226-setup-inside-skills.md) — `#249_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Record only other models' studies in research-history](1226-research-history-other-models.md) — `#250_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`

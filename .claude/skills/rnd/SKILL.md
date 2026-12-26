@@ -24,10 +24,11 @@ before step 1. Local searches of this repository follow the host's search rule.
 
 ## Output
 
-The coordinator follows `research-history/README.md` in the Base Harness checkout
-to record the verdict and evidence within the authorized scope.
-Via BaleSBH replace `R&D/<slug>-research/` below with BASE’s `research-history/<dated-study-stem>/`.
-Keep the reports and research_notes layout there. For chat-only work return both inline.
+The coordinator follows `research-history/README.md` in the Base Harness checkout: it says
+which model's study also gets an entry there; a study by Opus 5.6 gets none. Write the report and
+notes to `R&D/<slug>-research/` in that checkout, also when the request came via BaleSBH. One
+exception: another model's study via BaleSBH uses `research-history/<dated-study-stem>/` there, same
+layout. For chat-only work return the report and notes inline.
 
 ```text
 R&D/<slug>-research/

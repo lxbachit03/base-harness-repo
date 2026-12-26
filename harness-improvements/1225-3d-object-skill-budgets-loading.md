@@ -9,7 +9,7 @@ STATUS: completed
 REFERENCES:
 - .agents/skills/asset-design-3d-object/SKILL.md
 - .claude/skills/asset-design-3d-object/SKILL.md
-- research-history/2026-12-25-web-3d-design.md
+- R&D/web-3d-design-research/reports/Web 3D design approaches 2026.md
 - harness-improvements/1225-blender-to-web-skill.md
 
 ## Objective

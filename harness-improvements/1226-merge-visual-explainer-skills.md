@@ -10,7 +10,7 @@ REFERENCES:
 - .agents/skills/visual-explainer/SKILL.md
 - .agents/skills/lesson-path/scripts/render_lesson.mjs
 - harness-improvements/1225-original-teach-anatomy-visual-explainer.md
-- research-history/2026-12-26-visual-explainer.md
+- R&D/visual-explainer-research/reports/Keep the full Visual Explainer - the installed copy needs its packages.md
 
 ## Objective
 
