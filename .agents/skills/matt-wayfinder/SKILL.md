@@ -109,6 +109,37 @@ Ruling something out of scope is a scoping act, not a step on the route. When a 
 
 ## Invocation
 
+Before either mode, start a new history entry for **each invocation**, including
+resuming a map. Create `wayfinder-history/YYYY-MM-DD-<request>/` at the repo root.
+Use today's date in Asia/Bangkok and a short lowercase kebab-case description
+of the specific request, e.g. `2026-12-27-chon-co-so-du-lieu`. For a bare map
+reference, use its title. Create the folder exclusively. If taken, try
+`-2`, `-3`, and so on until creation succeeds.
+
+**Verbatim history**
+
+Start `history.md` in that folder with the user's exact request. Append each
+user-visible turn in order, including interviews and selection dialogs.
+Save each prompt before waiting and each reply before continuing.
+
+- **Wayfinder** — copy the entire message, including every question, suggestion,
+  recommendation, rationale and option in display order, even unselected options.
+- **User** — copy the complete reply, choices, decisions and follow-ups. For a
+  UI selection, record the exact submitted value and full selected option text.
+  Preserve free text alongside selections. Append corrections as new turns.
+
+Use UTF-8 and put speaker labels on separate lines outside the original text.
+Preserve spelling, punctuation, whitespace, line breaks, Markdown and code.
+Never summarize, shorten, translate, normalize, deduplicate or replace text
+with links. If source text is unavailable, flag the gap separately and tell
+the user. Never reconstruct it from memory or infer a choice from a default.
+
+Before pausing or finishing, check the transcript against the available turns,
+even if no map was needed. Include the exact outcome and next step as given
+in the handoff. Keep map and ticket links separate from the transcript.
+Keep raw history local unless the user authorizes sharing. Include the path
+in the handoff.
+
 Two modes. Either way, **never resolve more than one ticket per session**, with the exception of research tickets.
 
 ### Chart the map
