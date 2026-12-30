@@ -4,8 +4,9 @@
 
 | Ngày | Kết quả | Loại | Công cụ | Model ID | Effort | Review |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-30 | [Agent Desktop trên Windows](2026-12-30-agent-desktop.md) | R&D | Codex, CLI, MCP, tiktoken | `gpt-6.3-astra` | medium / max | — |
 
-Hiện chưa có mục nào. Các nghiên cứu của Opus 5.6 nằm trong `R&D/`.
+Các nghiên cứu của Opus 5.6 nằm trong `R&D/`.
 
 ## Lưu kết quả
 

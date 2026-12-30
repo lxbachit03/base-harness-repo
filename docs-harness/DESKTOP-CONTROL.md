@@ -21,6 +21,31 @@ terminal) or `sdk-cli` (`claude -p`). The Claude desktop app reports
 `claude-desktop` and never runs Code Mode, even with the flag set. Any other
 value: ask the User.
 
+## Targeted reads with agent-desktop
+
+1. Scope each read to the requested window ID. For a known control use
+   `agent-desktop find --window-id <id> --role button --name '<label>' --exact`
+   with its actual role. Require one complete, unambiguous match. Check the
+   returned name, role, state and current ref. On success, use that ref
+   directly. Skip the snapshot when the match supplies all required evidence.
+2. For discovery, missing or multiple matches, or truncated results, use
+   `agent-desktop snapshot --window-id <id> -i --compact`. Omit `-i` when
+   static labels matter. If identity remains uncertain, stop and ask.
+   A refusal ends the task immediately, including during discovery.
+3. After acting, read the same window again. For a changing value, use
+   `find` with a stable label or prefix and check the full observed value.
+   For example, use `find --window-id <id> --role statictext --name 'Display is'`
+   on English Calculator. If the task requires a before/after comparison,
+   read the value this way before selecting the control too.
+   Use a fresh snapshot when the result needs context. A click response
+   alone cannot verify the outcome. Check focus only when relevant by reading
+   `is_focused` on the matching `list-windows` entry. Never move focus to test it.
+4. Parse CLI JSON locally. Return only the window ID, relevant matches and
+   refs, completeness, delivery and retry status, and observed result.
+   Preserve the failed command and error on failure. Copy the reported
+   disposition without inferring it from the error code. Use screenshots only
+   for visual checks.
+
 ## Codex on Windows
 
 When the User selects agent-desktop (including “agent desktop”), call
@@ -34,8 +59,7 @@ Run each named tool independently. Never credit one tool for another's work.
    once per session. Stop on missing tooling or policy denial. Report the
    error without installing, elevating or retrying with force.
 2. Identify the requested window with `agent-desktop list-windows --app brave.exe`
-   (adapt to the target). Inspect only that window with
-   `agent-desktop snapshot --window-id <id> -i --compact`. Parse JSON locally.
+   (adapt to the target). Follow [targeted reads](#targeted-reads-with-agent-desktop).
    If private snapshot storage fails a DACL check, use a fresh state root
    for this process only, preserving the same path across related commands:
    `$env:AGENT_DESKTOP_HOME = Join-Path $env:TEMP ([guid]::NewGuid().ToString())`.
@@ -46,10 +70,9 @@ Run each named tool independently. Never credit one tool for another's work.
    public HTTPS URL when the requested browser is the verified default,
    Windows can also dispatch the URL directly:
    `agent-desktop launch "$env:WINDIR\System32\rundll32.exe" --arg 'url.dll,FileProtocolHandler' --arg 'https://vi.wikipedia.org/'`.
-4. Verify title and address in a fresh snapshot. For a new tab verify the
+4. For browsers, verify title and address in a fresh read. For a new tab verify the
    additional tab and preservation of prior matches. Check before retrying.
-   Verify foreground separately via `focus-window --window-id <id>` and
-   `list-windows`. A focus failure alone never warrants opening another tab.
+   A focus failure alone never warrants opening another tab.
    Keep the requested result visible and report any unverified step.
 
 ## Claude route: agent-desktop CLI in Code Mode
@@ -62,13 +85,10 @@ command costs about 0.6k tokens of context instead of 1.7k (pilot, 2026-12-06).
    authority. Steps: [setup](../.agents/skills/desktop-control/setup/README.md).
 2. Read `agent-desktop skills get desktop` once per session: the binary's own
    guide to the snapshot and ref loop, matched to its version.
-3. Run each command from the code tool, parse its JSON there, and print only what
-   the next step needs: window id, refs, the text you verify, `ok`.
-4. Loop: `list-windows`; `snapshot --window-id <id> -i --compact`; act by ref
-   (`click '@<snapshot_id>:eN'`); snapshot again to verify, because a click
-   reports `delivered_unverified`.
-5. Snapshot only the windows the task names; other windows can hold the User's
-   private text. Close any app the task opened.
+3. Run each command from the code tool. Identify the requested window with
+   `list-windows`, then follow [targeted reads](#targeted-reads-with-agent-desktop)
+   for selection, ref actions and verification.
+4. Close only temporary windows opened for this task.
 
 Headless only. A refusal (`POLICY_DENIED`) is a stop: report the command and the
 refusal to the User. A headless refusal is never retried with `--headed` or
@@ -84,7 +104,8 @@ foreground.
 
 - Before the first action, tell the User which window you will drive.
 - Act only on the windows and actions the task names.
-- Observe by snapshot text first; a screenshot only for a visual check.
+- Use the MCP equivalents of [targeted reads](#targeted-reads-with-agent-desktop).
+  If the server lacks targeted search, use scoped snapshot text.
 - A refusal is a stop to report, as in the Claude route.
 
 [Harness Index](INDEX.md)

@@ -1,5 +1,7 @@
 # agent-desktop (vercel-labs/agent-desktop): bounded pilot from terminal Claude Code, Code Mode off and on
 
+> **Historical pilot from 2026-12-06.** The following measurements describe single Claude Code runs on the installed 1.3.1. The difference between first and last context size includes the agent's work. Assigning that difference to every CLI command would overstate what the pilot isolated. The inference about other hosts' eager loading is superseded by [Antigravity's documented lazy default](https://antigravity.google/docs/mcp.md), checked on 2026-12-30. See [the new token measurements](token-cost-vs-claude-tools.md) for separate payload counts.
+
 Run on 2026-12-06 (about 23:40–23:55 local), authorized by the User ("Run the pilot"). Tools: `agent-desktop` 1.3.1 already installed globally on this machine (the study read 1.4.0; nothing was installed or upgraded), Claude Code 2.1.337 as `claude -p`, model `claude-haiku-5-5`. Scripts and logs stayed in the session scratchpad (`ad-pilot/run-pilot.ps1`, `run-mcp-load.ps1`, `*.jsonl`). Every figure below is **[measured]** from the `usage` fields of the stream-json logs, one run per configuration.
 
 ## 1. Does the CLI reach the desktop from terminal Claude Code?

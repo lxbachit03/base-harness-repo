@@ -1,5 +1,7 @@
 # agent-desktop (vercel-labs/agent-desktop): claim audit of the earlier agy study
 
+> **Historical audit from 2026-12-06.** The classifications below describe the versions reviewed then. As of 2026-12-30, [v1.4.1](https://github.com/vercel-labs/agent-desktop/releases/tag/v1.4.1) ships the Windows typing and enumeration changes that were unreleased in this audit. See [the current source review](product-architecture.md) for the narrower conditions on headless typing and window-relative clicks. The audit's counts remain attached to the original question.
+
 Read 2026-12-06. Study audited: [R&D/agent-desktop-windows-research.md](../../../agent-desktop-windows-research.md) (written by agy, 2026-11-22, against v1.3.1). Each claim was checked against v1.3.1 (`b0b7277b`), v1.4.0 (`43d839c`) and, where it matters, HEAD (`0cb38a8`). Nothing was re-run.
 
 Abbreviations for evidence links: **W131** = [windows.mdx v1.3.1](https://github.com/vercel-labs/agent-desktop/blob/v1.3.1/apps/docs/content/docs/platforms/windows.mdx), **W140** = [windows.mdx v1.4.0](https://github.com/vercel-labs/agent-desktop/blob/v1.4.0/apps/docs/content/docs/platforms/windows.mdx), **J** = [json-output.mdx v1.3.1](https://github.com/vercel-labs/agent-desktop/blob/v1.3.1/apps/docs/content/docs/json-output.mdx), **SK** = [skills/agent-desktop/SKILL.md v1.3.1](https://github.com/vercel-labs/agent-desktop/blob/v1.3.1/skills/agent-desktop/SKILL.md).

@@ -21,9 +21,10 @@ this skill runs that file's route for one task.
      `/desktop-control <the task>`. End the skill.
 
 3. **Run it.** Follow the route's steps in DESKTOP-CONTROL.md, or the skill it
-   points to for that cell. Done when every action ran and you observed the
-   result in the UI itself (a fresh snapshot or page read), not from the
-   action's own reply.
+   points to for that cell. For agent-desktop, follow
+   [targeted reads](../../../docs-harness/DESKTOP-CONTROL.md#targeted-reads-with-agent-desktop).
+   Done when every action ran and a fresh `find`, snapshot or page read
+   independently confirms the requested result in the UI.
    - A refusal ends this step: keep its command and error for the report.
 
 4. **Clean up.** Keep requested visible results open. Close only temporary
