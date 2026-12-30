@@ -1,120 +1,100 @@
-# Deno Harness Checkup (DenoMCP `deno-harness-checkup`): product and architecture
+# Deno Harness Checkup (DenoMCP `deno-harness-checkup`) — product and architecture
 
-Read 2026-12-07 in the Claude built-in browser, not signed in. Version v3 (2026-11-29).
-Sources: [listing] = <https://denomcp.com/skills/all#deno-harness-checkup> (a
-client-rendered page, read as a browser read); [SKILL.md] =
-<https://denomcp.com/api/v1/knowhow/deno-harness-checkup/files/SKILL.md>, 26,132 bytes,
-153 lines, 12,234 characters (6,681 Hangul), SHA-256
-`c4dc8ab61bfdeb092b066b984b1fc3ff9dacac22ec9baa947d7274994debdc25`, read through an
-in-page `fetch` and never saved to disk.
+Read on 2026-12-31. The [publisher listing][listing] identified v3 dated 2026-11-29 in the original 2026-12-07 browser review. A fresh HTTP download of [SKILL.md][skill] matched both the study copy and the earlier SHA-256, `c4dc8ab61bfdeb092b066b984b1fc3ff9dacac22ec9baa947d7274994debdc25`. All line references and measurements below use this 2026-12-31 snapshot.
 
-## 1. What is it, and what does it ship?
+## 1. What does the user receive?
 
 ### Takeaway
-A single Markdown skill file in Korean, with no scripts, hooks or code. It tells an
-agent to audit the user's agent harness (CLAUDE.md, AGENTS.md, skills, hooks,
-settings, memory) against 12 check items, report findings in a table, fix only the
-items the user picks, and back up every file before a fix so that "roll back my
-harness" restores it.
+
+The product is a Korean Markdown procedure for an agent. The agent inspects instructions, settings, skills, hooks and memory. It reports problems in the user's language and waits for the user to select repairs.
 
 ### Cited Findings
-- **Kind**: one file, `SKILL.md`, listed as "TECHNIQUES · FILES" on the listing; the
-  attachment list shows only `SKILL.md` (Guide, 26 KB). — [listing]
-- **Frontmatter**: `name: deno-harness-checkup`; a Korean `description` of 267
-  characters; it triggers on phrases such as 「하네스 점검해 줘」 ("check my harness") and
-  「하네스 되돌려 줘」 ("roll back my harness"). No `disable-model-invocation`. — [SKILL.md]
-- **Language**: the skill is Korean; the listing says the agent talks to the user in
-  the user's language. — [listing]
-- **Premise (self-described as the author's guess)**: a harness that is structurally
-  and logically sound is still hard for agents to follow, because general models
-  converge on how they already work best; so the skill fits the harness to the model
-  instead of tightening it. "Cutting is not the goal": purpose, red lines, the
-  task-to-document map and user corrections stay. — [SKILL.md] §전제
-- **Origin**: the listing links the YouTube video "What 100 Billion+ Tokens Taught Me
-  About Managing Agents (Claude & Codex)" (<https://youtu.be/qtD238B4Usk>) as the
-  reason behind the checks. Not watched for this note. — [listing]
 
-## 2. How does it work?
-
-### Takeaway
-Eight steps: install (optional), announce, discover what actually loads, check 12
-items, report, back up, fix, close with a dated note, plus a rollback procedure.
-Audit steps 1–4 are read-only by the skill's own rule; steps 5–8 write files.
-
-### Cited Findings
-- **Three red lines**: (1) the checkup only reads until the user picks items by
-  number; (2) before a fix, back up the original bytes into a date-time folder and
-  confirm each copy by SHA-256; (3) rollback is always possible, and the state before a
-  rollback is backed up again. — [SKILL.md] §넘지 않는 선
-- **Other limits**: it does not judge the user's work rules or taste, only "the shape
-  of the harness"; it deletes no file; it asks again before touching global files
-  (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`) or linked/shared folders; it never
-  copies keys or tokens into reports; it runs no `git reset/checkout/stash/clean` and
-  commits only harness files when the user asks. — [SKILL.md]
-- **Step 2 Discover**: confirm what actually loads with the app's own means
-  (`/context`, `/memory`, `/status` in Claude Code; `/skills`, `/hooks` in Codex), mark
-  the rest "unconfirmed"; record path, real path, size, when it loads, global or
-  project; then trace one **representative task** from start to result. Its host table
-  covers Claude Code, Codex (32 KiB AGENTS.md cap) and "others" (GEMINI.md, Cursor,
-  Copilot). — [SKILL.md] §2
-- **Step 3, 12 check items**:
-  - A. What gets read and when: A1 full load at startup; A2 "read everything"
-    instructions (including full re-read after compaction); A3 a reachable path from
-    task to document; A4 the same rule in several places.
-  - B. How rules get followed: B1 pleading lines ("carefully", "never forget", caps)
-    → move to a checkpoint right before the action with an evidence column (file,
-    line, value); B2 accumulated scolding rules → keep one action line, move the
-    incident to a log; B3 checkpoint weight sized to the task; B4 a second pair of eyes
-    (another model or a fresh session) before costly or irreversible actions.
-  - C. Memory and scope: C1 rules stripped of context → manage user corrections per
-    method, quote the user's words beside the rule; C2 where memory lives → project
-    rules held only in tool-specific auto memory, personal skills or app settings move
-    into project documents, memory keeps a pointer; C3 after compaction → reopen the
-    task record and the next step's documents, not everything; C4 multiple agents →
-    one owner agent, others as briefed workers. — [SKILL.md] §3
-- **Anti-inflation rule**: a finding needs path, line and one quoted line; no finding
-  means 0; do not add findings to raise the count. — [SKILL.md] §3
-- **Step 4 Report**: a table (number, item, path:line, current line, why, fix, size)
-  with at most three recommendations, ending with "pick the numbers; nothing has
-  changed yet". — [SKILL.md] §4
-
-## 3. What does it install or write?
-
-### Takeaway
-Nothing during the audit. A fix writes the picked harness files and a backup tree
-under the user's home folder, outside any repository. Installing it as a skill writes
-it into the project or user skills folder after asking which.
-
-### Cited Findings
-- **Backup location**: `~/.harness-backup/<YYYY-MM-DD_HHMMSS>_<project folder>/` with a
-  one-line `*` `.gitignore`, `files/` (byte copies named `001__CLAUDE.md`),
-  `MANIFEST.json` (kind, time with zone, path, per-file real path, type, link target,
-  size, SHA-256, mode, post-fix hash), `RESTORE.md` (self-contained steps for an agent
-  without the skill, with `Get-FileHash` / `shasum` / `sha256sum` examples) and
-  `PATCHLOG.md`. — [SKILL.md] §5–6
-- **Fix rules**: one item at a time with "before → after"; keep encoding, line endings
-  and BOM; validate JSON/TOML; after a cut or move, re-trace the representative task
-  and undo the fix if the always-carried context or the final checkpoint is gone. —
-  [SKILL.md] §6
-- **Rollback**: list backups in time order; pick a point; verify backup hashes and
-  that current files still match the post-fix hashes, else show the drift and ask;
-  back up the current state; restore bytes; never delete files the fix created
-  (move them only with consent). — [SKILL.md] §8
-- **Install**: optional; asks project or user scope; if a same-name skill exists, shows
-  the diff and replaces only on the user's choice; with the DenoMCP starter kit it adds
-  a line to `skills/deno-kit.json`. — [SKILL.md] §0
-- **Distribution**: download from the listing, or over the DenoMCP MCP server
-  (`https://api.denomcp.com/mcp`, tool `deno_knowhow_get`). — [listing]
+- The [listing][listing] showed one attachment in the 2026-12-07 review. The [file][skill] contains prose, tables and command examples. It supplies no executable checker, restore program or startup hook.
+- On 2026-12-31, the [file][skill] measured 26,132 bytes and 12,234 decoded UTF-8 characters. Python `str.splitlines()` returned 152 lines. Splitting on each newline also counts an empty field after the final newline.
+- The [frontmatter, lines 1–4][skill] contains only a name and description. The description value measured 225 characters on 2026-12-31, excluding the YAML key and space. It covers review requests, rollback requests and recovery from `RESTORE.md`. The original 2026-12-07 review reported 267 characters. The same file hash rules out a change to the source bytes.
+- A one-off review can use the supplied file directly. Installation is optional. The guide asks for project or user scope. An existing copy requires a diff, a user choice and a backup before replacement. A DenoMCP starter-kit repository also gets an entry in `skills/deno-kit.json`. [Lines 33–37][skill].
 
 ### Inferences
-- Inference: the backup design targets users whose harness is not under git; in a git
-  repository it duplicates what git already gives for tracked files, but it still
-  covers untracked global files (`~/.claude/settings.json`, auto memory).
-- Inference: with no `disable-model-invocation`, an installed copy adds its description
-  (267 characters, roughly 150–250 tokens, not measured) to every Claude Code session.
-  Loading the body costs roughly 8–12k tokens (estimate from 12,234 mostly-Korean
-  characters, not measured).
+
+- The agent and its tools perform the checks. Whether an installed copy loads automatically, and how much context it uses, depends on the host. Measure discovery and invocation separately.
 
 ### Gaps
-- No tokenizer count was run; token figures are estimates.
-- The video was not watched; the "why" behind each item is taken from the file only.
+
+- The file has no version field or immutable release URL. Compare the byte hash before reusing line numbers. It specifies no dependency installation or required network service for a local review.
+
+## 2. Which hosts and inputs does discovery cover?
+
+### Takeaway
+
+The guide gives examples for Claude Code and Codex. It asks the agent to verify actual loading in the current app and working directory. Anything the agent cannot verify stays unconfirmed.
+
+### Cited Findings
+
+- The publisher dates its examples to November 2026. For Claude Code it names `CLAUDE.md`, rules, imports, memory, settings, hooks, skills and agents. It suggests `/context`, `/memory`, `/status` and `/reload-skills`. The claim that Claude Code falls back to `AGENTS.md` is the publisher's. [Lines 46–52][skill].
+- For Codex the guide describes user and project instructions, a default 32 KiB limit for combined project instructions, TOML settings, hooks and `.agents/skills`. It suggests `/skills` and `/hooks`. These are also publisher examples. [Line 53][skill].
+- The remaining row mentions Gemini, Cursor and Copilot files. It gives no OpenCode or Antigravity procedure. [Line 54][skill].
+- Discovery records displayed and resolved paths, link type, size, load timing, references and scope. It separates conversation text from application settings. The agent traces one representative task from start through delivery. [Lines 56–59][skill].
+
+### Inferences
+
+- A file on disk may go undiscovered. Checking a fresh session for its description and tracing an invocation would establish whether a specific host uses it. The guide itself installs no mechanism that intercepts mandatory session reads.
+
+### Gaps
+
+- The host examples provide no compatibility test results. Verify each installed version's actual instruction sources, supported commands and startup behavior before using these examples to diagnose missing instructions.
+
+## 3. How does the audit reach a recommendation?
+
+### Takeaway
+
+The audit asks whether a representative task reaches the right documents and checks before an action. It can finish without findings. A long document used only when needed is acceptable under the author's criteria.
+
+### Cited Findings
+
+The 12 checks in the [2026-12-31 source, lines 61–85][skill] cover three groups.
+
+| Group | What the agent examines |
+| --- | --- |
+| [A1–A4, lines 66–71][skill] | Unnecessary startup text, blanket rereading, missing routes from tasks to documents, duplicate or conflicting rules. |
+| [B1–B4, lines 73–78][skill] | Vague reminders, incident histories embedded in rules, checks disproportionate to the task, lack of independent review before costly or irreversible actions. The user decides what an external reviewer may see. |
+| [C1–C4, lines 80–85][skill] | Corrections without a clear scope, project knowledge held only in personal memory or conflicting with project records, recovery after context compaction, and ownership across agents. |
+
+- C2 proposes keeping project rules in project documents and leaving pointers in private memory. C3 proposes reopening the task record and the sources needed for the next action. [Lines 83–84][skill].
+- Each finding needs a path, line and excerpt. The table also gives a number, check, reason, proposed change and size. The agent masks sensitive text, recommends at most three items and asks which numbers to fix. No file changes during this audit. [Lines 20–31, 63–64 and 87–96][skill].
+
+### Inferences
+
+- A useful C2 check would compare an authorized memory entry with the corresponding project rule. A private preference alone does not establish a missing project rule. Keep personal information out of any proposed shared text.
+
+### Gaps
+
+- The author labels the model-behavior premise a conjecture and the single-owner proposal an unmeasured observation. A representative trace alone cannot establish that changing ownership improves outcomes. Compare missed rules on equivalent tasks before changing policy. [Lines 13–18 and 85][skill].
+
+## 4. What changes during repair and rollback?
+
+### Takeaway
+
+The user selects repairs. The procedure requires verified copies before edits and another backup before recovery. It gives detailed steps for restoring original bytes, but leaves repeated edits and undoing a rollback partly ambiguous.
+
+### Cited Findings
+
+- **Scope.** The user must separately approve global or shared changes and choose the link or its target. The agent skips items when it cannot preserve links or permissions. The guide forbids deletion and Git reset, checkout, stash and clean. A commit requires a user request. [Lines 26–31, 103 and 111][skill].
+- **Before editing.** The agent creates a fresh `~/.harness-backup/<YYYY-MM-DD_HHMMSS>_<project>/` outside the repository. It writes a wildcard `.gitignore`, numbered byte copies in `files/`, a UTF-8 `MANIFEST.json` and self-contained `RESTORE.md`. The manifest records the operation, zoned time, project, displayed and real paths, file type or prior absence, link target, size, permissions, copy name and hashes. Any SHA-256 mismatch between an original and its copy stops the edits. [Lines 98–107][skill].
+- **During editing.** The agent shows the change, preserves encoding, BOM and line endings, rereads files, and checks JSON or TOML syntax. It retraces the task after moving or cutting text. It reverses a change that loses essential context or the final check. It records post-edit hashes and a `PATCHLOG.md` entry. Write failures trigger restoration of files already changed. New targets require another backup first. [Lines 109–118][skill].
+- **At handoff.** The user gets the actual backup time, path, activation guidance and recovery options. The agent can use `RESTORE.md` without an installed skill. [Lines 120–127][skill].
+- **During rollback.** The user chooses a time. For each file the agent selects the earliest pre-edit copy from that point onward. It verifies backup bytes and compares the current file with that round's post-edit hash. Differences require a user decision before writing. The agent snapshots the present state, restores to real paths and checks hashes. It uses the new snapshot if restoration fails. [Lines 129–137][skill].
+- **Created files.** An unchanged new file may move into the pre-rollback folder with consent. A file left behind means a partial restore. The final message lists restored files, verification results and remaining changes. [Lines 138–139][skill].
+
+### Inferences
+
+- A file edited in successive approved rounds can differ from the first round's post-edit hash. Show the intervening history before treating the difference as a manual edit. Rehearse this case with a disposable file.
+- Redacting reports leaves the original bytes in backups intact. A settings file containing credentials would create another sensitive copy. Verify access restrictions and agree on retention before including such files. [Lines 30 and 102–107][skill].
+
+### Gaps
+
+- The guide lists pre-rollback snapshots as selectable, yet its reconstruction rule gathers only pre-edit rounds. It gives no explicit algorithm for restoring a pre-rollback snapshot directly. Verify a repair, rollback and undo of that rollback against known bytes before relying on this promise. [Lines 22–24 and 133–137][skill].
+- No runtime behavior was tested for this source note. A recovery trial should also check interrupted writes, changed link targets and permission preservation. A matching content hash alone cannot verify those properties.
+
+[skill]: https://denomcp.com/api/v1/knowhow/deno-harness-checkup/files/SKILL.md
+[listing]: https://denomcp.com/skills/all#deno-harness-checkup
