@@ -1,127 +1,87 @@
-# Token economics of browser automation for LLM coding agents (state as of 2026-11-23)
+# Browser automation costs in Claude Code
 
-Labels used on every number: **[official]** = vendor documentation; **[measured]** = someone ran it and reported a count; **[claimed]** = asserted without a method; **[estimated]** = computed here or by the source from a formula. Dates are given where the source shows them; anything before mid-2026 is marked *older*.
+Read and recalculated on 2026-12-31 (UTC+7). The current source comparison covers [Playwright CLI 0.1.27](https://raw.githubusercontent.com/microsoft/playwright-cli/d699ce8a1bab86b75e25caf3c465b821b1ca24a1/package.json) and [Playwright MCP 0.0.88](https://raw.githubusercontent.com/microsoft/playwright-mcp/8725bb0ab6791d126c60561ba9c78b2782fe7779/package.json). Both pin Playwright Core `1.67.0-alpha-2026-12-17`. Documentation dates below are access dates. Historical runs retain their original dates.
 
-## 1. Image (screenshot) token cost for Claude
+## 1. How much does a screenshot cost?
 
 ### Takeaway
-Claude now bills images by 28x28-px patches: `ceil(w/28) x ceil(h/28)` tokens (about w*h/784, close to the older w*h/750 rule of thumb). Claude 4.7+ models accept up to 2,576 px long edge / 4,784 tokens per image; older models cap at 1,568 px / 1,568 tokens. Halving each side cuts cost to about one quarter, so the local measurement (800 px wide pane: about 640 tokens at scale 1, about 160 at scale 0.5) matches the formula.
+
+The original practical advice holds for the pane sizes measured in November. Halving both sides saves about 74% of visual input tokens. The savings apply to the image alone. They do not predict total task cost.
 
 ### Cited Findings
-- Formula: "Each patch is a 28x28-pixel block ... An image, therefore, costs `⌈width / 28⌉ × ⌈height / 28⌉` visual tokens." [official] — [Claude vision docs](https://platform.claude.com/docs/en/build-with-claude/vision)
-- Resolution tiers: High-resolution tier (Claude 4.7 and later) max long edge 2,576 px, max 4,784 visual tokens; Standard tier (all other models) 1,568 px, 1,568 tokens. Larger images are downscaled preserving aspect ratio. [official] — [Claude vision docs](https://platform.claude.com/docs/en/build-with-claude/vision)
-- Token table [official]: 200x200 = 64; 1000x1000 = 1,296; 1920x1080 = 1,560 (standard, downsized to 1456x819) vs 2,691 (high-res, not resized); 3840x2160 = 1,560 (standard) vs 4,784 (high-res, downsized to 2576x1449). "High-resolution images can use up to roughly three times more visual tokens"; the docs advise downsampling when the extra fidelity is not needed. — [Claude vision docs](https://platform.claude.com/docs/en/build-with-claude/vision)
-- Dollar example [official]: on Claude Opus 5.5 ($4/M input, high-res tier) a 1000x1000 image is about $5.18 per thousand images; a 4K image about $19.14 per thousand. — [Claude vision docs](https://platform.claude.com/docs/en/build-with-claude/vision)
-- Exception for agent tools [official]: screenshots and zoom images returned to the computer-use and browser-use toolsets are NOT downscaled by the API; an oversized `tool_result` image is rejected with a validation error, so the client must resize. — [Claude vision docs](https://platform.claude.com/docs/en/build-with-claude/vision); [Browser use tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)
-- Hard limits [official]: 8000x8000 px max per image; with more than 20 images in one request (including screenshots from earlier turns inside `tool_result`s) a stricter per-image limit applies, docs advise keeping each side at or below 3,000 px; up to 600 images per request (100 for 200k-context models). — [Claude vision docs](https://platform.claude.com/docs/en/build-with-claude/vision)
-- Images are billed by pixels, not by base64 size. Some blogs convert base64 KB to tokens (e.g. "~10–30k tokens per screenshot" from "~50–200 KB base64") [claimed] — [Dave Kurian, DEV](https://dev.to/davekurian/vercels-agent-browser-is-15x-cheaper-than-playwright-mcp-and-thats-not-the-most-interesting-part-3ian). Under the official formula no single Claude image can exceed 4,784 tokens, so these figures are wrong for Claude.
-- Worked examples using the official formula [estimated, computed here]: 800x600 = 638 (matches the repo's measured ~640 at scale 1); 400x300 = 165 (matches ~160 at scale 0.5); 1280x800 viewport = 1,334; 640x400 = 345; 1280x720 = 1,196; 640x360 = 299.
-- `zoom` semantics vary by host. The API browser toolset defines `zoom` as "Return a cropped, upscaled `image` of `region`" [official] — [Browser use tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool). The repo's local measurement found the Claude Desktop browser pane's `zoom` crops without magnifying (task brief; not re-verified here).
+
+- **Vendor formula, 2026-12-31.** [Anthropic Vision](https://platform.claude.com/docs/en/build-with-claude/vision) counts `ceil(width/28) × ceil(height/28)` after resizing. Claude 4.7 and later accept up to 2,576 pixels on the long edge and 4,784 visual tokens. Other models accept 1,568 pixels and 1,568 tokens. Ordinary image inputs may be downscaled. The API rejects oversized screenshots and zooms in its own browser and computer tool results. [Claude Code’s MCP client](https://code.claude.com/docs/en/mcp) can resize inline images and keep the original on disk.
+- **Local evidence, 2026-11-23.** [Harness replay #096](../../../../harness-improvements/1123-browser-screenshot-scale.md) measured pixel dimensions. It used the older area approximation for token estimates. Its pane zoom cropped the region without enlarging it. The tested sizes do not establish a permanent pane limit or a Chrome extension default.
+- **Recalculated estimates, 2026-12-31.** The table uses the [Vision formula](https://platform.claude.com/docs/en/build-with-claude/vision) and assumes these exact pixels reach the model. The first two rows use [#096](../../../../harness-improvements/1123-browser-screenshot-scale.md). The last two illustrate the [November comparison](../../reports/Browser_tools_token_comparison.md).
+
+| Image | Full size | Visual tokens | Half size | Visual tokens | Reduction |
+| --- | --- | ---: | --- | ---: | ---: |
+| Pane | 800×600 | 638 | 400×300 | 165 | 74.1% |
+| Pane | 800×500 | 522 | 400×250 | 135 | 74.1% |
+| Example viewport | 1280×800 | 1,334 | 640×400 | 345 | 74.1% |
+| Example CLI PNG | 1280×720 | 1,196 | 640×360 | 299 | 75.0% |
+
+- **Anecdote, 2026-02-23.** [Claude Code issue #27869](https://github.com/anthropics/claude-code/issues/27869) reports 18 screenshots, 64% of transcript bytes and 17% of a subscription allowance after resuming. The reporter’s estimate of 279k tokens per turn lacks a controlled comparison. [Anthropic’s history guidance, read 2026-12-31](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool), describes compaction and model-specific handling of older images.
 
 ### Inferences
-- Cost scales with area: scale 0.5 costs about 25% of scale 1, and scale 0.25 about 6%. Below about 200 px Claude's accuracy degrades (docs warn about images "under 200 pixels"), so 0.5 on an 800–1280 px viewport is a safe default and 0.25 is risky for text.
-- A full-page screenshot of a long page (e.g. 1280x6000) exceeds the 2,576 px long edge. The API rejects it in a tool result, or a host downscales it to roughly 550 px wide at about the 4,784-token cap, where body text is illegible. Full-page screenshots are poor value. A viewport shot plus a cropped `zoom` on the area of interest is better.
-- Screenshots persist in context. With N screenshots in history, each later turn re-sends them (prompt caching reduces price, not context use), and over 20 images the stricter per-image size limit applies.
+
+- **Inference.** Compare dimensions delivered to the model. File size, base64 bytes and CSS viewport dimensions alone cannot determine visual tokens. Tall images may hit the long-edge limit well before the token ceiling. Crop the relevant region when detail matters.
+- **Inference.** Use a small screenshot for layout, a targeted text read for tiny labels and a higher-detail region when the visual rendering itself matters. A stored screenshot costs no image tokens until a model receives it.
 
 ### Gaps
-- No Anthropic statement found on whether hosts such as Claude Code, Claude in Chrome or the Desktop pane pre-resize screenshots, or to what size, apart from the repo's own 800 px measurement.
 
-## 2. Accessibility snapshot size vs screenshots; scoped/diff snapshots; tool-schema overhead
+- There is no new pane or extension usage trace in this calculation. The historical example cannot rank those tools at equivalent image sizes.
+
+## 2. Which observations enter context?
 
 ### Takeaway
-A filtered (interactive-only or subtree) accessibility snapshot is usually smaller than one viewport screenshot and gives actionable refs. Unfiltered snapshots of large SPAs can reach 5k–15k+ tokens, which is more than a 0.5-scale screenshot. Fixed tool-schema overhead is real (about 4.5k–18k tokens per MCP server, about 6.6k for Anthropic's API browser toolset), but Claude Code now defers MCP tool definitions by default, which mostly removes it there.
+
+Both Playwright interfaces can return a link to the page tree. Asking for a full snapshot or reading that file can put the whole tree into context. Measure the content the agent actually reads.
 
 ### Cited Findings
-- Anthropic guidance [official]: "a tree read of a typical page often costs fewer input tokens than a screenshot while giving Claude references it can act on immediately. Screenshots remain the right observation when visual layout, images, or rendering state matter." The same docs advise `read_page` with `filter: "interactive"` or a container `ref` for a focused subtree on large pages. — [Browser use tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)
-- Anthropic browser toolset `read_page` contract [official]: `filter` (default visible elements; `"interactive"`; `"all"`), `depth` (default 15), `ref` (subtree); output capped at 50,000 characters, and Claude then narrows with a smaller depth or a ref. `find` returns at most 20 matches. `get_page_text` returns visible text, "prioritizing the main article content". — [Browser use tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)
-- Anthropic browser toolset definition overhead [official]: `browser_toolset_20260801` with 27 default members adds about 6,600 input tokens per request (about 6,670 on Sonnet 5); the four optional members add about 880. — [Browser use tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)
-- Snapshot size on a typical SPA: "~5–15K tokens" for the accessibility tree and "~2–8K" for a screenshot [estimated by the source, no method]. — [Leon / taprun.dev on DEV, Apr 2026 (older)](https://dev.to/leonting1010/playwright-mcp-burns-114k-tokens-for-one-workflow-heres-why-and-what-to-do-about-it-57k8)
-- agent-browser snapshot "200–400 tokens", filtered snapshot "~50 tokens", post-action diff "~100 tokens" vs "~30k" for two screenshots [claimed, no method]. — [Dave Kurian, DEV](https://dev.to/davekurian/vercels-agent-browser-is-15x-cheaper-than-playwright-mcp-and-thats-not-the-most-interesting-part-3ian)
-- agent-browser snapshot flags [official]: `-i/--interactive` (recommended), `-u/--urls`, `-c/--compact`, `-d/--depth`, `-s/--selector` (scope to a CSS selector), e.g. `snapshot -i -c -d 5`. — [agent-browser snapshots docs](https://agent-browser.dev/snapshots). The README lists a `diff` command under Capture (no detail on that page) [official] — [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser)
-- Playwright MCP [official]: about 25 default tools, with opt-in `--caps` groups (vision 6, devtools 13, testing 5, network 4, storage 17, pdf, config); `--snapshot-mode` `full` (default) or `none`; `browser_snapshot` accepts a `filename` to save to a file "instead of returning it in the response"; `--image-responses allow|omit|only`; `browser_find` is "cheaper than capturing the whole snapshot"; `--mobile` saves tokens. — [microsoft/playwright-mcp README](https://github.com/microsoft/playwright-mcp)
-- Playwright MCP schema cost: 48 schemas, about 5.9k tokens (2025, *older*) [measured] — [Checkly, Jul 2026](https://www.checklyhq.com/blog/mcp-vs-cli-token-efficiency/). Other sources give "~13,000 tokens per request" [claimed] — [Kurian](https://dev.to/davekurian/vercels-agent-browser-is-15x-cheaper-than-playwright-mcp-and-thats-not-the-most-interesting-part-3ian) and "~1.3K per tool × ~28 tools ≈ 36K" [estimated, implausibly high] — [Leon](https://dev.to/leonting1010/playwright-mcp-burns-114k-tokens-for-one-workflow-heres-why-and-what-to-do-about-it-57k8). These conflict. The Checkly measurement is the only one with a stated method.
-- Chrome DevTools MCP schema cost: about 4,475 tokens for 29 tools (tiktoken count of tools/list) [measured, third-party] vs about 18K (around v0.12, *older*) [claimed]; `--slim` (added v0.18.0, 2026-02-24) leaves 3 tools (navigate, evaluate, screenshot), about 368 tokens, and drops `take_snapshot`. — [policylayer token-cost page](https://policylayer.com/token-cost/io-github-chromedevtools-chrome-devtools-mcp); [ChatForest review](https://chatforest.com/reviews/chrome-devtools-mcp-server/); [changelog via Glama](https://glama.ai/mcp/servers/@ChromeDevTools/chrome-devtools-mcp/blob/505089c2884428ef7d040a36dd0b50ee30f0e623/CHANGELOG.md) (search-result summaries; tokenizer is tiktoken, not Claude's)
-- GitHub MCP for comparison: about 17.8k tokens of tool definitions (2025, *older*) [measured]. — [Checkly](https://www.checklyhq.com/blog/mcp-vs-cli-token-efficiency/)
-- Claude Code tool search [official]: "Tool search is enabled by default: MCP tools are deferred and discovered on demand"; "Only tool names and server instructions load at session start". `ENABLE_TOOL_SEARCH=auto` loads tools upfront only while their definitions total under 10% of the context window (`auto:N` sets a custom percentage); `alwaysLoad: true` forces a server upfront. — [Claude Code MCP docs](https://code.claude.com/docs/en/mcp)
-- Claude Code MCP output limits [official]: warning when one MCP tool output exceeds 10,000 tokens; default `MAX_MCP_OUTPUT_TOKENS` is 25,000; text results over 50,000 characters (no image) are saved to a file and replaced by a file reference; image results stay subject to the token limit. — [Claude Code MCP docs](https://code.claude.com/docs/en/mcp)
-- Chrome DevTools team on token design [official, qualitative]: send a summary plus task-specific data and fetch detail on demand through functions; a compact keyless line format; no before/after numbers. — [Chrome for Developers blog, Jan 2026](https://developer.chrome.com/blog/designing-devtools-efficient-token-usage)
+
+- **Self-reported, read 2026-12-31.** [Microsoft’s CLI comparison](https://playwright.dev/agent-cli/introduction) labels CLI lower cost without a measured ratio. [Snapshot controls](https://playwright.dev/agent-cli/snapshots) include a subtree, depth limit, and explicit filename.
+- **Source check, 2026-12-31.** The shared [response builder](https://raw.githubusercontent.com/microsoft/playwright/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/backend/response.ts) writes automatic snapshots to YAML and returns a link. An explicit snapshot without a filename can return the tree inline. When revisions are available, automatic responses can also include a diff if shorter than the tree and at most 4,000 JavaScript string units including line breaks. The response may include generated code and events.
+- **Vendor guidance, read 2026-12-31.** [Claude Code](https://code.claude.com/docs/en/mcp) normally loads MCP names and server instructions first, then definitions on demand. Models, settings and gateways can change that. [Anthropic’s API browser toolset](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) quotes about 6,600 input tokens for its default definitions and prompt. That estimate belongs to `browser_toolset_20260801`. The same guide recommends scoped tree reads and an observation at the end of a batch.
+- **Independent of Microsoft, measured 2026-11-02.** [UI Verify](https://uiverify.ai/blog/playwright-cli-vs-mcp) counted returned text on a large release-notes task with MCP 0.0.84 and CLI 0.1.23. Full reads cost 163,786 and 163,804 tokens respectively. Targeted lookups cost 445 and 465. These are tool-output counts for one unusually large page. UI Verify sells related tooling.
 
 ### Inferences
-- Rough per-observation costs (mixing sources above; treat as order-of-magnitude): interactive-only scoped snapshot about 50–1,000 tokens; full snapshot about 2k–15k+; viewport screenshot 300–1,350 (0.5–1.0 scale at 1280x800); `get_page_text` scales with content (a docs page often 1k–5k; no measured source found).
-- With Claude Code's default deferral, the "MCP schema tax" mostly disappears (only tool names load). It still applies to clients without deferral, to `alwaysLoad` servers, to API users declaring toolsets (about 6.6k for Anthropic's browser toolset), and once tools are loaded.
-- Large snapshot outputs already overflow to files in Claude Code above 50k characters, so the MCP-vs-CLI difference ("output in context vs on disk") narrows for very large snapshots but not for mid-size ones (10–50k chars), which still land in context.
+
+- **Inference.** Search for the target control or inspect its subtree first. Bundle predictable actions and verify the resulting state. Recheck after an unexpected page change. Preserve screenshots for questions about pixels.
+- **Inference.** Do not charge Claude Code the entire API toolset on every session. Include the actual loaded schemas, CLI skill or help, file reads and recovery turns in a task comparison.
 
 ### Gaps
-- No independent, method-stated measurement of snapshot tokens per page type (e.g. Wikipedia vs Gmail vs a React dashboard) using Claude's tokenizer was found.
-- No published size figures for Claude in Chrome's `read_page`/`get_page_text` outputs, or for its tool-definition overhead.
 
-## 3. Published benchmarks: Playwright MCP vs playwright-cli vs agent-browser vs Claude in Chrome
+- No direct schema cost was measured here for the Desktop pane or Chrome extension. The per-action text measurements omit model reasoning, caching and retries.
+
+## 3. Which method costs less per successful task?
 
 ### Takeaway
-The widely repeated "4x" (114k vs 27k tokens) and "15x / 93% / 97%" claims are poorly sourced anecdotes from early 2026, before Playwright MCP wrote snapshots to files and before Claude Code deferred tool schemas. The best-documented later test (Checkly, July 2026, Claude Code, 3 runs) found MCP and CLI essentially equal (48–50k vs 45–48k tokens per task). No benchmark found reports task success rates head-to-head, and none includes Claude in Chrome.
+
+The historical pane trial favored the pane on one form. Independent Playwright comparisons change direction with the task and metric. Playwright MCP, the Desktop pane and Claude in Chrome are separate implementations.
 
 ### Cited Findings
-- Playwright's official position [official, qualitative, no numbers]: CLI token cost "Lower — concise CLI output, skills loaded on demand"; MCP "Higher — tool schemas + snapshots in context". CLI for coding agents with large codebases; MCP for "specialized agentic loops, exploratory automation". The CLI writes snapshots to `.playwright-cli/page-<timestamp>.yml` and prints URL, title and the file link after each command. — [Playwright CLI docs](https://playwright.dev/agent-cli/introduction); [playwright-mcp README](https://github.com/microsoft/playwright-mcp)
-- 114k vs 27k: widely attributed to "Microsoft's Playwright team" by secondary blogs, but one author traced 114k to an unnamed r/ClaudeAI post (a 7-step workflow; reconstructed as 7 × ~15k per step plus about 36k of schemas) [claimed/estimated] — [Leon, DEV](https://dev.to/leonting1010/playwright-mcp-burns-114k-tokens-for-one-workflow-heres-why-and-what-to-do-about-it-57k8). Another cites "Pramod Dutta's November 2025 analysis" for 114k per test and an "Özal benchmark" in a playwright-mcp issue for about 1.5M tokens on an e-commerce flow, vs CLI about 27k [claimed, secondary] — [Creatman, DEV, May 2026](https://dev.to/creatman/playwright-mcp-burns-15m-tokens-cli-does-it-in-27k-so-i-built-the-skill-that-splits-the-phases-50j7). No primary Microsoft benchmark page was found.
-- Checkly re-test [measured, July 30 2026, Stefan Judis]: two fresh Claude Code sessions (Playwright MCP vs `playwright-cli` + skill), same 6-step shop task, 3 runs each. End-of-task context MCP 48k–50k vs CLI 45k–48k. Conclusion: "There's no big difference in using CLIs or MCPs these days", because Claude Code defers tool loading and Playwright MCP now writes snapshots to disk and returns a link, with the CLI calling the same backend. Caveats: one task, n=3, author's employer is in the Playwright tooling space. — [Checkly blog](https://www.checklyhq.com/blog/mcp-vs-cli-token-efficiency/)
-- A search summary mentions a DEV re-run on @playwright/mcp 0.0.78 vs @playwright/cli 0.1.17 giving about 3,580 vs 3,620 tokens per action, and a Leapwork-cited flow at about 89k (MCP) vs 24k (CLI). The pages fetched did not contain these figures, so they are **unverified**. — [search result: Leapwork](https://leapwork.com/?p=13152)
-- GitHub Agentic Workflows switched the built-in Playwright tool to CLI-only (Sep 1 2026). The reasons given are schema cost, a smaller attack surface (no Docker container), and localhost reachability; the post reports no measurements. MCP remains opt-in (e.g. pin `@playwright/mcp@0.0.79`). — [gh-aw blog](https://github.github.com/gh-aw/blog/2026-09-01-why-playwright-cli-replaces-playwright-mcp/)
-- agent-browser vs Playwright MCP "15x cheaper": 10-step task 100k+ vs about 7k tokens, single anecdotal run, no task named [claimed]. — [Dave Kurian, DEV](https://dev.to/davekurian/vercels-agent-browser-is-15x-cheaper-than-playwright-mcp-and-thats-not-the-most-interesting-part-3ian). Other figures ("up to 97%", "82.5%", "93%") come from blogs and community posts with no method [claimed] — [DEV/chen_zhang](https://dev.to/chen_zhang_bac430bc7f6b95/why-vercels-agent-browser-is-winning-the-token-efficiency-war-for-ai-browser-automation-4p87); [Skool post](https://www.skool.com/build-with-ai-9352/agent-browser-cuts-your-ai-agents-token-use-by-93). The official README makes no token claims, only "compact text" snapshots and "one short shell call" per step; the repo has a `benchmarks` folder whose results were not published on the README (53.5k stars at fetch time). — [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser)
-- Anthropic offers an API-level browser toolset (`browser_toolset_20260801`, 27 members, about 6.6k definition tokens) with the same `read_page`/`find`/`get_page_text`/`zoom`/ref model as Claude in Chrome and the Desktop browser pane; it publishes no success-rate benchmark vs Playwright. — [Browser use tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)
+
+- **Local arithmetic, rechecked 2026-12-31.** The [2026-11-23 trial](../../reports/Browser_tools_token_comparison.md) reported three successful runs per route with CLI 0.1.25 on Edge. The two background counts average 52,737. Subagent totals average 65,884.7 for the pane and 68,694.7 for CLI. Subtracting that background gives 13,147.7 and 15,957.7. The gap is 2,810 tokens, or 21.4% of the adjusted pane average and 4.3% of its gross average. Mean elapsed times are 22.9 and 28.1 seconds. The CLI checked layout through geometry. The pane used screenshots. The CLI skill was never isolated in a separate trial.
+- **[Slack Engineering, 2026-06-11](https://slack.engineering/agentic-testing-where-agents-fit-in-the-e2e-testing-stack/).** In the Search Discovery token table, matching Opus 4.6 rows give about 3.8M tokens over 40 turns for MCP versus 6M over 85 turns for CLI. The 3.5M MCP figure used Sonnet 4.5. Slack reports cumulative work, with no optimization for token use. Its wider reliability experiment spans other setups.
+- **[Checkly, 2026-07-30](https://www.checklyhq.com/blog/mcp-vs-cli-token-efficiency/).** Three repetitions of a shop task in Claude Code ended at 48–50k context tokens for MCP and 45–48k for CLI with its skill. These ranges describe final context only.
+- **[ThinkRun, 2026-11-05 to 2026-11-07](https://raw.githubusercontent.com/dundas/thinkrun/92e6262192f8b6538df5bff7ded5122bb0a03e49/benchmarks/playwright-cli-vs-mcp/README.md).** Claude Code 2.1.318, Sonnet 5.5 medium, MCP 0.0.84 without shell and CLI 0.1.23 with its skill and shell. Recomputed on 2026-12-31 from the pinned [MCP rows](https://raw.githubusercontent.com/dundas/thinkrun/92e6262192f8b6538df5bff7ded5122bb0a03e49/benchmarks/playwright-cli-vs-mcp/results.jsonl), [CLI rerun](https://raw.githubusercontent.com/dundas/thinkrun/92e6262192f8b6538df5bff7ded5122bb0a03e49/benchmarks/playwright-cli-vs-mcp/results-cli-open-bash.jsonl) and [docs task](https://raw.githubusercontent.com/dundas/thinkrun/92e6262192f8b6538df5bff7ded5122bb0a03e49/benchmarks/playwright-cli-vs-mcp/results-demotask-claude.jsonl). Exclude smoke runs. Group by task and arm. Include failures in medians of `inputAll` (including cached input) and `costUsd`. Divide total reported cost by successful runs for the last column. Each cell lists MCP first, then CLI.
+
+| Task | Median input tokens | Median USD per attempt | Successes | USD per success |
+| --- | ---: | ---: | ---: | ---: |
+| One item, 20 products | 159,752 / 123,153 | 0.0825 / 0.0997 | 5 of 5 / 5 of 5 | 0.0820 / 0.0994 |
+| One item, 400 products | 130,005 / 104,251 | 0.0556 / 0.0780 | 5 of 5 / 5 of 5 | 0.0567 / 0.0789 |
+| Eight items, 400 products | 149,575 / 124,329 | 0.0934 / 0.0889 | 5 of 5 / 3 of 5 | 0.0825 / 0.1530 |
+| Find locator docs and capture screenshots | 43,649 / 60,220 | 0.0277 / 0.0620 | 5 of 5 / 5 of 5 | 0.0368 / 0.0663 |
+
+- **Countercheck, 2026-11-05 to 2026-11-07.** [ThinkRun’s shell-enabled MCP follow-up](https://raw.githubusercontent.com/dundas/thinkrun/92e6262192f8b6538df5bff7ded5122bb0a03e49/benchmarks/playwright-cli-vs-mcp/results-followup-claude.jsonl) changed the dense shop median to 207,050 input tokens and USD 0.0914. CLI then cost less per attempt on that task. The [methods](https://thinkrun.ai/blog/playwright-cli-vs-mcp) describe different run batches and shell access. Full event logs are unpublished.
+- **[Kodziak, 2026-12-16](https://www.kodziak.com/blog/playwright-mcp-vs-cli/).** Sonnet 5.5 in Claude Code 2.1.348 used CLI 0.1.26 and MCP 0.0.87 on macOS. All 12 shop runs succeeded. For 402 products, mean reported cost was USD 0.067 for MCP and USD 0.080 for CLI. The ranges overlap. Only three runs per setup were available.
 
 ### Inferences
-- Trust ranking: (1) vendor docs for mechanisms and fixed overheads; (2) Checkly (method stated, small n, current versions); (3) everything else is anecdote. The big multipliers mostly measured (a) eager schema loading and (b) inline snapshots/screenshots, both of which current Claude Code + Playwright MCP defaults have reduced.
-- The remaining CLI advantage comes from behaviour, not architecture: the agent reads only the part of the snapshot file it needs (grep/head), and nothing large enters context by default. An MCP client gets the same effect by passing `filename`, using `--snapshot-mode none` + `browser_find`, or `--image-responses omit`.
+
+- **Inference.** The available evidence cannot support a fixed savings multiplier. In ThinkRun’s long task, including failed attempts reversed the apparent median cost advantage. A different permission set also changed the comparison.
+- **Inference.** For a new local comparison, fix the model, effort, permissions, starting context, viewport and success criterion. Alternate fresh sessions. Separate tests with and without the CLI skill. Log success, latency, final context, cumulative fresh input, cache writes, cache reads and output. [Claude Code usage guidance, read 2026-12-31](https://code.claude.com/docs/en/costs), distinguishes estimated API cost from subscription usage.
 
 ### Gaps
-- No published head-to-head success-rate or reliability benchmark (e.g. WebArena-style) across Playwright MCP, playwright-cli, agent-browser, Chrome DevTools MCP and Claude in Chrome.
-- browser-use (Python agent library) token numbers were not researched in depth within the tool-call budget; no figures found.
-- No measurement found for Claude in Chrome token use per action.
 
-## 4. Best practices to cut tokens without losing effectiveness
-
-### Takeaway
-Observe with the cheapest representation that answers the question: page text or a targeted `find`, then an interactive or scoped snapshot, then a scaled viewport screenshot, then a cropped zoom. Batch actions and end a batch with a single observation. Keep large outputs in files. Fixed schema costs matter less than per-step observation habits.
-
-### Cited Findings
-- Read the tree before screenshotting; scope with `filter: "interactive"` or a container `ref`; use screenshots when layout or rendering state matters [official]. — [Browser use tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)
-- You need not screenshot after every call: Claude typically ends a batch with one observation (`screenshot`, `read_page`, or `get_page_text`), and an observation can be attached to the last result of a batch to save a round trip [official]. — [Browser use tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)
-- Downsample when high-res fidelity is not needed; pre-resize or crop [official]. — [Claude vision docs](https://platform.claude.com/docs/en/build-with-claude/vision)
-- Playwright MCP levers [official]: `browser_snapshot` with `filename` (to a file), `browser_find` (cheaper than a full snapshot), `--snapshot-mode none`, `--image-responses omit`, `--mobile`, only the `--caps` you need. — [playwright-mcp README](https://github.com/microsoft/playwright-mcp)
-- agent-browser levers [official]: `snapshot -i -c -d N -s "<selector>"`; re-snapshot after interactions and always after navigation. — [agent-browser snapshots](https://agent-browser.dev/snapshots)
-- Chrome DevTools MCP `--slim` for navigate, evaluate and screenshot-only work [third-party summary of official README]. — [ChatForest](https://chatforest.com/reviews/chrome-devtools-mcp-server/)
-- Claude Code: keep tool search on (the default); avoid `alwaysLoad` for browser servers; tune `MAX_MCP_OUTPUT_TOKENS` down rather than up; outputs over 50k characters go to files automatically [official]. — [Claude Code MCP docs](https://code.claude.com/docs/en/mcp)
-- Offload screenshots to a subagent that returns text descriptions; one author reports 6 PNGs read by a subagent with the parent's image count staying at zero [measured, single anecdote]. — [Creatman, DEV](https://dev.to/creatman/playwright-mcp-burns-15m-tokens-cli-does-it-in-27k-so-i-built-the-skill-that-splits-the-phases-50j7)
-- Once a flow is understood, generate a Playwright test or script and run it without the LLM (zero tokens per re-run; the source claims about 200 ms per run) [claimed]. — [Leon, DEV](https://dev.to/leonting1010/playwright-mcp-burns-114k-tokens-for-one-workflow-heres-why-and-what-to-do-about-it-57k8)
-
-### Inferences (candidate usage rules)
-- Default observation order: `get_page_text` (reading content) / `find` (locating one control), then `read_page filter=interactive` or `ref`-scoped, then screenshot at scale 0.5 (about 160–350 tokens), then `zoom` on a region. Full-page screenshots: never by default.
-- Click by ref, not by coordinate, whenever the tree exposes the element. Re-read after navigation or a DOM-changing action instead of reusing old refs.
-- Use batch tools (Claude browser `browser_batch`, agent-browser `batch`) for predictable multi-step sequences, with one observation at the end.
-- Use console and network reads to diagnose "nothing happened" instead of repeated screenshots (the docs list them for this purpose [official] — [Browser use tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)); truncate and redact them.
-- Close finished tabs. Tab lists and context footers add text every turn (inferred from the toolset's tab-context footer; size not documented).
-- For repeated flows (regression checks), convert to a script or test once; use the agent only for exploration and failures.
-
-### Gaps
-- No controlled study quantifying how much each practice saves on its own.
-
-## 5. Effectiveness trade-offs: when screenshots are needed; ref reliability; dynamic pages
-
-### Takeaway
-Text or snapshot-first fails on canvas, video, remote-desktop surfaces, heavily virtualized lists, cross-origin iframes and anything about visual appearance. Refs are tied to a DOM snapshot and go stale on navigation or re-render, so dynamic pages need re-snapshots. Screenshots stay necessary for visual verification, and cheap 0.5-scale shots plus zoom keep that affordable.
-
-### Cited Findings
-- Fall back to screenshot + zoom + coordinate clicks for "Canvas-rendered interfaces, embedded video or remote-desktop surfaces, heavily virtualized lists, and elements inside cross-origin iframes" [official]. — [Browser use tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)
-- Screenshots "remain the right observation when visual layout, images, or rendering state matter" [official]. — [Browser use tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)
-- agent-browser refs: surviving elements keep refs across snapshots; replacing an element or navigating invalidates them; a fallback matches by role+name if unique, else the action fails. Clicks fail if the target is hidden, disabled, off-viewport or covered [official]. — [agent-browser snapshots](https://agent-browser.dev/snapshots); [agent-browser README](https://github.com/vercel-labs/agent-browser)
-- Resized screenshots require scaling coordinates back by the inverse factor, and Claude infers viewport size from screenshots, "so keep them one consistent size" [official]. — [Browser use tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)
-- Small or blurry images below about 200 px cause hallucination or mistakes [official]. — [Claude vision docs](https://platform.claude.com/docs/en/build-with-claude/vision)
-- MCP keeps continuous browser context, which matters for "exploratory automation, self-healing tests, and long-running autonomous workflows" [official, Playwright's framing]; the CLI needs filesystem access, so chat-only clients (e.g. Claude Desktop chat) need MCP [secondary]. — [playwright-mcp README](https://github.com/microsoft/playwright-mcp); [search summary, Better Stack/others](https://betterstack.com/community/guides/ai/playwright-cli-vs-mcp-browser/)
-
-### Inferences
-- Mixing screenshot scales in one session can confuse coordinate inference. Pick one scale (e.g. 0.5) for coordinate work, and use `zoom` (viewport-coordinate region) for detail instead of a scale-1 shot.
-- A snapshot-only agent can "pass" a task while the UI is visually broken (overlap, contrast, wrong image). Visual checks need at least one screenshot at the end of a UI change.
-- On SPAs with frequent re-renders, ref-based clicks can fail after a stale snapshot. The cost of a re-snapshot (scoped: hundreds of tokens) is lower than a failed action plus recovery.
-
-### Gaps
-- No quantitative data found on ref staleness or failure rates, or on task success differences between snapshot-first and screenshot-first agents on current Claude models.
+- No study above compares all routes on the current Windows installation with equal visual verification. The November totals lack per-request cache accounting. Cross-host token proxies cannot establish the Claude bill.

@@ -278,3 +278,5 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Replace domain records with a drift scan of business rules](1226-replace-domain-with-drift-scan.md) — `#256_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
 - [Save Wayfinder history for each invocation](1227-wayfinder-history.md) — `#257_IMPROVE_HARNESS_1227`, `PRIORITY: [NORMAL]`
 - [Use targeted Agent Desktop reads on Windows](1230-desktop-control-targeted-reads.md) — `#258_IMPROVE_HARNESS_1230`, `PRIORITY: [NORMAL]`
+- [Benchmark token usage for AI agent tools in RnD](1231-rnd-agent-token-benchmark.md) — `#259_IMPROVE_HARNESS_1231`, `PRIORITY: [NORMAL]`
+- [Choose Codex browser and Windows tools per step](1231-codex-desktop-browser-routing.md) — `#260_IMPROVE_HARNESS_1231`, `PRIORITY: [NORMAL]`

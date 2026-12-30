@@ -61,6 +61,11 @@ Choose 3 to 5 research questions besides the trial. The default set:
 Add a question only when the target needs it, for example benchmarks for a
 performance claim.
 
+For every tool designed for AI agents (including skills, plugins, CLIs and MCP
+servers), automatically include the step 4 token benchmark in new studies and
+reruns. Include any required tokenizer, services and charges in the install
+request. Keep the research budget separate from tool usage.
+
 Look for earlier work on the target: `R&D/`, `research-history/`, `harness-improvements/`
 and the installed skills. For direct BASE work, if a study exists, ask the User whether to
 update it or write a new one beside it. If the target or an adapted copy is already here, say so
@@ -123,6 +128,25 @@ again before calling it broken. Then try the target next to the existing skills 
 trial copy: does it load, does it trigger, what does it clash with? If a name is taken,
 give the target's copy a trial name. For a skill, run it in a fresh subagent; simulate the
 human side when needed and mark it simulated.
+
+### Token benchmark for AI agent tools
+
+1. Choose a representative task and define success before running it. Repeat
+   from equivalent starting states. When comparing alternatives, use the same
+   task, host, model and settings where possible and disclose differences.
+2. Measure from the first task request through verification, including retries.
+   Prefer per-task usage from the host. Record input, cached input and output
+   as available, counting cached tokens only once. Separate one-time setup
+   and context costs from recurring usage where the host allows.
+3. If usage is unavailable, count requests, responses and file content actually
+   read with a named tokenizer. Label these text counts as a proxy. Report
+   image estimates separately. Never infer billing from a proxy.
+4. In `trial.md`, record the task, environment, method, per-run counts and
+   outcomes, success rate and median tokens per successful task. Account for
+   failed attempts separately. If blocked, document what could be measured,
+   the exact gap and how to rerun. Never treat missing data as zero.
+
+### Record the trial for every target
 
 Write the results to `trial.md` in the scratch folder, and move it to the notes folder once
 the verdict names that folder. Remove global installs of the trial at the end,

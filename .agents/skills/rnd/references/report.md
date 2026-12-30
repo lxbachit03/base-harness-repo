@@ -37,6 +37,9 @@ a side topic, such as governance under maturity.
   Keep code names, commands and file paths in backticks and in English.
 - Say what is self-reported, what is independent, what you saw in the trial, and what is
   not determined.
+- For AI agent tools, cite the step 4 benchmark in the trial results. Give the
+  task, successes out of attempts, median tokens per successful task, measurement
+  method and limits. Label proxies and explain any missing measurement.
 - The Harness section uses the step-2 figures and every fit check from `SKILL.md`
   step 5. For Pilot, give the open question, the steps, the time box and the pass
   criterion.

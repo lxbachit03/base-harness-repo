@@ -10,7 +10,7 @@ and the [Playwright CLI study](../R&D/playwright-cli-research/reports/Playwright
 
 | Host | Web page | Windows app |
 | :--- | :--- | :--- |
-| Codex on Windows | [Direct CLI](#codex-on-windows) for agent-desktop requests in a desktop browser. Otherwise follow the requested browser route. | [Direct CLI](#codex-on-windows) for agent-desktop tasks |
+| Codex on Windows | [Codex browser selection](#codex-on-windows) per step | [Agent Desktop CLI](#direct-agent-desktop-cli) by default |
 | Claude, terminal `claude` with Code Mode on | Built-in browser; Claude in Chrome when the User asks (`utilizing-tools-claude`) | `agent-desktop` CLI through Bash, headless ([Claude route](#claude-route-agent-desktop-cli-in-code-mode)) |
 | Claude, any other session (desktop app, IDE, Code Mode off) | Same as above | Stop and tell the User that Windows-app control runs only in terminal `claude` with Code Mode; go on only as the User answers |
 | Antigravity (`agy`) | `playwright-cli` through `run_command`: the browser note in `utilizing-tools-agy` owns the steps | The global `agent-desktop` MCP entry ([agy route](#agy-route-global-agent-desktop-mcp-entry)) |
@@ -48,7 +48,32 @@ value: ask the User.
 
 ## Codex on Windows
 
-When the User selects agent-desktop (including “agent desktop”), call
+Honor the User's explicit tool, browser and session first. For each remaining
+step use the first matching row. A named browser alone selects the browser,
+not a different tool for its native controls.
+
+| Target or requirement | Default tool |
+| --- | --- |
+| Windows app, browser address bar, browser menu or native file dialog | [Agent Desktop CLI](#direct-agent-desktop-cli) |
+| Page in an existing tab or signed-in session | Codex browser tools in the matching connected Chrome or Edge session. Keep a specified tab in its original browser. Ask which session if ambiguous. |
+| Repeatable web tests or scripted browser automation in isolation | Installed `playwright-cli` in a dedicated session. Verify the executable and version first. |
+| Other page content, including forms and menus inside the page | Codex built-in browser (in-app browser by default) |
+
+Use the host's browser instructions. Read scoped text or locate a known element
+first. Use a snapshot for discovery or ambiguity and screenshots for visual
+checks. Verify the updated page after acting. For a handoff, confirm the actual
+artifact or destination (for example, the completed download and its path),
+then identify the receiving window or tab afresh. Never reuse refs across tools.
+An embedded tab may lack a separately addressable Windows window.
+
+If the required tool, session or handoff is unavailable, report the missing
+capability and ask before substituting a different tool or profile. Never bypass
+a refusal. Do not install tools or enable browser access without authorization.
+
+### Direct Agent Desktop CLI
+
+For the Windows default or an explicit agent-desktop request (including
+“agent desktop” for a web page), call
 `agent-desktop` directly in PowerShell. Never substitute Computer Use, an
 embedded browser or MCP. For an explicit comparison, follow the Base Harness
 `benchmarks/agent-desktop-vs-codex-computer-use/README.md` guide.
