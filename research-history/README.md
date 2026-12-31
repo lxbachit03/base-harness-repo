@@ -4,6 +4,7 @@
 
 | Ngày | Kết quả | Loại | Công cụ | Model ID | Effort | Review |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-31 | [Superpowers trên Discount YGZ](2026-12-31-superpowers-ygz.md) | R&D | Codex, .NET, EF, gRPC, tiktoken | gpt-6.3-astra | mặc định | — |
 | 2026-12-31 | [Superpowers lần 2 trên YGZ](2026-12-31-superpowers.md) | R&D | Codex, Superpowers, Node, tiktoken | gpt-6.3-astra | mặc định | — |
 | 2026-12-31 | [MarkItDown lần 2 trên FRD](2026-12-31-markitdown.md) | R&D | Codex, MarkItDown, prd_evidence, tiktoken | gpt-6.3-astra | mặc định | — |
 | 2026-12-31 | [Graphify trên YGZ](2026-12-31-graphify.md) | R&D | Codex, Graphify CLI/MCP, rg, tiktoken | `gpt-6.3-astra` | mặc định | — |

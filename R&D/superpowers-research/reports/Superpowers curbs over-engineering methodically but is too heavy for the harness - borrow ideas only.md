@@ -1,5 +1,48 @@
 # Superpowers chống làm thừa có bài bản nhưng quá nặng cho harness - chỉ nên mượn ý
 
+## Bổ sung ngày 31/12/2026 · 24 lượt trên dịch vụ Discount của YGZ
+
+**Giữ Harness hiện tại.** Cả bốn phương án đều qua 6/6 lượt. Khi agent phải tự tìm mã, sửa nhiều lớp và build dịch vụ, phương án nạp trước Superpowers dùng thêm **66,2%** token văn bản so với Harness đọc #075. Phương án kết hợp tăng **5,6%**. Hai lượt mỗi bài chưa đủ để xem đó là mức chênh lệch ổn định.
+
+Đây là phép đo bổ sung cho [Superpowers 7.1.0](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) trên [YGZ b144931b](https://github.com/lxbachit03/YGZ-Microservices-Multitenancy/tree/b144931bfda55938676845ccfbb282b18b298a9c/Services/Discount). BASE ở 3c6f902. Codex giao mỗi bài cho một worker gpt-6.3-astra mới, effort mặc định. GPT-6 điều phối và chấm độc lập. [Nhật ký nghiên cứu](../../../research-history/2026-12-31-superpowers-ygz.md).
+
+### Harness dùng ít văn bản nhất cho tính năng và refactor, AI không nạp thêm dùng ít nhất cho sửa lỗi
+
+Ba cột tác vụ là trung vị của hai lần chạy. Cột kế tiếp là trung vị của sáu lần chạy thành công. Tỷ lệ so sánh dùng tổng sáu lần.
+
+| Hướng dẫn nạp thêm | Tính năng | Sửa lỗi | Refactor | Trung vị/bài | Tổng token | Đạt |
+|---|---:|---:|---:|---:|---:|---:|
+| A · Không thêm | 23.211,5 | 16.074 | 12.542 | 16.074 | 103.655 | 6/6 |
+| S · Superpowers | 35.389 | 29.027,5 | 26.422,5 | 29.804,5 | 181.678 | 6/6 |
+| C · Harness #075 | 20.164 | 21.991 | 12.510 | 19.492,5 | 109.330 | 6/6 |
+| H · #075 và quy tắc chọn lọc | 21.459,5 | 23.400,5 | 12.863 | 20.024 | 115.446 | 6/6 |
+
+**A có tổng thấp nhất**, ít hơn C 5.675 token. Riêng refactor, C và A chỉ cách nhau 32 token trung vị. H dùng 63.500 so với 55.767 của C ở lượt đầu, nhưng giảm xuống 51.946 so với 53.563 ở lượt sau. Chưa có lý do bắt buộc thêm bước review vào [#075](../../../docs-harness/harness-constraints/1120-work-shape-proof-completion.md).
+
+Tất cả worker đều đọc BASE lúc khởi động. A không nạp thêm hướng dẫn sau bước này. S đọc 5–6 skill được chỉ định cho từng bài. C đọc lại #075. H thêm 33 token nhắc kiểm tra phạm vi, tái hiện lỗi và xác minh. Đây là phép so sánh hướng dẫn trong cùng môi trường. Chưa đo tự kích hoạt plugin hay một phiên hoàn toàn tách khỏi BASE.
+
+### Chất lượng đầu ra được kiểm tra bằng cùng bộ chấm
+
+- **Tính năng.** Tám bản sửa đều truyền đúng MinimumOrderAmount qua gRPC, application, domain, EF và phản hồi đơn/danh sách. Giá trị bỏ trống, 0 và 12,75 được giữ nguyên. Số âm trả InvalidArgument. Các trường cũ giữ nguyên số. EF nhận migration, snapshot khớp và sinh đúng SQL thêm/xóa cột. Chưa chạy SQL trên PostgreSQL. Bài chỉ lưu và trả về ngưỡng. Cách tính ngưỡng ở Basket vẫn là quyết định nghiệp vụ mở.
+- **Sửa lỗi.** Bản gốc dùng hai lần vẫn còn 2/2. Tám bản sửa đều lưu lần lượt 1/2 và 0/2. Thiếu Coupon, lưu thất bại và hết hàng trả đúng lỗi gRPC. Chỉ thử tuần tự. Trước khi áp dụng vào sản phẩm, cần kiểm tra hai yêu cầu đồng thời tranh đơn vị cuối và cân nhắc cập nhật có điều kiện tại database.
+- **Refactor.** Tám bản đều gom ánh xạ và xử lý lỗi trùng giữa ba phương thức trong DiscountService. Dữ liệu protobuf và thứ tự metadata lỗi khớp bản gốc. Bài này giới hạn ở ba phương thức của một dịch vụ, chưa kiểm chứng refactor xuyên microservice.
+
+Mỗi bản tính năng thay 10 file, sửa lỗi 4 file và refactor 1 file. Không thấy file sản phẩm ngoài phạm vi. Một số worker Superpowers tự viết thêm phép thử, như kiểm tra 20 trường hợp trạng thái và metadata. Bộ chấm chung chưa phát hiện thêm lợi ích về tỷ lệ đạt. Phê duyệt thiết kế được mô phỏng. Không thể suy ra khả năng tự phát hiện điểm nghiệp vụ chưa rõ hoặc số lần can thiệp thực tế.
+
+### Chênh lệch chủ yếu đến từ tài liệu được nạp
+
+Trong 72.348 token chênh giữa S và C, **48.722 token (67,3%)** nằm ở gói mở đầu. Bỏ gói này khỏi cả hai, S còn 124.166 và C còn 100.540. Phần còn lại gồm tìm kiếm, mã, lệnh, thử nghiệm và kết quả trả về. Không thể quy toàn bộ phần tăng cho việc làm thừa.
+
+Ở lần 1, bài Coupon chỉ đối chiếu #075 với bước review ba lượt. Lần 2 đo bốn hàm TypeScript với mã được cấp sẵn, S/C là 4,19 lần. Ở đợt này S/C là 1,66 lần. Bài, đơn vị phiên và cách ghi log đã đổi nên hai tỷ lệ không đo mức cải tiến theo thời gian.
+
+**Phạm vi số đo.** tiktoken o200k_base đếm lệnh và văn bản công cụ trả về, gồm các lần thử lại đã ghi. Host không cung cấp usage riêng từng worker. Chưa có input, cached input, output hay chi phí thực. Một số kết quả bị cắt khi hiển thị và lỗi cú pháp trước khi ghi log không được tính. Lượt hai khôi phục 11 phiên sau gián đoạn credit. Vì thế không dùng thời gian lượt hai để xếp hạng. Tổng thời gian từng bài ở lượt đầu lần lượt là A 294,2 giây, S 461,7, C 239,5 và H 329,1. Các worker chạy song song trên cùng máy.
+
+[Phương pháp và đề bài](../research_notes/Superpowers%20curbs%20over-engineering%20methodically%20but%20is%20too%20heavy%20for%20the%20harness%20-%20borrow%20ideas%20only/complex-trial.md) · [24 lượt](../research_notes/Superpowers%20curbs%20over-engineering%20methodically%20but%20is%20too%20heavy%20for%20the%20harness%20-%20borrow%20ideas%20only/complex-runs.csv) · [Token theo lệnh](../research_notes/Superpowers%20curbs%20over-engineering%20methodically%20but%20is%20too%20heavy%20for%20the%20harness%20-%20borrow%20ideas%20only/complex-events.csv) · [Bằng chứng chạy](../research_notes/Superpowers%20curbs%20over-engineering%20methodically%20but%20is%20too%20heavy%20for%20the%20harness%20-%20borrow%20ideas%20only/complex-probes.txt) · [Danh sách file](../research_notes/Superpowers%20curbs%20over-engineering%20methodically%20but%20is%20too%20heavy%20for%20the%20harness%20-%20borrow%20ideas%20only/complex-files.csv) · [Tính lại số liệu](../research_notes/Superpowers%20curbs%20over-engineering%20methodically%20but%20is%20too%20heavy%20for%20the%20harness%20-%20borrow%20ideas%20only/complex-audit.py)
+
+**Đề xuất tiếp theo.** Giữ quyết định Borrow. Nếu cần đo lợi ích của plugin trong vận hành, dùng phiên độc lập có usage thật và chọn skill tự động. Không áp dụng bản sửa YGZ từ thử nghiệm vào source gốc.
+
+---
+
 ## Lần 2 · 31/12/2026 · Giữ quy tắc hiện tại, chưa cài Superpowers toàn cục
 
 **Borrow.** [Superpowers 7.1.0](https://github.com/obra/superpowers/releases/tag/v7.1.0) cung cấp 15 skill hướng dẫn agent lập trình. Với bốn bài nhỏ trên YGZ, cả bốn phương án đều đạt 8/8. Khi chỉ định trước các skill cần đọc, Superpowers dùng **4,19 lần** lượng văn bản của phương án đọc quy tắc Harness #075 trên cùng hai chuỗi bài. Lợi ích thấy rõ nhất nằm ở việc kiểm tra trước khi đánh dấu hoàn thành và rà đúng khoảng commit. Đề xuất giữ #075 và dùng hai kỹ thuật này cho việc nhiều commit. Chưa đủ bằng chứng để thay quy trình hiện tại.
