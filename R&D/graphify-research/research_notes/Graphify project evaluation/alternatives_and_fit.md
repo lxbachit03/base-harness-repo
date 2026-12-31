@@ -1,159 +1,98 @@
-# Graphify: alternatives and fit for an AI-agent harness repository
+# Graphify (Graphify-Labs/graphify) — Alternatives, token evidence and fit
 
-Research date: 2026-11-23. Scope: what Graphify does, the closest comparable tools, and fit for a Markdown-heavy harness repo (AGENTS.md, SKILL.md skills, routing INDEX, constraint and improvement records) used by Claude Code, Codex, OpenCode and Antigravity.
+Read 2026-12-31 (UTC+07). This date applies to all measurements and source observations unless an earlier date is given. I read [graphifyy 0.9.139](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/pyproject.toml#L5-L13) at `5e47ba7`, the [Base checkout](../../../../) at `7e4bd6865a966debf98235a2e164157fc1d4f098`, the [pilot record](../../../../docs-harness/tickets/completed/TBD-code-graph-pilot-ygz/ticket.md) and the matching [YGZ source](https://github.com/lxbachit03/YGZ-Microservices-Multitenancy/tree/b144931bfda55938676845ccfbb282b18b298a9c). This note compares published evidence and local source. The trial records this study’s execution separately.
 
-Local baseline used in the fit section (measured from this repo with `git ls-files`, 2026-11-23): 367 tracked files, 282 Markdown files (~317k words), 40 `SKILL.md` files, 14 Python files.
-
-## 1. What Graphify does (baseline)
+## 1. What token savings do the published results support?
 
 ### Takeaway
-Graphify is a Python CLI and agent skill (`/graphify`). It builds a local knowledge graph in two ways: deterministic tree-sitter parsing for code (no LLM), and an LLM "semantic pass" for docs, PDFs and images. Agents query the graph through a CLI or MCP instead of reading files. It is very popular but young, about 7.5 months old, and its headline token savings are disputed.
+
+A small graph answer can replace a large file dump. The strongest direct external comparison found little consistent benefit against an agent that already searches selectively. The answer depends on the host, the task and whether the graph actually removes any reads.
 
 ### Cited Findings
-- Self-description: "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph". Also "local deterministic AST parsing, every edge explained, no vector store". Repo created 2026-04-03, last push 2026-11-23, Apache-2.0, Python, 152,110 stars, 14,623 forks, 1,701 open issues. — [GitHub API](https://api.github.com/repos/Graphify-Labs/graphify)
-- The README shows both Apache-2.0 and MIT license files, a `v8` branch, about 3,177 commits and no GitHub Releases. — [Graphify README](https://github.com/Graphify-Labs/graphify)
-- The PyPI package is `graphifyy` (double y). The latest version is 0.9.115, released 2026-11-21, so it is still pre-1.0. The README warns that other `graphify*` packages are unaffiliated. Install with `uv tool install graphifyy` and `graphify install`. Requires Python 3.11.5–3.14. — [PyPI](https://pypi.org/project/graphifyy/); [README](https://github.com/Graphify-Labs/graphify)
-- **Code path:** tree-sitter AST parsing across about 40 languages. It resolves cross-file `calls`, `imports`, `inherits` and `mixes_in` edges, and the README says "Nothing leaves your machine". — [README](https://github.com/Graphify-Labs/graphify)
-- **Docs path:** "maps docs, PDFs, images, and audio/video through an optional semantic pass". Docs are "sent to your AI assistant for semantic extraction". Headless `graphify extract` needs a provider: Gemini, Claude, OpenAI, DeepSeek, Kimi/Moonshot (routes to servers in China), Azure OpenAI, Ollama, Bedrock or the `claude` CLI. `GRAPHIFY_BACKEND=ollama` makes it fully local. `--code-only` skips docs entirely. — [README](https://github.com/Graphify-Labs/graphify); [PyPI](https://pypi.org/project/graphifyy/)
-- **Edges and clusters:** each edge is tagged `EXTRACTED` or `INFERRED`, and a path's confidence is that of its weakest hop. Leiden community detection groups nodes, falling back to Louvain. `# NOTE:`/`# WHY:` comments and ADR/RFC citations become rationale nodes. — [README](https://github.com/Graphify-Labs/graphify)
-- **Outputs** go to `graphify-out/`:
-  - `graph.html` (interactive)
-  - `GRAPH_REPORT.md` (key concepts, surprising connections, suggested questions)
-  - `graph.json` (versioned schema)
-  - optional `--wiki` Markdown wiki, Mermaid call-flow HTML, and Neo4j/FalkorDB export
 
-  — [README](https://github.com/Graphify-Labs/graphify)
-- **Interfaces:** the CLI offers `graphify query|path|explain`, with exit codes 0 for an answer, 3 for an ambiguous name and 4 for no match. The local MCP server is `graphify-mcp` (stdio). Its tools include `query_graph`, `shortest_path`, `get_node`, `get_neighbors`, `get_community`, `god_nodes`, `get_section`, `graph_stats` and PR tools. There is also a hosted MCP at `api.graphify.com/mcp` (Graphify Cloud, free plan). — [README](https://github.com/Graphify-Labs/graphify)
-- **Agent integration:**
-  - The README lists 20+ hosts, including Claude Code (the default), Codex (`$graphify`), Cursor, OpenCode, Gemini CLI, Copilot and Antigravity.
-  - On Claude Code and Gemini CLI, hooks nudge the agent toward graph queries before reads. Bash searches and Glob "stay advisory". Soft nudges are capped at 5 per session (`GRAPHIFY_HOOK_NUDGE_CAP`).
-  - On other hosts it writes persistent instruction files such as `AGENTS.md` or `.cursor/rules/`.
-
-  — [README](https://github.com/Graphify-Labs/graphify)
-- **Freshness tools:**
-  - `--update` re-extracts changed files only.
-  - `graphify watch` rebuilds on file changes.
-  - `graphify hook install` rebuilds on commit or checkout.
-  - It honors `.gitignore`, `.graphifyignore` and `--exclude`.
-
-  — [README](https://github.com/Graphify-Labs/graphify)
-- **Privacy:** the README says there is no telemetry. Queries are logged locally to `~/.cache/graphify-queries.log`, without full responses; `GRAPHIFY_QUERY_LOG_DISABLE=1` turns this off. The README gives no privacy terms for the hosted MCP. — [README](https://github.com/Graphify-Labs/graphify)
-- **Self-reported benchmarks:** "LLM credits: 0" for the code graph build. LOCOMO recall@10 0.497 (vs mem0 0.048), but QA accuracy 45.3% vs supermemory 49.7%. LongMemEval-S 76%, "tied with dense RAG". ERPNext key-fact coverage 82.0% vs a grep/read baseline of 70.8% (n=6). — [README](https://github.com/Graphify-Labs/graphify)
+- **Vendor, 2026-04-04.** The 71.5× figure divides about 123,488 tokens for all 52 files by about 1,726 for an average graph answer. The same study gives 8.8× for code alone. The mixed build used Claude for documents, papers and images. The denominator omits subsequent verification. [Worked comparison](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/worked/karpathy-repos/review.md#L1-L30)
+- **Current command.** `graphify benchmark` looks for `total_words` in `.graphify_detect.json` in the working directory. Without that count, it assumes 50 words per node. It multiplies words by 100/75, estimates query tokens as characters divided by 4, and drops unmatched questions. The default sample has 5 questions. It runs no competing agent and grades no answers. [CLI](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/cli.py#L4944-L4959) · [Estimator](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/benchmark.py#L32-L102)
+- **Vendor, benchmark headed 2026-07-05.** On 6 ERPNext questions the agent with Graphify covered 82.0% of key facts against 70.8% with grep and read. The authors report around 140,000 tokens per query without a corresponding grep token total. The memory tasks measure conversation retrieval and QA. [Design](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/BENCHMARKS.md#L26-L63) · [Code results](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/BENCHMARKS.md#L143-L150)
+- **External A/B, 2026-11-17–18.** Burnerator published 280 completed sessions for Graphify 0.9.111 on two Python repositories. It counted total session volume including cache reads and writes. Claude Code medians rose 12–63% versus pooled baselines and 6–55% versus same-run baselines. Codex with official instructions ranged from −11% to +9% depending on the comparison. For the public HTTPX task B, Codex medians fell 3%, while the geometric mean of paired per-question ratios was 1.04. Grouping matters. The study used separate batches and a mention-based rubric. One corpus is private. [Tables and methods](https://github.com/Burnerator/graphify-tokens/blob/155797309d87770d4dcc0c56da3953addea06f05/REPORT.md#L1-L51) · [Traces and limitations](https://github.com/Burnerator/graphify-tokens/blob/155797309d87770d4dcc0c56da3953addea06f05/README.md)
+- **Contributor prototype, 2026-10-16.** SrijanSriv tested 12 questions on Airflow, VS Code and Spring across 360 trials. An experimental hook used 17% more tokens on Claude Code and 5% fewer on Codex. Optional graph tools saw use in 1/36 and 4/36 trials respectively. A revised hook saved about 13% on a 6-question follow-up. The author identifies both hooks as prototypes and had [contributed upstream on 2026-10-14](https://github.com/Graphify-Labs/graphify/commit/a0587559ca5b0bb087b305bff8c4edd41005992b). [Author’s method and results](https://srijansriv.com/graphify-benchmark)
+- **Counterevidence.** TokenBench reports a 28.1% task cost reduction on Sonnet 4.6. In its October 2026 Sonnet 5.5 sweep, chain tasks cost 11.4% less but the agent queried the graph in 0/26 chain runs. This is cost evidence. It cannot attribute that result to retrieval. [Findings and conditions](https://tokenbench.app/notes.html)
 
 ### Inferences
-- *Inference:* the self-reported benchmark that best matches agent navigation is ERPNext (82.0% vs 70.8%). Its n=6 is too small to generalize from.
-- *Inference:* the "deterministic, zero LLM" claim covers only code. In a Markdown-dominant repo, most of the graph would come from the LLM semantic pass.
+
+- **Inference.** Keep three comparisons separate. Measure text returned by a retrieval tool, whole-session token volume and financial cost independently. Require a correct, verified answer for the successful-task comparison. Keep unsuccessful runs visible.
 
 ### Gaps
-- The README does not say whether Markdown headings, links or front-matter are parsed structurally or only through the LLM pass. `get_section` is described only as reading "a labeled region of the graph".
-- I found no published token or dollar cost per document for the semantic pass, and no description of how changed docs are detected for `--update` (hash vs mtime).
-- BENCHMARKS.md was not independently verified.
 
-## 2. Closest alternatives and how they differ
+- I found no matched external study of 0.9.139 on Base or YGZ. The [vendor’s reproduction commands](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/BENCHMARKS.md#L190-L203) refer to `memory/runner.py` and `crosstool/run.py`. Neither path was present in the [pinned tree](https://github.com/Graphify-Labs/graphify/tree/5e47ba759087462481ac1903a94134d394b83c48). The contributor’s linked main-run JSON and Codex report returned HTTP 404 on the raw GitHub paths. Treat the article as reported results.
+
+## 2. What did the previous YGZ pilot establish?
 
 ### Takeaway
-The closest peers are local, tree-sitter code-graph MCP servers: **GitNexus** and **code-review-graph**. **Aider's repo map** is the lightweight, zero-setup ancestor. **GraphRAG and LightRAG** are adjacent: LLM-extracted document graphs, much costlier to index, aimed at prose corpora rather than agent navigation. Graphify is the only one of the close peers that tries to put code *and* docs/PDFs/media in one graph. That breadth is also its main cost and accuracy risk.
+
+On questions with searchable identifiers, the earlier agent found all expected files through shell search. Instructing it to query the graph and read the files it named added work. The pilot supports its original decision for that workflow and leaves the newer CLI open to a separate test.
 
 ### Cited Findings
-- **GitNexus:**
-  - Tree-sitter indexing into an embedded graph database (LadybugDB, formerly KuzuDB, with vector support). The CLI indexes locally without an LLM; embeddings, wiki and chat are optional and use your configured provider.
-  - MCP tools: `query`, `context`, `impact`, `trace`, `detect_changes`, `rename`.
-  - About 18 languages, plus R (experimental). Markdown is not described as an indexed source.
-  - `gitnexus analyze` installs skills and Claude Code hooks and writes `AGENTS.md`/`CLAUDE.md`. `gitnexus setup` configures MCP for Claude Code, Cursor, Codex, Antigravity, OpenCode and others.
-  - License: **PolyForm Noncommercial 1.0.0**, with commercial licensing sold separately. About 48.7k stars.
 
-  — [GitNexus README](https://github.com/abhigyanpatwari/GitNexus)
-- **code-review-graph:**
-  - Tree-sitter graph of functions, classes, imports, calls, inheritance and test coverage, with no LLM in the core. Stored in one SQLite file.
-  - 30 MCP tools (25 read-only). Incremental re-parse by SHA-256: about 2.5 s for a 2-file edit and about 40 s for a cold build of a ~3,000-file repo.
-  - Markdown is **not** a supported format; docs support is limited to HTML `DocSection` nodes.
-  - Benchmark: median 6.65× token reduction vs a grep-based agent baseline (18 questions), and about 63× vs a whole-corpus baseline. Impact-analysis F1 0.69. The authors call their own recall-1.0 figure circular.
-  - MIT license, about 32.9k stars, and a GitHub Action for PR risk comments.
-
-  — [code-review-graph README](https://github.com/tirth8205/code-review-graph)
-- **Aider repo map:** a "concise map of your whole git repository" with key classes, functions and signatures. A graph-ranking algorithm runs over a file-dependency graph. Budget is `--map-tokens`, default 1k tokens, adjusted dynamically. It is sent to the LLM with each request rather than queried as a tool. — [Aider docs](https://aider.chat/docs/repomap.html)
-- **Microsoft GraphRAG and LightRAG:**
-  - Microsoft reports that LazyGraphRAG indexing costs 0.1% of full GraphRAG, comparable to vector RAG. — [Microsoft Research](https://www.microsoft.com/en-us/research/?p=1106013)
-  - Microsoft's own cost explainer covers why full GraphRAG indexing is expensive. — [Microsoft Tech Community](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/graphrag-costs-explained-what-you-need-to-know/4207978)
-  - Secondary estimates for a 500-page corpus: vector RAG under $5, LightRAG about $0.50, GraphRAG $50–200. — [tianpan.co](https://tianpan.co/blog/2026-04-09-graphrag-production-when-vector-search-hits-ceiling)
-  - LightRAG's claimed savings vary widely across secondary sources, from about 90% to 100× — [aicoolies](https://aicoolies.com/comparisons/lightrag-vs-graphrag); [particula](https://particula.tech/blog/lightrag-vs-graphrag)
-- **Positioning by aggregators:** Graphify is the broadest (code plus Markdown, PDFs, Office, SQL, Terraform), GitNexus the most focused on navigation, code-review-graph the most focused on reviewing changes. One Chinese blog frames them as complementary layers. These are aggregator sources, not primary. — [osrepos graphify vs GitNexus](https://osrepos.com/compare/abhigyanpatwari-gitnexus-vs-safishamsi-graphify); [osrepos graphify vs code-review-graph](https://osrepos.com/compare/safishamsi-graphify-vs-tirth8205-code-review-graph); [beehiiv comparison](https://vijayasekhar-deepak.beehiiv.com/p/graphify-vs-gitnexus-vs-codegraph)
-- **Independent evidence on Graphify's token savings:**
-  - The widely repeated 71× figure comes from "a single specific benchmark on a large monorepo": about 123k tokens with naive Claude Code vs about 1.7k with Graphify.
-  - The same reviewer estimates about 1–3× savings under 100 files and advises against installing there.
-  - The graph is a snapshot unless hooks are wired. The architecture-overview tool can return about 131k characters (about 33k tokens).
-
-  — [RoboRhythms review, 2026-05-28](https://www.roborhythms.com/graphify-review/)
-- **Contradicting user reports** in [issue #985](https://github.com/Graphify-Labs/graphify/issues/985), opened 2026-05-22:
-  - Each Graphify query CLI call cost about 2k tokens, and a typical workflow made 3–4 calls (8k+ tokens). Grep/ripgrep was cheaper on a 1,484-file corpus (10,202 nodes).
-  - A second user on a large .NET monorepo reported that Graphify MCP cost about 1.6–1.9× *more* than a code-only agent, with weaker answers.
-  - No maintainer reply appears. A contributor later pushed MCP and query fixes that reference the issue.
-- **Hook compatibility:** Claude Code v2.1.117 removed the dedicated Grep/Glob tools and routed search through Bash, which made Graphify's PreToolUse hook a no-op (issue #578, as reported by the reviewer). — [RoboRhythms](https://www.roborhythms.com/graphify-review/). The current README now targets Bash readers (`cat`, `head`, `sed -n`) and says Bash searches "stay advisory". — [README](https://github.com/Graphify-Labs/graphify)
-
-Comparison summary (facts from the sources above; the "Markdown" column reflects what each README states):
-
-| Tool | Build method | Markdown/docs | Interface | LLM cost to build | Local | License | Maturity signal |
-|---|---|---|---|---|---|---|---|
-| Graphify | tree-sitter for code, LLM for docs | Yes, via LLM pass | CLI, MCP (local + hosted), skills/hooks | 0 for code; nonzero for docs (unpublished) | Yes (Ollama for docs) | Apache-2.0 (+MIT file) | 152k stars, v0.9.115, created 2026-04 |
-| GitNexus | tree-sitter + graph DB | Not as source; generates wiki | MCP, CLI, web UI | 0 core; optional embeddings/wiki | Yes | PolyForm Noncommercial | ~48.7k stars |
-| code-review-graph | tree-sitter + SQLite | No (HTML only) | MCP (30 tools), CLI, GH Action | 0 core | Yes | MIT | ~32.9k stars, published honest baselines |
-| Aider repo map | dependency graph ranking | No | Injected into prompt | 0 | Yes | (Aider, Apache-2.0) | Long-established |
-| GraphRAG / LightRAG | LLM entity extraction | Yes (prose-first) | Library/API | High (GraphRAG) / lower (LightRAG) | Yes, with local LLM | MIT | Research-backed |
+- **Scope, 2026-11-23.** Windows, YGZ `b144931`, Antigravity CLI 1.5.14, Sonnet 5.5 medium. The code-only build with Graphify 0.9.115 took 23 seconds and produced 10,549 nodes and 26,760 edges. The comparison used code-review-graph 2.4.0. [Pilot setup](../../../../docs-harness/tickets/completed/TBD-code-graph-pilot-ygz/ticket.md#implementation-or-resolution) · [Host change](../../../../docs-harness/tickets/completed/TBD-code-graph-pilot-ygz/decision/11-23-pilot-measurement-method.md)
+- **Results, 2026-11-23.** In the first round the agent made no graph calls across 10 graph-enabled sessions. There were also 5 shell baselines. In round two both graph arms hit quota on question 5. On matched questions 1–4 the shell baseline used 97,265 input plus output tokens in 84 seconds. Prompted Graphify used 195,676 (+101%) in 134 seconds. Prompted code-review-graph used 163,909 (+69%) in 106 seconds. All matched the expected filenames on 4/4 questions. The prompt also required reading every named file. Cache reads were recorded separately in round one. [Pilot tables and scoring](../../../../docs-harness/tickets/completed/TBD-code-graph-pilot-ygz/ticket.md#implementation-or-resolution)
+- **Decision, 2026-11-23.** Neither tool met the pilot’s 30% savings criterion. The user accepted removal. Base retained the [catalog entry](../../../../docs/tools/graphify/README.md) as reference. [Accepted outcome](../../../../docs-harness/tickets/completed/TBD-code-graph-pilot-ygz/decision/11-23-pilot-outcome.md) · [Skill removal](../../../../harness-improvements/1123-code-graph-skill.md)
+- **Independence.** [Issue #985 on 2026-11-23](https://github.com/Graphify-Labs/graphify/issues/985#issuecomment-7093312732) reports the same pilot. A [different .NET user on 2026-08-18](https://github.com/Graphify-Labs/graphify/issues/985#issuecomment-5326937920) reported 1.6–1.9× the cost on a partial index. That is an anecdotal cost comparison.
+- **What the graph must explain.** In YGZ, [Basket publishes an event](https://github.com/lxbachit03/YGZ-Microservices-Multitenancy/blob/b144931bfda55938676845ccfbb282b18b298a9c/Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs#L321-L353). [Ordering selects its application assembly](https://github.com/lxbachit03/YGZ-Microservices-Multitenancy/blob/b144931bfda55938676845ccfbb282b18b298a9c/Services/Ordering/YGZ.Ordering.Infrastructure/DependencyInjection.cs#L65-L73), [MassTransit discovers consumers](https://github.com/lxbachit03/YGZ-Microservices-Multitenancy/blob/b144931bfda55938676845ccfbb282b18b298a9c/Services/BuildingBlocks/YGZ.BuildingBlocks.Messaging/Extensions/MassTransitExtension.cs#L11-L31), and [the consumer sends a command](https://github.com/lxbachit03/YGZ-Microservices-Multitenancy/blob/b144931bfda55938676845ccfbb282b18b298a9c/Services/Ordering/YGZ.Ordering.Application/Orders/Events/Integrations/BasketCheckoutIntegrationEventHandler.cs#L11-L30). Another path joins a [C# async client call](https://github.com/lxbachit03/YGZ-Microservices-Multitenancy/blob/b144931bfda55938676845ccfbb282b18b298a9c/Services/Basket/YGZ.Basket.Application/ShoppingCarts/Commands/CheckoutBasket/CheckoutBasketHandler.cs#L133-L141) to the [protocol definition](https://github.com/lxbachit03/YGZ-Microservices-Multitenancy/blob/b144931bfda55938676845ccfbb282b18b298a9c/Services/Discount/YGZ.Discount.Grpc/Protos/discount.proto#L45-L51) and [server override](https://github.com/lxbachit03/YGZ-Microservices-Multitenancy/blob/b144931bfda55938676845ccfbb282b18b298a9c/Services/Discount/YGZ.Discount.Grpc/GrpcServices/DiscountService.cs#L232-L238).
+- **Current limits.** The source supports inferred [C# interface dispatch](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/csharp_dispatch.py#L1-L22). The default [extension set](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/detect.py#L48-L49) includes C# and TypeScript but omits `.proto`. For a C# target, `callers` checks `*.cs` with ripgrep for the same name followed by an opening parenthesis. It can return success with a warning if the cross-check is unavailable. [Globs](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/terse.py#L53-L78) · [Pattern](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/terse.py#L381-L408) · [Fallback](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/terse.py#L541-L559)
 
 ### Inferences
-- *Inference:* for agent *code* navigation, code-review-graph publishes the most honest baseline (6.65× vs grep). Graphify's 71× is vs a naive whole-read baseline. Comparable savings for Graphify on code would plausibly sit in the single digits too, and on small repos may be negative (issue #985).
-- *Inference:* none of the code-graph peers handles Markdown well. Graphify is the only near-peer that ingests it, so it is the only plausible candidate if the goal is a graph of *docs and skills*. That ingestion is LLM-based and non-deterministic.
-- *Inference:* star counts differ between aggregators (124k) and the API (152k) because the snapshots were taken at different times. The very fast growth since April 2026 means stars are a weak maturity signal compared with the 1,700 open issues and the pre-1.0 version.
+
+- **Inference.** Check registration, message type and dispatch separately. A direct caller lookup cannot prove the consumer receives an event. Exact-name matching on the server method cannot recover its suffixed async client call. Score these links and false positives against the source. Compare terse lookups and broad queries separately.
 
 ### Gaps
-- No head-to-head benchmark of Graphify vs GitNexus vs code-review-graph on the same repo and questions was found.
-- Sourcegraph/Cody, Repomix, DeepWiki, Cognee and Graphiti/Zep were not investigated in depth within the tool budget. Cognee and Graphiti are agent-memory graphs, and Repomix and DeepWiki are pack/summarize tools, so their match is likely weaker (unverified).
-- The InfoQ article on Graphify (2026-09) could not be fetched (HTTP 405).
 
-## 3. Fit for a Markdown-heavy harness repository
+- The ticket’s validation paragraph still lists round two as pending. Its dated results, accepted outcome and public comment corroborate completion. I did not rescore private session logs. The historical aggregate excludes separate cache reads, and the baseline came from the earlier round. No per-success median for the prompted arms follows from these totals.
+
+## 3. Which alternatives fit Base and its consumer repositories?
 
 ### Takeaway
-Graphify's strengths (deterministic code graph, savings on large codebases) do not match this repo: 282 Markdown files, 40 skills and only 14 Python files. Its docs path costs LLM tokens, is non-deterministic, and may send content to a provider. The best-supported option is a small, time-boxed pilot: build a graph once over `docs-harness/` and the skills, using a local or assistant model, as an *offline audit artifact* (routing drift, orphan or duplicate rules). Do not install Graphify as an always-on query layer or hook yet.
+
+Base already has a routing index, structural checks and a workflow for proving the effects of changes. Graphify adds a local view across Markdown and code. The most useful comparison depends on whether the task is finding an active rule, reviewing a change or navigating code.
 
 ### Cited Findings
-- **Repo size:** this repo is 367 tracked files: 282 `.md` (~317k words), 40 `SKILL.md`, 14 `.py`. Measured locally with `git ls-files` on 2026-11-23.
-- **Repo-size threshold:** below about 100 files Graphify "barely helps", because grep is already cheap. Savings grow with size. — [RoboRhythms](https://www.roborhythms.com/graphify-review/)
-- **Per-query cost:** about 2k tokens per query call, and in practice grep was often cheaper. — [issue #985](https://github.com/Graphify-Labs/graphify/issues/985)
-- **Code-only mode:** `--code-only` skips the docs that "would otherwise need an LLM". — [README](https://github.com/Graphify-Labs/graphify)
-- **Data flow for docs:** docs go to the assistant model or a configured provider. `GRAPHIFY_BACKEND=ollama` keeps them local. The Kimi backend routes to servers in China. Backend auto-detection follows a fixed priority. — [README](https://github.com/Graphify-Labs/graphify)
-- **Host integration:** Graphify writes instruction files (`AGENTS.md`, `.cursor/rules/`) on non-hook hosts and installs Claude Code hooks. GitNexus also writes `AGENTS.md`/`CLAUDE.md`. — [Graphify README](https://github.com/Graphify-Labs/graphify); [GitNexus README](https://github.com/abhigyanpatwari/GitNexus)
-- **Freshness:** `--update`, `watch` and git hooks exist. A stale graph "silently degrade[s] results". — [README](https://github.com/Graphify-Labs/graphify); [RoboRhythms](https://www.roborhythms.com/graphify-review/)
-- **Host-version fragility:** hook behavior has already broken once on a Claude Code tool change (v2.1.117). — [RoboRhythms](https://www.roborhythms.com/graphify-review/)
-- **Oversized responses:** the overview output can reach about 33k tokens if called without limits. — [RoboRhythms](https://www.roborhythms.com/graphify-review/)
+
+- **Measured Base baseline.** `git ls-files` counted 4,500 tracked paths, including 1,954 Markdown files and 147 Python files. Of 130 tracked `SKILL.md` paths, 65 live under [.agents/skills](../../../../.agents/skills/) and 65 under [.claude/skills](../../../../.claude/skills/). Matching relative paths after removing the host prefix gave 65 pairs with identical Git blob IDs. Reproduce with `git ls-tree -r 7e4bd6865a966debf98235a2e164157fc1d4f098` in [Base](../../../../). A matching pair counts once for assessing skill coverage.
+- **Existing tools.** [INDEX](../../../../docs-harness/INDEX.md#session-retrieval) defines startup reads and separation of active rules from proposals. [Harness Check](../../../../.agents/skills/harness-check/SKILL.md) supplies deterministic routing checks. [Blast radius](../../../../.agents/skills/blast-radius/SKILL.md) requires evidence beyond a caller list. Base’s [ignore policy](../../../../.gitignore) keeps files visible by default.
+- **Graphify.** A fresh `graphify update .` can scan Markdown headings, front matter, document links and code mentions locally. The scan skips documents already backed by semantic extraction. `extract --code-only` opts out of the document pass and this choice persists for updates. [Rebuild](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/watch.py#L4041-L4078) · [Build options](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/watch.py#L140-L174) · [Markdown parser](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/extractors/markdown.py#L493-L550) · [CLI](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/cli.py#L5429-L5443)
+- **Section lookup.** `section` reads current source text from a path and heading. It can follow a moved unique heading. Page reads skip front matter and a response can be redacted or truncated. [Source handling](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/sections.py#L122-L214)
+- **code-review-graph.** This [MIT project](https://github.com/tirth8205/code-review-graph/blob/6be4fd9d41e31c023a2b83178356d231ea6f0c00/LICENSE) uses a local SQLite graph. It now indexes Markdown and reStructuredText headings by default and reports references to changed code. Its installer can write MCP entries, rules, hooks, skills and ignore settings. [Storage](https://github.com/tirth8205/code-review-graph/blob/6be4fd9d41e31c023a2b83178356d231ea6f0c00/README.md#L42-L69) · [Installer](https://github.com/tirth8205/code-review-graph/blob/6be4fd9d41e31c023a2b83178356d231ea6f0c00/docs/USAGE.md#L26-L32) · [Document links](https://github.com/tirth8205/code-review-graph/blob/6be4fd9d41e31c023a2b83178356d231ea6f0c00/docs/USAGE.md#L488-L502) · [Default](https://github.com/tirth8205/code-review-graph/blob/6be4fd9d41e31c023a2b83178356d231ea6f0c00/docs/USAGE.md#L606)
+- **Comparison metric.** Its self-reported 6.65× median on 2026-09-22 covered 18 questions. The baseline simulated reading the top 3 ranked files. The authors distinguish this retrieval estimate from an end-to-end agent measurement and identify later ranking changes. [Reproduction guide](https://github.com/tirth8205/code-review-graph/blob/6be4fd9d41e31c023a2b83178356d231ea6f0c00/docs/REPRODUCING.md#L369-L424)
+- **GitNexus.** Local indexing, impact analysis, change detection and rename previews address consumer code navigation. Its advertised setup also writes agent instructions and hooks. The project publishes [PolyForm Noncommercial terms](https://github.com/abhigyanpatwari/GitNexus/blob/b99b1a122f3c0d23992dc1e0fe5004e15125d0dc/LICENSE) and offers separate commercial licensing. [Features and setup](https://github.com/abhigyanpatwari/GitNexus/blob/b99b1a122f3c0d23992dc1e0fe5004e15125d0dc/README.md#L34-L69) · [Licensing options](https://github.com/abhigyanpatwari/GitNexus/blob/b99b1a122f3c0d23992dc1e0fe5004e15125d0dc/README.md#L155-L193)
+- **Aider.** Its [repository map](https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/repomap.md) ranks definitions and references for inclusion in prompts. The adjustable map target defaults to about 1,000 tokens. The actual budget varies with the task.
 
 ### Inferences
-All points in this section are inferences, grounded in the findings above.
 
-**Where it could help:**
-1. **Routing-drift audit.** A graph of INDEX → folder READMEs → constraints/skills, with `god_nodes`, orphan nodes and `shortest_path`, could show unrouted or duplicated rules and surprising cross-links. `GRAPH_REPORT.md` "surprising connections" fits this use. It would complement the repo's existing deterministic `harness_check.py`, not replace it: the LLM-extracted edges are `INFERRED` and need human review.
-2. **Concept lookup across skills.** "Which skills and constraints mention X?" via `graphify query`, instead of loading many SKILL.md files. The value is questionable at this size, because ripgrep over about 317k words is fast and cheap.
-3. **Onboarding visual.** `graph.html` or the `--wiki` output as a one-off map for human maintainers.
-
-**Where it fits poorly or adds risk:**
-1. **Wrong strength.** The deterministic, zero-cost path (code) covers only 14 Python files. Everything that matters here goes through the LLM path, which has an unpublished cost.
-2. **It would compete with the harness's own instruction files.** Graphify and GitNexus install hooks and write `AGENTS.md`/rules. That would edit the files the harness governs, so installation must be manual and reviewed. The repo's `AGENTS.md` and `improve-harness` workflow own those files.
-3. **Staleness vs a fast-changing rule set.** Constraint and improvement records change often (#090–#093 in recent commits). A stale graph can route agents to superseded rules, which is worse than no graph.
-4. **Data egress.** Harness docs may hold private workflow or project details. The default backend is the assistant's model or the first detected API key. Pin `GRAPHIFY_BACKEND=ollama`, or use the current Claude session only, and never the hosted Graphify Cloud MCP for this repo.
-5. **Supply chain.** The package name is typosquat-prone (`graphifyy`), the project is pre-1.0 with frequent releases, and the dual license files need a quick legal check.
-6. **Multi-host parity.** Hooks exist only for Claude Code and Gemini CLI. Codex, OpenCode and Antigravity get instruction-file nudges only, so behavior would differ across the four hosts this harness targets.
-
-**Suggested small pilot** (1–2 hours, read-only, reversible):
-1. In a throwaway git worktree, run `uv tool install graphifyy` pinned to a version. Do **not** run `graphify install` or `hook install`, so no `AGENTS.md`, rules or hook changes.
-2. Run `graphify extract docs-harness/ .agents/skills/ --backend ollama`, or run it in-session with the current model, with `.graphifyignore` excluding `templates/` and `tickets/`. Record wall time and tokens (the `/cost` delta or provider usage).
-3. Read `GRAPH_REPORT.md` and the god and orphan nodes. Cross-check against `harness_check.py --quick` output. Count true vs false drift findings.
-4. Ask 10 typical navigation questions ("which rule governs X", "which skill handles Y") two ways, once via `graphify query` and once via ripgrep plus reading. Compare tokens, accuracy and steps.
-5. Decision criterion: adopt only as an occasional audit tool, if it finds at least one real drift issue that `harness_check` misses and the build cost is acceptable. Adopt as an agent query layer only if step 4 shows a clear token *and* accuracy win, which the evidence above makes unlikely at this repo size.
-
-**Alternatives for the same goals:**
-- For drift, extending `harness_check.py` (deterministic links and IDs) is cheaper.
-- For code navigation in *consumer* projects that use this harness, code-review-graph (MIT, honest baselines) or Graphify `--code-only` is the better trial. GitNexus is out for commercial use because of its license.
+- **Inference.** Keep Base’s startup and rule lookups on the existing route. For exploration after startup, a path-qualified section or a cross-link view could reduce reading. Verify active status and any omitted front matter at the source. Keep the graph outside the tracked workspace until the integration is reviewed.
+- **Inference.** For code review, compare the graph’s changed-symbol references against the existing blast-radius workflow. For broad orientation, Aider offers a bounded prompt map. For GitNexus, check use rights and installer changes before any deployment. These candidates still need a measured comparison.
 
 ### Gaps
-- There are no measurements of Graphify on a Markdown-only or instruction-repo corpus. All cost and benefit estimates for this use case are extrapolated.
-- Unknown whether Graphify extracts Markdown links and headings deterministically. If it did, the drift use case would become much stronger and cheaper. This should be the first thing the pilot checks.
-- No source covers multi-agent (Codex/OpenCode/Antigravity) behavior parity in practice.
+
+- The path count measures the tracked tree. It does not predict which files survive graph detection, which mirrors are merged, or whether any agent loads all skills. The alternatives were reviewed from source and published evidence only.
+
+## 4. What would always-on integration change?
+
+### Takeaway
+
+The project installers can change how an agent begins an investigation. Host behavior differs even where the written instructions match. Base requires its own startup reads before any optional graph queries.
+
+### Cited Findings
+
+- **Claude Code.** Project setup writes the selected Claude instruction file or eligible `AGENTS.md` plus hooks. Defaults give reminders. In strict mode an indexed, fresh Markdown Read can consume the denial shared with dedicated Grep. A missing, corrupt or oversized manifest can count as indexed. [Installer](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/install.py#L2399-L2443) · [Markdown extensions](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/cli.py#L124-L129) · [Read decision](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/cli.py#L2189-L2221) · [Manifest fallback](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/cli.py#L2287-L2313)
+- **Codex and OpenCode.** Project setup writes [graph-first instructions](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/always_on/agents-md.md) to `AGENTS.md`. The Codex hook runs `hook-check`, which immediately exits successfully. OpenCode prepends a reminder to a shell command when the default graph exists. [Project setup](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/install.py#L2123-L2148) · [Codex](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/cli.py#L4204-L4209) · [OpenCode](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/install.py#L1866-L1933)
+- **Antigravity.** The installer writes [always-on rules](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/always_on/antigravity-rules.md) and a workflow under `.agents/`. Project setup also writes a skill there. [Installer](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/install.py#L1500-L1548) · [Project paths](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/install.py#L2226-L2237)
+- **Text counts.** I counted the pinned UTF-8 files with LF line endings using [tiktoken 0.14.0](https://pypi.org/project/tiktoken/0.14.0/) and `o200k_base`. The [AGENTS block](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/always_on/agents-md.md) is 466 tokens, the [Claude block](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/always_on/claude-md.md) 393 and the [Antigravity rule](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/always_on/antigravity-rules.md) 366. Whole skill files measured 13,242 for [Codex](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/skill-codex.md), 12,966 for [OpenCode](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/skill-opencode.md), 13,108 for [Claude](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/skill.md) and 13,909 for the [Windows variant](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/graphify/skill-windows.md). The text between each pair of opening YAML delimiters measured 83 tokens. These are text-size proxies. They exclude tool schemas, hook output and follow-up reads.
+- **Data boundary.** Semantic extraction may use the assistant or a provider. Local stdio and hosted MCP are separate choices. The project warns that its CLI installer does not itself connect MCP. [Data flow](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/README.md#L588-L601) · [Connection choices](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/README.md#L350-L382) · [Base authority](../../../../docs-harness/harness-constraints/0822-user-authority-operation-gate.md)
+
+### Inferences
+
+- **Inference.** Before any adoption, demonstrate that all mandatory reads still run first on each intended host. Keep the trial isolated and compare plain search, optional access and graph-first instructions under equivalent verification rules. Log spontaneous tool selection and extra reads. Include graph construction and refresh separately from recurring use.
+- **Inference.** For YGZ, reconsider the earlier decision if the agent voluntarily uses the tool, meets the [historical savings criterion](../../../../docs-harness/tickets/completed/TBD-code-graph-pilot-ygz/decision/11-23-pilot-outcome.md) and preserves verified answer quality on comparable tasks. For Base, require a demonstrated gain on a real routing or navigation task with no missed mandatory read. A graph that only adds a second lookup has no proven operating benefit.
+
+### Gaps
+
+- File sizes cannot establish billing or the amount injected per session. Host-specific results and any integration exceptions require direct trial evidence. This comparison made no host configuration changes.
