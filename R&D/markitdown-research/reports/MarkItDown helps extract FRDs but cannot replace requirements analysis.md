@@ -1,6 +1,60 @@
 # MarkItDown giúp trích xuất FRD nhưng chưa thể thay báo cáo phân tích yêu cầu
 
-**Khuyến nghị cho Harness 2.0.0 — Pilot.** Dùng [Microsoft MarkItDown 0.1.10](https://github.com/microsoft/markitdown/releases/tag/v0.1.10) để tìm thông tin trong lớp chữ. Khi lập trình, ưu tiên phần liên quan trong [báo cáo `prd-research`](../../../docs-harness/tickets/active/01-sample-ticket/docs/prd-research/frd-package-with-multi-currency-research.md). Mở [PDF gốc](../../../docs-harness/tickets/active/01-sample-ticket/FRD_Package%20with%20multi%20currency.pdf) để chốt bảng, hình và nội dung bị gạch. **Cả hai bản Markdown đều có thể khiến Agent hiểu sai một yêu cầu đã bị gạch ngang.**
+**Lần 2 · 31/12/2026 · Borrow — Giữ MarkItDown làm tùy chọn tìm chữ trong `prd-research`.** Giữ nguyên công cụ đọc PDF hiện tại. [Hướng dẫn của skill](../../../.agents/skills/prd-research/references/pdf-evidence.md#read-the-source) đã cho phép cách dùng này. Trên FRD 97 trang, MarkItDown mặc định tốn thêm 24 token khi đọc toàn bộ và thiếu mốc trang. Khi đã biết trang, mở thẳng trang đó tốn ít token nhất trong cả năm tác vụ.
+
+Codex điều phối và đo cục bộ. Bốn nhánh nghiên cứu được giao `gpt-6.3-astra` với effort mặc định. [Microsoft MarkItDown 0.1.10](https://pypi.org/project/markitdown/0.1.10/) chuyển tài liệu thành Markdown. Cả hai lần dùng [cùng mã nguồn](https://github.com/microsoft/markitdown/commit/06dd724d5ea980f03a25de87a02f5d25c68addd3), [cùng PDF](../../../docs-harness/tickets/active/01-sample-ticket/FRD_Package%20with%20multi%20currency.pdf) và cùng báo cáo phân tích. SHA-256 của cả ba tệp PDF, báo cáo và bản chuyển đổi `-o` khớp [lần 1](../research_notes/MarkItDown%20helps%20extract%20FRDs%20but%20cannot%20replace%20requirements%20analysis/evidence/run.json).
+
+## Mức giảm 64,4% lần đầu áp dụng khi so với báo cáo phân tích
+
+| Văn bản đưa vào ngữ cảnh | 17/12 | 31/12 | Ý nghĩa |
+|---|---:|---:|---|
+| Báo cáo phân tích đầy đủ | 85.957 | Cùng tệp | Có AC, câu hỏi và nhận định |
+| MarkItDown mặc định | 30.675 | 30.675 | Không đánh dấu trang |
+| Công cụ hiện tại, toàn bộ trang và cảnh báo | [30.651](../../../harness-improvements/1217-trace-pdf-evidence-by-ac.md) | 30.651 | Có mốc trang và cảnh báo |
+| Bật plugin, không kết nối mô hình thị giác | — | 29.203 | Có tiêu đề trang nhưng mất ví dụ trang 47 |
+
+Bảng dùng `o200k_base`, chuẩn hóa LF. Con số 64,4% dùng CRLF ở lần 1. Nạp cả hai bản đầy đủ của công cụ hiện tại và MarkItDown mặc định sẽ tốn **61.326 token** nếu tính riêng từng bản. Chạy chuyển đổi cục bộ và chỉ gửi vài dòng kết quả có chi phí khác. [Ba lượt đo và lệnh chạy](../research_notes/MarkItDown%20helps%20extract%20FRDs%20but%20cannot%20replace%20requirements%20analysis/trial.md) cho thấy trung vị thời gian lần lượt là 5,13 giây với công cụ hiện tại và 5,90 giây với MarkItDown mặc định.
+
+## Token theo tác vụ khi biết trang
+
+Mỗi ô là trung vị ba lần phát lại. Cột đầu mở đúng trang. Ba cột sau tìm toàn tài liệu trước khi xác minh trên cùng trang. Mỗi cột hoàn thành 15/15 lượt theo kịch bản có đáp án kiểm chứng sẵn.
+
+| Tác vụ | Mở thẳng | Tìm trên bản hiện tại | Tìm trên MarkItDown | Bật plugin |
+|---|---:|---:|---:|---:|
+| Xác định cờ Trading capital, tr. 6 | 406 | 828 | 811 | 811 |
+| Xác định gói dùng cho Avg Reward, tr. 6 | 401 | 509 | 505 | 505 |
+| Kiểm tra hiệu lực nút +More, tr. 16 | 283 | 522 | 605 | 512 |
+| Kiểm tra ví dụ Profit Share, tr. 47 | 65 | 85 | 85 | 85 |
+| Kiểm tra dòng EUR → VND, tr. 92 | 334 | 368 | 435 | 387 |
+
+**Đây là số token văn bản ước tính, không thể dùng để tính tiền.** [Dữ liệu từng lượt](../research_notes/MarkItDown%20helps%20extract%20FRDs%20but%20cannot%20replace%20requirements%20analysis/evidence/tasks.csv) và [mã đo](../research_notes/MarkItDown%20helps%20extract%20FRDs%20but%20cannot%20replace%20requirements%20analysis/evidence/tasks.py) tính yêu cầu, lệnh, kết quả, phần trang đã đọc, đáp án mẫu và xác nhận. Mỗi lượt còn dùng một ảnh 719 × 930 pixel. Không có số token ảnh hoặc usage từ host. Mình đã kiểm tra trực quan bốn trang một lần và dùng lại đáp án. Tỷ lệ trên chỉ kiểm tra quy trình lấy bằng chứng. Chưa đo độ chính xác tự trả lời của agent hoặc chi phí viết toàn bộ báo cáo.
+
+- Trang 16 vẫn chứa chữ `+More` nhưng BA đã gạch bỏ quy tắc này. Cần kiểm tra hình trước khi ghi AC.
+- Trang 47 chỉ có ảnh. Cả ba cách tìm đều bỏ lỡ số 1.358,70 USD. Vì vậy 65 token ở hàng này chỉ phản ánh phần chữ.
+- Trang 92 cần ghép đúng dòng 4. Khách trả 975.000 VND và số dư dùng EUR. Việc tìm theo số đã biết đo chi phí kiểm tra, không đo khả năng tự tìm đáp án.
+
+## Khi chưa biết trang, mốc trang giúp tránh tìm lại
+
+[Thử tìm tất cả trang chứa bốn chuỗi](../research_notes/MarkItDown%20helps%20extract%20FRDs%20but%20cannot%20replace%20requirements%20analysis/evidence/locate.csv) bằng cùng thuật toán đọc tiêu đề trang. Công cụ hiện tại và bản bật plugin khớp 12/12 lượt, trung vị 35 token. Bản mặc định thiếu mốc nên đạt 0/12 lượt đầu. Sau khi gọi lại công cụ hiện tại, kết quả đạt 12/12 với trung vị 46,5 token. Đây là phép tìm chuỗi trong lớp chữ. Việc thêm bảng ánh xạ riêng có thể thay đổi kết quả.
+
+## Tích hợp vào Harness hiện tại
+
+[Base cae65fe](../research_notes/MarkItDown%20helps%20extract%20FRDs%20but%20cannot%20replace%20requirements%20analysis/round2-fit.md) có 4.508 tệp được Git theo dõi, gồm 1.958 Markdown, 147 Python và 130 tệp SKILL.md ở hai cây. Chỉ có một PDF. [Kiểm tra hiện tại](../../../.agents/skills/prd-research/scripts/prd_evidence.py) khớp 205 đoạn trích của 158 AC trên 87 trang. Trang 3 có liên kết ngoài AC nên toàn báo cáo vẫn có 88 trang liên kết như lần đầu. Đọc riêng AC-04-01 trả 1.434 token văn bản, hai trang và ba câu hỏi. Ticket thiếu ticket.md và DoD nên chưa đối chiếu được DoD. Đề xuất bổ sung hồ sơ này khi làm việc với ticket.
+
+1. Khi phân tích mới, tiếp tục đọc đủ trang bằng `--pages all`, kiểm tra các cảnh báo trên PDF rồi xác minh cặp Markdown và HTML. Khi xem lại AC đã biết, dùng `--report ... --ac AC-04-01` và kiểm tra phần liên quan.
+2. Khi cần tìm chữ bổ sung, chỉ chạy CLI cục bộ trên tệp đã chọn. Giữ kết quả trong thư mục tạm. Nếu bỏ CLI, mất khả năng tra cứu bằng bộ chuyển đổi khác. Không dùng kết quả thô để chốt hiệu lực AC.
+3. Chưa đăng ký MCP mặc định. Đổi lại, agent phải gọi CLI thay vì URI. [Thử nghiệm](../research_notes/MarkItDown%20helps%20extract%20FRDs%20but%20cannot%20replace%20requirements%20analysis/round2-features.md) chạy được stdio, HTTP và SSE cục bộ. Claude Code và OpenCode báo kết nối. Codex và Antigravity chỉ xác nhận bật cấu hình thử. Không có bằng chứng tự kích hoạt trong phiên đăng nhập.
+4. Giữ OCR, dịch vụ Azure, âm thanh, YouTube và plugin ngoài luồng mặc định. Điều này bỏ qua nhận dạng ảnh tự động, phiên âm và trích xuất đám mây. Mẫu này chưa chứng minh lợi ích tương ứng. Không gửi FRD ra dịch vụ ngoài. [Kiến trúc](../research_notes/MarkItDown%20helps%20extract%20FRDs%20but%20cannot%20replace%20requirements%20analysis/round2-architecture.md) giải thích vì sao plugin có thể tạo tiêu đề trang dù không nhận dạng ảnh.
+
+[Kho Microsoft](https://api.github.com/repos/microsoft/markitdown) tạo ngày 13/11/2024, ghi nhận 205.635 sao ngày 31/12/2026. [Bản 0.1.10](https://github.com/microsoft/markitdown/releases/tag/v0.1.10) phát hành ngày 03/12/2026. Microsoft dùng [MIT](https://github.com/microsoft/markitdown/blob/06dd724d5ea980f03a25de87a02f5d25c68addd3/LICENSE). [Kiểm tra gói](../research_notes/MarkItDown%20helps%20extract%20FRDs%20but%20cannot%20replace%20requirements%20analysis/round2-risk.md) xác nhận mã lõi, MCP và OCR khớp tag. Nên ghim phiên bản, kiểm tra hash và rà soát [điều khoản PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright) trước khi phân phối OCR.
+
+**Đề xuất tiếp theo** giữ nguyên skill. Chỉ cân nhắc đổi mặc định sau khi thử thêm FRD nhiều bảng, bản scan và bản có sửa đổi. Yêu cầu truy được trang, giữ đúng điều kiện quan trọng và giảm token sau xác minh trên cùng tác vụ. Phần dưới giữ nguyên kết quả và khuyến nghị lịch sử.
+
+---
+
+## Lần 1 · 17/12/2026
+
+**Khuyến nghị cho Harness 2.0.0 — Pilot.** Dùng [Microsoft MarkItDown 0.1.10](https://github.com/microsoft/markitdown/releases/tag/v0.1.10) để tìm thông tin trong lớp chữ. Khi lập trình, ưu tiên phần liên quan trong [báo cáo `prd-research`](../../../docs-harness/tickets/active/01-sample-ticket/docs/prd-research/frd-package-with-multi-currency-research-baseline.md). Mở [PDF gốc](../../../docs-harness/tickets/active/01-sample-ticket/FRD_Package%20with%20multi%20currency.pdf) để chốt bảng, hình và nội dung bị gạch. **Cả hai bản Markdown đều có thể khiến Agent hiểu sai một yêu cầu đã bị gạch ngang.**
 
 | Công việc | Nên đọc | Bằng chứng trên tài liệu này |
 | --- | --- | --- |
@@ -58,7 +112,7 @@ Dùng hai cách đọc độc lập với MarkItDown là `pypdf` và PDFium. Sau
 
 **Đối chứng số học.** Trang 47 cho `(80% × 1.000 EUR + 90% × 500 EUR) ÷ 0,92 ≈ 1.358,70 USD`. Trang 92 cho `30 EUR ÷ 0,8 = 37,5 USD` và `37,5 × 26.000 = 975.000 VND`, với balance vẫn là EUR. Không suy ra quy tắc làm tròn tổng quát từ hai ví dụ này.
 
-**Ảnh cần xem lại.** Có 12 ảnh trên các trang 5, 9, 12, 15, 19, 20, 24, 47, 50, 51 và 89. Ảnh trang 20 hiển thị 12.500 thành 13.000. Trang 51 có tooltip 88.256,65 EUR. Cả hai Markdown đều thiếu hai ví dụ này. Đối chiếu riêng từng luồng. Chẳng hạn, [câu hỏi Q-03](../../../docs-harness/tickets/active/01-sample-ticket/docs/prd-research/frd-package-with-multi-currency-research.md#q-03) đã nêu điểm chưa rõ giữa trường chỉ đọc và thao tác nhập số.
+**Ảnh cần xem lại.** Có 12 ảnh trên các trang 5, 9, 12, 15, 19, 20, 24, 47, 50, 51 và 89. Ảnh trang 20 hiển thị 12.500 thành 13.000. Trang 51 có tooltip 88.256,65 EUR. Cả hai Markdown đều thiếu hai ví dụ này. Đối chiếu riêng từng luồng. Chẳng hạn, [câu hỏi Q-03](../../../docs-harness/tickets/active/01-sample-ticket/docs/prd-research/frd-package-with-multi-currency-research-baseline.md#q-03) đã nêu điểm chưa rõ giữa trường chỉ đọc và thao tác nhập số.
 
 ## Cách MarkItDown xử lý cả tài liệu giải thích các lỗi ở bảng và hình
 

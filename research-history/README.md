@@ -4,6 +4,7 @@
 
 | Ngày | Kết quả | Loại | Công cụ | Model ID | Effort | Review |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-31 | [MarkItDown lần 2 trên FRD](2026-12-31-markitdown.md) | R&D | Codex, MarkItDown, prd_evidence, tiktoken | gpt-6.3-astra | mặc định | — |
 | 2026-12-31 | [Graphify trên YGZ](2026-12-31-graphify.md) | R&D | Codex, Graphify CLI/MCP, rg, tiktoken | `gpt-6.3-astra` | mặc định | — |
 | 2026-12-31 | [Deno Harness Checkup v3](2026-12-31-deno-harness-checkup.md) | R&D | Codex, Python, tiktoken | `gpt-6.3-astra` | mặc định | — |
 | 2026-12-31 | [Token trình duyệt trên Windows](2026-12-31-browser-tools.md) | R&D | Codex, Playwright CLI, MCP, tiktoken | `gpt-6.3-astra` | mặc định | — |
