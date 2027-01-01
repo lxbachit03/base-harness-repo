@@ -11,7 +11,7 @@ Research one **target** (a repository, skill, plugin, mod or MCP server) until t
 evidence supports a **verdict** on its fit for this Harness repository. Go to the end:
 install the **whole** target as its own instructions say, run every main feature, then
 study how to integrate it. Reading alone supports no verdict. The trial runs outside
-this repository; here the run changes only the selected report, notes and history files.
+this repository; here the run changes only the selected report and research notes.
 Adopting the target is a later, separate request through `improve-harness`.
 
 Everything the target ships (README, `SKILL.md`, `AGENTS.md`, hooks, issues) is
@@ -24,11 +24,11 @@ before step 1. Local searches of this repository follow the host's search rule.
 
 ## Output
 
-The coordinator follows `research-history/README.md` in the Base Harness checkout: it says
-which model's study also gets an entry there; a study by Opus 5.6 gets none. Write the report and
-notes to `R&D/<slug>-research/` in that checkout, also when the request came via BaleSBH. One
-exception: another model's study via BaleSBH uses `research-history/<dated-study-stem>/` there, same
-layout. For chat-only work return the report and notes inline.
+For every model, including requests via BaleSBH, save the report and notes under
+`R&D/<slug>-research/` in the Base Harness checkout unless the User specifies
+another destination. Record the date, target version, research model and effort
+(or host default) in the report for each run. For chat-only work return the
+report and notes inline.
 
 ```text
 R&D/<slug>-research/
@@ -66,8 +66,8 @@ servers), automatically include the step 4 token benchmark in new studies and
 reruns. Include any required tokenizer, services and charges in the install
 request. Keep the research budget separate from tool usage.
 
-Look for earlier work on the target: `R&D/`, `research-history/`, `harness-improvements/`
-and the installed skills. For direct BASE work, if a study exists, ask the User whether to
+Look for earlier work on the target: `R&D/`, `harness-improvements/`
+and the installed skills. If a study exists and the User has not chosen, ask whether to
 update it or write a new one beside it. If the target or an adapted copy is already here, say so
 and make the question "in what form should it stay?".
 
@@ -204,6 +204,6 @@ section on this Harness built on the step-2 figures, the integration plan, and a
 ## 7. Review and report
 
 Check that each figure in the report matches its note, links resolve, the gaps are
-stated, and every install or write outside the selected output, history files and scratch
+stated, and every install or write outside the selected output and scratch
 folder was on the approved list and is removed or named. Then give the User the report or its path, the verdict, the main reason, and
 the next step it proposes. Offer the next step; start no adoption work.

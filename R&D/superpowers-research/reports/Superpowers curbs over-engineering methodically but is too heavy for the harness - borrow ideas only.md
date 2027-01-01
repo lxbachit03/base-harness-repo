@@ -4,7 +4,7 @@
 
 **Giữ Harness hiện tại.** Cả bốn phương án đều qua 6/6 lượt. Khi agent phải tự tìm mã, sửa nhiều lớp và build dịch vụ, phương án nạp trước Superpowers dùng thêm **66,2%** token văn bản so với Harness đọc #075. Phương án kết hợp tăng **5,6%**. Hai lượt mỗi bài chưa đủ để xem đó là mức chênh lệch ổn định.
 
-Đây là phép đo bổ sung cho [Superpowers 7.1.0](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) trên [YGZ b144931b](https://github.com/lxbachit03/YGZ-Microservices-Multitenancy/tree/b144931bfda55938676845ccfbb282b18b298a9c/Services/Discount). BASE ở 3c6f902. Codex giao mỗi bài cho một worker gpt-6.3-astra mới, effort mặc định. GPT-6 điều phối và chấm độc lập. [Nhật ký nghiên cứu](../../../research-history/2026-12-31-superpowers-ygz.md).
+Đây là phép đo bổ sung cho [Superpowers 7.1.0](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) trên [YGZ b144931b](https://github.com/lxbachit03/YGZ-Microservices-Multitenancy/tree/b144931bfda55938676845ccfbb282b18b298a9c/Services/Discount). BASE ở 3c6f902. Codex giao mỗi bài cho một worker gpt-6.3-astra mới, effort mặc định. GPT-6 điều phối và chấm độc lập.
 
 ### Harness dùng ít văn bản nhất cho tính năng và refactor, AI không nạp thêm dùng ít nhất cho sửa lỗi
 
@@ -47,7 +47,7 @@ Trong 72.348 token chênh giữa S và C, **48.722 token (67,3%)** nằm ở gó
 
 **Borrow.** [Superpowers 7.1.0](https://github.com/obra/superpowers/releases/tag/v7.1.0) cung cấp 15 skill hướng dẫn agent lập trình. Với bốn bài nhỏ trên YGZ, cả bốn phương án đều đạt 8/8. Khi chỉ định trước các skill cần đọc, Superpowers dùng **4,19 lần** lượng văn bản của phương án đọc quy tắc Harness #075 trên cùng hai chuỗi bài. Lợi ích thấy rõ nhất nằm ở việc kiểm tra trước khi đánh dấu hoàn thành và rà đúng khoảng commit. Đề xuất giữ #075 và dùng hai kỹ thuật này cho việc nhiều commit. Chưa đủ bằng chứng để thay quy trình hiện tại.
 
-Nghiên cứu tại [522986d](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195). Codex giao các lượt nghiên cứu và benchmark cho gpt-6.3-astra với effort mặc định của host. GPT-6 điều phối, kiểm tra và hoàn tất báo cáo. [Bản ghi cấu hình và giới hạn](../../../research-history/2026-12-31-superpowers.md).
+Nghiên cứu tại [522986d](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195). Codex giao các lượt nghiên cứu và benchmark cho gpt-6.3-astra với effort mặc định của host. GPT-6 điều phối, kiểm tra và hoàn tất báo cáo.
 
 ### Cùng đạt yêu cầu, chi phí đọc hướng dẫn khác nhau
 

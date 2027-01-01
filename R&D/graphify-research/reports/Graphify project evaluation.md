@@ -2,7 +2,7 @@
 
 **Reject cho cấu hình mặc định.** [Graphify](https://github.com/Graphify-Labs/graphify) tạo đồ thị từ mã và tài liệu để agent tìm quan hệ giữa các thành phần. Trong sáu bài tra cứu YGZ, tìm trực tiếp bằng `rg` cần trung vị **596 token văn bản** mỗi bài. Thêm truy vấn Graphify mặc định trước cùng bước kiểm chứng nâng số này lên **2.418**. Khi agent tự chọn cách tra cứu, Graphify có lúc giúp tránh đọc dư. Chưa có bằng chứng đủ mạnh để cài skill, MCP hoặc hook cho mọi phiên.
 
-Đo ngày 31/12/2026 trên Windows. Nghiên cứu và thử với Codex `gpt-6.3-astra`, effort mặc định. [Phương pháp, số đo và giới hạn](../research_notes/Graphify%20project%20evaluation/trial.md) · [Lịch sử](../../../research-history/2026-12-31-graphify.md). Các con số mới dùng `o200k_base` đếm văn bản. Host không cung cấp usage từng phiên, nên không suy ra hóa đơn, token suy luận hay cache.
+Đo ngày 31/12/2026 trên Windows. Nghiên cứu và thử với Codex `gpt-6.3-astra`, effort mặc định. [Phương pháp, số đo và giới hạn](../research_notes/Graphify%20project%20evaluation/trial.md). Các con số mới dùng `o200k_base` đếm văn bản. Host không cung cấp usage từng phiên, nên không suy ra hóa đơn, token suy luận hay cache.
 
 ## Hai bản 0.9.139 cho cùng kết quả trên bộ câu hỏi YGZ
 

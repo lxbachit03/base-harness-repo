@@ -2,7 +2,7 @@
 
 **Borrow — giữ [cách chọn công cụ hiện có](../../../docs-harness/DESKTOP-CONTROL.md), dùng thêm `find` khi biết tên nút trên trang dài.** Ngày 31/12/2026, cả 36 lượt Playwright đều chọn đúng skill `rnd`. Với 65 nút, tìm theo tên giảm khoảng **68% token văn bản quan sát** trên cả CLI và MCP. Với 5 nút, mức giảm dưới 4%. Chưa đủ bằng chứng để đổi công cụ mặc định hoặc xếp hạng chi phí toàn tác vụ của Claude Browser và Claude in Chrome.
 
-Nghiên cứu bằng Codex, nhóm nghiên cứu `gpt-6.3-astra`, effort mặc định của host. [Lịch sử và phạm vi](../../../research-history/2026-12-31-browser-tools.md) · [Ghi chú](../research_notes/Browser%20tools%20token%20comparison/).
+Nghiên cứu bằng Codex, nhóm nghiên cứu `gpt-6.3-astra`, effort mặc định của host. [Ghi chú](../research_notes/Browser%20tools%20token%20comparison/).
 
 ## Cách đọc kết quả tạo ra chênh lệch lớn nhất trên trang 65 nút
 

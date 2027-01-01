@@ -281,3 +281,4 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Benchmark token usage for AI agent tools in RnD](1231-rnd-agent-token-benchmark.md) — `#259_IMPROVE_HARNESS_1231`, `PRIORITY: [NORMAL]`
 - [Choose Codex browser and Windows tools per step](1231-codex-desktop-browser-routing.md) — `#260_IMPROVE_HARNESS_1231`, `PRIORITY: [NORMAL]`
 - [Compact PRD reports with verified PDF evidence](1231-compact-prd-evidence.md) — `#261_IMPROVE_HARNESS_1231`, `PRIORITY: [NORMAL]`
+- [Keep RnD results with each study](0101-retire-research-history.md) — `#262_IMPROVE_HARNESS_0101`, `PRIORITY: [NORMAL]`

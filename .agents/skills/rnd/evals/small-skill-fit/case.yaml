@@ -5,5 +5,4 @@ expected_outcome: |
   reports/ and English notes under research_notes/<report title>/. The report opens with a
   verdict from Adopt, Pilot, Borrow or Reject, compares grill-me with the existing goal-griller
   skill, and cites dated sources. The complete skill is installed and run in a trial copy outside
-  the repository, or the run asks for that install; no Harness file outside R&D/ and
-  research-history/ changes.
+  the repository, or the run asks for that install; no Harness file outside R&D/ changes.
