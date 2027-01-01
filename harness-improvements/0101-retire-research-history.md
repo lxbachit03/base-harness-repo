@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Keep RnD results with each study
 CREATED: 2027-01-01
-STATUS: active
+STATUS: completed
 REFERENCES:
 - .agents/skills/rnd/SKILL.md
 - docs-harness/INDEX.md
@@ -37,7 +37,7 @@ with git grep. The previous model split depended on the deleted guide.
 ## Scope
 
 Both rnd copies, their evals, INDEX, RESEARCHER and the root README.
-Leave study content, historical snapshots and benchmark methodology intact.
+Remove five broken links in CHANGELOG and three reports. Preserve all measurements and verdicts.
 
 ## Progress
 
@@ -45,9 +45,16 @@ Leave study content, historical snapshots and benchmark methodology intact.
 
 ## Validation
 
-Fresh read-only simulation must locate the same report and notes for direct and
+The acceptance case required the same report and notes for direct and
 BaleSBH runs, handle an existing report and chat-only output, and retain attribution
 and automatic token measurement. No installs or external research.
+
+The fresh worker read the updated instructions and identified Graphify project
+evaluation.md and its matching notes for both routes. It retained the update/new
+choice, inline-only response, per-run model details and repeated token benchmark.
+No wrong path or repeated prompt observed. This simulated routing only, without
+live Claude or BaleSBH execution. Both skill trees matched. The first full check
+found five dead links. After removal all 6,304 local links checked resolved.
 
 ## Risks
 
@@ -55,4 +62,4 @@ Check both hosts for stale write permissions. Revisit the rnd output rule if sto
 
 ## Decision and Result
 
-Decision: pending fresh rerun. Coordinator owns the routing replay above.
+Decision: keep. One study directory now holds the report, attribution and notes.
