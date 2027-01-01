@@ -8,7 +8,7 @@
 
 Đã cài `graphifyy[all]` từ [mã nguồn 5e47ba7](https://github.com/Graphify-Labs/graphify/blob/5e47ba759087462481ac1903a94134d394b83c48/pyproject.toml) trong môi trường Python 3.14.7 tạm. [Wheel PyPI](https://pypi.org/project/graphifyy/0.9.139/#files) xuất hiện trong lúc nghiên cứu, từ [commit mới hơn 19 commit](https://api.github.com/repos/Graphify-Labs/graphify/compare/5e47ba759087462481ac1903a94134d394b83c48...ceb04c798b4043608bfa890b1eb2483cd0abc16f). Mình chạy lại bộ câu hỏi cố định trên bản phát hành với cùng thư viện. Phần host và thử agent dùng bản Git đầu tiên.
 
-Bản sao [YGZ b144931](../../../mock-sources/YGZ-Microservices-Multitenancy/) có 2.005 file được Git quản lý, gồm 943 C#, 292 TSX và 210 TypeScript. Hai lần chạy `graphify extract . --code-only` đều quét 1.566 file code, tạo 11.015 nút và 27.620 quan hệ. Bản Git mất 37,96 giây. Bản phát hành mất 35,00 giây, chạy lại khi không đổi file mất 16,10 giây.
+Bản sao [YGZ b144931](../../../mock-sources/README.md) có 2.005 file được Git quản lý, gồm 943 C#, 292 TSX và 210 TypeScript. Hai lần chạy `graphify extract . --code-only` đều quét 1.566 file code, tạo 11.015 nút và 27.620 quan hệ. Bản Git mất 37,96 giây. Bản phát hành mất 35,00 giây, chạy lại khi không đổi file mất 16,10 giây.
 
 Không gọi LLM khi dựng graph code. Nếu đưa toàn bộ log bản phát hành vào context, lượt đầu thêm 6.407 token và lượt sau thêm 383. Chỉ nên chuyển phần kết quả cần đọc cho agent.
 
