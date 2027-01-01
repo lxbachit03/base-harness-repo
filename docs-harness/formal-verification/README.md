@@ -219,7 +219,8 @@ consumer claims.
    Include configuration, adapters, runners and other files that can
    change the result. Use repository-relative paths with forward slashes.
    Optional `requires` lists prerequisite check IDs in the same model.
-   Keep dependencies acyclic.
+   Keep dependencies acyclic. Add [`controls`](#controls) for every
+   check whose verifier can run on a copy of its inputs.
 2. Review the sources and their translation, including Z3 source
    fingerprints. A new check without evidence stays `INCONCLUSIVE`.
    Before capturing a dependent, verify that every prerequisite is
@@ -230,6 +231,47 @@ consumer claims.
 4. After writing, inspect `harness-check --formal --full`. Rerun each
    affected comparison separately within scope. When retiring a check,
    review dependents and remove its definition and snapshot together.
+
+### Controls
+
+A check that has never failed may be unable to fail. A **control** is one
+wrong edit that the verifier must refuse. List controls under the check:
+
+```json
+"controls": {
+  "gate-ignores-epoch": {
+    "file": "models/Order.tla",
+    "find": "/\\ j.epoch = generation",
+    "replace": "",
+    "expect": "Invariant OldOrderRefused is violated",
+    "with": "models/Order.cfg"
+  }
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `file` | A declared input or source of the check or of its prerequisites, but not the runner |
+| `find`, `replace` | Exact text that occurs once, and the wrong text |
+| `expect` | Text that only this failure prints. A name that a clean run prints too is refused. |
+| `with` | Optional input. The control runs only with a command that names it, such as one of two TLC configurations. |
+| `property` | Optional name of the TLC property, for output that omits it, as with temporal properties |
+
+After a passing run, `--capture` repeats the command on a temporary copy of
+the declared inputs, unchanged first and then once per control. A control
+counts as caught on exit 1 with the expected text. A missed control, or a
+TLC property that no control names, limits the run to INCONCLUSIVE.
+Recording PASS needs receipts that together cover all controls. Use
+repository-relative arguments, so that the copy is what gets checked.
+
+Write one control per property, taken from a fault that could really happen.
+To show that a wanted state is reachable, let the edit add the deliberately
+false invariant and expect its violation. When a control is missed, either
+another guard already prevents the fault, or a property is missing: find out
+which before changing the control. A control on a proof shows only that the
+proof broke; a changed claim needs a statement or a counterexample.
+
+Checks without controls keep working. The report marks them.
 
 ### Capture and review
 
@@ -263,14 +305,14 @@ between capture and preview. Keep earlier historical records intact.
 | Output | Supported interpretation |
 | --- | --- |
 | TLC completed a bounded search or found a violation | Check properties and trace before choosing PASS or FAIL. |
-| Z3 policy or SMT runner | Review the full policy or model and expected answers. A filtered policy query cannot certify the whole policy. |
+| Z3 policy or SMT runner | Review the full policy or model and expected answers. A filtered policy query cannot certify the whole policy. When the claim says that every case has a decision, add `--no-gaps`; without it a gap exits 0. |
 | Lean or Rocq | Check the targets and assumptions. A failed proof attempt leaves the claim open. |
 | Project adapter | Emit one JSON object with the check `id`, `verdict` and nonempty `evidence`. Use exit 0 for PASS or 1 for FAIL. |
 | Missing tool, unknown output or incomplete coverage | Use INCONCLUSIVE or leave the prior evidence untouched. Exit 0 alone cannot justify PASS. |
 
 For a reviewed pass, preview first. To cover several configurations of
 one check, pass all receipts after `--record` together. Use the same
-runner and exit code. Keep deliberate negative controls separate.
+runner and exit code. Run a control outside `controls` separately.
 
 ```powershell
 python -I $registry --record $run --verdict PASS --json

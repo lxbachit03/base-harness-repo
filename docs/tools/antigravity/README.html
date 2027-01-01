@@ -939,7 +939,7 @@
                 </tr>
                 <tr>
                   <td>Ẩn khỏi model (<code>disable-model-invocation: true</code>), chỉ chạy khi User gọi tên</td>
-                  <td><code>domain-audit</code>, <code>harness-check</code>, <code>init-harness-repo</code>, <code>ticket-solving</code></td>
+                  <td><code>harness-check</code>, <code>init-harness-repo</code>, <code>ticket-solving</code></td>
                 </tr>
               </tbody>
             </table>
@@ -1012,7 +1012,7 @@
 
           <p><strong>c) <code>/swarm</code></strong>: chạy swarm nhiều agent song song trên một việc; menu ghi nhãn <em>Preview &amp; Quota Heavy</em>. <code>/swarm board</code> mở bảng chung.</p>
 
-          <p><strong>d) Mỗi skill là một slash command</strong> (<code>/&lt;skill&gt;</code>), gồm cả skill ẩn khỏi model như <code>/harness-check</code>, <code>/domain-audit</code>, <code>/init-harness-repo</code>, <code>/ticket-solving</code> (User gọi được dù model không tự chọn). Skill của plugin hiện <strong>kèm tiền tố</strong>: <code>/chrome-devtools-plugin:chrome-devtools</code>, <code>/modern-web-guidance-plugin:modern-web-guidance</code>, <code>/google-antigravity-sdk:google-antigravity-sdk</code>. Menu đọc được 78 mục (38 + 9 + <code>/swarm</code> + 30 skill); hai mục còn lại chưa hiện khi cuộn (có thể là hai skill repo như <code>/xia</code>, <code>/writing-for-agents</code>).</p>
+          <p><strong>d) Mỗi skill là một slash command</strong> (<code>/&lt;skill&gt;</code>), gồm cả skill ẩn khỏi model như <code>/harness-check</code>, <code>/init-harness-repo</code>, <code>/ticket-solving</code> (User gọi được dù model không tự chọn). Skill của plugin hiện <strong>kèm tiền tố</strong>: <code>/chrome-devtools-plugin:chrome-devtools</code>, <code>/modern-web-guidance-plugin:modern-web-guidance</code>, <code>/google-antigravity-sdk:google-antigravity-sdk</code>. Menu đọc được 78 mục (38 + 9 + <code>/swarm</code> + 30 skill); hai mục còn lại chưa hiện khi cuộn (có thể là hai skill repo như <code>/xia</code>, <code>/writing-for-agents</code>).</p>
 
           <ul>
             <li>Có thể xếp chuỗi nhiều slash command (<code>/plan /grill-me ...</code>, từ 1.1.5). Frontmatter <code>disable-slash-command: true</code> ẩn skill khỏi menu <code>/</code> nhưng model vẫn gọi được; cờ <code>--disable-slash-commands</code> dùng với <code>agy -p</code>.</li>

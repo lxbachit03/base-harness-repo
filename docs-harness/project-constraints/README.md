@@ -8,7 +8,9 @@ Harness. Harness-specific rules remain in [harness-constraints/](../harness-cons
 At every session start, including delegated worker sessions, read this guide
 and every Markdown file recursively under this folder before task work. Read
 each file even if it is missing from [INDEX.md](../INDEX.md); report routing drift and
-apply each constraint whose status is `active`. Reload after a workspace
+apply each constraint whose status is `active`. A file that the User moved here from
+[proposed-constraints/](../proposed-constraints/README.md) is approved by that move: apply
+it while it still says `proposed`, then finish the move as that guide says. Reload after a workspace
 switch, lost routing context, or a User-reported change to a project constraint.
 
 If the folder or a rule cannot be read, or a rule's status or meaning is

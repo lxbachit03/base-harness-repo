@@ -6,7 +6,7 @@ thêm chỉ dẫn dùng nhiều hơn 18,1% tổng token. Khi loại phần đầ
 cache, chiều chênh lệch đảo lại. Chưa đo được chi phí bằng tiền.
 
 Đây là thử nghiệm [#212](../../../harness-improvements/1220-ygz-blind-verification-trial.md)
-theo [nghiên cứu Software Factory](../reports/Borrow%20Lauren%20Tan's%20verification%20loop%20for%20Harness%20tickets.md).
+theo [nghiên cứu Software Factory](../reports/Borrow%20pstack's%20proof%20loop%20and%20leave%20its%20autonomous%20workflow.md).
 Nó đo giá trị tăng thêm của một chỉ dẫn ngắn khi đã có công cụ chạy C#.
 Chưa đánh giá một bản đồ tính năng hoàn chỉnh hay lợi ích của việc cung cấp
 công cụ cho dự án vốn chưa có cách kiểm tra.

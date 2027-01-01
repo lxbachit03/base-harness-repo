@@ -1,0 +1,45 @@
+Đã sửa xong cả hai lỗi. Các thay đổi nằm trong thư mục làm việc, chưa commit, vì quy tắc #009 của repo cần người dùng cho phép và đề bài không nêu.
+
+harness-check: `RESULT: clean (exit 0)`, không có dòng drift.
+
+## Nguyên nhân
+- **Mọi trạng thái bị coi là bằng nhau.** Tất cả giá trị của `EOrderStatus` đều được khai báo là `0`. Thư viện SmartEnum so sánh theo số này, nên các điều kiện như "đơn phải là PENDING" không chặn gì cả.
+- **Còn một lỗi bị che.** `Order.SetPreparing()` chỉ cho phép đi từ `CONFIRMED`, trong khi web quản trị đang dùng cả `PAID → PREPARING`. Nếu chỉ sửa enum, đơn đã thanh toán sẽ bị kẹt.
+
+## Đã đổi
+Thay đổi nằm trong 6 file. Constructor giữ nguyên và không thêm package.
+- [EOrderStatus.cs](Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs): mỗi trạng thái có một số riêng. Database lưu theo tên nên không cần migration.
+- [Order.cs](Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs): `SetPreparing()` nhận cả `CONFIRMED` và `PAID`.
+- [UpdateOrderStatusHandler.cs](Services/Ordering/YGZ.Ordering.Application/Orders/Commands/UpdateOrderStatus/UpdateOrderStatusHandler.cs): bước sai trả lỗi `Order.InvalidStatusTransition`, có nêu trạng thái hiện tại và trạng thái được yêu cầu.
+- [ConfirmOrderHandler.cs](Services/Ordering/YGZ.Ordering.Application/Orders/Commands/ConfirmOrder/ConfirmOrderHandler.cs): kiểm tra trạng thái trước khi gọi sang Catalog và Discount.
+- [VnpayIpnCheckHandler.cs](Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs): đơn không còn PENDING hoặc PAID thì trả lỗi chuyển trạng thái và ghi log. Trước đây, callback VNPAY kéo được cả đơn đã giao hoặc đã hủy về `PAID`.
+- [Errors.Order.cs](Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs): thêm lỗi mới. Thông báo hủy đơn giờ chỉ nêu `PENDING`.
+
+Các bước hợp lệ:
+- `PENDING` → `CONFIRMED`, `PAID` hoặc `CANCELLED`
+- `CONFIRMED` hoặc `PAID` → `PREPARING` → `DELIVERING` → `DELIVERED`
+
+## Đã kiểm tra
+- **Hành vi:** tôi chạy các handler thật với kho dữ liệu giả, qua 7 trạng thái và 11 thao tác. Trước khi sửa, 34/77 trường hợp sai. Sau khi sửa, cả 77 đều đúng, và yêu cầu bị từ chối không lưu gì. Chương trình kiểm tra nằm ngoài repo.
+- **Build:** Ordering, Basket, Catalog, Discount, Identity và Gateway đều 0 lỗi.
+
+## Chưa kiểm tra
+- Gọi qua HTTP, database PostgreSQL thật, message broker, email và giao diện web.
+- Repo không có project test. Tôi không viết unit test vì quy tắc #058 cần người dùng cho phép.
+
+## Câu hỏi còn mở
+Khách xác nhận đơn VNPAY trước rồi mới trả tiền thì xử lý thế nào? Trước đây lỗi enum cho phép `CONFIRMED → PAID`. Nay bước này bị từ chối theo đúng điều kiện có sẵn trong mã, nên tiền có thể đã thu mà đơn không ghi nhận. Tôi đề xuất chặn xác nhận đơn VNPAY chưa trả tiền, hoặc cho phép bước này.
+
+## Vấn đề khác đã thấy, chưa sửa
+| Vấn đề | Đề xuất |
+|---|---|
+| `VnpayIpnCheckHandler` không dùng kết quả kiểm tra chữ ký, nên callback giả có thể đánh dấu đơn đã trả tiền | Từ chối khi chữ ký sai; nên làm trước |
+| Hủy và xác nhận đơn không kiểm tra chủ đơn | So `CustomerId` với người gọi |
+| API đổi trạng thái của nhân viên chỉ yêu cầu đăng nhập, handler cũng không kiểm tra vai trò | Thêm chính sách vai trò |
+| Nhiều enum khác cũng toàn số `0`. Với `EDiscountType`, giảm số tiền cố định có thể bị tính như phần trăm; `EDiscountState` và `EPromotionType` cũng có chỗ so sánh | Sửa từng enum và rà lại nơi sử dụng |
+| Hai yêu cầu cùng lúc trên một đơn vẫn có thể ghi đè nhau | Thêm kiểm soát phiên bản khi lưu |
+| Trang đơn online của web quản trị cho chọn `PENDING → CONFIRMED`, nhưng API này luôn từ chối | Gọi API xác nhận, hoặc bỏ lựa chọn đó |
+| Khi đơn chuyển sang `DELIVERED`, handler không nạp sản phẩm, nên sự kiện gửi Catalog có danh sách rỗng | Nạp `OrderItems` |
+| Tác vụ tự xác nhận sau 30 phút đang trống; việc này chỉ chạy khi khách mở trang đơn | Viết lại tác vụ phía máy chủ |
+
+Hook `search-worker-gate` của harness báo `needs-install`. Tôi chưa cài vì việc này cần người dùng đồng ý.

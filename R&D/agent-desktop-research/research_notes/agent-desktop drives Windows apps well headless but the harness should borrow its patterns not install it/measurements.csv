@@ -1,0 +1,19 @@
+date,mode,repetition,task,display,ms,read_tokens,click_tokens,raw_tokens,command_tokens,display_tokens,audit_tokens,first_read,last_read
+2026-12-30,snapshot,1,Seven Plus Five,Display is 12,5135,17320,660,17980,186,4,,2886,2934
+2026-12-30,snapshot,1,Nine Multiply by Four,Display is 36,5422,17473,660,18133,182,4,,2979,3028
+2026-12-30,snapshot,1,Eight Minus Three,Display is 5,4707,18310,660,18970,194,4,,2982,3078
+2026-12-30,snapshot,2,Seven Plus Five,Display is 12,5385,18187,660,18847,186,4,,3172,3079
+2026-12-30,snapshot,2,Nine Multiply by Four,Display is 36,5158,18665,660,19325,191,4,,3079,3078
+2026-12-30,snapshot,2,Eight Minus Three,Display is 5,4555,18960,660,19620,188,4,,3176,3276
+2026-12-30,snapshot,3,Seven Plus Five,Display is 12,4663,19412,660,20072,191,4,,3226,3332
+2026-12-30,snapshot,3,Nine Multiply by Four,Display is 36,4645,19384,660,20044,185,4,,3230,3336
+2026-12-30,snapshot,3,Eight Minus Three,Display is 5,5089,19914,660,20574,191,4,,3336,3286
+2026-12-30,find,1,Seven Plus Five,Display is 12,4592,764,660,1424,193,4,132,270,98
+2026-12-30,find,1,Nine Multiply by Four,Display is 36,4917,790,660,1450,198,4,137,295,100
+2026-12-30,find,1,Eight Minus Three,Display is 5,5390,1287,660,1947,190,4,129,285,98
+2026-12-30,find,2,Seven Plus Five,Display is 12,5134,777,687,1464,196,4,135,285,96
+2026-12-30,find,2,Nine Multiply by Four,Display is 36,4959,775,745,1520,194,4,133,280,102
+2026-12-30,find,2,Eight Minus Three,Display is 5,4972,1492,745,2237,198,4,137,280,98
+2026-12-30,find,3,Seven Plus Five,Display is 12,5437,786,660,1446,195,4,134,290,104
+2026-12-30,find,3,Nine Multiply by Four,Display is 36,4741,802,660,1462,206,4,145,285,102
+2026-12-30,find,3,Eight Minus Three,Display is 5,4788,1660,660,2320,196,4,135,285,102

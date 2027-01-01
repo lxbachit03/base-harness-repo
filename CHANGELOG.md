@@ -15,7 +15,7 @@ Harness Check vẫn ở phiên bản 1.
   gọi cùng quy trình. Không bắt buộc tạo Registry hoặc lưu kết quả.
 - [Visual Explainer](.agents/skills/visual-explainer/SKILL.md) dựng báo cáo HTML
   khi được yêu cầu. Codex có [hướng dẫn chọn model nghiên cứu](docs-harness/RESEARCHER.md),
-  [lịch sử nghiên cứu](research-history/README.md) và
+  lịch sử nghiên cứu và
   [phép đo đối chứng](benchmarks/README.md). Cập nhật cách gọi
   [agent-desktop](docs-harness/DESKTOP-CONTROL.md) trên Windows.
 - [Bảng tra cứu theo revision](R&D/lauren-software-factory-research/base-history-reconciliation.md)

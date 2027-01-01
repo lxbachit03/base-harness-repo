@@ -270,10 +270,24 @@ Các skill dưới đây cung cấp quy trình agent-level, không phải MCP se
 - **`asset-design-systems-uiux-promax`**: 80 style của UI UX Pro Max (51 active,
   29 supplemental) với token, recipe và kiểm tra contrast; chỉ dùng khi User nhắc
   UI UX Pro Max.
-- **`rnd`**: nghiên cứu sâu một repository, skill hoặc plugin bên ngoài và kết
-  luận nó có hợp harness không; output trong `R&D/<slug>-research/`.
+- **`rnd`**: nghiên cứu sâu một repository, skill hoặc plugin bên ngoài: cài trọn bộ và
+  chạy thử trong bản sao, rồi kết luận nó có hợp harness không và tích hợp thế nào; output trong `R&D/<slug>-research/`.
 - **`lesson-path`**: dựng lộ trình học theo tư duy hệ thống cho người mới từ một
-  nguồn (repo, codebase, tài liệu); output trong `Lessons/<slug>/`.
+  nguồn (repo, codebase, tài liệu) với trang có hình minh họa, hoặc dạy tiếp và ôn
+  tập khóa học đã lưu theo `MENTOR.md`; output trong `Lessons/<slug>/`.
+- **`matt-teach`**: chỉ chạy khi User gọi tên: bản gốc của `teach` (từ `mattpocock/skills`, MIT),
+  dạy một chủ đề qua nhiều phiên trong một thư mục học riêng, ngoài repo.
+- **`anatomy`**: dựng hình isometric tương tác giải thích một ý kỹ thuật như một cỗ máy thật
+  (bản gốc của `wheresryan22/anatomy`, MIT).
+- **`visual-explainer`**: dựng trang HTML giải thích bằng hình khi User yêu cầu: báo cáo, sơ đồ, so
+  sánh, review, slide, video. PPTX, MCP, video và bước tự nhìn trang cần cài gói npm (#248).
+- **`motion-studio`**: làm video đồ họa chuyển động từ một phong cách đã chọn, trên HyperFrames.
+  Skill viết cho Claude Code, chưa thử trên Codex, và không nằm trong Git (#247). 21 skill
+  HyperFrames đi kèm chỉ chạy khi được gọi tên.
+- **`asset-design-3d-object`**: đưa mô hình 3D từ Blender qua tệp `.glb` đã kiểm tra lên trang
+  web bằng Three.js.
+- **`explain-clearly`**: giải thích lại một tệp, một đoạn hoặc câu trả lời khó hiểu mà
+  giữ nguyên số liệu, điều kiện và mức chắc chắn.
 - **`blast-radius`**: tìm những gì một thay đổi có thể làm hỏng ngoài diff và chứng
   minh sự thật mà độ an toàn của nó dựa vào bằng một script chạy code thật.
 - **`matt-diagnosing-bugs`**, **`matt-codebase-design`**,

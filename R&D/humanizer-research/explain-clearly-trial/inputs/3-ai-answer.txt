@@ -1,0 +1,23 @@
+**Kiểm tra quyền bằng Z3 đã đạt.** Thay đổi ở #074 không tạo xung đột trong mô hình quyền. Số bằng chứng formal hết hiệu lực giảm từ 3 xuống 2.
+
+## Kết quả
+- **Tải Z3 5.1.0:** mã SHA-256 khớp với mã đã ghi trong repo. Z3 nằm trong thư mục tạm, không cài vào máy.
+- **Ba hành động được kiểm tra:** viết test, sửa code và mở worker. Không có trường hợp nào vừa được phép vừa bị cấm.
+- **Phép thử ngược:** tôi thêm một quy tắc xung đột giả định, và Z3 phát hiện đúng.
+- **Worker thông thường:** vẫn bị cấm mở worker khác.
+
+Tôi đã cập nhật mã băm của #074 trong mô hình ở cả hai bản skill. Kết quả được ghi vào Registry, [#171](harness-improvements/1214-z3-constraints.md) và [#127](harness-improvements/1206-ygz-coupon-retro-handoff.md).
+
+## Giới hạn
+- Lần này chỉ dùng Z3; chưa đối chiếu bằng cvc5.
+- Z3 kiểm tra quyền của worker. Nó không chứng minh session mới sẽ nhận ra mình là worker; phần đó cần chạy thử thật.
+
+## Tình trạng
+- **Kiểm tra thông thường:** `RESULT: clean (exit 0)`.
+- **Kiểm tra kèm formal:** `RESULT: drift` (exit 1), do còn 2 mục:
+  - `worker-authority.tla` cần Java và TLC.
+  - `worker-authority.replay` cần thêm Lean, Rocq và OCaml.
+
+Tôi khuyên chạy hai mục này trên máy đã từng chạy chúng, thay vì cài nhiều công cụ ở đây. Máy đó cần có commit này trước, nên bạn sẽ phải push sau khi commit.
+
+Để đóng #127, còn cần hai mục trên và lượt thử đề xuất 1, 2 trong session mới.

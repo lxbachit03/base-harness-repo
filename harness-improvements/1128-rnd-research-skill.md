@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Add the rnd skill: deep-dive research of a repository, skill or plugin and its fit for this Harness
 CREATED: 2026-11-28
-STATUS: active
+STATUS: completed
 REFERENCES:
 - .agents/skills/rnd/SKILL.md
 - .agents/skills/rnd/references/research-note.md
@@ -110,6 +110,19 @@ on 403 and to read app-shell pages in a browser, never signed in.
   triggers.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep; STATUS completed. The User asked to close this record after a reconciliation with existing evidence; no new replay ran.
+
+Evidence: Claude Code logs of this repository show `rnd` called through the Skill tool in
+several later sessions, for example `5f85a252` and `56f1275f` (2026-12-05) and `d6e32967`
+(2026-12-06). The studies committed on those days (`692d057`, `9e2752d`, `36906c3`) use the
+report and notes layout and state a verdict in the report title.
+[#125](1206-rnd-english-file-names.md) adds a fresh check of the naming rule.
+
+Limits: eval `small-skill-fit` was not run. The match between a log and a study rests on
+their dates; the conversations were not read, so "installs nothing" was not rechecked.
+
+Earlier decision (2026-11-28), superseded:
 
 Pending fresh rerun. Keep (revised once). Two real runs in the authoring session
 produced the expected layout and verdicts with no install; they do not prove that a

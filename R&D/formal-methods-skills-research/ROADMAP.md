@@ -1,13 +1,33 @@
 # Lộ trình nghiên cứu Formal Methods cho Harness Repo
 
-**Tạm dừng theo yêu cầu ngày 15/12/2026.** Giai đoạn 12 đã hoàn thành
-ở `070f14a`. Chỉ tiếp tục khi người dùng yêu cầu. Điểm tiếp theo là
-**giai đoạn 13**. Đây là tài liệu nghiên cứu, không phải kế hoạch đang chạy.
+**Đã đóng theo quyết định của người dùng ngày 24/12/2026.** Giai đoạn 12
+hoàn thành ở `070f14a`. Không chạy tiếp giai đoạn 13–18. Giai đoạn 14 được
+giữ làm câu hỏi mở và chỉ xét lại khi có một điều kiện dưới đây.
+Phần từ [Mốc đối chiếu](#mốc-đối-chiếu-đã-có) trở đi giữ nguyên thiết kế
+ngày 15/12/2026 để tra cứu. Tài liệu này không cấp quyền triển khai hay commit.
 
-Việc chuẩn hóa để sử dụng ngay dựa trên [kết quả đến giai đoạn 12](README.md).
-Giai đoạn 18 sẽ xem lại quyết định đó khi có thêm bằng chứng.
-CI ở mức đánh giá của [giai đoạn 7](../../harness-improvements/1214-formal-verification-ci-pilot.md).
-Lộ trình này không cấp quyền triển khai, commit hay chạy các giai đoạn sau.
+## Quyết định đóng
+
+Đánh giá dựa trên hồ sơ đã lưu, không chạy thử nghiệm mới.
+
+| Giai đoạn | Quyết định | Lý do |
+|---|---|---|
+| 13 | Bỏ | Agent không có công cụ bổ sung đã tìm đúng lỗi cài sẵn. Cả 48 nhận định ở [#216](../../harness-improvements/1220-ygz-inventory-runtime-verification.md) và [#220](../../harness-improvements/1221-ygz-inventory-repair-feedback.md)–[#223](../../harness-improvements/1221-ygz-inventory-delayed-feedback.md) đều đúng. Các thử nghiệm này đo Runtime Verification, không đo Formal Methods. |
+| 14 | Giữ, chờ ticket thật | Chưa đo việc kiểm chứng trước khi viết mã. [Giai đoạn 10](research_notes/ygz-discount-ticket/README.md) cho thấy còn lỗi ở ranh giới giữa các service. |
+| 15 | Bỏ | [#179](../../harness-improvements/1214-consumer-formal-verification-pilot.md) và [#127](../../harness-improvements/1206-ygz-coupon-retro-handoff.md) đã cho thấy Registry nhận ra bằng chứng hết hiệu lực. Chưa đo thay đổi nằm ngoài Registry. |
+| 16 | Bỏ | Tốn nhiều phiên Agent và chưa có nhu cầu cụ thể. |
+| 17 | Bỏ thử nghiệm riêng | [#179](../../harness-improvements/1214-consumer-formal-verification-pilot.md) đã thử trên mã C# của một Consumer Repo. |
+| 18 | Hoàn tất bằng đánh giá này | Giữ [hướng dẫn chọn phương pháp](../../.agents/skills/formal-verification/SKILL.md#decide-the-scope). Chưa có kết quả nào cho thấy cần đổi. |
+
+Người dùng có thể mở lại khi có một trong hai điều kiện sau.
+
+1. Một ticket thật có nhiều service và thứ tự sự kiện khó, chẳng hạn hủy đơn
+   đúng lúc đơn được xác nhận. Dùng TLA+ hoặc Z3 trước khi viết mã và ghi lại
+   lỗi tìm được.
+2. Một lỗi thật mà rà soát thông thường đã bỏ sót.
+
+Skill, Registry và các kiểm tra đã đăng ký vẫn dùng theo nhu cầu. CI ở mức
+đánh giá của [giai đoạn 7](../../harness-improvements/1214-formal-verification-ci-pilot.md).
 
 ## Mốc đối chiếu đã có
 

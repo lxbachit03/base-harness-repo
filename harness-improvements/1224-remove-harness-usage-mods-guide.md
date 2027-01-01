@@ -1,6 +1,6 @@
 # Harness Improvement Resource
 
-ID: #236_IMPROVE_HARNESS_1224
+ID: #264_IMPROVE_HARNESS_1224
 TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Remove the harness-usage-mods guide and give each mod its own steps
@@ -24,7 +24,7 @@ mods has its Install, Update, Remove and original-mod notes in its own file.
 
 ## Current State
 
-Baseline: `main` at `838e072`, with record #235 uncommitted. Record #219 split the mod
+Baseline: `main` at `838e072`, with record #263 uncommitted. Record #219 split the mod
 descriptions but left the shared steps and the notes on the `nhatanhai-*` originals in
 `harness-usage-mods.md`. Five links in five files pointed to it.
 

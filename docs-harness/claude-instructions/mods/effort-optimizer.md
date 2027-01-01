@@ -9,12 +9,12 @@ this build is in
 A judge model picks the effort (low to max, lower or higher than the session's) for each typed
 prompt of three words or more. That turn runs at the pick and the status line shows it; the next
 turn starts at the session's level again. It never runs `/effort`, never writes settings, and is
-idle in workers, `-p` runs and subagents. It runs in the terminal and in the desktop app (0.6.0): the
+idle in workers, `-p` runs and subagents. It runs in the terminal and in the desktop app: the
 desktop app is an SDK host, so `isInteractive` is false there and its prompts have kind `sdk`, as in a
 `-p` run; a prompt counts as typed by a person when its kind is `composer` or `bridge`, or
 `sdk` with a client surface attached (a `-p` run has none). The first skipped prompt of a
-session is logged with its kind and surfaces, and `/mod-effort-optimizer` prints them. Before
-0.6.0 the mod stayed idle in the desktop app. The judge is Haiku at effort low until the User picks another:
+session is logged with its kind and surfaces, and `/mod-effort-optimizer` prints them.
+The judge is Haiku at effort low until the User picks another:
 `/mod-effort-optimizer judge <model|default>` and `judge-effort <level|default>`, kept for
 every chat; a chosen judge that gives no answer falls back to Haiku. The judge call has no
 time limit.
@@ -51,9 +51,9 @@ The data in `~/.claude/usage-mods-harness/` stays until the User deletes it.
 
 ## The original (nhatanhai-effort-optimizer)
 
-The unchanged original (`usage-mods` 0.1.0) comes from the local marketplace
-`nhatanhai-usage-mods` at `C:/Users/DEV/.claude/local-marketplaces/nhatanhai-usage-mods/` for
-side-by-side use. It is not a Harness mod: the session-start check does not offer it.
+On some machines the unchanged original (`usage-mods` 0.1.0) is installed from the local
+marketplace `nhatanhai-usage-mods` for side-by-side use; `claude plugin list` shows whether it
+is. It is not a Harness mod: the session-start check does not offer it. When it is installed:
 
 - Keep one of the pair enabled: both act on the same events.
 - The original switches with `/effort`, which saves the level as the User's default for new

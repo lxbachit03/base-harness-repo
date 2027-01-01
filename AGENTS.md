@@ -10,10 +10,13 @@ If INDEX cannot be read, report the gap and pause task work.
 
 ## Repeated User requests
 
-When the User asks for the same action a second time in a session, ask whether
-to add it as a rule in this file. After a yes, write the rule with
-`improve-harness`; after a no, the question for that action is closed. A
-delegated worker reports the repeat to its coordinator instead of asking.
+Before the final reply of each turn, compare the User's request with their
+earlier ones in this session. When it asks for the same action a second time,
+ask in that reply whether to add the action as a rule in this file. The same
+action on another target counts, and so does a yes to an action you offered.
+After a yes, write the rule with `improve-harness`; after a no, the question
+for that action is closed. A delegated worker reports the repeat to its
+coordinator instead of asking.
 
 ## Length of this file
 

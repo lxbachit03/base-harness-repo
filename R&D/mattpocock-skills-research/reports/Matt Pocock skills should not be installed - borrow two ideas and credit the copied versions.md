@@ -99,7 +99,7 @@ Hai ý đáng mượn:
    - Trỏ tới artifact bằng đường dẫn thay vì chép lại.
    - Che API key, mật khẩu và dữ liệu cá nhân.
 
-   [`compact-before-task.md`](../../../docs-harness/claude-instructions/compact-before-task.md) đã liệt kê những gì cần giữ khi `/compact`. Nhưng nó thiếu ngày, thiếu cảnh báo dữ kiện cũ và thiếu bước che bí mật.
+   `docs-harness/claude-instructions/compact-before-task.md` (gỡ ngày 2026-12-24, #127) đã liệt kê những gì cần giữ khi `/compact`. Nhưng nó thiếu ngày, thiếu cảnh báo dữ kiện cũ và thiếu bước che bí mật.
 
 ## Harness này: cài plugin trượt ba mục fit, mượn chữ thì qua hết
 

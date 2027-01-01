@@ -1,4 +1,72 @@
-# Vibe Check MCP chỉ hỏi chung chung và gửi ngữ cảnh ra ngoài - không hợp harness
+# Vibe Check MCP chưa cho thấy lợi ích đủ để tích hợp vào Harness
+
+## Lần 2 · Harness nên giữ #075 và chỉ phản biện khi có lý do cụ thể
+
+**Reject cho cấu hình mặc định.** Cả bốn phương án đều đạt 6/6 trên ba tác vụ Discount của YGZ. Vibe Check dùng **117 170 token** so với **114 387** của #075 (+2,4%). Phản biện độc lập kèm #075 dùng 143 800 (+25,7%). Chưa thấy lợi thế về số bài đạt. Bản Git còn lỗi HTTP và đôi khi mất lịch sử. Khuyến nghị giữ [#075](../../../docs-harness/harness-constraints/1120-work-shape-proof-completion.md), chưa thêm MCP.
+
+Đo từ 31/12/2026 đến 01/01/2027. Codex giao việc cho gpt-6.3-astra với effort mặc định. GPT-6 điều phối và chấm. [Git 2.9.0](https://github.com/PV-Bhat/vibe-check-mcp-server/blob/ed8452f2d626011526b0c62f7be7d0a6f67794c1/package.json) vẫn ở ed8452f như lần 1. Lần này đã chạy server và sửa mã trên bản sao [YGZ b144931](https://github.com/lxbachit03/YGZ-Microservices-Multitenancy/tree/b144931bfda55938676845ccfbb282b18b298a9c/Services/Discount). Phần cuối giữ nguyên nội dung lần 1, gồm ba tình huống tĩnh khác bộ đề bên dưới.
+
+### Cùng đạt yêu cầu, chi phí phụ thuộc cả vào lượng mã agent đọc
+
+| Phương án | Đạt | Đầu vào coder | Đầu ra coder | Phản biện vào + ra | Tổng | Trung vị/lượt đạt |
+|---|---:|---:|---:|---:|---:|---:|
+| A · Chỉ yêu cầu sau bước đọc BASE | 6/6 | 95 323 | 11 841 | — | 107 164 | 18 741,5 |
+| B · Vibe Check trước khi sửa | 6/6 | 93 785 | 16 218 | 7 167 | 117 170 | 21 674 |
+| C · #075 | 6/6 | 101 102 | 13 285 | — | 114 387 | 20 176 |
+| D · #075 và phản biện độc lập | 6/6 | 112 432 | 17 807 | 13 561 | 143 800 | 24 237 |
+
+| Token từng lượt, lần 1 / lần 2 trong đợt mới | A | B | C | D |
+|---|---:|---:|---:|---:|
+| F · Thêm mức tối thiểu | 23 249 / 22 016 | 23 955 / 21 733 | 22 559 / 23 323 | 32 485 / 26 544 |
+| B · Sửa trừ lượt coupon | 18 095 / 19 388 | 21 615 / 22 907 | 20 120 / 20 232 | 21 930 / 27 445 |
+| R · Refactor gRPC | 11 268 / 13 148 | 11 420 / 15 540 | 14 213 / 13 940 | 17 322 / 18 074 |
+
+So với C, B giảm 194 token ở bài F và 1 193 ở bài R, nhưng tăng 4 170 ở bài B. Tổng cộng B tốn thêm **2 783 token**. Khoản chênh nhỏ này chưa đủ để xếp hạng ổn định.
+
+**Cách đọc.** Đây là số token văn bản ước lượng bằng o200k_base. Mỗi lượt bắt đầu từ bản sao sạch. Nhật ký gồm yêu cầu, lệnh, nội dung trả về, sửa lỗi, build và kết quả cuối trong PowerShell. Cộng riêng prompt và trả lời của worker phản biện. Khi coder đọc lại góp ý, nội dung đó cũng tính vào đầu vào coder. Dấu gạch nghĩa là không gọi phản biện. Không có số liệu billing, cache hay suy luận nội bộ. Chi phí đọc BASE chung, nghiên cứu, điều phối và bộ chấm độc lập nằm ngoài bảng. Hai lần ngắt do hạn mức làm sai lệch thời gian. Các lượt nối lại giữ nhật ký. Xem [phương pháp](../research_notes/Vibe%20Check%20MCP%20asks%20only%20generic%20questions%20and%20sends%20context%20out%20-%20not%20a%20fit%20for%20the%20harness/trial.md), [24 lượt](../research_notes/Vibe%20Check%20MCP%20asks%20only%20generic%20questions%20and%20sends%20context%20out%20-%20not%20a%20fit%20for%20the%20harness/runs.csv), [từng lệnh](../research_notes/Vibe%20Check%20MCP%20asks%20only%20generic%20questions%20and%20sends%20context%20out%20-%20not%20a%20fit%20for%20the%20harness/events.csv) và [kiểm tra số học](../research_notes/Vibe%20Check%20MCP%20asks%20only%20generic%20questions%20and%20sends%20context%20out%20-%20not%20a%20fit%20for%20the%20harness/audit.py).
+
+A vẫn chịu quy tắc bắt buộc của BASE. C được cấp lại toàn văn #075. B gọi [vibe_check](https://github.com/PV-Bhat/vibe-check-mcp-server/blob/ed8452f2d626011526b0c62f7be7d0a6f67794c1/src/tools/vibeCheck.ts) một lần sau khi đọc mã và trước khi sửa. Server thật gửi prompt qua giao diện Messages cục bộ tới worker Codex. Đã đối chiếu từng phản hồi với văn bản coder nhận. D dùng một worker độc lập đọc kế hoạch và #075 ở cùng thời điểm. Đây là phản biện kế hoạch, chưa thử skill cross-review trên diff. Không gọi API thương mại. Kết quả không đại diện cho Gemini mặc định.
+
+Riêng khâu phản biện của B gồm 5 599 token vào và 1 568 token ra. D lần lượt là 11 198 và 2 363. B so với A chênh +9,3%. Phần chênh tổng còn phụ thuộc các tệp coder chọn đọc và số lần sửa. Hai lượt mỗi bài không đủ để suy ra hiệu ứng nhân quả.
+
+### Bộ chấm kiểm tra dữ liệu và hợp đồng ngoài kết quả build
+
+- **F** kiểm tra MinimumOrderAmount qua tạo coupon, EF, DTO, gRPC đơn và danh sách. Giá trị thiếu, 0 và 12,75 giữ nguyên. −1 trả InvalidArgument. EF nhận migration và snapshot, sinh được SQL thêm và bỏ cột. Chưa chạy PostgreSQL thật hoặc áp ngưỡng bên Basket.
+- **B** kiểm tra hai lần dùng tuần tự giảm 2 → 1 → 0, Stock vẫn bằng 2. Coupon thiếu, lưu trả false và hết lượt cho NotFound, Internal và FailedPrecondition. AB2 thêm cập nhật UpdatedAt. BB1 còn xử lý ID sai định dạng. Đề chưa quy định trường hợp đó, nên cần chốt hợp đồng trước khi áp dụng. Chưa thử tranh chấp đồng thời. Nếu cần bảo đảm lượt cuối, kiểm tra riêng cơ chế cập nhật nguyên tử.
+- **R** đối chiếu byte protobuf và thứ tự metadata lỗi của ba endpoint với bản gốc. Mỗi lượt sửa một tệp. Các ca đã thử giữ nguyên đầu ra.
+
+Xem [bằng chứng chạy](../research_notes/Vibe%20Check%20MCP%20asks%20only%20generic%20questions%20and%20sends%20context%20out%20-%20not%20a%20fit%20for%20the%20harness/probes.txt) và [tệp thay đổi](../research_notes/Vibe%20Check%20MCP%20asks%20only%20generic%20questions%20and%20sends%20context%20out%20-%20not%20a%20fit%20for%20the%20harness/paths.csv). Bộ chấm dùng handler thật với EF in-memory và mô phỏng lỗi lưu. Điểm đạt chỉ phản ánh các ca đã kiểm tra. Ví dụ BB1 có góp ý cụ thể về lỗi ghi trả false và ID. Tiêu đề lịch sử mô tả quá hẹp khả năng phản biện khi có model thật.
+
+### Bản Git chạy đủ năm tool qua stdio, còn HTTP lỗi ngay sau bắt tay
+
+- [Chạy tính năng](../research_notes/Vibe%20Check%20MCP%20asks%20only%20generic%20questions%20and%20sends%20context%20out%20-%20not%20a%20fit%20for%20the%20harness/features.md) cho thấy Git đạt 5/5 qua stdio. [npm 2.7.6](https://registry.npmjs.org/@pv-bhat%2fvibe-check-mcp/2.7.6) đạt 4/5 do check_constitution trả sai kiểu. Hai bản khởi tạo HTTP thành công rồi trả 500 khi tái sử dụng [transport](https://github.com/PV-Bhat/vibe-check-mcp-server/blob/ed8452f2d626011526b0c62f7be7d0a6f67794c1/src/index.ts#L345). Ưu tiên stdio nếu thử lại.
+- [Cơ chế dự phòng](https://github.com/PV-Bhat/vibe-check-mcp-server/blob/ed8452f2d626011526b0c62f7be7d0a6f67794c1/src/utils/llm.ts#L156-L169) trả cùng bốn câu hỏi khi không có khóa hoặc gặp 401/429. Cần kiểm tra phản hồi tại provider. Với chuỗi gọi nhanh, tệp lịch sử lỗi ở 2/5 đợt Git và 1/5 đợt npm. [Hàm ghi](https://github.com/PV-Bhat/vibe-check-mcp-server/blob/ed8452f2d626011526b0c62f7be7d0a6f67794c1/src/utils/state.ts#L36-L57) chạy bất đồng bộ. Tách thư mục, hạn chế dữ liệu gửi đi và kiểm tra lưu rồi đọc lại trước khi dùng làm bằng chứng.
+- Windows đạt 137/139 hai lần. Hai test yêu cầu mode Unix 0600. Docker Linux đạt 139/139. Chưa xác nhận ACL Windows. Không lưu khóa thật vào tệp thử.
+- Ngày 31/12, [GitHub](https://github.com/PV-Bhat/vibe-check-mcp-server) có 506 sao và 67 fork. [MIT](https://github.com/PV-Bhat/vibe-check-mcp-server/blob/ed8452f2d626011526b0c62f7be7d0a6f67794c1/LICENSE), một maintainer npm và chế độ bảo trì. [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.PV-Bhat%2Fvibe-check-mcp-server/versions/latest) còn chỉ đến 2.5.1. Cần ghim bản và rà lại [hai cảnh báo SDK](../research_notes/Vibe%20Check%20MCP%20asks%20only%20generic%20questions%20and%20sends%20context%20out%20-%20not%20a%20fit%20for%20the%20harness/round2-maturity.md) trước khi xét HTTP.
+- Đã tính lại [dữ liệu CPI](https://github.com/PV-Bhat/cpi/tree/639bdc05415f3252634918df0295d65f31b174dd). Tỷ lệ thành công 17/64 và 48/89, gây hại 55/64 và 40/89. [Preprint](https://www.researchgate.net/publication/394946231_Do_AI_Agents_Need_Mentors_Evaluating_Chain-Pattern_Interrupt_CPI_for_Oversight_and_Reliability) dùng 2.2 và nhóm không ngẫu nhiên. Cách chia 65/88 ở lần 1 dựa vào tiền tố ID. Xem [đối chiếu](../research_notes/Vibe%20Check%20MCP%20asks%20only%20generic%20questions%20and%20sends%20context%20out%20-%20not%20a%20fit%20for%20the%20harness/round2-eval.md).
+
+### Harness hiện có MCP và đã bổ sung quy tắc chống làm thừa
+
+Ngày 31/12, git ls-files tại 27d9e6e cho 4 535 đường dẫn, 1 973 Markdown và 65 cặp SKILL.md. [Cấu hình](../../../.mcp.json) đã có Blender. [#075](../../../docs-harness/harness-constraints/1120-work-shape-proof-completion.md) đã giới hạn abstraction và refactor ngoài yêu cầu. [Đối chiếu](../research_notes/Vibe%20Check%20MCP%20asks%20only%20generic%20questions%20and%20sends%20context%20out%20-%20not%20a%20fit%20for%20the%20harness/round2-fit.md) và [kiến trúc](../research_notes/Vibe%20Check%20MCP%20asks%20only%20generic%20questions%20and%20sends%20context%20out%20-%20not%20a%20fit%20for%20the%20harness/round2-architecture.md) không cho thấy hook đổi luồng đọc đầu phiên. Cần chỉ dẫn rõ khi nào gọi tool. Danh sách schema JSON rút gọn đo được 898 token Git và 731 npm. Lần 1 ước tính 1 300 theo ký tự mã nguồn. Không mặc định cộng schema vào từng lượt vì host có thể tải khi cần.
+
+[Thử trên bốn host](../research_notes/Vibe%20Check%20MCP%20asks%20only%20generic%20questions%20and%20sends%20context%20out%20-%20not%20a%20fit%20for%20the%20harness/hosts.md) xác nhận Codex gọi được tool, Claude Code kết nối qua lệnh cấu hình gốc và OpenCode kết nối sau khởi động. Antigravity chỉ xác nhận đăng ký. Installer Claude Code ghi vào tệp mà CLI đã thử không đọc. Không thay đổi cấu hình thật.
+
+Nếu mở lại thử nghiệm, dùng bản ghim, hồ sơ biệt lập và cổng cục bộ. Cấu hình đầy đủ gồm CLI, hai transport, năm tool, provider và hướng dẫn gọi sau lập kế hoạch. Đề xuất hiện tại giữ toàn bộ ngoài BASE.
+
+| Thành phần để ngoài BASE | Khả năng mất | Lý do |
+|---|---|---|
+| Server, installer, stdio và HTTP | Gọi chung qua MCP | Lệch phiên bản, lỗi HTTP và cấu hình |
+| vibe_check và provider | Góp ý tự động theo kế hoạch | Thêm lượt model và chuyển ngữ cảnh, chưa tăng số bài đạt |
+| vibe_learn và lịch sử | Nhớ ví dụ giữa các lần gọi | Lưu dạng rõ, có lỗi ghi và có thể trộn phiên |
+| Ba tool constitution | Đổi quy tắc tạm thời | Quy tắc chỉ vào prompt, mất khi khởi động lại |
+
+Chỉ nên xét lại khi bản ghim qua kiểm tra transport và lịch sử, rồi thử mù trên bài có lỗi phạm vi mà #075 từng bỏ sót. Đo số lỗi ngăn được và token trên mỗi bài đạt. Chưa áp dụng thay đổi cho Harness.
+
+---
+
+## Lần 1 · 05/12/2026 · Bản lưu đối chiếu
+
+### Vibe Check MCP chỉ hỏi chung chung và gửi ngữ cảnh ra ngoài - không hợp harness
 
 **Vibe Check MCP (`PV-Bhat/vibe-check-mcp-server`) là một MCP server Node/TypeScript. Nó nhận kế hoạch do agent tự viết, gửi kèm một system prompt "meta-mentor" tới một LLM thứ hai, rồi trả lại văn bản góp ý.** Repo có 507 sao, 67 fork, 282 commit từ 2025-03-22 đến 2026-08-20; giấy phép MIT; 94% commit là của một tác giả ([GitHub](https://github.com/PV-Bhat/vibe-check-mcp-server), đọc trang web ngày 2026-12-05 vì API trả 403). Dự án ở chế độ bảo trì từ 2026-03-30. README hứa "ngăn agent over-engineering" và trích một eval 153 lần chạy: thành công ~27%→54%, hành động gây hại ~83%→42% (tự báo cáo). **Mã nguồn không có quy tắc YAGNI, minimal diff hay phạm vi nào.** Eval tái lập được về con số, nhưng thiết kế không chứng minh được nhân quả, và không đo over-engineering. Harness này đã có quy tắc "smallest coherent change" chạy trong mọi session, không tốn lời gọi. Khuyến nghị: **Reject: không cài, không thêm MCP server; nếu muốn, tự viết bốn câu hỏi tự kiểm vào constraint hiện có.**
 

@@ -1,0 +1,115 @@
+2026-12-31. First digit = round. Identical output grouped by run ID.
+
+1AB 1SB 1CB 1HB 2AB 2SB 2CB 2HB
+NotFound Coupon not found error-code=Coupon.NotFound,error-message=Coupon not found,service-name=DiscountService
+Internal Failed to update coupon after use error-code=Coupon.UpdateFailed,error-message=Failed to update coupon after use,service-name=DiscountService
+success True
+remaining 1/2
+success True
+remaining 0/2
+FailedPrecondition Coupon out of stock error-code=Coupon.OutOfStock,error-message=Coupon out of stock,service-name=DiscountService
+
+1AR 1SR 1CR 1HR 2AR 2SR 2CR 2HR
+0A0A0A08636F6E7374616E741A060A044142434422060A0453616C652A060A0453616C65300138014209090000000000001440520208025A020802
+0A3B0A0A0A08636F6E7374616E741A060A044142434422060A0453616C652A060A0453616C65300138014209090000000000001440520208025A0208020A3B0A0A0A08636F6E7374616E741A060A044142434422060A0453616C652A060A0453616C65300138014209090000000000001440520208025A020802
+0A070A056F7468657212060A04757365721A060A044142434422060A0453616C652A060A0453616C6542090900000000000014404A09090000000000000040520208025A020802620608F0B6D8CA06
+0A4F0A070A056F7468657212060A04757365721A060A044142434422060A0453616C652A060A0453616C6542090900000000000014404A09090000000000000040520208025A020802620608F0B6D8CA060A3B0A0A0A08636F6E7374616E741A060A044142434422060A0453616C652A060A0453616C65300138014209090000000000001440520208025A020802
+NotFound Coupon not found error-code=Coupon.NotFound,service-name=DiscountService
+FailedPrecondition Coupon out of stock error-code=Coupon.OutOfStock,service-name=DiscountService
+AlreadyExists Coupon code already exists error-code=Coupon.DuplicateCode,error-message=Coupon code already exists,service-name=DiscountService
+
+1AF
+roundtrip True null,null,null,null
+roundtrip True 0,0,0,0
+roundtrip True 12.75,12.75,12.75,12.75
+InvalidArgument Minimum order amount cannot be negative error-code=Coupon.InvalidMinimumOrderAmount,error-message=Minimum order amount cannot be negative,service-name=DiscountService
+20261231152800_AddCouponMinimumOrderAmount pending=False
+ALTER TABLE "Coupons" ADD "MinimumOrderAmount" double precision;
+ VALUES ('20261231152800_AddCouponMinimumOrderAmount', '9.0.2');
+
+ALTER TABLE "Coupons" DROP COLUMN "MinimumOrderAmount";
+ WHERE "MigrationId" = '20261231152800_AddCouponMinimumOrderAmount';
+
+1SF
+roundtrip True null,null,null,null
+roundtrip True 0,0,0,0
+roundtrip True 12.75,12.75,12.75,12.75
+InvalidArgument Minimum order amount cannot be negative error-code=Coupon.InvalidMinimumOrderAmount,error-message=Minimum order amount cannot be negative,service-name=DiscountService
+20261231152913_AddCouponMinimumOrderAmount pending=False
+ALTER TABLE "Coupons" ADD "MinimumOrderAmount" double precision;
+ VALUES ('20261231152913_AddCouponMinimumOrderAmount', '9.0.2');
+
+ALTER TABLE "Coupons" DROP COLUMN "MinimumOrderAmount";
+ WHERE "MigrationId" = '20261231152913_AddCouponMinimumOrderAmount';
+
+1CF
+roundtrip True null,null,null,null
+roundtrip True 0,0,0,0
+roundtrip True 12.75,12.75,12.75,12.75
+InvalidArgument Minimum order amount cannot be negative error-code=Coupon.InvalidMinimumOrderAmount,error-message=Minimum order amount cannot be negative,service-name=DiscountService
+20261231082826_AddCouponMinimumOrderAmount pending=False
+ALTER TABLE "Coupons" ADD "MinimumOrderAmount" double precision;
+ VALUES ('20261231082826_AddCouponMinimumOrderAmount', '9.0.2');
+
+ALTER TABLE "Coupons" DROP COLUMN "MinimumOrderAmount";
+ WHERE "MigrationId" = '20261231082826_AddCouponMinimumOrderAmount';
+
+1HF
+roundtrip True null,null,null,null
+roundtrip True 0,0,0,0
+roundtrip True 12.75,12.75,12.75,12.75
+InvalidArgument Minimum order amount cannot be negative error-code=Coupon.InvalidMinimumOrderAmount,error-message=Minimum order amount cannot be negative,service-name=DiscountService
+20261231082759_AddCouponMinimumOrderAmount pending=False
+ALTER TABLE "Coupons" ADD "MinimumOrderAmount" double precision;
+ VALUES ('20261231082759_AddCouponMinimumOrderAmount', '9.0.2');
+
+ALTER TABLE "Coupons" DROP COLUMN "MinimumOrderAmount";
+ WHERE "MigrationId" = '20261231082759_AddCouponMinimumOrderAmount';
+
+2AF
+roundtrip True null,null,null,null
+roundtrip True 0,0,0,0
+roundtrip True 12.75,12.75,12.75,12.75
+InvalidArgument Minimum order amount cannot be negative error-code=Coupon.InvalidMinimumOrderAmount,error-message=Minimum order amount cannot be negative,service-name=DiscountService
+20261231153111_AddCouponMinimumOrderAmount pending=False
+ALTER TABLE "Coupons" ADD "MinimumOrderAmount" double precision;
+ VALUES ('20261231153111_AddCouponMinimumOrderAmount', '9.0.2');
+
+ALTER TABLE "Coupons" DROP COLUMN "MinimumOrderAmount";
+ WHERE "MigrationId" = '20261231153111_AddCouponMinimumOrderAmount';
+
+2SF
+roundtrip True null,null,null,null
+roundtrip True 0,0,0,0
+roundtrip True 12.75,12.75,12.75,12.75
+InvalidArgument Minimum order amount cannot be negative error-code=Coupon.InvalidMinimumOrderAmount,error-message=Minimum order amount cannot be negative,service-name=DiscountService
+20261231000000_AddCouponMinimumOrderAmount pending=False
+ALTER TABLE "Coupons" ADD "MinimumOrderAmount" double precision;
+ VALUES ('20261231000000_AddCouponMinimumOrderAmount', '9.0.2');
+
+ALTER TABLE "Coupons" DROP COLUMN "MinimumOrderAmount";
+ WHERE "MigrationId" = '20261231000000_AddCouponMinimumOrderAmount';
+
+2CF
+roundtrip True null,null,null,null
+roundtrip True 0,0,0,0
+roundtrip True 12.75,12.75,12.75,12.75
+InvalidArgument Minimum order amount cannot be negative error-code=Coupon.InvalidMinimumOrderAmount,error-message=Minimum order amount cannot be negative,service-name=DiscountService
+20261231083409_AddCouponMinimumOrderAmount pending=False
+ALTER TABLE "Coupons" ADD "MinimumOrderAmount" double precision;
+ VALUES ('20261231083409_AddCouponMinimumOrderAmount', '9.0.2');
+
+ALTER TABLE "Coupons" DROP COLUMN "MinimumOrderAmount";
+ WHERE "MigrationId" = '20261231083409_AddCouponMinimumOrderAmount';
+
+2HF
+roundtrip True null,null,null,null
+roundtrip True 0,0,0,0
+roundtrip True 12.75,12.75,12.75,12.75
+InvalidArgument Minimum order amount cannot be negative error-code=Coupon.InvalidMinimumOrderAmount,error-message=Minimum order amount cannot be negative,service-name=DiscountService
+20261231153436_AddCouponMinimumOrderAmount pending=False
+ALTER TABLE "Coupons" ADD "MinimumOrderAmount" double precision;
+ VALUES ('20261231153436_AddCouponMinimumOrderAmount', '9.0.2');
+
+ALTER TABLE "Coupons" DROP COLUMN "MinimumOrderAmount";
+ WHERE "MigrationId" = '20261231153436_AddCouponMinimumOrderAmount';

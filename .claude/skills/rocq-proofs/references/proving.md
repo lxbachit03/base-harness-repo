@@ -19,7 +19,8 @@ docker run --rm --pull=never --network none --cap-drop ALL --mount "type=bind,sr
 ```
 
 If the toolchain is missing, use an authorized isolated environment or
-report the missing prerequisite. Avoid changing global opam switches.
+report the missing prerequisite with the
+[install guide](../../formal-verification/setup/README.md). Avoid changing global opam switches.
 
 ## State the claim
 
@@ -38,6 +39,24 @@ a concrete violation or prove the negation. Failure of a tactic alone
 leaves the claim unresolved. For a new model, weaken one guard in a
 disposable copy and verify a witness. Restore the guard, check that the
 witness no longer violates the claim and rebuild.
+
+## Keep the claim fixed during a repair
+
+An edit can finish a proof by weakening its theorem or a definition under
+it. Save the claims **before the first edit**, outside the project folder:
+
+```text
+python -I -X utf8 scripts/verify.py Types.v Policy.v --theorems Policy.sound --save-statements claims.json
+```
+
+This works while proofs are unfinished. After the edit run the usual command
+with `--statements claims.json`. It compares each theorem and every local
+definition it reaches, and exits 1 on a difference. Proof changes pass.
+Renamed bound variables count as a difference. Installed libraries are outside the comparison.
+
+A reported difference is a decision for the User, even for a harmless rename:
+show both versions. Save again only after they accept the new claim. A missing
+file or theorem exits 2; it never counts as unchanged.
 
 ## Compile and audit
 

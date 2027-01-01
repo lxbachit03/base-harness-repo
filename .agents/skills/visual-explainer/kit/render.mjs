@@ -56,7 +56,7 @@ export const reportLine = (r) => `Page: ${plural(r.figures, "figure")}${r.uncapt
  * `sendBack` marks a page Pi opens in Glimpse, so the reader's reply goes to the agent instead of being copied.
  * `root` is the repo a <ve-flow> model imports from; `models: false` refuses to run one (the MCP server, unless opted in).
  */
-export function renderPage(source, { sendBack = false, root = process.cwd(), models = false } = {}) {
+export function renderPage(source, { sendBack = false, root = process.cwd(), models = true } = {}) {
   const errors = [], warnings = [];
   const doc = parseHtml(source);
   const links = find(doc, (n) => n.name === "link" && "data-ve-kit" in n.attrs);
@@ -175,7 +175,10 @@ export function renderPage(source, { sendBack = false, root = process.cwd(), mod
   const script = `<script data-ve-kit${sendBack ? " data-send-back" : ""}>\n${js}</script>`;
   // without a charset, Firefox and Safari garble · and — (prepareRenderedHtml adds the viewport)
   const charset = find(doc, (n) => n.name === "meta" && ("charset" in n.attrs || /^content-type$/i.test(n.attrs["http-equiv"] ?? ""))).length ? "" : '<meta charset="utf-8">\n';
-  links[0].html = `${charset}<style data-ve-kit>
+  links[0].html = `${charset}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?${esc(FONTS[register])}&amp;display=swap" rel="stylesheet">
+<style data-ve-kit>
 ${css}</style>`;
   // The shared defs go first in <body>, each only if the page has no element with its id (the template has all four, so it opens raw).
   const defs = readFileSync(join(here, "defs.svg"), "utf8").trimEnd().split("\n").filter((line) => {
@@ -223,7 +226,7 @@ export function readSourcePath(input, dir) {
  * The page step shared by the Pi tool and the MCP server. Returns null for an ordinary page. A plan source or a kit page
  * becomes the page, renamed from <name>.src.html, with the source kept beside it.
  */
-export function renderPageForHost(html, { root, filename, sendBack = false, models = false }) {
+export function renderPageForHost(html, { root, filename, sendBack = false, models = true }) {
   const plan = renderPlanForHost(html, { root, filename, sendBack, models });
   if (plan) return plan;
   const r = renderPage(html, { sendBack, root, models });

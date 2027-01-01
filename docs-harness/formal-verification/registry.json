@@ -21,7 +21,107 @@
             "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/EpochRegrant.cfg",
             ".agents/skills/tla-workflows/scripts/tlc.py"
           ],
-          "record": "harness-improvements/1214-permission-epoch-alignment.md"
+          "record": "harness-improvements/1214-permission-epoch-alignment.md",
+          "controls": {
+            "grant-past-limit": {
+              "file": ".agents/skills/tla-workflows/assets/WorkerAuthority.tla",
+              "find": "generation < MaxGrants",
+              "replace": "generation <= MaxGrants",
+              "expect": "Invariant TypeOK is violated",
+              "with": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg"
+            },
+            "grant-outside-work": {
+              "file": ".agents/skills/tla-workflows/assets/WorkerAuthority.tla",
+              "find": "/\\ task = \"work\" /\\ generation < MaxGrants",
+              "replace": "/\\ generation < MaxGrants",
+              "expect": "Invariant GrantNeedsWork is violated",
+              "with": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg"
+            },
+            "no-gate": {
+              "file": ".agents/skills/tla-workflows/assets/WorkerAuthority.tla",
+              "find": "[] OTHER              -> Fresh(j)",
+              "replace": "[] OTHER              -> TRUE",
+              "expect": "Invariant ReadOnlyPreserved is violated",
+              "with": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg"
+            },
+            "gate-open-after-close": {
+              "file": ".agents/skills/tla-workflows/assets/WorkerAuthority.tla",
+              "find": "[] OTHER              -> Fresh(j)",
+              "replace": "[] OTHER              -> task = \"closed\" \\/ Fresh(j)",
+              "expect": "Invariant NoEffectAfterClose is violated",
+              "with": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg"
+            },
+            "gate-open-to-unissued": {
+              "file": ".agents/skills/tla-workflows/assets/WorkerAuthority.tla",
+              "find": "[] OTHER              -> Fresh(j)",
+              "replace": "[] OTHER              -> (task = \"work\" /\\ j.epoch = 0) \\/ Fresh(j)",
+              "expect": "Invariant OrderNeedsGrant is violated",
+              "with": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg"
+            },
+            "gate-trusts-dispatch": {
+              "file": ".agents/skills/tla-workflows/assets/WorkerAuthority.tla",
+              "find": "[] OTHER              -> Fresh(j)",
+              "replace": "[] OTHER              -> (task = \"work\" /\\ scope = None /\\ j.epoch > 0) \\/ Fresh(j)",
+              "expect": "Invariant NoEffectAfterRevoke is violated",
+              "with": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg"
+            },
+            "gate-ignores-target": {
+              "file": ".agents/skills/tla-workflows/assets/WorkerAuthority.tla",
+              "find": "[] OTHER              -> Fresh(j)",
+              "replace": "[] OTHER              -> (task = \"work\" /\\ scope # None /\\ scope # j.target /\\ j.epoch > 0) \\/ Fresh(j)",
+              "expect": "Invariant TargetMatches is violated",
+              "with": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg"
+            },
+            "gate-ignores-epoch": {
+              "file": ".agents/skills/tla-workflows/assets/WorkerAuthority.tla",
+              "find": "[] OTHER              -> Fresh(j)",
+              "replace": "[] OTHER              -> Matched(j)",
+              "expect": "Invariant RegrantNeedsNewOrder is violated",
+              "with": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg"
+            },
+            "worker-issues-order": {
+              "file": ".agents/skills/tla-workflows/assets/WorkerAuthority.tla",
+              "find": "(Mode = \"workerIssues\" /\\ by # w)",
+              "replace": "by # w",
+              "expect": "Invariant OnlyCoordinatorIssues is violated",
+              "with": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg"
+            },
+            "issue-ignores-pending": {
+              "file": ".agents/skills/tla-workflows/assets/WorkerAuthority.tla",
+              "find": "/\\ ~Pending(w, generation)",
+              "replace": "/\\ TRUE",
+              "expect": "Invariant IssueMatchesHistory is violated",
+              "with": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg"
+            },
+            "reaches-new-order-executed": {
+              "file": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg",
+              "find": "  TypeOK\n",
+              "replace": "  TypeOK\n  NeverExecutesNew\n",
+              "expect": "Invariant NeverExecutesNew is violated",
+              "with": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg"
+            },
+            "reaches-old-order-blocked": {
+              "file": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg",
+              "find": "  TypeOK\n",
+              "replace": "  TypeOK\n  NeverBlocksOld\n",
+              "expect": "Invariant NeverBlocksOld is violated",
+              "with": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg"
+            },
+            "reaches-both-pending": {
+              "file": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg",
+              "find": "  TypeOK\n",
+              "replace": "  TypeOK\n  NeverOverlaps\n",
+              "expect": "Invariant NeverOverlaps is violated",
+              "with": ".agents/skills/tla-workflows/assets/WorkerAuthority.cfg"
+            },
+            "regrant-replay-differs": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/EpochRegrant.tla",
+              "find": "jobs = {A} /\\ live = {})",
+              "replace": "jobs = {} /\\ live = {})",
+              "expect": "Invariant MatchesLedger is violated",
+              "with": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/EpochRegrant.cfg"
+            }
+          }
         },
         "z3": {
           "skill": "z3-constraints",
@@ -30,7 +130,27 @@
             "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/epoch-guards.json",
             ".agents/skills/z3-constraints/scripts/check.py"
           ],
-          "record": "harness-improvements/1214-permission-epoch-alignment.md"
+          "record": "harness-improvements/1214-permission-epoch-alignment.md",
+          "controls": {
+            "issue-despite-pending": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/epoch-guards.json",
+              "find": "[\"active\", \"!current_pending\"]",
+              "replace": "[\"active\"]",
+              "expect": "\"status\": \"conflict\""
+            },
+            "submit-twice": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/epoch-guards.json",
+              "find": "\"claim_matches\", \"unanswered\"]",
+              "replace": "\"claim_matches\"]",
+              "expect": "\"status\": \"conflict\""
+            },
+            "stale-order-undecided": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/epoch-guards.json",
+              "find": "[\"!stored_current\"]",
+              "replace": "[\"!stored_current\", \"!claim_matches\"]",
+              "expect": "\"status\": \"gap\""
+            }
+          }
         },
         "lean": {
           "skill": "lean-proofs",
@@ -39,7 +159,39 @@
             "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/PermissionEpoch.lean",
             ".agents/skills/lean-proofs/scripts/audit.py"
           ],
-          "record": "harness-improvements/1214-permission-epoch-alignment.md"
+          "record": "harness-improvements/1214-permission-epoch-alignment.md",
+          "controls": {
+            "grant-keeps-epoch": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/PermissionEpoch.lean",
+              "find": "epoch := a.epoch + 1",
+              "replace": "epoch := a.epoch",
+              "expect": "error: unsolved goals"
+            },
+            "stored-epoch-ignored": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/PermissionEpoch.lean",
+              "find": "          o.epoch = a.epoch ∧ r.epoch",
+              "replace": "          r.epoch",
+              "expect": "error: unsolved goals"
+            },
+            "submit-twice": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/PermissionEpoch.lean",
+              "find": "o.target = a.target ∧\n          o.submitted = false",
+              "replace": "o.target = a.target",
+              "expect": "error: unsolved goals"
+            },
+            "any-worker-submits": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/PermissionEpoch.lean",
+              "find": "          r.worker = o.worker ∧\n",
+              "replace": "",
+              "expect": "error: unsolved goals"
+            },
+            "answered-order-blocks": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/PermissionEpoch.lean",
+              "find": "o.epoch = a.epoch ∧ o.submitted = false)",
+              "replace": "o.epoch = a.epoch)",
+              "expect": "error: unsolved goals"
+            }
+          }
         },
         "rocq": {
           "skill": "rocq-proofs",
@@ -51,7 +203,39 @@
             "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/Proofs.v",
             ".agents/skills/rocq-proofs/scripts/verify.py"
           ],
-          "record": "harness-improvements/1214-permission-epoch-alignment.md"
+          "record": "harness-improvements/1214-permission-epoch-alignment.md",
+          "controls": {
+            "any-worker-submits": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/Implementation.v",
+              "find": "Nat.eqb (worker q) (owner o) &&\n",
+              "replace": "true &&\n",
+              "expect": "congruence failed"
+            },
+            "id-reused": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/Implementation.v",
+              "find": " &&\n     negb (existsb (Nat.eqb k) (map key l))",
+              "replace": "",
+              "expect": "congruence failed"
+            },
+            "every-order-written": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/Implementation.v",
+              "find": "if Nat.eqb (key o) k then finish o value else o",
+              "replace": "finish o value",
+              "expect": "Cannot solve this goal"
+            },
+            "grant-keeps-epoch": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/Implementation.v",
+              "find": "(S (epoch a))",
+              "replace": "(epoch a)",
+              "expect": "Found no subterm matching"
+            },
+            "specification-drops-epoch": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/rocq-pilot/Specification.v",
+              "find": "stamp o = epoch a /\\ version q",
+              "replace": "version q",
+              "expect": "congruence failed"
+            }
+          }
         },
         "replay": {
           "skill": "formal-verification",
@@ -70,7 +254,21 @@
             "lean",
             "rocq"
           ],
-          "record": "harness-improvements/1214-formal-verification.md"
+          "record": "harness-improvements/1214-formal-verification.md",
+          "controls": {
+            "lean-ignores-claimed-epoch": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/PermissionEpoch.lean",
+              "find": "r.epoch = o.epoch ∧\n",
+              "replace": "True ∧\n",
+              "expect": "ValueError: ("
+            },
+            "z3-allows-duplicate-issue": {
+              "file": "R&D/formal-methods-skills-research/research_notes/Formal methods skills need a Harness pilot before adoption/epoch-guards.json",
+              "find": "[\"active\", \"!current_pending\"]},\n      \"deny\": {\n        \"no_active_grant\": [\"!active\"],\n        \"pending_duplicate\": [\"current_pending\"]\n      }",
+              "replace": "[\"active\"]},\n      \"deny\": {\n        \"no_active_grant\": [\"!active\"]\n      }",
+              "expect": "ValueError: ("
+            }
+          }
         }
       }
     },
@@ -91,7 +289,27 @@
             ".agents/skills/z3-constraints/scripts/check.py",
             ".agents/skills/z3-constraints/references/checking.md"
           ],
-          "record": "harness-improvements/1214-z3-constraints.md"
+          "record": "harness-improvements/1214-z3-constraints.md",
+          "controls": {
+            "tests-after-task-end": {
+              "file": ".agents/skills/z3-constraints/assets/permissions.json",
+              "find": "[\"live\", \"test_grant\"]",
+              "replace": "[\"test_grant\"]",
+              "expect": "\"status\": \"conflict\""
+            },
+            "edit-during-review": {
+              "file": ".agents/skills/z3-constraints/assets/permissions.json",
+              "find": "[\"live\", \"implement\"]",
+              "replace": "[\"live\"]",
+              "expect": "\"status\": \"conflict\""
+            },
+            "worker-spawns-worker": {
+              "file": ".agents/skills/z3-constraints/assets/permissions.json",
+              "find": "[\"live\", \"delegation_grant\", \"!worker\"]",
+              "replace": "[\"live\", \"delegation_grant\"]",
+              "expect": "\"status\": \"conflict\""
+            }
+          }
         }
       }
     }

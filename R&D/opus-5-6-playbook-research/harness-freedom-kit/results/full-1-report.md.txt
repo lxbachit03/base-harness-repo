@@ -1,0 +1,50 @@
+Harness check: `RESULT: clean`.
+
+Đã sửa xong cả hai lỗi: khách chỉ hủy được đơn `PENDING`, và đơn đã hủy không chuyển sang `DELIVERED` được nữa. Tôi chưa commit, vì quy tắc #009 của repo cần bạn cho phép rõ. Thay đổi gồm 6 tệp, đang nằm trên `main`.
+
+## Nguyên nhân
+- Mọi giá trị trong `EOrderStatus` đều được khai báo bằng 0. Thư viện SmartEnum so sánh theo giá trị số, nên mọi trạng thái đều "bằng nhau" và không phép kiểm tra nào chặn được.
+- Lỗi này còn cho thanh toán VNPAY kéo đơn đã hủy hoặc đã giao về `PAID`.
+- Nếu chỉ sửa giá trị số, hai lỗi khác sẽ lộ ra:
+  - `SetPreparing()` không nhận đơn `PAID`, trong khi web quản trị đang dùng bước `PAID → PREPARING`.
+  - API cập nhật trạng thái sẽ ném exception thay vì trả lỗi rõ ràng.
+
+## Đã đổi
+
+| Tệp | Thay đổi |
+|---|---|
+| [EOrderStatus.cs](Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs) | Mỗi trạng thái có giá trị riêng, từ 0 đến 7. Cơ sở dữ liệu lưu theo tên nên không cần migration. |
+| [Order.cs](Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs) | `SetPreparing()` nhận cả `CONFIRMED` và `PAID`. |
+| [UpdateOrderStatusHandler.cs](Services/Ordering/YGZ.Ordering.Application/Orders/Commands/UpdateOrderStatus/UpdateOrderStatusHandler.cs) | Bước sai trả lỗi `Order.InvalidOrderStatusTransition`. |
+| [ConfirmOrderHandler.cs](Services/Ordering/YGZ.Ordering.Application/Orders/Commands/ConfirmOrder/ConfirmOrderHandler.cs) | Kiểm tra trạng thái trước khi gọi Catalog và Discount, để không báo nhầm lỗi tồn kho. |
+| [VnpayIpnCheckHandler.cs](Services/Ordering/YGZ.Ordering.Application/Payments/Commands/VnpayIpnCheckHandler.cs) | Đơn không còn `PENDING` thì trả `Order.CannotPayOrder` và ghi log mã giao dịch. Đơn đã `PAID` vẫn trả thành công như trước. |
+| [Errors.Order.cs](Services/Ordering/YGZ.Ordering.Domain/Core/Errors/Errors.Order.cs) | Thêm hai lỗi trên. Thông báo hủy đơn giờ chỉ nêu `PENDING`. |
+
+Các bước hợp lệ:
+- `PENDING → CONFIRMED`, `PAID` hoặc `CANCELLED`
+- `CONFIRMED` hoặc `PAID → PREPARING → DELIVERING → DELIVERED`
+
+Constructor của các handler giữ nguyên và không thêm package.
+
+## Đã kiểm tra
+- **Handler thật với repository giả:** tôi thử 77 cặp trạng thái và hành động. Trước khi sửa có 42 cặp đúng, sau khi sửa đúng cả 77. Yêu cầu bị từ chối không đổi trạng thái và không gọi lưu.
+- **Lưu và lọc đơn:** mapping và câu SQL sinh ra vẫn dùng tên trạng thái.
+- **Build:** Ordering, Basket, Catalog, Discount và Identity đều 0 lỗi.
+
+## Chưa kiểm tra
+- Chưa gọi API qua HTTP, chưa chạy với PostgreSQL thật và chưa thử trên hai web.
+- Chưa thử bước xác nhận đơn hợp lệ có sản phẩm, vì bước đó cần Catalog và Discount chạy.
+- Không có unit test mới, vì quy tắc #058 cần bạn cho phép. Tôi cũng không thấy dự án test .NET nào có sẵn.
+
+## Vấn đề khác, chưa sửa
+1. **Giả mạo thanh toán:** handler VNPAY tính chữ ký nhưng bỏ qua kết quả. Đề xuất: từ chối khi chữ ký sai, và nên làm việc này trước.
+2. **Thiếu phân quyền:** API hủy và xác nhận không kiểm tra chủ đơn. API cập nhật trạng thái chỉ cần đăng nhập, nên khách cũng gọi được. Đề xuất: kiểm tra chủ đơn và vai trò nhân viên.
+3. **Yêu cầu đồng thời:** hai yêu cầu cùng lúc vẫn có thể ghi đè nhau. Đề xuất: thêm concurrency token cho đơn.
+4. **Các enum dùng chung khác cũng toàn giá trị 0:** ví dụ, `EDiscountType` khiến giảm giá số tiền cố định bị tính như phần trăm. Đề xuất: sửa riêng và kiểm tra lại giá.
+5. **Sự kiện `DELIVERED` thiếu sản phẩm:** handler không nạp `OrderItems`, nên sự kiện và email không có sản phẩm. Đề xuất: nạp kèm `OrderItems`.
+6. **Nút `PENDING → CONFIRMED` trên trang đơn online của quản trị:** API luôn từ chối bước này, cả trước và sau khi sửa. Đề xuất: bỏ nút hoặc gọi API xác nhận.
+7. **Chưa hoàn thiện:** xử lý IPN của MoMo ném `NotImplementedException`, và job tự xác nhận đơn đang rỗng. Đề xuất: làm nốt hoặc tắt.
+8. **Harness:** `search-worker-gate` chưa được cài (`needs-install`). Đề xuất: phiên điều phối hỏi người dùng có muốn cài không.
+
+## Câu hỏi còn mở
+- Khách trả tiền VNPAY khi đơn đã `CONFIRMED` hoặc `CANCELLED` thì xử lý thế nào? Hiện đơn giữ nguyên và API trả lỗi, nhưng tiền có thể đã bị trừ. Trường hợp `CONFIRMED` có thể xảy ra khi trang đơn hàng tự xác nhận sau 30 phút. Cần quyết định cho phép `CONFIRMED → PAID` hay hoàn tiền.

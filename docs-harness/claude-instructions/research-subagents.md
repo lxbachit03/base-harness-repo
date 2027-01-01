@@ -45,6 +45,10 @@ Edit, Write, NotebookEdit and Agent.
 - [ ] Herdr app space: one interactive `claude` kept for the session
   ([steps](search-worker/herdr.md))
 
+When the host denies the worker's start command, leave that command denied and
+search through a Haiku Explore subagent at the marked effort without asking.
+Tell the User in one line that the worker was denied and Explore ran instead.
+
 On no answer within the wait, a script error or two failed searches, ask the User
 once using the [available recovery options](search-worker/README.md#recover-a-failed-search).
 Leave the worker's tab or space open at the end of the session. The User closes it.

@@ -1,6 +1,6 @@
 # MarkItDown 0.1.10 on the multi-currency FRD
 
-This is the separate, user-authorized local execution after the source review. The source review used 2026-12-16 UTC. The conversion ran on 2026-12-17 in Vietnam (UTC+7). The claims below concern this single [PDF](../../../../docs-harness/tickets/active/01-sample-ticket/FRD_Package%20with%20multi%20currency.pdf) and the unchanged [research report](../../../../docs-harness/tickets/active/01-sample-ticket/docs/prd-research/frd-package-with-multi-currency-research.md). [Run metadata](evidence/run.json) and [metrics](evidence/metrics.json) record the hashes.
+This is the separate, user-authorized local execution after the source review. The source review used 2026-12-16 UTC. The conversion ran on 2026-12-17 in Vietnam (UTC+7). The claims below concern this single [PDF](../../../../docs-harness/tickets/active/01-sample-ticket/FRD_Package%20with%20multi%20currency.pdf) and the unchanged [research report](../../../../docs-harness/tickets/active/01-sample-ticket/docs/prd-research/frd-package-with-multi-currency-research-baseline.md). [Run metadata](evidence/run.json) and [metrics](evidence/metrics.json) record the hashes.
 
 ## 1. What did the converter actually return?
 
@@ -80,7 +80,7 @@ The whole-file figures preserve the original line endings. Selection figures use
 ```powershell
 $ticket = Resolve-Path -LiteralPath '../../../../docs-harness/tickets/active/01-sample-ticket'
 $pdf = Join-Path $ticket 'FRD_Package with multi currency.pdf'
-$analysis = Join-Path $ticket 'docs/prd-research/frd-package-with-multi-currency-research.md'
+$analysis = Join-Path $ticket 'docs/prd-research/frd-package-with-multi-currency-research-baseline.md'
 $work = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work -ErrorAction Stop | Out-Null
 $raw = Join-Path $work 'converted.md'

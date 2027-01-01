@@ -1,3 +1,61 @@
+# Agent Desktop token cost on Windows
+
+2026-12-30, Asia/Bangkok. [Trial](trial.md) with [1.4.1](https://github.com/vercel-labs/agent-desktop/releases/tag/v1.4.1). All measurements in the update use this date. The preserved December 6 analysis below used a character heuristic. It is not the basis for these results.
+
+## 1. How much text does the CLI return?
+
+### Takeaway
+On Calculator, targeted observations reduced median raw response size by 92.42%. This measures text available to a caller, not billable tokens or total agent usage.
+
+### Cited Findings
+- [18 measurements](measurements.csv). PowerShell stored each stdout JSON line in memory without its line terminator. Python [tiktoken 0.14.0](https://pypi.org/project/tiktoken/0.14.0/) counted each string independently with `len(tiktoken.get_encoding("o200k_base").encode_ordinary(s))`. No character ratio, images or tokenizer assumption about the selected model. No raw snapshots persisted in the report.
+- In one English Calculator window, repeat 7+5, 9×4 and 8−3 in order three times per block. Press Clear, digit, operator, digit, Equals. Before each click use a new `snapshot --window-id ID -i --compact` or `find --window-id ID --name KEY` and require one exact name locally. Read again with snapshot or find by "Display is". Compare the full display to the expected answer. The clock starts before the first observation and ends after reading the display. Tokenization follows.
+- Six reads and five click responses per row. Medians and ranges from [CSV](measurements.csv) below. `read_tokens` covers all six reads. `command_tokens` counts separate canonical CLI strings with quoted refs, excluding script, host framing and prompts. `display_tokens` only counts the final label. For find, `audit_tokens` counts five lines of key, ref, truncated, delivery and retry plus window ID, final display and truncated, pipe delimited. Empty means unavailable.
+
+| Block | Verified | Total reads | Total clicks | Total raw | Median raw (range) | Median ms | Median command tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| snapshot | 9/9 | 167625 | 5940 | 173565 | 19325 (17980–20574) | 5089 | 188 |
+| find | 9/9 | 9133 | 6137 | 15270 | 1464 (1424–2320) | 4959 | 196 |
+
+- The find audit median was 135 tokens (129–145). The final label alone was 4 tokens in both blocks. Neither represents a full decision trace. The comparison is `100 × (1 − 1464 / 19325)`. Snapshots produced 96.58% of the first block's raw tokens.
+
+### Inferences
+- Use a snapshot for discovery and recovery. Use find when the name is known and unique. Return an audit with ambiguity, truncation and action disposition. On an error retain the full diagnostic and stop on refusal.
+- The display alone loses targeting, failure and retry evidence. Sending just those four tokens would be a poor general policy.
+
+### Gaps
+- Blocks were sequential and Calculator history grew. The two arms were not randomized. Matching by substring may return extra history, especially for number names. No speed or savings claim for another app, locale or invoice.
+
+## 2. What did setup and one actual agent cost?
+
+### Takeaway
+A single Codex run used 176,560 total tokens including cached input. It had a different interaction strategy from either scripted block. Do not add the totals together.
+
+### Cited Findings
+- Local Codex `token_count.info.total_token_usage` for a dedicated `gpt-6.3-astra` worker at host-recorded `max` effort, 2026-12-30. The boundary starts at the last counter before AD_START and ends after its final answer. Includes release and skill checks, status, opening Calculator, local parsing, 7+5, fresh verification and answer. Earlier startup calls and research excluded. Their existing context can still be replayed. Counter source is private. Only aggregates are reproduced here.
+
+| Counter | Before | After | Delta |
+| --- | ---: | ---: | ---: |
+| Input | 71249 | 246845 | 175596 |
+| Cached subset | 65658 | 235091 | 169433 |
+| Output | 276 | 1240 | 964 |
+| Total | 71525 | 248085 | 176560 |
+
+- Uncached input = 6,163. Cached input is already in input. The difference between total and cached input is 7,127, not a price or billing unit.
+- [Trial](trial.md) setup probes, same tokenizer, raw JSON then decoded `data.content`. Local 1.3.1 desktop 2595/2350, platform 2363/2145. Scratch 1.4.1 desktop 5220/4821, platform 3108/2923. Content totals 4495 versus 7744. JSON totals 4958 versus 8328. Compare one representation at a time.
+- [MCP](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/README.md) stdio responses without newline, request IDs 1 to 4. Initialize 338, tools/list 9477 (75 tools, compact tools array alone 9420), version 139, status 374. A protocol response may include information the host never places in context.
+
+### Inferences
+- Measure the host separately. A lazy tool registry, cache behavior or a local filter can drastically change how much text the model sees.
+
+### Gaps
+- One worker only. No paired model-level A/B, direct pricing, model-specific tokenizer comparison or new Claude or Antigravity usage counter. The [prior Claude pilot](pilot-code-mode-cli.md) used different versions and context.
+
+---
+
+## Historical note retained from 2026-12-06
+
+
 # agent-desktop (vercel-labs/agent-desktop): token cost compared with Claude's own tools
 
 Read 2026-12-06. Version read: `v1.4.0` (`43d839c`). Sources: target source and docs examples (counted with scratch scripts), Anthropic docs (raw pages), and the Harness's own measured browser study. **Tokens ≈ chars / 4** wherever this note converts characters; that ratio is a rule of thumb, not a tokenizer count. Every figure carries one type: **measured** (someone ran it and counted), **counted** (characters counted from source or docs, then ÷4), **estimate** (derived by this study), **docs** (Anthropic's published figure), **self-reported** (the vendor's own claim).

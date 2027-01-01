@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Add the lesson-path skill: a systems-thinking learning path for beginners, built from one source
 CREATED: 2026-11-28
-STATUS: active
+STATUS: completed
 REFERENCES:
 - .agents/skills/lesson-path/SKILL.md
 - .agents/skills/lesson-path/references/lesson-design.md
@@ -99,6 +99,16 @@ artifact was republished from the built example page.
 - One more always-loaded description. Mitigation: short description, distinct triggers.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep; STATUS completed. The User said that `lesson-path` is still in use
+and asked to close this record without the pending replay.
+
+Basis: the User's decision, not a replay result.
+
+Limits: the eval `small-folder-path`, Level 1 grading and plan generation on the published page
+were never run. Reopen this work with a new record if use shows a defect.
+
+Earlier decision (2026-11-28), superseded:
 
 Pending fresh rerun. Keep. Next case: eval `small-folder-path` in a fresh session,
 owner the User's choice (cost first).

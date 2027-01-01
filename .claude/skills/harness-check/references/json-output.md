@@ -37,7 +37,7 @@ check as a pass.
 | `--next-id KIND --slug NAME` | `next_id` includes id, created and candidate paths. A suggestion reserves nothing. |
 | `--ticket PATH` and full checks | `tickets` carries identity and state. `dod` gives open IDs by priority, defaulted IDs and `locations` for item headings. Consult the rows for missing or invalid files. |
 | `--prd PATH` | `prd` lists counts and DoD availability per workspace. |
-| `--domain` | `domain` counts and `impact` with IDs, paths and reasons. Null impact means no comparison. |
+| `--business` and full checks | `business` counts rules and decisions and lists `open` drift by `kind`, `item` and `detail`. `commits_compared` is false when Git could not be read. |
 | `--formal` | `formal` includes freshness, verdict counts for current inputs, exceptions and any baseline impact. Add `--full` for all checks. Use the Registry CLI's own `--json` for its baseline. |
 | `--requirements` | `requirements` contains parsed source nodes only when explicitly requested. It does not assess compliance. |
 

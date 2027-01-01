@@ -1,5 +1,108 @@
 # agent-desktop (vercel-labs/agent-desktop): product and architecture on Windows
 
+Read on 2026-12-30 (Bangkok) with Codex `gpt-6.3-astra` at host-recorded `max` effort. This update compares the [BASE pin](../../../../.agents/skills/desktop-control/setup/README.md) [1.3.1](https://registry.npmjs.org/agent-desktop/1.3.1) with [npm 1.4.1](https://registry.npmjs.org/agent-desktop/1.4.1). The latter matches the [GitHub release](https://github.com/vercel-labs/agent-desktop/releases/tag/v1.4.1) and the scratch clone of [commit `e00ed7a`](https://github.com/vercel-labs/agent-desktop/commit/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29). All source counts below use that read date. See the [trial](trial.md) for runtime observations and the [token study](token-cost-vs-claude-tools.md) for measured sizes.
+
+## 1. What reaches the model when an agent operates a window?
+
+### Takeaway
+
+The caller decides what to pass to a model. A command produces a local result. The host can parse it, print a few fields, or send the full result. A CLI snapshot, an MCP message, and the model's input therefore need separate measurements.
+
+### Cited Findings
+
+- The Rust core uses an OS adapter for Windows UI Automation, macOS AX or Linux AT-SPI. No model runs inside the CLI. [Architecture](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/README.md)
+- The JSON contract is `2.7`. A snapshot saves a map of refs qualified by snapshot ID. An action can return `ok: true` and `delivered_unverified`. A successful outer `batch` can contain failed steps. The guide cautions that `get` and `is` can return stored observations. [Envelope](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/json-output.mdx) · [Verification and batch](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/skills/agent-desktop/SKILL.md)
+- `-i` may drop the very label needed to verify a result. `--compact` removes only certain wrapper nodes. `find` returns matches, and `--skeleton` plus `--root` limits a large tree. After a drill, `ref_count` covers the whole snapshot. It cannot predict the size of the subtree returned. [Filtering and refs](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/snapshots-and-refs.mdx) · [Drilling down](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/skeleton-and-drill-down.mdx)
+- A post-action `--wait-for` can return a new snapshot. The CLI may send fewer replies without reducing their total size. [Wait result](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/configuration.mdx)
+
+### Inferences
+
+- Retain the target ID, qualified refs, completeness, delivery, retry status and requested postcondition when filtering locally. Check a fresh observation after an action. Drop `-i` where static text supplies the proof. A small acknowledgement alone cannot establish success.
+- Treat `POLICY_DENIED` as a stop. A `safe` retry reports delivery risk and gives no authority to change input policy. [Headed-mode policy](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/guides/headed-mode.mdx)
+
+### Gaps
+
+- Command output alone cannot determine billed input, generated commands, cached context or how a particular host encodes an image. The trial's counts apply to the stated payloads and tasks.
+
+## 2. What loads with the CLI, MCP and C library?
+
+### Takeaway
+
+The CLI bundles guides and can serve MCP over stdio. The C library ships separately. Neither guide size nor catalog size establishes a fixed context charge for every session.
+
+### Cited Findings
+
+- The [CLI enum](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/src/cli/mod.rs) contains 61 variants. Five groups have 19 leaf commands in total, split across [skills](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/src/cli_args/skills.rs) (3), [sessions](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/src/cli_args/session.rs) (4), [cursor overlay](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/src/cli_args/cursor_overlay_action.rs) (2), [trace](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/src/cli_args/trace.rs) (2) and [sandbox](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/src/cli_args/sandbox.rs) (8). The [catalog](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/src/mcp/catalog.rs) therefore yields 61 − 5 + 19 = **75 tools**. The [README](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/README.md) describes four held-input commands that always refuse. A listed tool can be unavailable in practice.
+- A [tool call](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/src/mcp/call.rs) launches the same executable as a child. Normal replies hold the JSON as both text and `structuredContent`. Inline images get a separate image block. `sandbox exec` passes through guest text. Global flags such as `--headed` apply to the server, with guest execution as the exception. An unpinned server [adopts its own session](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/src/mcp/bound_session.rs) and attempts to end it on shutdown. CLI callers pass the [session ID](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/sessions.mdx) to later processes themselves.
+- [Antigravity's MCP guide](https://antigravity.google/docs/mcp.md) describes lazy loading by default. It lists names and stores schemas on disk. An eager override or a failed schema cache write can change that. A server returning two representations does not establish that a host puts both in the model input.
+- The [embedded skills](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/core/src/commands/skills.rs) are desktop, Windows, macOS, Linux and FFI. `platform` selects the local OS. [Codex in BASE](../../../../docs-harness/DESKTOP-CONTROL.md) reads desktop and platform once per relevant session. The terminal Claude Code route reads desktop. [Upstream](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/skills.mdx) also supports separate static copies.
+- For the source-size check on 2026-12-30, I decoded the two tagged UTF-8 files without newline conversion and counted Unicode code points including final LF. The counts exclude JSON wrappers.
+
+| Tag | Core guide, characters | Windows guide, characters | Combined |
+| --- | ---: | ---: | ---: |
+| 1.3.1 | [9,847](https://github.com/vercel-labs/agent-desktop/blob/v1.3.1/skills/agent-desktop/SKILL.md) | [8,510](https://github.com/vercel-labs/agent-desktop/blob/v1.3.1/skills/agent-desktop-windows/SKILL.md) | 18,357 |
+| 1.4.0 | [16,091](https://github.com/vercel-labs/agent-desktop/blob/v1.4.0/skills/agent-desktop/SKILL.md) | [8,299](https://github.com/vercel-labs/agent-desktop/blob/v1.4.0/skills/agent-desktop-windows/SKILL.md) | 24,390 |
+| 1.4.1 | [20,154](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/skills/agent-desktop/SKILL.md) | [12,529](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/skills/agent-desktop-windows/SKILL.md) | 32,683 |
+
+- The separate [FFI release](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/ffi/index.mdx) exposes `agent_desktop_ffi.dll` on Windows, with [ABI major 7](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/ffi/include/agent_desktop.h). JSON functions use the same core and state store as the CLI. `ad_snapshot` lacks CLI window-ID targeting, skeleton mode and root drilling.
+
+### Inferences
+
+- The two source guides grew by 78.0% in characters between the endpoint tags. This warrants measuring a first task and a later task separately. A host that has already read the guides can reuse the session context as its rules allow.
+- Compare one MCP text payload with the same CLI result before examining the complete transport. Use the actual host count to assess what the model received.
+
+### Gaps
+
+- A registry version, file count, or `tools/list` response cannot establish the effective loading mode of each installed host. No inference about OpenCode desktop support follows just from the existence of an MCP endpoint.
+
+## 3. Which Windows behaviors affect an upgrade?
+
+### Takeaway
+
+The existing focus check is the main compatibility issue. A headless invocation of `focus-window` in the candidate fails its policy check before it can inspect the window. A passive read can establish whether the target already has focus.
+
+### Cited Findings
+
+- The [Windows guide](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/platforms/windows.mdx) requires a signed-in interactive desktop on Windows 10 1809+ or Server 2019+, x64 or ARM64. Integrity levels can prevent input. The [enumeration retry](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/windows/src/system/window/desktop_attach.rs) runs only after a failed enumeration and can itself fail. A sandbox failure on one host is insufficient to predict every shell.
+- The [BASE Codex route](../../../../docs-harness/DESKTOP-CONTROL.md#codex-on-windows) calls `focus-window` to verify the foreground. Compare [1.3.1](https://github.com/vercel-labs/agent-desktop/blob/v1.3.1/crates/core/src/commands/focus_window.rs) with [1.4.1](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/core/src/commands/focus_window.rs). The latter requires `FocusSteal` before the already-focused check. [Window enumeration](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/windows/src/system/window/window_ops.rs) records the foreground state. [WindowInfo](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/core/src/system/window_info.rs) flattens it into `data[].is_focused` in [list-windows](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/core/src/commands/list_windows.rs).
+- The [release](https://github.com/vercel-labs/agent-desktop/releases/tag/v1.4.1) ships headless `type` for native edit controls or an empty, readable and writable value, plus window-relative `mouse-click`. [Windows](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/platforms/windows.mdx) still requires headed input for screen coordinates, clipboard writes and restoring a minimized window. The [input guide](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/guides/headed-mode.mdx) says that allowing headed input does not force it or remove all other guards.
+
+### Inferences
+
+- An upgrade proposal should separate checking foreground from changing it. Match the target ID in `list-windows --app <name>` and read `is_focused`. If the task requires actual activation, report an unmet requirement when policy blocks it. Preserve an already verified result and avoid repeating a successful side effect.
+
+### Gaps
+
+- The source identifies a compatibility issue. It does not prove a specific application's activation behavior, the active user's desktop access on another host, or reliability across Windows versions. The upstream Windows page itself reports a source-based review.
+
+## 4. What gets installed, written or transmitted?
+
+### Takeaway
+
+Ordinary Windows CLI use needs no remote model account. Local installation is supported. A separate state root limits snapshot and trace writes, but Windows mutations also share a lock outside it.
+
+### Cited Findings
+
+- [npm metadata](https://registry.npmjs.org/agent-desktop/1.4.1) reports 26 files and 38,576,841 bytes unpacked, Node 18+ and no declared runtime dependencies. The [install guide](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/installation.mdx) documents a local `node_modules/.bin` route, prebuilt platform binaries and no Windows helper. The [release API](https://api.github.com/repos/vercel-labs/agent-desktop/releases/tags/v1.4.1) lists the Windows x64 FFI ZIP at 1,887,436 bytes and the standalone Windows x64 CLI archive at 2,068,172 bytes.
+- [Postinstall](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/npm/scripts/postinstall.js) checks the bundled executable against a local sidecar. The fallback fetches the versioned archive and checksum list from GitHub. The [Windows shim helper](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/npm/lib/windows-bin.js) walks ancestor paths and rewrites matching npm launchers for cmd, PowerShell and sh. It does not install skills or edit project rules. The [README](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/README.md) describes separate, opt-in static skills, instruction edits and MCP configuration.
+- [State](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/configuration.mdx) defaults to `~/.agent-desktop` and can use an absolute, private `AGENT_DESKTOP_HOME`. Ref maps, sessions and traces can hold UI content. On Windows the [lock root](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/windows/src/system/interaction_lease/directory.rs) and [lock path](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/windows/src/system/interaction_lease/mod.rs) resolve to `<Windows drive>\ProgramData\agent-desktop\<SID>\interaction.lock` independently of that variable. CLI and FFI mutations share the lock.
+- [PR #864](https://github.com/vercel-labs/agent-desktop/pull/864) removed `jev-desktop`. The replacement [decision-model example](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/guides/decision-models.mdx) optionally sends the goal, candidate labels and history from a separate caller to its chosen endpoint. The bundled command set does not require that integration. Optional [CDP code](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/core/src/system/cdp_endpoint.rs) probes a loopback HTTP endpoint. The source therefore contradicts a literal reading of the [skill's claim](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/skills/agent-desktop/SKILL.md) that it never talks to the port.
+- The [local sandbox provider](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/sandboxes/index.mdx) targets macOS. [Docker](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/guides/docker-container.mdx) needs its own Linux desktop image and runtime. [Vercel Sandbox](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/sandboxes/vercel-sandbox.mdx) uses a separate SDK, project, token and image. These environments control their guest desktops.
+
+### Inferences
+
+- Use an isolated prefix and private state directory for trials. Preserve shared locks, keep UI data out of reports and inspect a launcher before replacing an existing global command. Avoid opening a debugging port or sending UI data to an external service unless authorized.
+- A standalone CLI adds no mandatory hook or session-start interception. Any change to BASE instructions, host settings or skill installation is a separate [authorized operation](../../../../docs-harness/harness-constraints/0822-user-authority-operation-gate.md).
+
+### Gaps
+
+- This source review does not include packet capture or filesystem tracing. It cannot establish the behavior of every host, launched app, installer or optional service. The [trial log](trial.md) identifies the exercised subset and residual writes.
+
+---
+
+<details>
+<summary>Historical source review, 2026-12-06 · v1.4.0 and then-current HEAD</summary>
+
 Read 2026-12-06. Version read: npm `agent-desktop@1.4.0` = tag `v1.4.0` = commit `43d839c` (2026-11-30). HEAD `0cb38a8` (2026-12-04) is 47 commits later and is cited only where it changes a finding. Sources: a `git clone` in the session scratch folder, the npm registry, unpkg, and the docs source in `apps/docs/` (served at agent-browser.dev/desktop). No code from the target was installed or run.
 
 ## What it is and how the loop works
@@ -97,3 +200,5 @@ The npm package bundles prebuilt binaries for every OS. Its postinstall script c
 ### Gaps
 
 - The exact skill folder that `npx skills add` writes for each host was not traced.
+
+</details>

@@ -1,4 +1,55 @@
-# agent-desktop điều khiển app Windows tốt ở chế độ headless, nhưng Harness nên mượn pattern chứ không cài
+# Dùng `find` trên Calculator giảm 92,4% số token đầu ra của Agent Desktop
+
+**30/12/2026 · Codex `gpt-6.3-astra` · điều phối `medium`, các phiên nghiên cứu và lượt Codex đo riêng `max` theo nhật ký host.** Trên Windows, một phép tính trên Calculator với [Agent Desktop 1.4.1](https://github.com/vercel-labs/agent-desktop/releases/tag/v1.4.1) (`e00ed7a`) trả về trung vị **19.325 token JSON** khi đọc lại cây sau mỗi lần bấm. Khi biết tên nút và dùng `find`, trung vị còn **1.464 token**. Cả hai cách đều cho kết quả đúng trong 9/9 lượt. **Khuyến nghị thử nghiệm (Pilot).** Thử 1.4.1 riêng, giữ [bản 1.3.1 của BASE](../../../.agents/skills/desktop-control/setup/README.md) đến khi xác minh được tiêu điểm cửa sổ mà không tăng quyền.
+
+## Đọc cây giao diện chiếm 96,6% số token đầu ra trong nhóm dùng `snapshot`
+
+[Thử nghiệm](../research_notes/agent-desktop%20drives%20Windows%20apps%20well%20headless%20but%20the%20harness%20should%20borrow%20its%20patterns%20not%20install%20it/trial.md) lặp ba phép tính `7 + 5`, `9 × 4` và `8 − 3` ba lần cho mỗi cách. Nhóm đầu chạy `snapshot --window-id <id> -i --compact` lúc bắt đầu và sau mỗi lần bấm. Nhóm sau dùng [`find --name`](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/commands/observation.mdx#find) trong cùng cửa sổ, đối chiếu chính xác tên từng nút tại máy rồi đọc kết quả qua `Display is`. Mỗi lượt bấm `C`, số, phép toán, số, dấu bằng và kiểm tra kết quả hiển thị.
+
+[Phép đo](../research_notes/agent-desktop%20drives%20Windows%20apps%20well%20headless%20but%20the%20harness%20should%20borrow%20its%20patterns%20not%20install%20it/token-cost-vs-claude-tools.md) và [số liệu từng lượt](../research_notes/agent-desktop%20drives%20Windows%20apps%20well%20headless%20but%20the%20harness%20should%20borrow%20its%20patterns%20not%20install%20it/measurements.csv) dùng [`tiktoken` 0.14.0](https://pypi.org/project/tiktoken/0.14.0/) với `o200k_base` trên văn bản trả về. **Các dòng có phạm vi khác nhau, không cộng lại.** Phép đo chỉ xét việc dùng công cụ.
+
+| Dữ liệu trả về trên 1.4.1 | Token | Phạm vi |
+| --- | ---: | --- |
+| 54 snapshot | 167.625 | Tổng 9 lượt, trung bình 3.104 mỗi lần |
+| 45 phản hồi `click` | 5.940 | Tổng 9 lượt, trung bình 132 mỗi lần |
+| 6 snapshot và 5 lần bấm | **19.325** | Trung vị một phép tính, từ 17.980 đến 20.574 |
+| 6 lần `find` và 5 lần bấm | **1.464** | Trung vị một phép tính, từ 1.424 đến 2.320 |
+| Bản ghi rút gọn từ nhóm `find` | 135 | Trung vị, từ 129 đến 145. Đã lọc JSON tại máy |
+| Hai hướng dẫn `desktop` và `platform` | 8.328 | JSON đọc một lần khi dùng trên Codex, tăng 68,0% so với 4.958 token ở 1.3.1 |
+| Danh sách 75 công cụ MCP | 9.477 | Toàn bộ phản hồi `tools/list` trên đường truyền |
+
+**Mức giảm 92,4%** so sánh hai trung vị JSON thô. Bản ghi 135 token giữ tên nút, `ref`, cờ cắt ngắn, trạng thái gửi, khả năng thử lại, cửa sổ và kết quả. Khi chưa biết tên nút, nên đọc cây trước. Nếu nhãn bị lọc mất, [bỏ `-i`](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/snapshots-and-refs.mdx) để kiểm tra. [`ok: true`](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/json-output.mdx) chưa đủ để kết luận thao tác thành công.
+
+Nhóm `snapshot` chạy trước nhóm `find`, lịch sử tích lũy dần. Thời gian trung vị lần lượt là 5,089 và 4,959 giây, chưa gồm đếm token. Chưa thể kết luận cách nào nhanh hơn hay suy rộng mức giảm sang ứng dụng khác.
+
+[CLI](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/README.md) không tự chạy mô hình. Host quyết định phần nào được đưa vào ngữ cảnh. [MCP](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/src/mcp/call.rs) thường trả cùng JSON ở hai dạng. [Antigravity](https://antigravity.google/docs/mcp.md) mặc định nạp định nghĩa khi cần. Do đó 9.477 token chưa phải chi phí cố định mỗi phiên.
+
+**Một lượt Codex độc lập** tính `7 + 5` bằng 1.4.1, từ kiểm tra CLI và đọc hướng dẫn đến xác minh và trả lời. Host ghi 175.596 token đầu vào, gồm 169.433 token đọc từ bộ nhớ đệm và 6.163 token chưa lưu đệm, cùng 964 token đầu ra. Tổng **176.560** tính cả ngữ cảnh được đọc lại qua nhiều lần gọi mô hình. Không thể quy toàn bộ số này cho Agent Desktop.
+
+## Bản mới thay đổi bước kiểm tra tiêu điểm mà BASE đang dùng
+
+Ngày 30/12, [BASE](../research_notes/agent-desktop%20drives%20Windows%20apps%20well%20headless%20but%20the%20harness%20should%20borrow%20its%20patterns%20not%20install%20it/alternatives-and-fit.md) tại `37548a1` có 4.485 tệp Git theo dõi, gồm 130 tệp `SKILL.md` ở hai cây. [Quy trình hiện hành](../../../docs-harness/DESKTOP-CONTROL.md) dùng CLI trên Codex và terminal Claude Code có Code Mode. Antigravity giữ MCP `--headed` [theo quyết định của người dùng](../../../harness-improvements/1207-desktop-control-routing.md). OpenCode chưa có quy trình riêng. [So sánh Calculator trước đây](../../../benchmarks/agent-desktop-vs-codex-computer-use/README.md) thiếu số đo token của cả hai công cụ.
+
+[Bản 1.3.1](https://github.com/vercel-labs/agent-desktop/blob/v1.3.1/crates/core/src/commands/focus_window.rs) cho phép gọi `focus-window` ở chế độ headless. [Bản 1.4.1](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/core/src/commands/focus_window.rs) đòi quyền đổi tiêu điểm ngay khi gọi `focus-window`, kể cả khi cửa sổ đã ở trước. Đề xuất chỉ đọc `id` và [`is_focused`](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/core/src/system/window_info.rs) qua `list-windows --app <tên>` khi cần xác minh. Dừng nếu bị từ chối.
+
+[Bản thử cài riêng](../research_notes/agent-desktop%20drives%20Windows%20apps%20well%20headless%20but%20the%20harness%20should%20borrow%20its%20patterns%20not%20install%20it/trial.md) chạy được CLI, MCP qua stdio và các lệnh khởi tạo, đọc phiên bản của thư viện C. Đã chép năm skill vào cả hai cây của bản sao BASE. Chưa thử trực tiếp trên Claude Code, Antigravity hoặc OpenCode ở lần đo này. [Trình cài](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/npm/lib/windows-bin.js) có thể sửa tệp gọi lệnh npm ở thư mục cha. CLI không đặt hook chặn bước đọc đầu phiên. Dùng [thư mục trạng thái riêng](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/configuration.mdx) để bảo vệ dữ liệu giao diện. [Khóa thao tác Windows](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/windows/src/system/interaction_lease/directory.rs) vẫn nằm trong `ProgramData`.
+
+[Vercel Labs](https://api.github.com/repos/vercel-labs/agent-desktop) mở dự án ngày 19/02/2026 UTC, có 29.760 sao ngày 30/12. [Giấy phép](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/LICENSE) là Apache-2.0. [Hai tài khoản](https://registry.npmjs.org/agent-desktop) duy trì gói npm. [Kiểm tra nguồn phát hành](../research_notes/agent-desktop%20drives%20Windows%20apps%20well%20headless%20but%20the%20harness%20should%20borrow%20its%20patterns%20not%20install%20it/maturity-license-risk.md) xác nhận chứng thực npm và GitHub. Các tệp EXE và DLL Windows chưa có chữ ký Authenticode nhúng. Nếu [Windows chặn](https://github.com/vercel-labs/agent-desktop/issues/691), giữ nguyên chính sách máy. Chờ bản vá trước khi thử trên Linux do [phụ thuộc D-Bus](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/crates/linux/Cargo.toml#L15) khớp [cảnh báo RustSec](https://rustsec.org/advisories/RUSTSEC-2026-0740.html).
+
+## Chỉ đề xuất nâng cấp sau khi kiểm chứng kết quả và chi phí
+
+Giữ nguyên [gói gốc](../research_notes/agent-desktop%20drives%20Windows%20apps%20well%20headless%20but%20the%20harness%20should%20borrow%20its%20patterns%20not%20install%20it/product-architecture.md). [Hướng dẫn nhúng](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/skills.mdx) có sẵn nên chưa cần bản sao tự kích hoạt. Chưa thêm MCP vào các host khác vì quy trình hiện tại đã dùng CLI hoặc chưa được kiểm chứng. [Thư viện C](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/ffi/index.mdx) dành cho gọi trong tiến trình và [máy ảo cục bộ](https://github.com/vercel-labs/agent-desktop/blob/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29/apps/docs/content/docs/sandboxes/index.mdx) cần macOS. Hai tính năng này không phục vụ nhiệm vụ Windows vừa đo.
+
+**Đề xuất thử trong một tuần.** Luân phiên hai cách đọc trên cùng ứng dụng, 10 cặp mỗi phép tính [theo quy trình BASE](../../../benchmarks/agent-desktop-vs-codex-computer-use/README.md). Kiểm tra thêm khi cửa sổ đích ở trước và khi bị che. Chỉ đề nghị đổi bản ghim qua `improve-harness` nếu mọi kết quả đều đúng, không nhầm cửa sổ, không tự tăng quyền và trung vị token đầu ra giảm trên từng bài.
+
+---
+
+<details>
+<summary>Lưu trữ nghiên cứu và thử nghiệm Claude Code ngày 06/12/2026</summary>
+
+Phần dưới giữ kết luận của nghiên cứu cũ. Cấu hình BASE, ước lượng theo ký tự và nhận định về Antigravity ở đây không đại diện cho lần đo ngày 30/12. Tên tệp cũ được giữ để các liên kết trong BASE tiếp tục hoạt động.
+
+### agent-desktop điều khiển app Windows tốt ở chế độ headless, nhưng Harness nên mượn pattern chứ không cài
 
 **agent-desktop (`vercel-labs/agent-desktop`) là một CLI viết bằng Rust. Nó đọc app desktop qua cây accessibility của hệ điều hành (UI Automation trên Windows) và thao tác theo ref, không theo toạ độ pixel.** Bản đọc là npm `agent-desktop@1.4.0` = tag `v1.4.0` = commit `43d839c` (2026-11-30); HEAD `0cb38a8` (2026-12-04) đi trước 47 commit. Ngày 2026-12-06, repo có 28.279 sao, 52 release, license Apache-2.0, và 62.077 lượt tải npm trong tuần 2026-11-29..12-05 ([GitHub API](https://api.github.com/repos/vercel-labs/agent-desktop), [npm downloads](https://api.npmjs.org/downloads/point/last-week/agent-desktop)). Nghiên cứu này chỉ đọc nguồn: không cài, không chạy code của target, không sửa cấu hình MCP.
 
@@ -160,3 +211,5 @@ Bước tiếp theo đề xuất:
 2. Pilot đã chạy ngày 2026-12-06 (mục trên): CLI chạy được từ `claude` trong terminal bật Code Mode, chỉ headless, khoảng 0,6k token mỗi lệnh. Nếu sau này có task desktop Windows thật, dùng đúng dạng đó: CLI chứ không MCP; ghim bản 1.4.x; không cài skill bằng `npx skills add`; không bật `jev-desktop`; đưa vào Harness qua `improve-harness`.
 
 Chưa kiểm: ngoài pilot với Calculator, mọi kích thước output lấy từ ví dụ trong docs; chưa đo task gọi qua MCP; `tools/list` là bản dựng lại tĩnh; tải cố định của browser có sẵn của Claude chỉ là ước tính; chưa kiểm OpenCode; chưa xác minh checksum hay attestation của release.
+
+</details>

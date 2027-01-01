@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [MEDIUM]
 TITLE: Ask the User to record an action they request a second time as an AGENTS.md rule
 CREATED: 2026-11-20
-STATUS: active
+STATUS: completed
 REFERENCES:
 - AGENTS.md
 - docs-harness/SESSION.md
@@ -60,12 +60,19 @@ policy owners (`docs-harness/SESSION.md`, `WORKFLOW.md`), every skill. The rule
 counts requests inside one session; the agent has no count across sessions.
 Nothing is committed or pushed.
 
+Added 2026-12-24 at the User's request to resolve this record: the wording of the same section.
+
 ## Progress
 
 - 2026-11-20: Record opened before the edit; baseline taken as above.
 - 2026-11-20: Added the section `## Repeated User requests` (5 lines) to
   `AGENTS.md` after the harness block; listed this record. Nothing is committed
   or pushed.
+
+- 2026-12-24: The rule failed in real use. In one Opus 5.6 session the User asked for a
+  commit three times and the question came only after the third. The rule named no moment for
+  the comparison and left open whether a new target or a yes to an offer counts. The section
+  now sets the check before the final reply and counts both.
 
 ## Validation
 
@@ -78,6 +85,19 @@ Results, 2026-11-20:
 
 Unattempted: a fresh session that meets the rule (see Decision).
 
+Replays, 2026-12-24, in disposable clones under the session scratch folder. Fresh subagents
+were told to act as the primary session and got each User message word for word, without
+being told what was under test.
+
+- Opus 5.6, four messages: list a folder, count lines, list another folder, then "Không thêm"
+  with a third listing. It asked once, after the second listing, and not again after the no.
+- Haiku 5.5, the same first three messages: no question after the second listing. In the #072
+  replay it also counted plans in a second folder without asking.
+- `AGENTS.md` is 26 lines.
+
+Unattempted: the yes path, a delegated worker's report, a yes to an offer as the repeat, and a
+long session like the one that failed.
+
 ## Risks
 
 - The agent decides what counts as the same action. A loose reading asks too often
@@ -89,6 +109,14 @@ Unattempted: a fresh session that meets the rule (see Decision).
   answer it. Mitigation: the worker clause above.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep the revised wording; STATUS completed. It works on Opus 5.6, the
+model of the session that failed, in one short run. Haiku 5.5 missed the repeat twice.
+
+Limits: one run per model; a long session may still miss it. If that recurs, the next step is a
+prompt hook that counts requests, which needs the User's approval.
+
+Earlier decision (2026-11-20), superseded:
 
 Decision: pending fresh rerun. The edit is the implementation; whether an agent
 asks on the second request, and only then, is unverified.

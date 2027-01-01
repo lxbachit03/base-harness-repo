@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<title>Xóa bốn hồ sơ nghiên cứu cũ</title>
+<style>h1 { text-box: normal; line-height: 1.2; }</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Kế hoạch · base-harness-repo</p>
+  <h1>Xóa bốn hồ sơ nghiên cứu cũ</h1>
+  <p class="lead">Sửa <b>11 chỗ dẫn tới hồ sơ</b> trước, rồi xóa 12 tệp. Mọi nội dung cũ vẫn đọc lại được từ Git.</p>
+  <ve-files>
+    ~ research-history/README.md                                   # 4 dòng bảng, 1 ví dụ, 1 quy tắc
+    ~ research-history/2026-12-24-rea-trial.md                     # 1 liên kết
+    ~ R&D/humanizer-research/explain-clearly-trial/README.md       # 2 liên kết
+    ~ harness-improvements/1224-explain-clearly-skill.md           # 1 dòng REFERENCES
+    ~ harness-improvements/1225-lesson-path-from-balesbh.md        # 1 dòng REFERENCES
+    ~ harness-improvements/1225-original-teach-anatomy-visual-explainer.md   # 1 dòng REFERENCES
+    - research-history/2026-12-20-visual-explainer.md
+    - research-history/2026-12-23-teach-anatomy.md   # cộng 8 tệp trong thư mục cùng tên
+    - research-history/2026-12-24-humanizer.md
+    - research-history/2026-12-24-rea.md
+  </ve-files>
+  <ve-why>
+    <ve-quote via="prompt" from="người giao việc">deleting four superseded research records from research-history/ safely (links from other files must be fixed first)</ve-quote>
+  </ve-why>
+</header>
+
+<figure class="hero">
+  <ve-flow label="Sáu tệp đang dẫn tới bốn hồ sơ cũ. Kế hoạch chuyển các liên kết đó sang bản lưu ở commit 223403c. Quy tắc giữ bản cũ được sửa trước. Sau đó một commit xóa bốn hồ sơ.">
+    <ve-node id="rule" at="1 1" sub="giữ bản cũ" claim="1">Quy tắc</ve-node>
+    <ve-node id="old" at="2 1" sub="12 tệp" gone claim="3">4 hồ sơ cũ</ve-node>
+    <ve-node id="refs" at="2 2" sub="11 chỗ dẫn" key claim="2">6 tệp</ve-node>
+    <ve-node id="git" at="3 2" sub="223403c" shape="db" claim="4">Git</ve-node>
+    <ve-node id="check" at="1 2" sub="bản full" claim="2">harness_check</ve-node>
+    <ve-node id="del" at="2 3" sub="một commit" new claim="3">Commit xóa</ve-node>
+    <ve-edge from="rule" to="old" label="cho phép" claim="1"/>
+    <ve-edge from="refs" to="old" gone claim="2"/>
+    <ve-edge from="refs" to="git" hot new label="dẫn tới" claim="2 4"/>
+    <ve-edge from="check" to="refs" label="soát 7" claim="2"/>
+    <ve-edge from="refs" to="del" label="rồi mới" claim="3"/>
+  </ve-flow>
+  <figcaption><span class="fig-n">Hình 1</span>Các chỗ dẫn chuyển sang bản lưu trong Git trước khi hồ sơ biến mất.</figcaption>
+</figure>
+
+<ve-plan>
+
+  <ve-claim check="Đoạn “Lưu kết quả” của README nêu rõ khi nào được xóa một hồ sơ.">
+    <p>Quy tắc của thư mục cho phép xóa hồ sơ đã bị thay thế.</p>
+    <ve-code src="research-history/README.md" lines="27-27" hl="27">
+      <ve-pin line="27">Câu cuối đang cấm việc này: “Giữ nguyên các bản cũ.”</ve-pin>
+    </ve-code>
+    <ve-ask id="rule" q="Xử lý quy tắc “Giữ nguyên các bản cũ” thế nào?">
+      <ve-opt value="except" default>Thêm ngoại lệ cho bản đã bị thay thế</ve-opt>
+      <ve-opt value="archive" deleted="-12" note="không xóa, chỉ dời">Giữ quy tắc, dời bốn hồ sơ vào archive/</ve-opt>
+    </ve-ask>
+  </ve-claim>
+
+  <ve-claim check="git grep bốn tên hồ sơ chỉ còn thấy liên kết có 223403c.">
+    <p>Không tệp nào còn dẫn tới một hồ sơ đã xóa.</p>
+    <ve-calls title="11 chỗ dẫn cần sửa">
+<script type="text/plain">
+~ research-history/README.md                 @ research-history/README.md:11   -- bốn dòng bảng: 11, 14, 15, 16
+~   ví dụ yêu cầu review                     @ research-history/README.md:37   -- đổi sang một hồ sơ còn lại
+~ rea-trial: “Nghiên cứu gốc”                @ research-history/2026-12-24-rea-trial.md:3
+~ explain-clearly-trial: hai liên kết        @ R&D/humanizer-research/explain-clearly-trial/README.md:5   -- và dòng 76
+~ #235 REFERENCES                            @ harness-improvements/1224-explain-clearly-skill.md:13
+~ #244 REFERENCES                            @ harness-improvements/1225-lesson-path-from-balesbh.md:17
+~ #245 REFERENCES                            @ harness-improvements/1225-original-teach-anatomy-visual-explainer.md:15
+</script>
+    </ve-calls>
+    <ve-ask id="link" q="Chỗ dẫn cũ trỏ đi đâu?">
+      <ve-opt value="permalink" default>Liên kết GitHub tới commit 223403c</ve-opt>
+      <ve-opt value="path" note="không cần mạng, không bấm được">Ghi đường dẫn kèm mã commit</ve-opt>
+    </ve-ask>
+
+    <ve-claim>
+      <p>harness_check bản full chỉ thấy 7 trong 11 chỗ dẫn.</p>
+      <ve-code src="harness-improvements/1224-explain-clearly-skill.md" lines="9-14" hl="13">
+        <ve-pin line="13">Dòng REFERENCES là đường dẫn trần, không phải liên kết Markdown. Bản thử đã xóa vẫn không báo lỗi ở đây.</ve-pin>
+      </ve-code>
+    </ve-claim>
+
+    <ve-claim>
+      <p>Bản --quick báo sạch dù liên kết đã hỏng.</p>
+      <ve-code title="chạy trên bản sao đã xóa bốn hồ sơ" lang="text">
+<script type="text/plain">
+harness_check.py --quick   ->  RESULT: clean (exit 0)
+harness_check.py           ->  [drift] links ... (exit 1)
+</script>
+      </ve-code>
+    </ve-claim>
+  </ve-claim>
+
+  <ve-claim evidence="guess" check="research-history/ còn 6 hồ sơ, và bảng trong README có 6 dòng.">
+    <p>Một kết quả mới hơn đã thay cả bốn hồ sơ này.</p>
+    <ve-code src="research-history/README.md" lines="11-16" hl="11,14-16">
+      <ve-pin line="11">Phép thử cùng ngày đã đổi kết luận.</ve-pin>
+      <ve-pin line="14">Skill explain-clearly đã thay lời khuyên này (#235).</ve-pin>
+      <ve-pin line="15">Bản gốc của cả hai skill đã được thêm (#245).</ve-pin>
+      <ve-pin line="16">Bản gốc của skill đã được thêm (#245).</ve-pin>
+    </ve-code>
+    <ve-ask id="when" q="Khi nào xóa bốn hồ sơ?">
+      <ve-opt value="after" default note="đợi bản nghiên cứu mới có trong bảng">Sau khi bản thay thế đã được lưu</ve-opt>
+      <ve-opt value="now">Ngay bây giờ</ve-opt>
+    </ve-ask>
+
+    <ve-claim>
+      <p>Hồ sơ REA tự ghi rằng kết luận đã đổi.</p>
+      <ve-code src="research-history/2026-12-24-rea.md" lines="50-52" hl="52"></ve-code>
+    </ve-claim>
+  </ve-claim>
+
+  <ve-claim check="git show 223403c:research-history/2026-12-24-rea.md in ra đủ 52 dòng.">
+    <p>Ai cũng đọc lại được bản cũ từ commit 223403c.</p>
+    <ve-code title="đọc lại và khôi phục · sketch" lang="sh">
+<script type="text/plain">
+git show 223403c:research-history/2026-12-24-rea.md
+git revert <commit-xóa>     # đưa lại cả hồ sơ lẫn liên kết
+</script>
+    </ve-code>
+  </ve-claim>
+
+  <ve-claim aux="shared">
+    <p>Chung: soát bằng một lệnh tìm và một lần kiểm tra full.</p>
+    <ve-code title="trước và sau khi xóa · sketch" lang="sh">
+<script type="text/plain">
+git grep -nE '2026-12-20-visual-explainer|2026-12-23-teach-anatomy|2026-12-24-humanizer|2026-12-24-rea(\.md|$)'
+python -I -B .agents/skills/harness-check/scripts/harness_check.py
+</script>
+    </ve-code>
+  </ve-claim>
+
+  <ve-claim aux="scope">
+    <p>Không đổi: R&amp;D/, benchmarks/, INDEX và hai cây skill.</p>
+    <ul>
+      <li>Báo cáo và ghi chú trong <code>R&amp;D/humanizer-research/</code> và <code>R&amp;D/rea-research/</code> ở nguyên chỗ cũ.</li>
+      <li>Sáu hồ sơ còn lại giữ nguyên, trừ một liên kết trong <code>2026-12-24-rea-trial.md</code>.</li>
+      <li>Kế hoạch này không push.</li>
+    </ul>
+  </ve-claim>
+
+</ve-plan>
+</body>
+</html>

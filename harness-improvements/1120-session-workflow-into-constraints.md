@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [MEDIUM]
 TITLE: Move SESSION.md and WORKFLOW.md into trimmed harness-constraints and delete both files
 CREATED: 2026-11-20
-STATUS: active
+STATUS: completed
 REFERENCES:
 - docs-harness/INDEX.md
 - docs-harness/harness-constraints/README.md
@@ -116,6 +116,20 @@ the author's own pass.
   where the files live in history; they are not rewritten.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep; STATUS completed. The User asked to close this record after a reconciliation with existing evidence; no new replay ran.
+
+Evidence, in two sessions:
+- Read-only: `replay-114` ([#114](1129-retrieval-for-short-requests.md), 2026-11-29) reached
+  INDEX, read both step 1 constraints (`#009` and `#074`), answered and changed no file.
+- Local edit: the ticket session of 2026-12-06 ([#127](1206-ygz-coupon-retro-handoff.md))
+  made the requested edit and recorded its authority in `ticket.md` as "local implementation
+  and routine local verification (#009)"; its handoff cites the `#074` file.
+
+Limits: no single session ran both halves of the replay task. The role of a session started
+by another session stays open as candidate 2 of #127.
+
+Earlier decision (2026-11-20), superseded:
 
 Decision: pending fresh rerun. The edits are the implementation; that a new session
 reaches `#009` and `#074` from `AGENTS.md` through INDEX is unverified.

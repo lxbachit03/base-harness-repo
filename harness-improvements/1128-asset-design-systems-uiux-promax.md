@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Add the asset-design-systems-uiux-promax skill: 80 UI UX Pro Max styles as Hallmark-style references
 CREATED: 2026-11-28
-STATUS: active
+STATUS: completed
 REFERENCES:
 - .agents/skills/asset-design-systems-uiux-promax/
 - .claude/skills/asset-design-systems-uiux-promax/
@@ -102,6 +102,16 @@ in a fresh session, the 400px overflow probe, and a visual pass over all 80 prev
   one reference load per build.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep; STATUS completed. The User said that UI UX Pro Max is still in use
+and asked to close this record without the pending replay.
+
+Basis: the User's decision, not a replay result.
+
+Limits: routing of a "UI UX Pro Max" request, a full build from the skill, the 400px overflow
+probe and a visual pass over all 80 previews were never run. Reopen this work with a new record if use shows a defect.
+
+Earlier decision (2026-11-28), superseded:
 
 Pending fresh rerun. Keep. Implementation and review corrections done; whether a fresh
 session routes "UI UX Pro Max" requests here (and plain style names to

@@ -17,6 +17,9 @@ When the User asks to commit in this repository, commit on the current `main`. C
 branch or open a pull request only when the User asks for one. Push only when the User
 asks to push.
 
+This draft applies once the User moves this file to `docs-harness/project-constraints/`
+(User, 2026-12-24).
+
 ## Applies To
 
 All agent sessions in this repository on every host, including delegated workers, and

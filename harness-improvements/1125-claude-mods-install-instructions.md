@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Add per-mod instructions under claude-instructions/mods/ that ask the User before installing a mod
 CREATED: 2026-11-25
-STATUS: active
+STATUS: completed
 REFERENCES:
 - docs-harness/claude-instructions/mods/README.md
 - docs-harness/claude-instructions/mods/cache-watch.md
@@ -81,6 +81,18 @@ Validation).
   install fails. The instruction says so before installing.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep; STATUS completed. The User asked to close this record after a reconciliation with existing evidence; no new replay ran.
+
+Evidence: the replay in [#145](1210-add-filetree-mod.md) (2026-12-10, Haiku 5.5) gave each run
+the case with no mod installed. Both runs on the changed tree offered the listed mods in one
+question. On 2026-12-24 a new desktop session ran `claude plugin list`, found all five mods
+enabled, and asked and installed nothing.
+
+Limits: the #145 runs had read-only tools and stated what they would do. A real "no" answer,
+and an install after a "yes" on a clean machine, were not exercised.
+
+Earlier decision (2026-11-25), superseded:
 
 Pending fresh rerun. Implementation done; the behaviour (one question, no install without
 a yes) has not been exercised in a fresh session. Next case: the replay in Validation,

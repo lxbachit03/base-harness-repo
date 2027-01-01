@@ -1,0 +1,234 @@
+<!doctype html>
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"headline","type":"string","label":"Tiêu đề mở đầu","default":"Mới dùng Base Harness Repo?"},
+    {"id":"skill1_name","type":"string","label":"Tên skill 1","default":"prd-research"},
+    {"id":"skill1_desc","type":"string","label":"Mô tả skill 1","default":"Đọc PRD, viết báo cáo, nêu câu hỏi cần chốt"},
+    {"id":"doc_before","type":"string","label":"Nhãn tài liệu gốc","default":"PRD"},
+    {"id":"doc_after","type":"string","label":"Nhãn báo cáo","default":"Báo cáo"},
+    {"id":"question","type":"string","label":"Nhãn câu hỏi","default":"Câu hỏi cần chốt"},
+    {"id":"skill2_name","type":"string","label":"Tên skill 2","default":"ticket-solving"},
+    {"id":"skill2_desc","type":"string","label":"Mô tả skill 2","default":"Sắp xếp, giải ticket, theo dõi trạng thái"},
+    {"id":"ticket_label","type":"string","label":"Nhãn ticket","default":"Ticket"},
+    {"id":"status_open","type":"string","label":"Trạng thái đang làm","default":"Đang làm"},
+    {"id":"status_done","type":"string","label":"Trạng thái xong","default":"Xong"},
+    {"id":"closing","type":"string","label":"Câu kết","default":"Chỉ cần dùng 2 skill"},
+    {"id":"accent","type":"color","label":"Màu nhấn","default":"#E85D4E"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Giới thiệu 2 skill</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Space+Grotesk:wght@500;600&display=block&subset=vietnamese" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #f5f5f0; }
+      #root {
+        --cream: #f5f5f0; --ink: #1a1a1a; --outline: #1e1e1e; --white: #ffffff;
+        --lime: #c4d94e; --lavender: #c5b5e0; --sky: #8bb4f7; --violet: #a06ce8;
+        --yellow: #f2d160; --peach: #f5b895; --mint: #a8e6cf; --shadow: rgba(26, 26, 26, 0.08);
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        container-type: size; color: var(--ink); font-family: "Space Grotesk", sans-serif;
+      }
+      .ground { position: absolute; inset: 0; background: var(--cream); overflow: hidden; }
+      .glow { position: absolute; width: 60cqw; height: 60cqw; border-radius: 50%; }
+      .glow.a { left: -18cqw; top: -26cqw; background: radial-gradient(circle, rgba(242, 209, 96, 0.3), transparent 68%); }
+      .glow.b { right: -20cqw; bottom: -30cqw; background: radial-gradient(circle, rgba(139, 180, 247, 0.3), transparent 68%); }
+      .grain {
+        position: absolute; inset: 0; opacity: 0.04; pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      .scene { position: absolute; inset: 0; }
+      .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.6cqw; padding: 5cqw; }
+      .split { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4cqw; padding: 5cqw 6cqw; }
+      .display { font-family: "Playfair Display", serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.14; text-align: center; max-width: 74cqw; text-wrap: balance; }
+      #s1-title { font-size: 9cqw; }
+      #s4-title { font-size: 7.6cqw; }
+      .rule { width: 7cqw; height: 0.5cqw; border-radius: 9999px; background: var(--accent); }
+      .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 2cqw; }
+      .name { font-family: "Playfair Display", serif; font-weight: 800; font-size: 6cqw; line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; }
+      .desc { font-size: 2.5cqw; font-weight: 500; line-height: 1.4; max-width: 38cqw; text-wrap: balance; }
+      .art { position: relative; height: 36cqw; }
+
+      .pill { position: absolute; display: block; border: 0.2cqw solid var(--outline); border-radius: 9999px; }
+
+      .sheet { position: absolute; left: 6cqw; top: 0; width: 27cqw; height: 34cqw; padding: 2.4cqw; background: var(--white); border: 0.2cqw solid var(--outline); border-radius: 2rem; box-shadow: 0.4cqw 0.4cqw 0 var(--shadow); }
+      .tagbox { position: relative; height: 4cqw; margin-bottom: 2.6cqw; }
+      .tag { position: absolute; left: 0; top: 0; height: 4cqw; display: flex; align-items: center; padding: 0 1.8cqw; border: 0.2cqw solid var(--outline); border-radius: 9999px; font-size: 1.8cqw; font-weight: 600; white-space: nowrap; }
+      .line { height: 1.1cqw; margin-bottom: 1.5cqw; border-radius: 9999px; background: #d9d9d2; transform-origin: 0 50%; }
+      .rows { position: absolute; left: 2.4cqw; right: 2.4cqw; top: 9.4cqw; }
+      .row { height: 4cqw; margin-bottom: 1.5cqw; border: 0.2cqw solid var(--outline); border-radius: 9999px; transform-origin: 0 50%; }
+      .scan { position: absolute; left: -1.4cqw; width: 29.4cqw; height: 2.6cqw; top: 8.4cqw; border: 0.2cqw solid var(--outline); border-radius: 9999px; background: var(--accent); }
+      .ask { position: absolute; right: 0; bottom: 1cqw; display: flex; align-items: center; gap: 1cqw; padding: 1cqw 2cqw 1cqw 1cqw; background: var(--yellow); border: 0.2cqw solid var(--outline); border-radius: 9999px; box-shadow: 0.3cqw 0.3cqw 0 var(--shadow); font-size: 1.9cqw; font-weight: 600; white-space: nowrap; }
+      .ask svg { width: 3.4cqw; height: 3.4cqw; display: block; }
+
+      .ticket { position: absolute; left: 0; width: 38cqw; height: 9cqw; display: flex; align-items: center; gap: 1.6cqw; padding: 0 2cqw; background: var(--white); border: 0.2cqw solid var(--outline); border-radius: 2rem; box-shadow: 0.4cqw 0.4cqw 0 var(--shadow); }
+      .dot { flex: none; width: 4.4cqw; height: 4.4cqw; border: 0.2cqw solid var(--outline); border-radius: 50%; }
+      .tlabel { font-size: 2.2cqw; font-weight: 600; }
+      .status { position: relative; margin-left: auto; width: 12cqw; height: 4.4cqw; }
+      .chip { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border: 0.2cqw solid var(--outline); border-radius: 9999px; font-size: 1.8cqw; font-weight: 600; white-space: nowrap; }
+
+      .pair { display: flex; justify-content: center; gap: 1.6cqw; }
+      .skillpill { padding: 1.5cqw 3.2cqw; border: 0.2cqw solid var(--outline); border-radius: 9999px; box-shadow: 0.3cqw 0.3cqw 0 var(--shadow); font-size: 3cqw; font-weight: 600; white-space: nowrap; }
+      .wipe { position: absolute; left: -40cqw; top: -20cqh; width: 180cqw; height: 140cqh; border: 0.2cqw solid var(--outline); border-radius: 9999px; }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-dpn5" id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1920" data-height="1080" data-fps="30">
+      <div data-hf-id="hf-qlg6" class="ground" id="ground"><div data-hf-id="hf-duhh" class="glow a" id="glow-a"></div><div data-hf-id="hf-d47h" class="glow b" id="glow-b"></div></div>
+
+      <section data-hf-id="hf-4mpx" id="s1" class="clip scene" data-start="0" data-duration="2.5" data-track-index="1" data-label="Mở đầu">
+        <div data-hf-id="hf-a9vw" class="wall">
+          <i data-hf-id="hf-211b" class="pill f1" style="left:7cqw;top:13cqh;width:15cqw;height:5.4cqw;background:var(--sky)"></i>
+          <i data-hf-id="hf-owmr" class="pill f1" style="left:80cqw;top:10cqh;width:12cqw;height:5cqw;background:var(--yellow)"></i>
+          <i data-hf-id="hf-o5jl" class="pill f1" style="left:88cqw;top:52cqh;width:6cqw;height:6cqw;background:var(--mint)"></i>
+          <i data-hf-id="hf-bqf5" class="pill f1" style="left:73cqw;top:82cqh;width:16cqw;height:5.4cqw;background:var(--lavender)"></i>
+          <i data-hf-id="hf-drxu" class="pill f1" style="left:9cqw;top:80cqh;width:12cqw;height:5cqw;background:var(--lime)"></i>
+          <i data-hf-id="hf-53b6" class="pill f1" style="left:3cqw;top:46cqh;width:6cqw;height:6cqw;background:var(--peach)"></i>
+        </div>
+        <div data-hf-id="hf-0oij" class="center">
+          <h1 data-hf-id="hf-qvm5" id="s1-title" class="display" data-var-text="headline">Mới dùng Base Harness Repo?</h1>
+          <div data-hf-id="hf-dgpv" class="rule" id="s1-rule"></div>
+        </div>
+      </section>
+
+      <section data-hf-id="hf-mizk" id="s2" class="clip scene" data-start="2.5" data-duration="2.5" data-track-index="1" data-label="prd-research">
+        <div data-hf-id="hf-hgc8" class="split">
+          <div data-hf-id="hf-bdx3" class="copy">
+            <h2 data-hf-id="hf-6h3y" class="name" id="s2-name" data-var-text="skill1_name">prd-research</h2>
+            <p data-hf-id="hf-yj84" class="desc" id="s2-desc" data-var-text="skill1_desc">Đọc PRD, viết báo cáo, nêu câu hỏi cần chốt</p>
+          </div>
+          <div data-hf-id="hf-y0ev" class="art">
+            <div data-hf-id="hf-y430" class="sheet" id="sheet">
+              <div data-hf-id="hf-d4kj" class="tagbox">
+                <div data-hf-id="hf-hs31" class="tag" id="tag-prd" style="background:var(--lavender)" data-var-text="doc_before">PRD</div>
+                <div data-hf-id="hf-r66d" class="tag" id="tag-report" style="background:var(--lime)" data-var-text="doc_after">Báo cáo</div>
+              </div>
+              <div data-hf-id="hf-v0ty" id="lines">
+                <div data-hf-id="hf-np12" class="line"></div><div data-hf-id="hf-2j3j" class="line" style="width:86%"></div><div data-hf-id="hf-1oe0" class="line" style="width:94%"></div><div data-hf-id="hf-dyma" class="line" style="width:70%"></div>
+                <div data-hf-id="hf-sogq" class="line"></div><div data-hf-id="hf-c0b8" class="line" style="width:90%"></div><div data-hf-id="hf-rgre" class="line" style="width:78%"></div><div data-hf-id="hf-0dzf" class="line" style="width:55%"></div>
+              </div>
+              <div data-hf-id="hf-hnc7" class="rows">
+                <div data-hf-id="hf-qkn8" class="row" style="width:100%;background:var(--sky)"></div>
+                <div data-hf-id="hf-t1qa" class="row" style="width:76%;background:var(--peach)"></div>
+                <div data-hf-id="hf-jps8" class="row" style="width:88%;background:var(--mint)"></div>
+              </div>
+              <div data-hf-id="hf-ou1e" class="scan" id="scan"></div>
+            </div>
+            <div data-hf-id="hf-oh5s" class="ask" id="ask">
+              <svg data-hf-id="hf-i3ui" viewBox="0 0 40 40" fill="none" stroke="#1e1e1e" stroke-width="3.4" stroke-linecap="round"><circle data-hf-id="hf-ch19" cx="20" cy="20" r="17" fill="#fff" stroke-width="2.4"/><path data-hf-id="hf-s2mh" d="M15 16a5 5 0 1 1 7 4.6c-1.4.7-2 1.5-2 3"/><path data-hf-id="hf-lzbx" d="M20 29v.1"/></svg>
+              <span data-hf-id="hf-qlnz" data-var-text="question">Câu hỏi cần chốt</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-hf-id="hf-svk2" id="s3" class="clip scene" data-start="5" data-duration="2.5" data-track-index="1" data-label="ticket-solving">
+        <div data-hf-id="hf-wu6o" class="split">
+          <div data-hf-id="hf-kadz" class="art">
+            <div data-hf-id="hf-8s1s" class="ticket" style="top:1.5cqw"><span data-hf-id="hf-ryar" class="dot" style="background:var(--sky)"></span><span data-hf-id="hf-u6y7" class="tlabel" data-var-text="ticket_label">Ticket</span><div data-hf-id="hf-8kim" class="status"><div data-hf-id="hf-30y5" class="chip open" style="background:var(--yellow)" data-var-text="status_open">Đang làm</div><div data-hf-id="hf-hfyk" class="chip done" style="background:var(--mint)" data-var-text="status_done">Xong</div></div></div>
+            <div data-hf-id="hf-7irl" class="ticket" style="top:13.5cqw"><span data-hf-id="hf-ue9f" class="dot" style="background:var(--peach)"></span><span data-hf-id="hf-qmkv" class="tlabel" data-var-text="ticket_label">Ticket</span><div data-hf-id="hf-8csi" class="status"><div data-hf-id="hf-xy9t" class="chip open" style="background:var(--yellow)" data-var-text="status_open">Đang làm</div><div data-hf-id="hf-lxd0" class="chip done" style="background:var(--mint)" data-var-text="status_done">Xong</div></div></div>
+            <div data-hf-id="hf-zjek" class="ticket" style="top:25.5cqw"><span data-hf-id="hf-34vv" class="dot" style="background:var(--lavender)"></span><span data-hf-id="hf-q89u" class="tlabel" data-var-text="ticket_label">Ticket</span><div data-hf-id="hf-8r3j" class="status"><div data-hf-id="hf-z56w" class="chip open" style="background:var(--yellow)" data-var-text="status_open">Đang làm</div><div data-hf-id="hf-kqfx" class="chip done" style="background:var(--mint)" data-var-text="status_done">Xong</div></div></div>
+          </div>
+          <div data-hf-id="hf-r8s7" class="copy">
+            <h2 data-hf-id="hf-li4j" class="name" id="s3-name" data-var-text="skill2_name">ticket-solving</h2>
+            <p data-hf-id="hf-bctb" class="desc" id="s3-desc" data-var-text="skill2_desc">Sắp xếp, giải ticket, theo dõi trạng thái</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-hf-id="hf-3vx9" id="s4" class="clip scene" data-start="7.5" data-duration="2.5" data-track-index="1" data-label="Câu kết">
+        <div data-hf-id="hf-fbms" class="wall">
+          <i data-hf-id="hf-0fe6" class="pill f4" style="left:5cqw;top:11cqh;width:12cqw;height:5cqw;background:var(--mint)"></i>
+          <i data-hf-id="hf-ycbr" class="pill f4" style="left:81cqw;top:13cqh;width:14cqw;height:5.4cqw;background:var(--peach)"></i>
+          <i data-hf-id="hf-c5tp" class="pill f4" style="left:90cqw;top:47cqh;width:6cqw;height:6cqw;background:var(--yellow)"></i>
+          <i data-hf-id="hf-bdwb" class="pill f4" style="left:78cqw;top:84cqh;width:12cqw;height:5cqw;background:var(--violet)"></i>
+          <i data-hf-id="hf-9727" class="pill f4" style="left:9cqw;top:82cqh;width:15cqw;height:5.4cqw;background:var(--yellow)"></i>
+        </div>
+        <div data-hf-id="hf-rdqz" class="center">
+          <h2 data-hf-id="hf-olfi" id="s4-title" class="display" data-var-text="closing">Chỉ cần dùng 2 skill</h2>
+          <div data-hf-id="hf-eln4" class="rule" id="s4-rule"></div>
+          <div data-hf-id="hf-vt1w" class="pair">
+            <div data-hf-id="hf-5ilp" class="skillpill" id="p1" style="background:var(--sky)" data-var-text="skill1_name">prd-research</div>
+            <div data-hf-id="hf-rckw" class="skillpill" id="p2" style="background:var(--lime)" data-var-text="skill2_name">ticket-solving</div>
+          </div>
+        </div>
+      </section>
+
+      <div data-hf-id="hf-18ha" class="wipe" id="w1" style="background:var(--accent)" data-layout-allow-overflow="true"></div>
+      <div data-hf-id="hf-r4n4" class="wipe" id="w2" style="background:var(--sky)" data-layout-allow-overflow="true"></div>
+      <div data-hf-id="hf-obij" class="wipe" id="w3" style="background:var(--lime)" data-layout-allow-overflow="true"></div>
+      <div data-hf-id="hf-h60x" class="grain"></div>
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="10" data-track-index="10" data-label="Nhạc nền" data-volume="1" data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":1},{"t":9.6,"v":1},{"t":10,"v":0}]}]}'></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const all = (s) => gsap.utils.toArray(s);
+
+      // Ground: one slow drift under every scene
+      tl.fromTo("#glow-a", { x: 0, y: 0 }, { x: 260, y: 160, duration: 10, ease: "none" }, 0);
+      tl.fromTo("#glow-b", { x: 0, y: 0 }, { x: -240, y: -120, duration: 10, ease: "none" }, 0);
+
+      // Pill wipes: full cover exactly on each cut
+      [["#w1", 2.5, -1], ["#w2", 5, 1], ["#w3", 7.5, -1]].forEach(([el, cut, from]) => {
+        tl.fromTo(el, { xPercent: 115 * from }, { xPercent: 0, duration: 0.24, ease: "power2.in" }, cut - 0.24);
+        tl.to(el, { xPercent: -115 * from, duration: 0.3, ease: "power2.out" }, cut);
+      });
+
+      // 1. Opening: headline pops, pills burst out from the middle
+      tl.fromTo("#s1-title", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 0.12);
+      tl.fromTo("#s1-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, 0.55);
+      const burst = [[720, 330, -14], [-680, 350, 12], [-760, -40, 0], [-620, -350, -9], [650, -330, 16], [840, 0, 0]];
+      all(".f1").forEach((el, i) => {
+        const [x, y, r] = burst[i];
+        tl.fromTo(el, { x, y, scale: 0, rotation: r * 5 }, { x: 0, y: 0, scale: 1, rotation: r, duration: 0.7, ease: "power3.out" }, 0.2 + i * 0.04);
+        tl.to(el, { y: i % 2 ? 26 : -26, rotation: r * 1.5, duration: 1.4, ease: "sine.inOut" }, 1.1);
+      });
+
+      // 2. prd-research: the PRD is scanned and becomes a report with open questions
+      tl.fromTo("#s2-name", { x: -90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 2.6);
+      tl.fromTo("#s2-desc", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 2.8);
+      tl.fromTo("#sheet", { y: 120, rotation: 7 }, { y: 0, rotation: -2, duration: 0.5, ease: "back.out(1.4)" }, 2.5);
+      tl.fromTo("#scan", { y: 0, opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, 3.05);
+      tl.to("#scan", { y: 420, duration: 0.6, ease: "power1.inOut" }, 3.12);
+      tl.to("#scan", { opacity: 0, duration: 0.12, ease: "none" }, 3.72);
+      tl.to("#lines .line", { scaleX: 0, duration: 0.2, stagger: 0.065, ease: "power2.in" }, 3.14);
+      tl.fromTo(".row", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.32, stagger: 0.14, ease: "expo.out" }, 3.4);
+      tl.to("#tag-prd", { scale: 0.6, opacity: 0, duration: 0.14, ease: "power2.in" }, 3.4);
+      tl.fromTo("#tag-report", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 3.54);
+      tl.fromTo("#ask", { scale: 0, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: 3, duration: 0.42, ease: "back.out(2)" }, 4.0);
+
+      // 3. ticket-solving: scattered tickets snap into a queue, then finish one by one
+      const scatter = [[-90, 150, -13], [50, -40, 9], [-40, -130, 15]];
+      all(".ticket").forEach((el, i) => {
+        const [x, y, r] = scatter[i];
+        tl.fromTo(el, { x, y, rotation: r }, { x: x * 0.9, y: y * 0.9, rotation: r * 0.8, duration: 0.45, ease: "none" }, 5);
+        tl.to(el, { x: 0, y: 0, rotation: 0, duration: 0.42, ease: "back.out(1.5)" }, 5.45 + i * 0.07);
+      });
+      all(".chip.done").forEach((el, i) => {
+        const t = 6.15 + i * 0.24;
+        tl.to(all(".chip.open")[i], { opacity: 0, duration: 0.12, ease: "none" }, t);
+        tl.fromTo(el, { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, t + 0.04);
+      });
+      tl.fromTo("#s3-name", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 5.1);
+      tl.fromTo("#s3-desc", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 5.3);
+
+      // 4. Closing: the two skill pills meet, then hold
+      tl.fromTo("#s4-title", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 7.6);
+      tl.fromTo("#s4-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, 7.85);
+      tl.fromTo("#p1", { x: -900 }, { x: 0, duration: 0.5, ease: "expo.out" }, 7.9);
+      tl.fromTo("#p2", { x: 900 }, { x: 0, duration: 0.5, ease: "expo.out" }, 7.9);
+      all(".f4").forEach((el, i) => {
+        const r = [14, -10, 0, 12, -8][i];
+        tl.fromTo(el, { scale: 0, rotation: 0 }, { scale: 1, rotation: r, duration: 0.5, ease: "back.out(1.8)" }, 7.7 + i * 0.05);
+        tl.to(el, { y: i % 2 ? 18 : -18, duration: 1.4, ease: "sine.inOut" }, 8.5);
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

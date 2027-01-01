@@ -1,5 +1,112 @@
 # agent-desktop (vercel-labs/agent-desktop): maturity, license and risk
 
+**Update read 2026-12-30 (Bangkok).** All observations and counts below use that date unless stated otherwise. A shallow clone of [v1.4.1](https://github.com/vercel-labs/agent-desktop/releases/tag/v1.4.1) resolved to [`e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29`](https://github.com/vercel-labs/agent-desktop/commit/e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29), the [npm package’s `gitHead`](https://registry.npmjs.org/agent-desktop/1.4.1). This review inspected source, public records and archives. It did not install or run the target. The earlier study follows unchanged.
+
+## 1. Who maintains the release and what can the Harness reuse?
+
+### Takeaway
+
+Vercel Labs publishes an active project with a concentrated contribution history. Apache-2.0 permits reuse under its terms. Pin the package and review license notices before redistributing upstream material.
+
+### Cited Findings
+
+- [GitHub](https://api.github.com/repos/vercel-labs/agent-desktop) dates the repository to 2026-02-19 UTC and reported 29,760 stars on 2026-12-30. The [contributors API](https://api.github.com/repos/vercel-labs/agent-desktop/contributors?per_page=100) credited `lahfir` with 411 of 524 contributions across 10 accounts, including bots. [npm](https://registry.npmjs.org/agent-desktop) listed `lahfir` and `vercel-release-bot` as maintainers.
+- The [release list](https://api.github.com/repos/vercel-labs/agent-desktop/releases?per_page=100) contained 53 releases. GitHub published v1.4.1 at 23:20 UTC on 2026-12-09, or 06:20 in Bangkok on 2026-12-10. [npm](https://registry.npmjs.org/agent-desktop) published it two minutes later and still labeled it `latest`. The [observed main revision](https://github.com/vercel-labs/agent-desktop/compare/v1.4.1...433a9ca3624e44ebdd56827e9b5017fb19803a32) was 73 commits ahead.
+- The [source license](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/LICENSE#L89-L129) and [package manifest](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/npm/package.json) identify Apache-2.0. The [npm archive](https://registry.npmjs.org/agent-desktop/-/agent-desktop-1.4.1.tgz) contained no standalone LICENSE file. [Apache section 4](https://www.apache.org/licenses/LICENSE-2.0) covers distribution of copies and derivative works.
+
+### Inferences
+
+- If redistributing copied code or skills, include the license, retain applicable notices and mark changed files. Track the source revision. Review new releases before changing the pin.
+
+### Gaps
+
+- Commit counts do not establish who holds release permissions or how many people could maintain the project. Third-party redistribution obligations were outside this review.
+
+## 2. What did the Windows checks establish?
+
+### Takeaway
+
+Both upstream Windows jobs passed at the release commit. They establish build and test coverage. A passing fixture build alone says little about real applications under a particular desktop policy.
+
+### Cited Findings
+
+- [Windows x64](https://github.com/vercel-labs/agent-desktop/actions/runs/48423633310/job/148731275532), [ARM64](https://github.com/vercel-labs/agent-desktop/actions/runs/48423633310/job/148731275815) and [library test count parity](https://github.com/vercel-labs/agent-desktop/actions/runs/48423633310/job/148736766741) passed. The [workflow](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/.github/workflows/ci.yml#L577-L846) runs core and Windows library tests on both. x64 adds CLI and FFI tests, checks the end-to-end test scripts and compiles the fixture. ARM64 runs the npm shim against a binary supplied by the build.
+- The [separate Windows probe](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/.github/workflows/windows-capability-probe.yml#L1-L33) runs manually or for selected pull-request paths. The [workflows at this commit](https://api.github.com/repos/vercel-labs/agent-desktop/actions/runs?head_sha=e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29) included CI, release and supply-chain checks, with no Windows capability probe.
+- The [release notes](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/CHANGELOG.md#L5-L30) report headless typing into native edits, readback and static MSVC runtime linking. The [background Chromium request](https://github.com/vercel-labs/agent-desktop/issues/395) and [related proposal](https://github.com/vercel-labs/agent-desktop/pull/400) remained open.
+
+### Inferences
+
+- Recheck foreground focus and final field contents in each target application before trusting unattended edits. Test native controls and Chromium separately.
+
+### Gaps
+
+- This review did not reproduce the CI runs or measure application reliability. The job results come from upstream GitHub Actions.
+
+## 3. Which security advisories apply to this release?
+
+### Takeaway
+
+The repository and npm package searches returned no public advisory. A separate dependency check found three RustSec denial-of-service records affecting versions in the Linux adapter. The release checks predate those disclosures.
+
+### Cited Findings
+
+- [Repository advisories](https://github.com/vercel-labs/agent-desktop/security/advisories) and the [GitHub advisory query for the exact npm version](https://api.github.com/advisories?ecosystem=npm&affects=agent-desktop%401.4.1) each returned zero. Upstream maintains a [private reporting policy](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/SECURITY.md). The [release-commit audit](https://github.com/vercel-labs/agent-desktop/actions/runs/48423633255/job/148731275181) passed its [dependency and workflow checks](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/.github/workflows/supply-chain.yml).
+- I compared all 171 registry package/version pairs in [Cargo.lock](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/Cargo.lock) against the [OSV crates.io export](https://osv-vulnerabilities.storage.googleapis.com/crates.io/all.zip) dated 2026-12-30 13:03 UTC. I excluded withdrawn entries and checked explicit versions and semantic version ranges. Seven records matched. The [OSV export](https://google.github.io/osv.dev/data/#per-ecosystem-downloads) changes over time.
+- Four matches are maintenance notices that [upstream explicitly ignores](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/deny.toml#L1-L9). The Windows adapter uses [`uiautomation 0.25.0`](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/Cargo.lock#L1311-L1318), which pulls in [`chrono 0.4.45`](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/Cargo.lock#L384-L386) ([RustSec 0543](https://rustsec.org/advisories/RUSTSEC-2026-0543.html)). The others cover [zvariant](https://rustsec.org/advisories/RUSTSEC-2026-0370.html), [zbus_names](https://rustsec.org/advisories/RUSTSEC-2026-0371.html) and [zvariant_derive](https://rustsec.org/advisories/RUSTSEC-2026-0372.html).
+- The [Linux adapter](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/crates/linux/Cargo.toml#L15) pins `zbus 5.19.0`. [RustSec 0724](https://rustsec.org/advisories/RUSTSEC-2026-0724.html) and [0740](https://rustsec.org/advisories/RUSTSEC-2026-0740.html) cover D-Bus availability failures. [Locked `zvariant 5.15.1`](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/Cargo.lock#L1719-L1722) falls under [0741](https://rustsec.org/advisories/RUSTSEC-2026-0741.html). RustSec issued these on 2026-12-27 and 2026-12-29. The last two share `GHSA-v9rf-3vmw-55xv`. The [CLI selects different adapters by OS](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/src/Cargo.toml#L18-L28).
+
+### Inferences
+
+- Defer Linux rollout until an upstream build includes the fixes, then rescan. On the current major versions, check for at least `zbus 5.19.2` and `zvariant 5.15.2` per the advisories above. Track Windows dependency maintenance separately.
+
+### Gaps
+
+- Version matches establish dependency exposure. They do not establish reachability in a running application. The Linux findings provide no evidence of a Windows denial of service.
+
+## 4. Can the Windows artifacts be traced to the release?
+
+### Takeaway
+
+The registry signatures and build attestations verified. The Windows executables matched across distribution channels. Windows application control remains a separate deployment constraint.
+
+### Cited Findings
+
+- I read the [npm archive](https://registry.npmjs.org/agent-desktop/-/agent-desktop-1.4.1.tgz) in memory. SHA-512 matched the [registry integrity field](https://registry.npmjs.org/agent-desktop/1.4.1). Node’s signature verifier validated both registry signatures using the same [published key](https://registry.npmjs.org/-/npm/v1/keys) and [npm’s signed message format](https://docs.npmjs.com/about-registry-signatures/).
+- Using npm’s existing [Sigstore 4.1.1 library](https://registry.npmjs.org/sigstore/4.1.1), I verified the signed SLSA provenance for [npm](https://registry.npmjs.org/-/npm/v1/attestations/agent-desktop@1.4.1) and [GitHub](https://api.github.com/repos/vercel-labs/agent-desktop/attestations/sha256%3A6eedf935ad62b73bd8fe2ce029d870694455f9a0b26bc5a548d4e0eebf8a0f7d). I required the GitHub Actions issuer `https://token.actions.githubusercontent.com` and the repository’s [release workflow](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/.github/workflows/release.yml#L775-L845) identity on `refs/heads/main`. Both statements named the pinned source commit.
+- For x64 and ARM64, both CLI archives and both FFI ZIPs matched their signed SHA-256 digests, the [release API](https://api.github.com/repos/vercel-labs/agent-desktop/releases/tags/v1.4.1) and [checksums.txt](https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/checksums.txt). Each EXE matched its npm copy byte for byte and its bundled digest. Both EXEs and both DLLs had empty [PE certificate tables](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#the-attribute-certificate-table-image-only), so none carried an embedded Authenticode signature. [Issue 691](https://github.com/vercel-labs/agent-desktop/issues/691) remains open for a block observed on an earlier version.
+- The [postinstall script](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/npm/scripts/postinstall.js) normally checks bundled digests and can [rewrite matching npm launchers](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/npm/lib/windows-bin.js). Its fallback fetches the archive and checksum from the same GitHub release. It prints manual attestation guidance on failure.
+
+### Inferences
+
+- Recheck origin and hashes on each upgrade. If Windows blocks the program, retain application control and wait for a signed build or an approved deployment route.
+
+### Gaps
+
+- I did not check external Windows catalog signatures, reproduce Smart App Control behavior or rebuild binaries from source.
+
+## 5. What can leave the machine or change the desktop?
+
+### Takeaway
+
+This release removed the Jev helper. A caller can still send screen-derived content to a model. MCP gives the caller broad authority even in headless mode.
+
+### Cited Findings
+
+- [PR 864](https://github.com/vercel-labs/agent-desktop/pull/864) removed `jev-desktop` on 2026-12-09. The [replacement guide](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/apps/docs/content/docs/guides/decision-models.mdx) shows caller code posting goals, UI candidates and history to an endpoint chosen by the caller. The [CDP implementation](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/crates/core/src/system/cdp_endpoint.rs#L67-L80) probes loopback over HTTP. [Linux X11](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/crates/linux/src/system/x11/bounded.rs#L99-L125) supports TCP.
+- [New sessions](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/apps/docs/content/docs/sessions.mdx#L104-L108) record traces by default. Screenshots are optional. [MCP](https://github.com/vercel-labs/agent-desktop/blob/v1.4.1/apps/docs/content/docs/guides/mcp.mdx) applies `--headed` server-wide and exposes program launch. Proposals for [read-only mode](https://github.com/vercel-labs/agent-desktop/pull/587) and [per-call headed mode](https://github.com/vercel-labs/agent-desktop/pull/746) closed without merging.
+
+### Inferences
+
+- Prefer scoped CLI calls when a task needs only observation. Keep confirmations for actions and launches. Use private state, disable unnecessary traces and omit sensitive UI labels and values from any approved remote request.
+
+### Gaps
+
+- No traffic capture was performed. Source inspection cannot rule out network activity by launched applications or the host agent.
+
+---
+
+## Historical study from 2026-12-06
+
 Read 2026-12-06. Version read: `v1.4.0` (`43d839c`), HEAD `0cb38a8`. Sources: GitHub REST API (unauthenticated, no 403 hit), npm registry and download API, the cloned repo. Contributor e-mails were not copied; handles only.
 
 ## Age, activity and maintainers

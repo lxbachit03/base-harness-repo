@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi" data-register="blueprint">
+<head>
+<title>Giữ Terminal panel làm nơi tìm code; Explore là đường dự phòng</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+</head>
+<body><main>
+  <header>
+    <p class="eyebrow">Nơi chạy worker tìm code</p>
+    <h1>Giữ Terminal panel; Haiku Explore là đường dự phòng</h1>
+    <p class="lead">Ba cách đều dùng Haiku 5.5. Chúng khác nhau ở <b>cửa sổ người dùng xem được và tuổi thọ của worker</b>.</p>
+    <p class="meta">research-subagents.md · search-worker/ · số đo 2026-11-24 và 2026-11-25</p>
+  </header>
+  <figure>
+    <div class="cases"><div class="case" data-st="ok"><span class="chip ok">đang bật</span><h3>Terminal panel</h3><svg class="ve-mini" viewBox="0 0 240 128" aria-label="Phiên mở một tab, tab chạy một claude mới cho mỗi câu hỏi"><path class="ve-e is-st" d="M64 60H88"/><path class="ve-e is-st" d="M150 60H174"/><g class="ve-n "><rect class="sh" x="2" y="38" width="62" height="44"/><text x="33" y="60">Phiên</text></g><g class="ve-n is-new"><rect class="sh" x="88" y="38" width="62" height="44"/><text x="119" y="60">Tab</text></g><g class="ve-n is-st"><rect class="sh" x="174" y="38" width="64" height="44"/><text x="206" y="60">Haiku</text></g><text class="ve-tag" x="120" y="110" text-anchor="middle">1 worker mỗi câu</text></svg></div><div class="case" data-st="warn"><span class="chip warn">dự phòng</span><h3>Haiku Explore</h3><svg class="ve-mini" viewBox="0 0 240 128" aria-label="Phiên gọi thẳng subagent, không có cửa sổ trung gian"><path class="ve-e is-st" d="M64 60H174"/><g class="ve-n "><rect class="sh" x="2" y="38" width="62" height="44"/><text x="33" y="60">Phiên</text></g><g class="ve-n is-st"><rect class="sh" x="174" y="38" width="64" height="44"/><text x="206" y="60">Haiku</text></g><text class="ve-tag" x="120" y="110" text-anchor="middle">không cần cửa sổ</text></svg></div><div class="case" data-st="warn"><span class="chip warn">tùy chọn</span><h3>Herdr space</h3><svg class="ve-mini" viewBox="0 0 240 128" aria-label="Phiên gửi câu hỏi vào một space, worker sống suốt phiên"><path class="ve-e is-st" d="M64 60H88"/><path class="ve-e is-st" d="M150 60H174"/><g class="ve-n "><rect class="sh" x="2" y="38" width="62" height="44"/><text x="33" y="60">Phiên</text></g><g class="ve-n is-new"><rect class="sh" x="88" y="38" width="62" height="44"/><text x="119" y="60">Space</text></g><g class="ve-n is-st"><rect class="sh" x="174" y="38" width="64" height="44"/><text x="206" y="60">Haiku</text></g><text class="ve-tag" x="120" y="110" text-anchor="middle">1 worker mỗi phiên</text></svg></div></div>
+    <figcaption><span class="fig-n"></span>Terminal panel và Herdr thêm một cửa sổ giữa phiên và worker; Explore nối thẳng.</figcaption>
+  </figure>
+  <section>
+    <p class="ve-label caps">Câu hỏi nối tiếp</p>
+    <h2>Terminal nạp lại worker cũ; Herdr giữ nó chạy</h2>
+    <figure>
+      <div class="cases"><div class="case" data-st="ok"><span class="chip ok">nhớ qua --resume</span><h3>Terminal panel</h3><svg class="ve-mini" viewBox="0 0 240 128" aria-label="Tab cũ đóng, tab mới tiếp tục phiên worker cũ"><path class="ve-e is-st" d="M64 60H88"/><path class="ve-e is-st" d="M150 60H174"/><g class="ve-n "><rect class="sh" x="2" y="38" width="62" height="44"/><text x="33" y="60">Phiên</text></g><g class="ve-n is-st"><rect class="sh" x="88" y="38" width="62" height="44"/><text x="119" y="60">Tab mới</text></g><g class="ve-n is-st"><rect class="sh" x="174" y="38" width="64" height="44"/><text x="206" y="60">Haiku</text></g><text class="ve-tag" x="120" y="110" text-anchor="middle">nạp lại phiên cũ</text></svg></div><div class="case" data-st="warn"><span class="chip warn">nguồn không nói</span><h3>Haiku Explore</h3><svg class="ve-mini" viewBox="0 0 240 128" aria-label="Phiên gửi một câu hỏi tự đủ cho subagent mới"><path class="ve-e is-st" d="M64 60H174"/><g class="ve-n "><rect class="sh" x="2" y="38" width="62" height="44"/><text x="33" y="60">Phiên</text></g><g class="ve-n is-st"><rect class="sh" x="174" y="38" width="64" height="44"/><text x="206" y="60">Haiku</text></g><text class="ve-tag" x="120" y="110" text-anchor="middle">câu hỏi tự đủ</text></svg></div><div class="case" data-st="ok"><span class="chip ok">nhớ sẵn</span><h3>Herdr space</h3><svg class="ve-mini" viewBox="0 0 240 128" aria-label="Worker cũ vẫn chạy và nhận câu hỏi tiếp theo"><path class="ve-e is-st" d="M64 60H88"/><path class="ve-e is-st" d="M150 60H174"/><g class="ve-n "><rect class="sh" x="2" y="38" width="62" height="44"/><text x="33" y="60">Phiên</text></g><g class="ve-n "><rect class="sh" x="88" y="38" width="62" height="44"/><text x="119" y="60">Space</text></g><g class="ve-n is-st"><rect class="sh" x="174" y="38" width="64" height="44"/><text x="206" y="60">Haiku</text></g><text class="ve-tag" x="120" y="110" text-anchor="middle">cùng một worker</text></svg></div></div>
+      <figcaption><span class="fig-n"></span>Terminal panel không gõ được vào <code>claude</code> đang chạy, nên mỗi câu là một lần chạy mới (terminal-panel.md:6–8).</figcaption>
+    </figure>
+  </section>
+  <section>
+    <p class="ve-label caps">Thời gian</p>
+    <h2>Explore nhanh hơn 6 giây trong lần đo chung duy nhất</h2>
+    <figure>
+      <ve-bars unit="s" max="21" label="Explore 14,8 giây; claude -p 20,7 giây"><ve-bar value="14.8" hot>Explore</ve-bar><ve-bar value="20.7">claude -p</ve-bar></ve-bars>
+      <figcaption><span class="fig-n"></span>Cùng một câu hỏi, mỗi bên chạy một lần, cả hai trả lời đúng (1124-code-mode-claude-p-worker.md:105–113). Herdr mất khoảng 40&nbsp;s cho một việc khác, nên không so được.</figcaption>
+    </figure>
+  </section>
+  <section>
+    <p class="ve-label caps">Đánh đổi</p>
+    <h2>Không cách nào tốt nhất ở mọi tiêu chí</h2>
+    <div class="ve-table"><table>
+      <thead><tr><th>Tiêu chí</th><th>Terminal panel</th><th>Haiku Explore</th><th>Herdr space</th></tr></thead>
+      <tbody>
+        <tr><td>Người dùng xem trực tiếp</td><td><span class="chip ok">có tab</span></td><td><span class="chip warn">nguồn không nói</span></td><td><span class="chip ok">có space</span></td></tr>
+        <tr><td>Chỉ đọc</td><td><span class="chip warn">cấm 4 công cụ</span><small>vẫn bỏ qua hỏi quyền</small></td><td><span class="chip ok">host bảo đảm</span></td><td><span class="chip warn">cấm 4 công cụ</span><small>vẫn bỏ qua hỏi quyền</small></td></tr>
+        <tr><td>Chuẩn bị</td><td><span class="chip warn">script + UUID</span></td><td><span class="chip ok">một lệnh gọi</span></td><td><span class="chip risk">cần app Herdr</span></td></tr>
+        <tr><td>Khi host từ chối lệnh chạy</td><td><span class="chip warn">chuyển Explore</span></td><td><span class="chip ok">là đường thay</span></td><td><span class="chip warn">chuyển Explore</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section>
+    <p class="ve-label caps">Khuyến nghị</p>
+    <h2>Giữ mặc định hiện tại: Terminal panel, TUI</h2>
+    <p>Người dùng đã chọn cách này để xem worker làm việc mà không cần app Herdr (1125-code-mode-worker-terminal-panel.md:28–30). Đổi sang Explore nếu tốc độ và quyền chỉ đọc quan trọng hơn việc xem trực tiếp.</p>
+    <ve-ask id="pick" q="Dùng nơi nào để tìm code?"><ve-opt value="terminal" default note="giữ ô đang đánh dấu">Terminal panel</ve-opt><ve-opt value="explore" note="bỏ đánh dấu Code Mode worker">Haiku Explore</ve-opt><ve-opt value="herdr" note="chuyển dấu sang Herdr app space">Herdr space</ve-opt></ve-ask>
+  </section>
+  <section class="sources" aria-label="Nguồn"><p class="ve-label caps">Nguồn</p><p><code>docs-harness/claude-instructions/research-subagents.md:13–50</code> · <code>search-worker/README.md:12–43</code> · <code>search-worker/terminal-panel.md:3–34</code> · <code>search-worker/herdr.md:3–29</code> · <code>code-search-worker.ps1:25–38</code> · <code>harness-improvements/1124-code-mode-claude-p-worker.md:105–142</code></p></section>
+</main></body>
+</html>

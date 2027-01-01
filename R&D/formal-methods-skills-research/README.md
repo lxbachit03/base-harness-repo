@@ -8,7 +8,7 @@ chỉ áp dụng cho các giả định và miền đã kiểm tra.
 - [Cách sử dụng trong công việc](../../README.md#dùng-formal-methods-trong-công-việc)
 - [Chọn phương pháp và biết lúc dừng](../../.agents/skills/formal-verification/SKILL.md#decide-the-scope)
 - [Quản lý bằng chứng của từng dự án](../../docs-harness/formal-verification/README.md)
-- [Lộ trình tạm dừng sau giai đoạn 12](ROADMAP.md)
+- [Lộ trình đã đóng sau giai đoạn 12](ROADMAP.md)
 
 ## Những gì đã kiểm tra
 

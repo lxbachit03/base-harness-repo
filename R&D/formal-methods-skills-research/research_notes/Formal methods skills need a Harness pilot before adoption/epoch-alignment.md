@@ -89,6 +89,10 @@ python -I -X utf8 "$skills/lean-proofs/scripts/audit.py" PermissionEpoch.lean @t
 python -I -X utf8 compare-epochs.py "$($stage.FullName)/matches.jsonl"
 ```
 
+   Thêm `--json` vào lệnh cuối khi ghi kết quả vào Registry. Kết quả JSON
+   chỉ xác nhận phép so nhật ký với Z3, cvc5 và Lean. Xem riêng đầu ra của
+   Rocq, SQLite và TLC trước khi ghi PASS.
+
 3. Kiểm tra hai đối chứng bên dưới. Cả hai phải trả mã 1. TLC phải
    báo `RegrantNeedsNewOrder`. Z3 phải tìm được cả `hit_slot_available`
    và `hit_proposal` khi quyền còn hiệu lực và chỉ A đang chờ.

@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Start the Code Mode search worker with --dangerously-skip-permissions
 CREATED: 2026-11-28
-STATUS: active
+STATUS: completed
 REFERENCES:
 - docs-harness/claude-instructions/research-subagents.md
 - docs-harness/claude-instructions/code-search-worker.ps1
@@ -61,6 +61,18 @@ denials, the read-only brief and `git status --short` after each answer stay.
   denied, and the coordinator runs `git status --short` after every answer.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep; STATUS completed. The User asked to close this record after a reconciliation with existing evidence; no new replay ran.
+
+Evidence: `replay-115c` ([#115](1129-search-worker-gate-hook.md), 2026-11-29) started the TUI
+worker through the script after this change, received `DONE-1`, and no repository file changed.
+
+Limits: that record does not mention the bypass banner. In auto mode the permission classifier
+can deny the start command: it did on 2026-12-06 (#127) and again on 2026-12-24. The missing
+fallback for a denied start stays open as candidate 1 of
+[#127](1206-ygz-coupon-retro-handoff.md).
+
+Earlier decision (2026-11-28), superseded:
 
 Pending fresh rerun. Keep. Next case: the next Code Mode search in a session, owner
 the coordinator of that session.

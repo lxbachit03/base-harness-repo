@@ -152,6 +152,24 @@ from an eligible research worker. A draft requiring both review-only and
 implementation stayed inconclusive. The baseline before and after the
 draft had 36 matching evidence files.
 
+### Rerun after #127, 2026-12-24
+
+#127 added to #074 when a session counts as delegated. That defines the
+existing `worker` fact and leaves the rules that use it unchanged, so only
+the #074 fingerprint in `permissions.json` changed. Z3 5.1.0 on Windows x64,
+from the wheel with the SHA-256 in `references/checking.md`, ran alone.
+
+- `check.py` with no filter: exit 0. `conflict` is `unsat` for `write_tests`,
+  `edit_code` and `spawn_worker`. `edit_code` and `spawn_worker` still reach
+  `uncovered`.
+- Control, `--action write_tests --allow live implement`: exit 1, with
+  `hit_proposal` and `hit_r058_missing_grant` in the witness.
+- `--action spawn_worker --when live worker "!research_exception"`: exit 0,
+  only `denied` reachable.
+
+Limits: cvc5 did not run. The model takes `worker` as given and does not check
+whether a session recognizes that it was delegated.
+
 ## Risks
 
 - Rules may be mistranslated. Map each assertion to its owner and scope,

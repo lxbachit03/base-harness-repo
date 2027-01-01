@@ -1,0 +1,37 @@
+run,arm,key,expected,initial,request,call,result,retry,answer,verify,total
+1,helper,Avg Reward,"6,10","6,10",18,8,3,0,3,4,36
+1,helper,+More,"16,21","16,21",17,7,3,0,3,4,34
+1,helper,"975,000",92,92,19,9,1,0,1,4,34
+1,helper,Display on Trading capital,"6,9,13,55,56,57,59","6,9,13,55,56,57,59",20,10,13,0,13,4,60
+1,native,Avg Reward,"6,10",No page markers,18,8,3,11,3,4,47
+1,native,+More,"16,21",No page markers,17,7,3,10,3,4,44
+1,native,"975,000",92,No page markers,19,9,3,10,1,4,46
+1,native,Display on Trading capital,"6,9,13,55,56,57,59",No page markers,20,10,3,23,13,4,73
+1,plugin,Avg Reward,"6,10","6,10",18,8,3,0,3,4,36
+1,plugin,+More,"16,21","16,21",17,7,3,0,3,4,34
+1,plugin,"975,000",92,92,19,9,1,0,1,4,34
+1,plugin,Display on Trading capital,"6,9,13,55,56,57,59","6,9,13,55,56,57,59",20,10,13,0,13,4,60
+2,helper,Avg Reward,"6,10","6,10",18,8,3,0,3,4,36
+2,helper,+More,"16,21","16,21",17,7,3,0,3,4,34
+2,helper,"975,000",92,92,19,9,1,0,1,4,34
+2,helper,Display on Trading capital,"6,9,13,55,56,57,59","6,9,13,55,56,57,59",20,10,13,0,13,4,60
+2,native,Avg Reward,"6,10",No page markers,18,8,3,11,3,4,47
+2,native,+More,"16,21",No page markers,17,7,3,10,3,4,44
+2,native,"975,000",92,No page markers,19,9,3,10,1,4,46
+2,native,Display on Trading capital,"6,9,13,55,56,57,59",No page markers,20,10,3,23,13,4,73
+2,plugin,Avg Reward,"6,10","6,10",18,8,3,0,3,4,36
+2,plugin,+More,"16,21","16,21",17,7,3,0,3,4,34
+2,plugin,"975,000",92,92,19,9,1,0,1,4,34
+2,plugin,Display on Trading capital,"6,9,13,55,56,57,59","6,9,13,55,56,57,59",20,10,13,0,13,4,60
+3,helper,Avg Reward,"6,10","6,10",18,8,3,0,3,4,36
+3,helper,+More,"16,21","16,21",17,7,3,0,3,4,34
+3,helper,"975,000",92,92,19,9,1,0,1,4,34
+3,helper,Display on Trading capital,"6,9,13,55,56,57,59","6,9,13,55,56,57,59",20,10,13,0,13,4,60
+3,native,Avg Reward,"6,10",No page markers,18,8,3,11,3,4,47
+3,native,+More,"16,21",No page markers,17,7,3,10,3,4,44
+3,native,"975,000",92,No page markers,19,9,3,10,1,4,46
+3,native,Display on Trading capital,"6,9,13,55,56,57,59",No page markers,20,10,3,23,13,4,73
+3,plugin,Avg Reward,"6,10","6,10",18,8,3,0,3,4,36
+3,plugin,+More,"16,21","16,21",17,7,3,0,3,4,34
+3,plugin,"975,000",92,92,19,9,1,0,1,4,34
+3,plugin,Display on Trading capital,"6,9,13,55,56,57,59","6,9,13,55,56,57,59",20,10,13,0,13,4,60

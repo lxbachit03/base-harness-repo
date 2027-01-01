@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rnd: chạy thử trước khi khuyên dùng</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Cpath d='M18 44V20h16a8 8 0 0 1 0 16H18' fill='none' stroke='%23ff6e50' stroke-width='5'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --font-display: 'Newsreader', Georgia, serif; /* headings only; reading text stays sans */
+    --font-body: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --bg: #fbfbf9; --surface: #f1f0ec; --border: #e2e0da; --border-bright: #8c8a85;
+    --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --accent-dim: rgba(204,52,24,.12);
+    --ok: #1d7443; --risk: #a01d48;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0f0f; --surface: #1a1a19; --border: #2b2a28; --border-bright: #696763;
+      --text: #f2f0eb; --text-dim: #a4a19b; --accent: #ff6e50; --accent-dim: rgba(255,110,80,.14);
+      --ok: #6cc492; --risk: #f57fa2;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font-body); color: var(--text); background: var(--bg); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--accent-dim); }
+
+  /* ===== ENGINE ===== */
+  .deck { height: 100dvh; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  .slide {
+    height: 100dvh; scroll-snap-align: start; overflow: hidden; position: relative; isolation: isolate;
+    display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 2.5vh, 28px);
+    padding: clamp(40px, 7vh, 88px) clamp(32px, 8vw, 128px);
+    transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1);
+  }
+  .js .slide { opacity: 0; transform: translateY(32px); }
+  .slide.visible { opacity: 1; transform: none; }
+  .js .slide .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; }
+  .slide.visible .reveal { opacity: 1; transform: none; }
+  .slide.visible .reveal:nth-child(2) { transition-delay: .08s; }
+  .slide.visible .reveal:nth-child(3) { transition-delay: .16s; }
+  .slide.visible .reveal:nth-child(4) { transition-delay: .24s; }
+
+  /* ===== DELIVERY CHECK: reduced motion doubles as the fit test ===== */
+  @media (prefers-reduced-motion: reduce) {
+    .deck { scroll-behavior: auto; }
+    .slide, .slide .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .slide[data-slide-check] { outline: 4px solid var(--risk); outline-offset: -4px; }
+    .slide[data-slide-check="auto-fit"] { outline-color: var(--accent); }
+    .slide[data-slide-check]::after {
+      content: attr(data-slide-check-label); position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      z-index: 20; padding: 6px 10px; border-radius: 4px; color: var(--bg); background: var(--risk); font: 600 12px/1.2 var(--font-mono); pointer-events: none;
+    }
+    .slide[data-slide-check="auto-fit"]::after { background: var(--accent); }
+  }
+
+  /* ===== CHROME ===== */
+  .deck-progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--accent); z-index: 100; transition: width .3s; pointer-events: none; }
+  .deck-dots {
+    position: fixed; right: clamp(12px, 2vw, 24px); top: 50%; transform: translateY(-50%); z-index: 100;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding: 6px; width: 32px;
+    max-height: min(70dvh, 560px); overflow-y: auto; border-radius: 10px;
+    background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(6px); transition: width .2s;
+  }
+  .deck-dots:hover, .deck-dots:focus-within { align-items: stretch; width: min(260px, calc(100vw - 32px)); border: 1px solid var(--border); }
+  .deck-dot {
+    display: grid; grid-template-columns: 8px minmax(0,1fr); align-items: center; gap: 0; width: 20px; min-height: 24px;
+    padding: 6px; border: 0; border-radius: 4px; background: transparent; color: var(--text-dim);
+    font: 500 12px/1.2 var(--font-mono); text-align: left; cursor: pointer;
+  }
+  .deck-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55; justify-self: center; }
+  .deck-dot-label { max-width: 0; overflow: hidden; opacity: 0; white-space: nowrap; text-overflow: ellipsis; transition: max-width .2s, opacity .2s; }
+  .deck-dots:hover .deck-dot, .deck-dots:focus-within .deck-dot { gap: 10px; width: 100%; }
+  .deck-dots:hover .deck-dot-label, .deck-dots:focus-within .deck-dot-label { max-width: 200px; opacity: 1; }
+  .deck-dot:hover { color: var(--text); }
+  .deck-dot[aria-current="true"] { color: var(--accent); }
+  .deck-dot[aria-current="true"]::before { opacity: 1; transform: scale(1.4); }
+  .deck-dot:focus-visible, .deck-panel__button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .deck-counter, .deck-hints { position: fixed; bottom: clamp(12px, 2vh, 24px); z-index: 100; font: 500 12px var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .deck-counter { right: clamp(16px, 2vw, 28px); }
+  .deck-hints { left: 50%; transform: translateX(-50%); transition: opacity .5s; white-space: nowrap; }
+  .deck-hints.faded { opacity: 0; pointer-events: none; }
+  .deck-overlay { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 24px; background: rgba(0,0,0,.45); backdrop-filter: blur(4px); }
+  .deck-overlay.open { display: grid; }
+  .deck-panel { width: min(560px, 86vw); max-height: 80dvh; overflow: auto; padding: 16px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); font-family: var(--font-mono); box-shadow: 0 24px 64px rgba(0,0,0,.25); }
+  .deck-panel:focus { outline: none; }
+  .deck-panel__header { margin: 2px 10px 10px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+  .deck-panel__button { display: flex; gap: 12px; width: 100%; padding: 8px 10px; border: 0; border-radius: 4px; background: transparent; color: inherit; font: 14px/1.3 var(--font-body); text-align: left; cursor: pointer; }
+  /* Accent text on its own tint drops under 4.5:1; the tint carries the state, the text stays --text. */
+  .deck-panel__button:hover, .deck-panel__button[aria-current="true"] { background: var(--accent-dim); color: var(--text); }
+  .deck-panel__number { min-width: 22px; font: 500 12px/1.6 var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .deck-help-row { display: flex; justify-content: space-between; gap: 24px; padding: 7px 10px; font-size: 13px; }
+  .deck-help-row kbd { padding: 2px 8px; border: 1px solid var(--border-bright); border-radius: 4px; font: inherit; }
+
+  /* ===== SKIN: restyle freely ===== */
+  .slide__hero { font: 400 clamp(56px, 11vw, 148px)/.92 var(--font-display); letter-spacing: -.035em; text-wrap: balance; max-width: 12ch; }
+  .slide__heading { font: 400 clamp(32px, 5vw, 60px)/1.05 var(--font-display); letter-spacing: -.02em; text-wrap: balance; max-width: 28ch; }
+  .slide__body { font-size: clamp(18px, 2vw, 24px); line-height: 1.45; color: var(--text-dim); max-width: 38ch; text-wrap: pretty; }
+  .slide__label { font: 600 clamp(12px, 1.2vw, 14px) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .slide__meta { display: flex; gap: 24px; padding-top: 16px; border-top: 1px solid var(--border); font: 500 clamp(12px, 1.2vw, 14px) var(--font-mono); color: var(--text-dim); }
+  .slide--title { justify-content: flex-end; }
+  .slide__number { position: absolute; right: clamp(32px, 8vw, 128px); top: 6vh; font: clamp(120px, 24vw, 300px)/.8 var(--font-display); color: var(--accent); }
+
+  .slide__kpis { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1px; background: var(--border); border-block: 1px solid var(--border); }
+  .kpi { background: var(--bg); padding: clamp(16px, 3vh, 32px) clamp(12px, 2vw, 28px) clamp(16px, 3vh, 32px) 0; min-width: 0; }
+  .kpi + .kpi { padding-left: clamp(12px, 2vw, 28px); }
+  .slide__kpi-val { font: 400 clamp(44px, 6vw, 80px)/1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kpi:first-child .slide__kpi-val { font-size: clamp(72px, 12vw, 168px); color: var(--accent); letter-spacing: -.03em; }
+  .slide__kpi-val small { font: 500 .3em var(--font-mono); color: var(--text-dim); letter-spacing: 0; }
+  .slide__kpi-label { margin-top: 12px; font: 500 clamp(12px, 1.2vw, 14px) var(--font-mono); color: var(--text-dim); }
+  .slide__kpi-label b { color: var(--ok); font-weight: 600; }
+
+  @media (max-height: 600px) { .slide { padding: 24px clamp(24px, 6vw, 64px); } .slide__number { display: none; } }
+  @media (max-height: 500px) { .deck-dots { display: none; } }
+  @media (max-width: 768px) { .slide__kpis { grid-template-columns: 1fr; } .kpi + .kpi { padding-left: 0; } }
+
+  .slide__hero { font-size: clamp(52px, 8.4vw, 116px); line-height: 1.04; max-width: 14ch; }
+  .slide__heading { line-height: 1.15; max-width: 34ch; }
+  .slide__subtitle { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.45; color: var(--text-dim); max-width: 46ch; }
+  .slide__body.wide { max-width: 72ch; }
+  .diagram-shell { overflow-x: auto; flex-shrink: 0; }
+  .diagram-shell svg { display: block; width: 100%; max-height: 56dvh; font-family: var(--font-body); }
+  .n rect { fill: var(--surface); stroke: var(--border-bright); stroke-width: 2.5; }
+  .n text { fill: var(--text); font-size: 24px; font-weight: 600; text-anchor: middle; }
+  .n .s { fill: var(--text-dim); font-size: 18px; font-weight: 400; }
+  .n.key rect { stroke: var(--accent); stroke-width: 3.5; }
+  .n.ok rect { stroke: var(--ok); } .n.risk rect { stroke: var(--risk); } .n.off rect { stroke-dasharray: 8 6; }
+  .e { fill: none; stroke: var(--border-bright); stroke-width: 2.5; marker-end: url(#ah); }
+  .e.hot { stroke: var(--accent); stroke-width: 3.5; } .e.dash { stroke-dasharray: 8 6; }
+  .el { fill: var(--text-dim); font-size: 18px; text-anchor: middle; }
+  .bnd { fill: none; stroke: var(--border-bright); stroke-width: 2; stroke-dasharray: 4 6; }
+  .bt { fill: var(--text-dim); font: 500 18px var(--font-body); }
+  .table-scroll, .code-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th { text-align: left; font: 600 clamp(13px, 1.2vw, 15px) var(--font-mono); color: var(--text-dim); padding: 0 24px 10px 0; }
+  td { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.35; padding: clamp(6px, 1.1vh, 11px) 24px clamp(6px, 1.1vh, 11px) 0; border-top: 1px solid var(--border); vertical-align: top; }
+  td:first-child { font-family: var(--font-mono); color: var(--text-dim); white-space: nowrap; }
+  tr.hot td { font-weight: 600; } tr.hot td:first-child { color: var(--accent); }
+  .big td { font-size: clamp(19px, 1.9vw, 25px); padding-block: clamp(10px, 2vh, 20px); } .big td:first-child { color: var(--text); font-family: var(--font-body); }
+  pre { font: 500 clamp(16px, 1.6vw, 21px)/1.6 var(--font-mono); background: var(--surface); padding: clamp(16px, 2.4vh, 24px); border-radius: 4px; }
+  .slide__list { display: grid; gap: clamp(8px, 1.6vh, 16px); padding-left: 1.2em; font-size: clamp(18px, 1.9vw, 24px); line-height: 1.4; max-width: 62ch; }
+  .slide__list li::marker { color: var(--accent); }
+  @media (max-height: 700px) { .diagram-shell svg { max-height: 50dvh; } }
+  @media (max-width: 768px) { .diagram-shell svg { min-width: 720px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs></svg>
+<div class="deck">
+
+  <section class="slide slide--title">
+    <p class="slide__label reveal">Giới thiệu skill</p>
+    <h1 class="slide__hero reveal">rnd chạy thử trước khi khuyên dùng</h1>
+    <p class="slide__subtitle reveal">Một skill nghiên cứu công cụ bên ngoài và trả lời một câu: có nên đưa nó vào Harness không?</p>
+    <p class="slide__meta reveal"><span>Base Harness</span><span>.claude/skills/rnd/SKILL.md</span></p>
+  </section>
+
+  <section class="slide slide--diagram">
+    <h2 class="slide__heading reveal">Đưa vào một mục tiêu, nhận về một kết luận</h2>
+    <p class="slide__body wide reveal">Bạn đưa một repo, skill, plugin, mod hoặc MCP server. Bạn nhận báo cáo tiếng Việt, ghi chú tiếng Anh và một dòng lịch sử.</p>
+    <div class="diagram-shell reveal"><svg viewBox="0 0 1120 330" role="img" aria-label="Mục tiêu đi vào rnd. rnd trả về báo cáo tiếng Việt, ghi chú tiếng Anh và một dòng trong research-history.">
+      <path class="e hot" d="M250 165H372"/><text class="el" x="311" y="150">chạy thử</text>
+      <path class="e" d="M620 165H700V47H852"/><text class="el" x="776" y="35">kết luận</text>
+      <path class="e" d="M700 165H852"/><text class="el" x="776" y="153">bằng chứng</text>
+      <path class="e" d="M700 165V283H852"/><text class="el" x="776" y="271">ghi lại</text>
+      <g class="n"><rect x="2" y="105" width="248" height="120" rx="6"/><text x="126" y="158">Mục tiêu</text><text class="s" x="126" y="190">và câu hỏi của bạn</text></g>
+      <g class="n key"><rect x="380" y="95" width="240" height="140" rx="6"/><text x="500" y="158">rnd</text><text class="s" x="500" y="192">7 bước</text></g>
+      <g class="n"><rect x="860" y="4" width="256" height="86" rx="6"/><text x="988" y="42">Báo cáo</text><text class="s" x="988" y="70">tiếng Việt</text></g>
+      <g class="n"><rect x="860" y="122" width="256" height="86" rx="6"/><text x="988" y="160">Ghi chú</text><text class="s" x="988" y="188">tiếng Anh</text></g>
+      <g class="n"><rect x="860" y="240" width="256" height="86" rx="6"/><text x="988" y="278">Lịch sử</text><text class="s" x="988" y="306">research-history/</text></g>
+    </svg></div>
+  </section>
+
+  <section class="slide slide--table">
+    <h2 class="slide__heading reveal">Mỗi bước có điều kiện xong riêng</h2>
+    <div class="table-scroll reveal"><table>
+      <thead><tr><th>Bước</th><th>Việc làm</th><th>Xong khi</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Chốt mục tiêu, phiên bản và 3–5 câu hỏi</td><td>Bạn đã trả lời danh sách cài đặt</td></tr>
+        <tr><td>2</td><td>Đo hiện trạng của Harness bằng lệnh</td><td>Mỗi phép so có số liệu tại chỗ</td></tr>
+        <tr><td>3</td><td>Thu bằng chứng, mỗi câu hỏi một ghi chú</td><td>Mọi con số có ngày và nguồn</td></tr>
+        <tr class="hot"><td>4</td><td>Cài trọn bộ và chạy trong bản thử</td><td>Mọi tính năng có trạng thái</td></tr>
+        <tr><td>5</td><td>Đánh giá độ phù hợp theo 7 mục</td><td>Mỗi mục có một nhận định</td></tr>
+        <tr><td>6</td><td>Viết báo cáo tiếng Việt</td><td>Kết luận nằm ở đoạn đầu</td></tr>
+        <tr><td>7</td><td>Soát lại và giao kết quả</td><td>Số liệu khớp, liên kết mở được</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="slide slide--diagram">
+    <h2 class="slide__heading reveal">Chỉ đọc thôi thì chưa đủ để kết luận</h2>
+    <p class="slide__body wide reveal">rnd cài trọn bộ vào một bản sao nằm ngoài kho chính. Mỗi tính năng nhận đúng một trạng thái: ran, failed hoặc not run.</p>
+    <div class="diagram-shell reveal"><svg viewBox="0 0 1120 330" role="img" aria-label="Kho Base Harness được sao sang bản thử. Trong bản thử, rnd cài trọn bộ rồi chạy từng tính năng. Kết quả là ran, failed kèm nguyên nhân, hoặc not run kèm thứ còn thiếu.">
+      <rect class="bnd" x="330" y="60" width="420" height="210"/><text class="bt" x="346" y="88">Bản thử trong thư mục nháp</text>
+      <path class="e" d="M210 165H352"/><text class="el" x="268" y="150">sao chép</text>
+      <path class="e hot" d="M520 165H572"/>
+      <path class="e hot" d="M730 165H800V47H862"/><path class="e" d="M800 165H862"/><path class="e dash" d="M800 165V283H862"/>
+      <g class="n"><rect x="2" y="115" width="208" height="100" rx="6"/><text x="106" y="158">Kho chính</text><text class="s" x="106" y="188">giữ nguyên</text></g>
+      <g class="n"><rect x="360" y="115" width="160" height="100" rx="6"/><text x="440" y="173">Cài đủ</text></g>
+      <g class="n key"><rect x="580" y="115" width="150" height="100" rx="6"/><text x="655" y="173">Chạy</text></g>
+      <g class="n ok"><rect x="870" y="4" width="248" height="86" rx="6"/><text x="994" y="42">ran</text><text class="s" x="994" y="70">có kết quả thật</text></g>
+      <g class="n risk"><rect x="870" y="122" width="248" height="86" rx="6"/><text x="994" y="160">failed</text><text class="s" x="994" y="188">nêu nguyên nhân</text></g>
+      <g class="n off"><rect x="870" y="240" width="248" height="86" rx="6"/><text x="994" y="278">not run</text><text class="s" x="994" y="306">nêu thứ còn thiếu</text></g>
+    </svg></div>
+  </section>
+
+  <section class="slide slide--table">
+    <h2 class="slide__heading reveal">Bốn kết luận, mỗi báo cáo chọn một</h2>
+    <div class="table-scroll reveal"><table class="big">
+      <thead><tr><th>Kết luận</th><th>Khi nào</th><th>Việc tiếp theo</th></tr></thead>
+      <tbody>
+        <tr><td><b>Adopt</b></td><td>Dùng được ngay như bản gốc</td><td>Nêu chỗ đặt và thay đổi cần làm</td></tr>
+        <tr><td><b>Pilot</b></td><td>Chạy tốt nhưng còn một câu hỏi rõ ràng</td><td>Thử lâu hơn với tiêu chí đạt</td></tr>
+        <tr><td><b>Borrow</b></td><td>Chỉ vài phần có giá trị</td><td>Đưa các phần đó vào tệp sẵn có</td></tr>
+        <tr><td><b>Reject</b></td><td>Chi phí hoặc rủi ro lớn hơn giá trị</td><td>Dừng và ghi lý do</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="slide slide--split">
+    <h2 class="slide__heading reveal">Bạn gọi rnd bằng một câu</h2>
+    <div class="code-scroll reveal"><pre><code>/rnd https://github.com/nicobailon/visual-explainer
+Có nên đưa skill này vào Harness không, và ở dạng nào?</code></pre></div>
+    <ul class="slide__list reveal">
+      <li>Chuẩn bị khoảng 50–100 nghìn token cho mỗi câu hỏi, chưa tính phần chạy thử.</li>
+      <li>Trả lời một lần cho toàn bộ danh sách cài đặt.</li>
+      <li>Tự nhập tài khoản hoặc khóa nếu công cụ cần.</li>
+      <li>rnd dừng ở lời khuyên. Đưa công cụ vào Harness là một yêu cầu riêng.</li>
+    </ul>
+  </section>
+
+</div>
+
+<script>
+  // ===== DELIVERY CHECK (copy as is) =====
+  function autoFit() {
+    document.querySelectorAll('.slide__kpi-val').forEach(function(el) {
+      if (el.scrollWidth > el.clientWidth) {
+        el.style.transform = 'scale(' + el.clientWidth / el.scrollWidth + ')'; el.style.transformOrigin = 'left top';
+        el.closest('.slide').setAttribute('data-auto-fit', 'KPI value');
+      }
+    });
+    document.querySelectorAll('.slide--quote blockquote').forEach(function(el) {
+      var len = el.textContent.trim().length;
+      if (len > 150) {
+        el.style.fontSize = Math.max(16, Math.round(parseFloat(getComputedStyle(el).fontSize) * Math.max(.5, 150 / len))) + 'px';
+        el.closest('.slide').setAttribute('data-auto-fit', 'quote');
+      }
+    });
+  }
+  function checkSlideOverflow() {
+    var failures = [];
+    document.querySelectorAll('.slide').forEach(function(slide, i) {
+      var excess = Math.ceil(slide.scrollHeight - slide.clientHeight), fit = slide.getAttribute('data-auto-fit');
+      if (excess > 1 || fit) {
+        slide.setAttribute('data-slide-check', excess > 1 ? 'overflow' : 'auto-fit');
+        slide.setAttribute('data-slide-check-label', excess > 1 ? 'OVERFLOW — split or reduce (' + excess + 'px)' : 'AUTO-FIT USED — review budget (' + fit + ')');
+        failures.push('Slide ' + (i + 1) + ': ' + (excess > 1 ? 'vertical overflow ' + excess + 'px' : 'autoFit: ' + fit));
+      } else {
+        slide.removeAttribute('data-slide-check'); slide.removeAttribute('data-slide-check-label');
+      }
+    });
+    if (failures.length) console.error('Slide delivery check failed. ' + failures.join(' | ') + '. Split or reduce content; autoFit is only a safety net.');
+    else console.info('Slide delivery check passed: no vertical overflow or autoFit fallback.');
+    return failures;
+  }
+  function finishSlideRender() {
+    autoFit();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function() { requestAnimationFrame(checkSlideOverflow); });
+  }
+
+  // ===== ENGINE (copy as is) =====
+  function SlideEngine() {
+    this.deck = document.querySelector('.deck');
+    this.slides = [].slice.call(document.querySelectorAll('.slide'));
+    this.current = 0; this.total = this.slides.length;
+    this.storeKey = ['visual-explainer:slide-deck', location.pathname, document.title, this.total].join(':');
+    this.buildChrome(); this.bindEvents(); this.observe(); this.restore(); this.update();
+  }
+  SlideEngine.prototype.titleOf = function(i) {
+    var el = this.slides[i].querySelector('.slide__hero,.slide__heading,blockquote');
+    var t = el ? el.textContent.trim().replace(/\s+/g, ' ') : 'Slide ' + (i + 1);
+    return t.length > 58 ? t.slice(0, 56) + '…' : t;
+  };
+  SlideEngine.prototype.make = function(tag, cls, text) { var el = document.createElement(tag); if (cls) el.className = cls; if (text) el.textContent = text; return el; };
+  SlideEngine.prototype.buildChrome = function() {
+    var self = this;
+    this.bar = document.body.appendChild(this.make('div', 'deck-progress'));
+    var dots = this.make('nav', 'deck-dots'); dots.setAttribute('aria-label', 'Slide navigation');
+    this.slides.forEach(function(_, i) {
+      var title = self.titleOf(i), d = self.make('button', 'deck-dot');
+      d.type = 'button'; d.setAttribute('aria-label', 'Go to slide ' + (i + 1) + ': ' + title);
+      d.appendChild(self.make('span', 'deck-dot-label', title)); d.onclick = function() { self.goTo(i); };
+      dots.appendChild(d);
+    });
+    document.body.appendChild(dots); this.dots = [].slice.call(dots.children);
+    this.counter = document.body.appendChild(this.make('div', 'deck-counter')); this.counter.setAttribute('aria-live', 'polite');
+    this.hints = document.body.appendChild(this.make('div', 'deck-hints', '← → · O outline · ? help'));
+    this.hintTimer = setTimeout(function() { self.hints.classList.add('faded'); }, 4500);
+    this.overlay = this.make('div', 'deck-overlay'); this.overlay.setAttribute('aria-hidden', 'true');
+    this.panel = this.make('div', 'deck-panel'); this.panel.setAttribute('role', 'dialog'); this.panel.setAttribute('aria-modal', 'true'); this.panel.tabIndex = -1;
+    this.overlay.appendChild(this.panel); document.body.appendChild(this.overlay);
+    this.overlay.addEventListener('click', function(e) { if (e.target === self.overlay) self.closeOverlay(); });
+  };
+  SlideEngine.prototype.openOverlay = function(mode) {
+    var self = this, title = mode === 'help' ? 'Keyboard' : 'Outline';
+    this.panel.replaceChildren(this.make('div', 'deck-panel__header', title)); this.panel.setAttribute('aria-label', title);
+    if (mode === 'help') {
+      [['next', '→ / ↓ / Space'], ['previous', '← / ↑'], ['first / last', 'Home / End'], ['outline', 'O'], ['help', '?'], ['close', 'Esc']].forEach(function(r) {
+        var row = self.make('div', 'deck-help-row'); row.append(self.make('span', '', r[0]), self.make('kbd', '', r[1])); self.panel.appendChild(row);
+      });
+    } else {
+      this.slides.forEach(function(_, i) {
+        var b = self.make('button', 'deck-panel__button'); b.type = 'button';
+        if (i === self.current) b.setAttribute('aria-current', 'true');
+        b.append(self.make('span', 'deck-panel__number', String(i + 1)), self.make('span', '', self.titleOf(i)));
+        b.onclick = function() { self.goTo(i); self.closeOverlay(); }; self.panel.appendChild(b);
+      });
+    }
+    this.lastFocus = document.activeElement; this.overlay.classList.add('open'); this.overlay.setAttribute('aria-hidden', 'false'); this.panel.focus(); this.fadeHints();
+  };
+  SlideEngine.prototype.closeOverlay = function() {
+    this.overlay.classList.remove('open'); this.overlay.setAttribute('aria-hidden', 'true');
+    if (this.lastFocus && this.lastFocus.focus) this.lastFocus.focus();
+  };
+  SlideEngine.prototype.bindEvents = function() {
+    var self = this;
+    document.addEventListener('keydown', function(e) {
+      if (e.target.closest('.diagram-shell,.fig-scroll,.table-scroll,.code-scroll,input,textarea,select,[contenteditable]')) return;
+      var open = self.overlay.classList.contains('open');
+      if (e.key === 'Escape' && open) { e.preventDefault(); self.closeOverlay(); return; }
+      if (e.key === 'o' || e.key === 'O' || e.key === '?') { e.preventDefault(); open ? self.closeOverlay() : self.openOverlay(e.key === '?' ? 'help' : 'outline'); return; }
+      if (open) return;
+      if (['ArrowDown', 'ArrowRight', ' ', 'PageDown'].indexOf(e.key) > -1) { e.preventDefault(); self.goTo(self.current + 1); }
+      else if (['ArrowUp', 'ArrowLeft', 'PageUp'].indexOf(e.key) > -1) { e.preventDefault(); self.goTo(self.current - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); self.goTo(0); }
+      else if (e.key === 'End') { e.preventDefault(); self.goTo(self.total - 1); }
+      self.fadeHints();
+    });
+    addEventListener('hashchange', function() { var i = self.fromHash(); if (i !== null && i !== self.current) self.goTo(i); });
+    var y0;
+    this.deck.addEventListener('touchstart', function(e) { y0 = e.touches[0].clientY; }, { passive: true });
+    this.deck.addEventListener('touchend', function(e) { var dy = y0 - e.changedTouches[0].clientY; if (Math.abs(dy) > 50) self.goTo(self.current + (dy > 0 ? 1 : -1)); });
+  };
+  SlideEngine.prototype.fromHash = function() { var m = /^#(?:slide-)?(\d+)$/.exec(location.hash); var i = m ? +m[1] - 1 : -1; return i >= 0 && i < this.total ? i : null; };
+  SlideEngine.prototype.restore = function() {
+    var i = this.fromHash();
+    if (i === null) { try { var j = parseInt(localStorage.getItem(this.storeKey), 10); if (j > 0 && j < this.total) i = j; } catch (e) {} }
+    if (i) { var self = this; this.current = i; setTimeout(function() { self.slides[i].scrollIntoView({ block: 'start', behavior: 'instant' }); }, 60); }
+  };
+  SlideEngine.prototype.observe = function() {
+    var self = this, obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) { if (en.isIntersecting) { en.target.classList.add('visible'); self.current = self.slides.indexOf(en.target); self.update(); } });
+    }, { threshold: .5 });
+    this.slides.forEach(function(s) { obs.observe(s); });
+  };
+  SlideEngine.prototype.goTo = function(i) { this.slides[Math.max(0, Math.min(i, this.total - 1))].scrollIntoView({ behavior: 'smooth' }); };
+  SlideEngine.prototype.update = function() {
+    var c = this.current, pct = Math.round((c + 1) / this.total * 100);
+    this.bar.style.width = pct + '%';
+    this.dots.forEach(function(d, i) { i === c ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'); });
+    this.counter.textContent = (c + 1) + ' / ' + this.total + ' · ' + pct + '%';
+    // file:// pages throw on replaceState and storage can be blocked; keep the two independent.
+    try { history.replaceState(null, '', '#slide-' + (c + 1)); } catch (e) {}
+    try { localStorage.setItem(this.storeKey, String(c)); } catch (e) {}
+  };
+  SlideEngine.prototype.fadeHints = function() { clearTimeout(this.hintTimer); this.hints.classList.add('faded'); };
+
+  new SlideEngine();
+  finishSlideRender();
+</script>
+</body>
+</html>

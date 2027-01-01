@@ -8,10 +8,12 @@ draft, the rule it describes stays where it was before (for example the host mem
 
 - A draft uses the [constraint template](../templates/constraint.md) with
   `STATUS: proposed`, and its INDEX entry sits under "Proposed, not applied".
-- On the User's approval: move the file to
-  [project-constraints/](../project-constraints/README.md) (or
-  [harness-constraints/](../harness-constraints/README.md)), set `STATUS: active`, move
-  its INDEX entry with it, and keep its ID, creation date and file name.
+- The User approves a draft by moving its file to
+  [project-constraints/](../project-constraints/README.md) when they need the rule, or by
+  asking an agent to move it there or to [harness-constraints/](../harness-constraints/README.md).
+  The draft can wait here with no open record and no reminder.
+- The first session that finds a moved draft applies it, sets `STATUS: active` and moves its
+  INDEX entry, keeping its ID, creation date and file name.
 - On rejection: delete the file and its INDEX entry, and say so in the record that
   proposed it.
 - Only the User approves or rejects a draft; an agent proposes, through

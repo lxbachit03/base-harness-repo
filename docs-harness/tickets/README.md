@@ -158,6 +158,10 @@ initial and final freshness, method, actual result, evidence, bounds and
 gaps in `ticket.md` under Validation. Keep material choices in `decision/`.
 Use the existing manifest only for retained artifacts. A temporary
 registry report needs no new ticket folder. Keep prior evidence intact.
+When the User calls `formal-verification` for a ticket, it keeps the rule
+list, the User's choice, the models and the results under the ticket's
+`docs/formal-verification/`, as its
+[ticket files](../../.agents/skills/formal-verification/references/ticket-files.md) describe.
 
 Check the criterion against the implementation too. A matching fingerprint
 only describes the recorded result. A stale snapshot can coexist with a
@@ -281,7 +285,9 @@ Read the ticket and applicable inventories/manifest before solving. Record
 evidence after meaningful progress; do not report resolution from folder
 creation. Missing tool access is distinct from failing acceptance criteria.
 
-Domain discovery and freshness follow domain/README.md. Record each risk and
+Settled decisions and User answers of active and completed tickets are compared with
+the project's [kept business rules](../business-verification/README.md#drift) at each
+harness check. Record each risk and
 its proposed response together inline in ticket.md under the task's authority;
 follow harness-constraints/0812-risk-proposal-suggestion-cross-link.md. A
 proposal remains a suggestion until accepted by the relevant authority.

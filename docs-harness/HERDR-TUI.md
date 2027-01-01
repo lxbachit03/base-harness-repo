@@ -184,37 +184,28 @@ only for a recognized agent.
 
 ## 5. Antigravity worker (`--kind agy`)
 
-`agy` is Google's Antigravity CLI (1.5.13 here, `%LOCALAPPDATA%\agy\bin`); it signs in with
-the User's Google account and runs Gemini, Claude and GPT-OSS models. Herdr's integration
+`agy` is Google's Antigravity CLI (1.6.1 here, `%LOCALAPPDATA%\agy\bin`); it signs in with
+the User's Google account and runs the models that `agy models` lists. Herdr's integration
 for it is named `antigravity-cli`. Gemini CLI is a different tool (`--kind gemini`) and is
 not installed here. Print the live syntax with `agy --help` and `agy models`.
 
 Gemini model for the worker (select exactly one by marking `[x]`). If none or several are
-marked, use `gemini-3.8-flash-low`. The IDs were copied from `agy models` on 2026-11-21 and
+marked, use the first. The IDs are the full `agy models` list of 2026-12-24 (`agy` 1.6.1);
 the list depends on the account and the release: before starting, confirm the marked ID
 is in `agy models`, and when it is not, tell the User and ask. The User may name another
 model for one task.
 
-- [ ] `gemini-3.8-flash-low`: Gemini 3.8 Flash (Low), run 2026-11-21
-- [ ] `gemini-3.8-flash-medium`: Gemini 3.8 Flash (Medium)
-- [x] `gemini-3.8-flash-high`: Gemini 3.8 Flash (High), run 2026-11-21
-- [ ] `gemini-4-neon-low`: Gemini 4 Neon (Low)
-- [ ] `gemini-4-neon-medium`: Gemini 4 Neon (Medium)
-- [ ] `gemini-4-neon-high`: Gemini 4 Neon (High)
-- [ ] `gemini-4-neon-xhigh`: Gemini 4 Neon (XHigh)
-- [ ] `gemini-4-argon-low`: Gemini 4 Argon (Low)
-- [ ] `gemini-4-argon-medium`: Gemini 4 Argon (Medium)
-- [ ] `gemini-4-argon-high`: Gemini 4 Argon (High)
-- [ ] `gemini-4-hydrogen-low`: Gemini 4 Hydrogen (Low)
-- [ ] `gemini-4-hydrogen-medium`: Gemini 4 Hydrogen (Medium)
-- [ ] `gemini-4-hydrogen-high`: Gemini 4 Hydrogen (High)
-- [ ] `gemini-4-hydrogen-xhigh`: Gemini 4 Hydrogen (XHigh)
-- [ ] `gemini-pro-orchestrator-neon`: Orchestrator (Neon)
-- [ ] `gemini-pro-orchestrator-g1-pro`: Orchestrator (Argon)
+- [ ] `gemini-4-hydrogen-low`: Gemini Hydrogen (Low)
+- [ ] `gemini-4-hydrogen-medium`: Gemini Hydrogen (Medium)
+- [ ] `gemini-4-hydrogen-high`: Gemini Hydrogen (High)
+- [ ] `gemini-4-hydrogen-xhigh`: Gemini Hydrogen (XHigh)
+- [ ] `gemini-helium-low`: Gemini Helium (Low)
+- [ ] `gemini-helium-medium`: Gemini Helium (Medium)
+- [x] `gemini-helium-high`: Gemini Helium (High)
+- [ ] `gemini-helium-xhigh`: Gemini Helium (XHigh)
 
-- The marked box is the User's choice. `agy models` also lists `claude-opus-5-5-*`,
-  `claude-sonnet-5-5-*` and `gpt-oss-120b-medium`, which this checklist does not offer. The
-  effort is the suffix of the ID; `--effort low|medium|high|xhigh|max` also exists. Pass
+- The marked box is the User's choice. The effort is the suffix of the ID;
+  `--effort none|low|medium|high|xhigh|max` also exists. Pass
   the choice as `herdr agent start <name> --kind agy --pane <pane_id> -- --model <id>`.
 - Its default mode auto-approves edits and safe commands. Add `--mode plan|accept-edits`
   when the task calls for it, and `--dangerously-skip-permissions` or `--sandbox` only when

@@ -102,7 +102,7 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Run prd-research in a new Opus 5.5 high-effort sub-session when the User is on Claude](1120-prd-research-sub-session.md) — `#077_IMPROVE_HARNESS_1120`, `PRIORITY: [MEDIUM]`
 - [Run coding tasks in a Sonnet 5.5 sub-session with a User-selectable effort](1120-coding-sub-session.md) — `#078_IMPROVE_HARNESS_1120`, `PRIORITY: [MEDIUM]`
 - [Run code research in Haiku 5.5 subagents with a User-selectable effort](1120-research-subagents.md) — `#079_IMPROVE_HARNESS_1120`, `PRIORITY: [MEDIUM]`
-- [Ask the User about /compact before a task when context is above 50%](1121-claude-compact-before-task.md) — `#080_IMPROVE_HARNESS_1121`, `PRIORITY: [MEDIUM]`
+- [Ask the User about /compact before a task when context is above 50%](1121-claude-compact-before-task.md) — `#080_IMPROVE_HARNESS_1121`, `PRIORITY: [MEDIUM]` — Claude rule removed in #127
 - [Let the coding sub-session consult an Opus 5.5 advisor, with an on/off switch and an effort checklist](1121-coding-advisor-addon.md) — `#081_IMPROVE_HARNESS_1121`, `PRIORITY: [MEDIUM]`
 - [Add docs-harness/HERDR-TUI.md so Claude can open a Herdr pane and orchestrate other agents](1121-herdr-orchestration-instructions.md) — `#082_IMPROVE_HARNESS_1121`, `PRIORITY: [MEDIUM]`
 - [Tell Herdr TUI, the Herdr desktop app and herdr-core (hc) apart in HERDR-TUI.md, and test hc for orchestration](1121-herdr-app-hc-orchestration.md) — `#083_IMPROVE_HARNESS_1121`, `PRIORITY: [MEDIUM]`
@@ -143,9 +143,9 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Restore the blast-radius skill after the main rollback, retested on YGZ](1205-restore-blast-radius-skill.md) — `#118_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
 - [Herdr coordinators send a worker its open items, at most twice](1205-herdr-open-items-follow-up.md) — `#119_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
 - [Credit Matt Pocock's MIT license in the copied writing-for-agents skill](1205-writing-for-agents-mit-attribution.md) — `#120_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
-- [Date the /compact prompt, warn that its claims may be stale, point instead of copying, and redact secrets](1205-compact-prompt-handoff-rules.md) — `#121_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
+- [Date the /compact prompt, warn that its claims may be stale, point instead of copying, and redact secrets](1205-compact-prompt-handoff-rules.md) — `#121_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]` — Claude rule removed in #127
 - [Give improve-harness a checklist of seven places to look for friction in a session](1205-improve-harness-friction-checklist.md) — `#122_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
-- [Let a User's own request for /compact go straight to writing the prompt](1205-compact-on-user-request.md) — `#123_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
+- [Let a User's own request for /compact go straight to writing the prompt](1205-compact-on-user-request.md) — `#123_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]` — Claude rule removed in #127
 - [Add five code-product skills from mattpocock/skills, adapted to Harness rules](1205-add-five-code-product-skills.md) — `#124_IMPROVE_HARNESS_1205`, `PRIORITY: [NORMAL]`
 - [Name rnd report files and notes folders in English](1206-rnd-english-file-names.md) — `#125_IMPROVE_HARNESS_1206`, `PRIORITY: [NORMAL]`
 - [Add the wayfinder and retro skills from mattpocock/skills, adapted to Harness rules](1206-add-wayfinder-and-retro-skills.md) — `#126_IMPROVE_HARNESS_1206`, `PRIORITY: [NORMAL]`
@@ -254,5 +254,33 @@ at revision `6b1bd92`; they are not current skill entry points.
 - [Codex desktop routing and comparative benchmarks](1220-codex-desktop-benchmarks.md) — `#232_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
 - [Visual Explainer and Codex research selection](1220-visual-explainer-researcher.md) — `#233_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
 - [Preserve research history for independent review](1220-research-history.md) — `#234_IMPROVE_HARNESS_1220`, `PRIORITY: [MEDIUM]`
-- [Add the mod-login-watch guide to the Claude Code mods](1224-mod-login-watch-guide.md) — `#235_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`
-- [Remove the harness-usage-mods guide and give each mod its own steps](1224-remove-harness-usage-mods-guide.md) — `#236_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`
+- [Add the explain-clearly skill for text the User finds hard to understand](1224-explain-clearly-skill.md) — `#235_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`
+- [Apply five prompt-audit fixes to the persona, Herdr app and mod guides](1224-prompt-audit-fixes.md) — `#236_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`
+- [Match the Gemini model lists to agy 1.6.1 and record the picks of the User](1224-agy-model-lists-1-6-1.md) — `#237_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`
+- [Run coding sub-sessions on Sonnet 5.6 at medium effort with an Opus 5.6 advisor](1224-coding-session-sonnet-5-6-medium.md) — `#238_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`
+- [Add the asset-design-3d-object skill for 3D models shown on a web page](1225-blender-to-web-skill.md) — `#239_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
+- [Add budgets, loading, controls and version notes to the asset-design-3d-object skill](1225-3d-object-skill-budgets-loading.md) — `#240_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
+- [Design in Blender through Blender MCP in the asset-design-3d-object skill](1225-blender-mcp-in-3d-object-skill.md) — `#241_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
+- [Run prd-research sub-sessions on Opus 5.6 at high effort](1225-prd-session-opus-5-6.md) — `#242_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
+- [Let the search gate pass recursive searches outside the repository](1225-search-gate-outside-repo-search.md) — `#243_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
+- [Bring the enhanced lesson-path skill from BaleSBH into Base](1225-lesson-path-from-balesbh.md) — `#244_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
+- [Add the original teach, Anatomy and Visual Explainer skills](1225-original-teach-anatomy-visual-explainer.md) — `#245_IMPROVE_HARNESS_1225`, `PRIORITY: [NORMAL]`
+- [Install and run the whole target in every rnd study](1226-rnd-install-and-run-in-full.md) — `#246_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Add Motion Studio and its 21 HyperFrames skills](1226-add-motion-studio.md) — `#247_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Merge the two Visual Explainer skills into one complete skill](1226-merge-visual-explainer-skills.md) — `#248_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Keep each skill's setup inside that skill](1226-setup-inside-skills.md) — `#249_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Record only other models' studies in research-history](1226-research-history-other-models.md) — `#250_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Report vacuous TLC runs as inconclusive](1226-flag-vacuous-tlc-runs.md) — `#251_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Record a formal PASS only after planted faults are caught](1226-require-caught-controls.md) — `#252_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Compare theorem statements before and after a proof repair](1226-lock-theorem-statements.md) — `#253_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [List a ticket's business rules before formal verification](1226-ask-business-rules-for-ticket.md) — `#254_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Keep business checks in their own folder](1226-separate-business-verification-folder.md) — `#255_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Replace domain records with a drift scan of business rules](1226-replace-domain-with-drift-scan.md) — `#256_IMPROVE_HARNESS_1226`, `PRIORITY: [NORMAL]`
+- [Save Wayfinder history for each invocation](1227-wayfinder-history.md) — `#257_IMPROVE_HARNESS_1227`, `PRIORITY: [NORMAL]`
+- [Use targeted Agent Desktop reads on Windows](1230-desktop-control-targeted-reads.md) — `#258_IMPROVE_HARNESS_1230`, `PRIORITY: [NORMAL]`
+- [Benchmark token usage for AI agent tools in RnD](1231-rnd-agent-token-benchmark.md) — `#259_IMPROVE_HARNESS_1231`, `PRIORITY: [NORMAL]`
+- [Choose Codex browser and Windows tools per step](1231-codex-desktop-browser-routing.md) — `#260_IMPROVE_HARNESS_1231`, `PRIORITY: [NORMAL]`
+- [Compact PRD reports with verified PDF evidence](1231-compact-prd-evidence.md) — `#261_IMPROVE_HARNESS_1231`, `PRIORITY: [NORMAL]`
+- [Keep RnD results with each study](0101-retire-research-history.md) — `#262_IMPROVE_HARNESS_0101`, `PRIORITY: [NORMAL]`
+- [Add the mod-login-watch guide to the Claude Code mods](1224-mod-login-watch-guide.md) — `#263_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`
+- [Remove the harness-usage-mods guide and give each mod its own steps](1224-remove-harness-usage-mods-guide.md) — `#264_IMPROVE_HARNESS_1224`, `PRIORITY: [NORMAL]`

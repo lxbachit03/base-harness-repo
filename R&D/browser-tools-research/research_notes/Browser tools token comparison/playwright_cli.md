@@ -1,183 +1,144 @@
-# playwright-cli (microsoft/playwright-cli, npm `@playwright/cli`) as a browser tool for AI coding agents
+# Playwright CLI and MCP (microsoft/playwright-cli and microsoft/playwright-mcp) for browser agents
 
-Research date: 2026-11-23. Read-only web research; nothing was installed or run. Labels used below: **[Doc]** = official Microsoft/Playwright documentation or repo; **[Community]** = third-party claim or measurement; **[Inference]** = this researcher's reasoning.
+Read on 2026-12-31 in Vietnam. All measurements and source observations use that date. Release dates use UTC. Sources include [CLI 0.1.27][cli], [MCP 0.0.88][mcp] and the [shared engine][engine]. This is a source review. No packages were installed or run for this note.
 
-## What it is, relation to Playwright / Playwright MCP, install, version, license, activity
-
-### Takeaway
-playwright-cli is Microsoft's official shell CLI (`playwright-cli`, npm `@playwright/cli`, Apache-2.0) that exposes the same browser automation as Playwright MCP as shell commands plus an installable agent skill, aimed at coding agents such as Claude Code. It is young (first npm publish 2026-01-26, still 0.1.x, latest 0.1.25 on 2026-11-18) but released roughly every 1-4 weeks and runs on alpha builds of Playwright.
-
-### Cited Findings
-- [Doc] Published as `@playwright/cli`; aimed mainly at coding agents such as Claude Code and GitHub Copilot. The README says that for coding agents the CLI is "the best fit" and positions MCP for "specialized agentic loops" that need persistent state and rich page introspection. — [README](https://github.com/microsoft/playwright-cli)
-- [Doc] Install: `npm install -g @playwright/cli@latest`, then `playwright-cli --help`; local alternative `npx playwright cli` (needs Playwright 1.59+). Requires Node.js 20+. — [README](https://github.com/microsoft/playwright-cli); engines `node >=20`, bin `playwright-cli` — [npm registry](https://registry.npmjs.org/@playwright/cli)
-- [Doc] Bundled skill: `playwright-cli install --skills` installs the skill into the project (Claude Code and Copilot pick it up); `install --skills -g` installs it globally (added in v0.1.18). Agents can also work without the skill by reading `playwright-cli --help`. — [README](https://github.com/microsoft/playwright-cli); [releases](https://api.github.com/repos/microsoft/playwright-cli/releases?per_page=15)
-- [Doc] Skill lives at `skills/playwright-cli/SKILL.md` plus 10 reference files (element-attributes, playwright-tests, pr-attachments, request-mocking, running-code, session-management, storage-state, test-generation, tracing, video-recording). — [repo tree](https://api.github.com/repos/microsoft/playwright-cli/git/trees/main?recursive=1)
-- [Doc] playwright.dev has a dedicated "Agent CLI" section (introduction, installation, quick-start, skills, snapshots, capabilities, vision-mode, per-command pages, sessions, configuration). It describes the CLI as using "a persistent daemon, ref-based accessibility snapshots", supporting Chrome, Firefox, WebKit, Edge, multiple isolated sessions; default headless (MCP default headed). — [playwright.dev/agent-cli/introduction](https://playwright.dev/agent-cli/introduction)
-- [Doc] npm: latest `0.1.25` (2026-11-18); first publish `0.0.60` on 2026-01-26; a `next` tag exists (`0.1.18-alpha-...`). 0.1.25 depends on `playwright` and `playwright-core` `1.66.0-alpha-2026-11-18`. License Apache-2.0. — [npm registry](https://registry.npmjs.org/@playwright/cli)
-- [Doc] Release cadence 2026: v0.1.11 (05-01), 0.1.12 (05-06), 0.1.13 (05-07), 0.1.14 (06-10), 0.1.15 (06-30), 0.1.16 and 0.1.17 (07-09), 0.1.18 (08-06), 0.1.19 (09-01), 0.1.20 (09-14), 0.1.21 (09-18), 0.1.22 (09-28), 0.1.23 (10-31), 0.1.24 (11-10), 0.1.25 (11-18). — [GitHub releases API](https://api.github.com/repos/microsoft/playwright-cli/releases?per_page=15)
-- [Doc] GitHub repo stats at 2026-11-23: 15,401 stars, 953 forks, `open_issues_count` 3 (this API field counts issues plus PRs), last push 2026-11-18, not archived, repo `created_at` 2020-06-19, description still "CLI for common Playwright actions. Record and generate Playwright code, inspect selectors and take screenshots." — [GitHub API](https://api.github.com/repos/microsoft/playwright-cli)
-- [Doc] For comparison, microsoft/playwright-mcp shows about 40.0k stars and 72 documented tools (25 core and tab tools not gated behind `--caps`). — [playwright-mcp README](https://github.com/microsoft/playwright-mcp)
-- [Community] Checkly reports that `playwright-cli` commands call the MCP tools internally, and that both use the same backend and snapshot files. — [Checkly, 2026-07-30](https://www.checklyhq.com/blog/mcp-vs-cli-token-efficiency/)
-- [Doc] The repo is maintained partly by agent workflows (`.github/workflows/agent-release.yml`, `agent-review.yml`, `agent-roll.yml`, `agent-task.yml`, `agent-triage.yml`) and has its own `.claude/skills/dev` skill. — [repo tree](https://api.github.com/repos/microsoft/playwright-cli/git/trees/main?recursive=1)
-
-### Inferences
-- [Inference] The 2020 repo creation date and the old description suggest Microsoft reused the name of the 2020 `playwright-cli` codegen repo. So some of the 15.4k stars may predate the agent CLI, and star count overstates its own adoption.
-- [Inference] The very low open-issue count most likely reflects aggressive agent triage or issues being routed to the main Playwright repo, not a lack of bugs. Not verified.
-- [Inference] It is still pre-1.0 and depends on Playwright alpha builds, so expect behavior changes between minor versions. Pin a version if the harness depends on exact output.
-
-### Gaps
-- Commit count and frequency (the `gh` CLI was unavailable and the commits API was not fetched). Release dates are used as the activity signal instead.
-- Where issues are actually filed (this repo or microsoft/playwright) was not confirmed.
-- Release dates before v0.1.11 (January to April 2026) were not listed.
-
-## Command set and element addressing
+## 1. What does each interface expose?
 
 ### Takeaway
-It covers the full Playwright MCP surface as subcommands: navigation, ref-based interaction, snapshots, `find`, screenshots/PDF, tabs, named sessions, persistent profiles, storage state, network routing and inspection, console, tracing, video, and attach to an existing browser by extension or CDP. Elements are addressed by snapshot refs (`e15`), or by CSS selectors and Playwright locators.
+
+Both clients keep a browser session alive across actions. The CLI uses shell commands and an optional skill. MCP exposes a filtered set of structured tools to a client. Neither interface needs the other package installed.
 
 ### Cited Findings
-- [Doc] Command groups (README):
-  - **Core:** `open`, `goto`, `close`, `type`, `click`, `dblclick`, `fill`, `drag`, `drop`, `hover`, `select`, `upload`, `check`, `uncheck`, `snapshot`, `find`, `eval`, `dialog-accept`, `dialog-dismiss`, `resize`
-  - **Navigation:** `go-back`, `go-forward`, `reload`
-  - **Keyboard and mouse:** `press`, `keydown`, `keyup`, `mousemove`, `mousedown`, `mouseup`, `mousewheel`
-  - **Output:** `screenshot` (`--filename`, `--hires`), `pdf`
-  - **Tabs:** `tab-list`, `tab-new` (`--isolated-context`), `tab-close`, `tab-select`
-  - **Storage:** `state-save`, `state-load`, plus cookie, localStorage and sessionStorage list/get/set/delete/clear
-  - **Emulation:** color scheme, reduced motion, forced colors, contrast, media type
-  - **Network:** `route`, `route-list`, `unroute`, `requests`, `request <index>`
-  - **DevTools:** `console`, `run-code`, `tracing-start`/`tracing-stop`, `recording-start`/`recording-stop`, `video-start`/`video-chapter`/`video-show-actions`/`video-stop`, `show`, `generate-locator`, `highlight`
-  - **WebMCP:** `webmcp-list`, `webmcp-call`
-  - **Attach:** `attach --extension=chrome`, `attach --cdp=chrome`, `attach --cdp=<url>`, `detach`, `detach --close-tabs`
 
-  — [README](https://github.com/microsoft/playwright-cli)
-- [Doc] Refs: "`e` followed by a number (e.g., `e1`, `e15`, `e203`)". They are unique within one snapshot, "stable within a single snapshot but invalidated when the page changes", and only interactive elements get them. — [playwright.dev snapshots](https://playwright.dev/agent-cli/snapshots)
-- [Doc] Usage pattern: `click e15`, `fill e5 "user@example.com" --submit`. The skill says "By default, use refs from the snapshot to interact with page elements"; CSS selectors and `getByRole(...)` locators are alternatives. — [SKILL.md](https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md)
-- [Doc] Sessions: select with `-s=name`, `--session name` or env `PLAYWRIGHT_CLI_SESSION`. Profiles are in memory by default; `--persistent` saves the profile to disk and `--profile=<path>` uses a given directory; `delete-data` removes a session's data. Session management: `list`, `close-all`, `kill-all`, `-s=name close`. A headless session shuts down after 1 hour idle; `--idle-timeout=<ms>` changes this and `0` disables it. — [README](https://github.com/microsoft/playwright-cli)
-- [Doc] Headless by default; `open <url> --headed` shows the browser, and "Headed browsers stay open." — [README](https://github.com/microsoft/playwright-cli)
-- [Doc] Attach modes: `attach <name>` (a bound Playwright browser, for example `npx playwright test --debug=cli`), `--cdp=<channel>` (running Chrome/Edge with remote debugging enabled at `chrome://inspect/#remote-debugging`), `--cdp=<url>` (for example port 9222, Electron, cloud browsers), `--endpoint=<ws url>` (Playwright server), and `--extension[=<channel>]` (existing tabs through the Playwright Extension from the Chrome Web Store). `detach` leaves the external browser running. — [playwright.dev attach](https://playwright.dev/agent-cli/commands/attach)
-- [Doc] Extension attach: the session controls only tabs the user selects and tabs it opens, grouped under the session name (tab-group labels added in v0.1.25). Background mode was added in v0.1.24. Attach fails after 30 s with a hint on an extension token mismatch (v0.1.20). — [README](https://github.com/microsoft/playwright-cli); [releases](https://api.github.com/repos/microsoft/playwright-cli/releases?per_page=15)
-- [Doc] Vision mode: coordinate commands (`mousemove x y`, `mousedown`, `mouseup`, `mousewheel`) together with `screenshot --filename=...`, for canvas, maps and custom widgets. `snapshot --boxes` gives bounding boxes and is called more reliable than reading coordinates off a screenshot. The snapshot approach is called "more reliable and token-efficient". — [playwright.dev vision-mode](https://playwright.dev/agent-cli/vision-mode)
-- [Doc] `--json` returns a structured snapshot (v0.1.18); `open --mobile` emulates devices (v0.1.16). — [releases](https://api.github.com/repos/microsoft/playwright-cli/releases?per_page=15)
+- Both Microsoft packages require Node.js 20 or newer. The executables are `playwright-cli` and `playwright-mcp`. Each depends directly on `playwright` and `playwright-core` at `1.67.0-alpha-2026-12-17`. Both engine packages report Git commit `d4b2d941`. [CLI manifest][cli] · [MCP manifest][mcp] · [Playwright registry][pw] · [Core registry][engine]
+- The [CLI wrapper][wrapper] starts the core client. The [daemon][daemon] maps commands to tools and keeps a named session behind a local socket. The [MCP wrapper][mwrap] starts a [server][mserver] that uses the same `BrowserBackend`. MCP supports [stdio and HTTP][transport]. The browser starts on the first tool call. The server can list schemas before starting it.
+- Both support navigation, forms, tabs, network inspection, browser console output and screenshots. The CLI also exposes storage, request mocking, tracing, video, PDF and a session dashboard. In MCP some features need capability flags. The [MCP tool catalogue][catalog] contains **72** static `browser_` headings. Counting its core and tab groups gives **25**, matching the [default list asserted by upstream tests][caps]. The [filter][filter] removes skill-only tools. Page-provided WebMCP tools can change the list during a session. [CLI commands][commands] · [Server tool discovery][transport]
+- The [CLI guide][intro] describes a shell workflow for coding agents, including Claude Code and Copilot. It also documents using `--help` without a skill. The [MCP client guide][hosts] has separate examples for Antigravity, Claude Code, Codex and OpenCode. Registering that server changes client configuration. The [CLI skill][skill] declares Bash command patterns.
+- CLI defaults to a headless browser with an in-memory profile. A named session keeps its cookies across commands. A persistent profile is optional. MCP uses a persistent profile by default. On Windows it normally runs headed. Linux without `DISPLAY` defaults to headless. Browser options include Chrome, Edge, Chromium, Firefox and WebKit. Both clients can attach to an existing browser. The CLI extension route covers selected and newly opened tabs. Remote debugging can cover a whole browser. [CLI sessions][sessions] · [Attach modes][attach] · [Runtime defaults][defaults] · [MCP profile][profile] · [Browser options][opts]
 
 ### Inferences
-- [Inference] Network inspection (`requests`), `console` and tracing are built in, so for debugging it is close to Playwright MCP with all `--caps` enabled, without paying for those tool schemas.
+
+- **Inference.** A fair comparison can use the same engine and browser. Match the profile, page, headless setting and session lifetime. A session that reuses a login changes the task.
+- **Inference.** A shell command may work across the four hosts even where skill discovery differs. Check each host separately before promising automatic skill loading.
 
 ### Gaps
-- The per-command docs pages (network-routing, console-eval, tracing) were not fetched individually. Exact flags beyond the README are unverified.
 
-## Token-saving design and evidence vs Playwright MCP and screenshot tools
+- This review did not run the clients, test host discovery, or measure Windows startup time. The [documented local alternative][local] uses an existing Playwright installation from version 1.59 onward. It may resolve to a different engine build. The schema count describes the upstream default set before a page adds tools.
+
+## 2. What actually enters model context?
 
 ### Takeaway
-By design, each command prints only page URL, title and a link to a YAML snapshot file under `.playwright-cli/`. The agent loads tree content only on purpose, with `snapshot` (scoped by `--depth` or a ref), `find`, or a file read, and there are no MCP tool schemas in context. Measurements conflict, though. Microsoft's widely quoted figure (about 114k MCP tokens vs 27k CLI) is untraceable to a primary source. Checkly (July 2026) measured near parity. Slack (June 2026) measured CLI using more tokens on a long flow because it took about twice as many turns. The saving is real per call but not guaranteed per task.
+
+Both interfaces can return a short file link after an action. Both can also put a full accessibility tree inline on request. The question for token cost is which schemas, outputs and file contents the agent actually reads.
 
 ### Cited Findings
-- [Doc] Per-command stdout: "Every command returns page info and a link to the snapshot file." Example:
-  ```
-  ### Page
-  - Page URL: https://demo.playwright.dev/todomvc/#/
-  - Page Title: React - TodoMVC
-  ### Snapshot
-  - [Snapshot](.playwright-cli/page-2026-02-14T19-22-42-679Z.yml)
-  ```
-  The file holds the accessibility tree with refs (for example `textbox "What needs to be done?" [ref=e5]`). — [playwright.dev snapshots](https://playwright.dev/agent-cli/snapshots)
-- [Doc] Output-shrinking controls: `snapshot --depth=N` (the docs recommend a shallow snapshot first, then a partial one of the relevant subtree), `snapshot <ref|selector>` to scope to one subtree, `find <text>` / `find --regex` (matches with 3 lines of context; `--max-results` added in v0.1.23), and `--raw` (strips status and generated code, leaving the result). — [playwright.dev snapshots](https://playwright.dev/agent-cli/snapshots); [releases](https://api.github.com/repos/microsoft/playwright-cli/releases?per_page=15)
-- [Doc] The skill steers toward text: `screenshot` is "rarely used, as snapshot is more common" and writes to a file (`--filename=page.png`). It also suggests mobile emulation because "mobile pages are usually lighter, so snapshots are smaller and cheaper." — [SKILL.md](https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md)
-- [Doc] README claims CLI invocations "avoid loading large tool schemas and verbose accessibility trees into the model context" and lists "Does not force page data into LLM". It also says MCP "remains relevant" where continuous browser context matters more than token cost. — [README](https://github.com/microsoft/playwright-cli)
-- [Doc] playwright.dev lists token cost as "lower" for CLI and "higher" for MCP (tool schemas plus snapshots in context). This is a qualitative claim only, with no numbers. — [playwright.dev intro](https://playwright.dev/agent-cli/introduction)
-- [Doc] Playwright MCP's own README also says "CLI invocations are more token-efficient". MCP's `--snapshot-mode` defaults to `full`, which returns the snapshot in the tool response; `none` and the `browser_snapshot` `filename` parameter (save to file "instead of returning it in the response") are opt-in. — [playwright-mcp README](https://github.com/microsoft/playwright-mcp)
-- [Doc] Skill cost: SKILL.md is about 330 lines and about 1,700 words (roughly 2-3k tokens when loaded, by the ~1.3 tokens/word heuristic [Inference]). Frontmatter `allowed-tools: Bash(playwright-cli:*), Bash(npx playwright:*), Bash(npx --no-install playwright:*)`. Only the skill description (about 30-50 tokens per Checkly) sits in context until the skill is invoked. — [SKILL.md](https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md); [Checkly](https://www.checklyhq.com/blog/mcp-vs-cli-token-efficiency/)
-- [Community] MCP schema cost: Playwright MCP's 48 tool schemas took 5.9k tokens upfront (2025 figure, older), and another estimate puts about 26 tools at about 3,600 tokens per session. Checkly notes Claude Code now loads MCP tool definitions on demand (tool search/deferred tools), which shrinks this gap. — [Checkly](https://www.checklyhq.com/blog/mcp-vs-cli-token-efficiency/); estimate via [search summary of community articles, e.g. morphllm](https://morphllm.com/playwright-mcp)
-- [Community, unverified origin] "About 114,000 tokens with MCP vs about 27,000 with CLI" (about 4x) for a "typical browser automation task" is attributed to the Playwright team or Microsoft in many articles, dating from early 2026. At least one writer could not trace it to a primary source. A later re-run (MCP 0.0.78 vs CLI 0.1.17, July 2026) reportedly found about 3,580 vs 3,620 tokens. Another (Leapwork) reports about 89k vs 24k on a different flow. — [Better Stack](https://betterstack.com/community/guides/ai/playwright-cli-vs-mcp-browser/); [dev.to (114k)](https://dev.to/leonting1010/playwright-mcp-burns-114k-tokens-for-one-workflow-heres-why-and-what-to-do-about-it-57k8); [Hive re-run](https://hive.blog/hive-178315/@excomunicado/using-playwright-cli-461772); [Leapwork](https://leapwork.com/?p=13152). These were reached through search summaries; only the attribution and figures were seen, not the methods.
-- [Community] Checkly (Stefan Judis, 2026-07-30): two fresh Claude Code sessions, the same demo-shop task (search, open product, add to cart, verify total), 3 runs. MCP session ended at "48k to 50k tokens of context"; CLI "at 45k to 48k". Conclusion: roughly equal. Reasons: Claude Code now defers MCP tool definitions, and Playwright MCP writes snapshots to disk and returns resource links. The author works for a vendor that sells both a CLI and an MCP server. — [Checkly](https://www.checklyhq.com/blog/mcp-vs-cli-token-efficiency/)
-- [Community] Slack Engineering (2026-06-11), 200+ runs of non-interactive `claude -p`, 20 runs per configuration per flow:
-  - Failure rate (Thread Reply / Search Discovery): MCP 0% / ~12%; CLI ~12% / ~20%.
-  - Turns: MCP ~40; CLI ~85.
-  - Tokens (Search Discovery): MCP ~3.5M (Sonnet 4.5) and ~3.8M (Opus 4.6); CLI ~6M (Opus 4.6).
-  - Runtime: MCP 5-8 min; CLI 9-11 min.
-  - Explanations: CLI splits each interaction into separate action, wait, snapshot and read commands, while MCP returns state in the same round trip. CLI runs were also hard to parallelize.
-  - Caveat: the token comparison is not cleanly model-matched.
 
-  — [Slack Engineering](https://slack.engineering/agentic-testing-where-agents-fit-in-the-e2e-testing-stack/)
-- [Community] GitHub Agentic Workflows (gh-aw, 2026-09-01) made its built-in Playwright tool CLI-only. Its reasons are qualitative and include no measurements: MCP schema cost "in tokens on every turn", a smaller attack surface (one npm package instead of a Docker MCP image), and direct localhost access. MCP stays available through explicit `mcp-servers` configuration. — [gh-aw blog](https://github.github.com/gh-aw/blog/2026-09-01-why-playwright-cli-replaces-playwright-mcp/)
+- The shared [response formatter][response] writes automatic snapshots to YAML files. Text responses can add a revision and a small change summary. A nonempty diff must be smaller than the snapshot and fit the [4,000-character threshold][threshold]. The check uses JavaScript string length. Token counts require a tokenizer. The MCP [test helper][fixture] reads snapshot links back from disk, so a tree in a test assertion does not establish that the server sent it inline.
+- Explicit `snapshot` or `browser_snapshot` returns the tree inline unless given a filename. The [unversioned CLI web guide](https://playwright.dev/agent-cli/snapshots) describes a timestamped file for bare `snapshot`. The [pinned README][snap] and [implementation][snapshot] agree on the inline default. CLI `--raw` keeps the result, errors and snapshot or link. CLI `--json` can return a structured tree. MCP can disable automatic snapshots with `--snapshot-mode=none`. [CLI output modes][snap] · [MCP options][opts]
+- Both clients support a subtree, depth limit or text search. `find` and `browser_find` search an accessibility snapshot and return matches, ancestor paths and nearby lines. The match count defaults to unlimited. Use `--max-results` or `maxResults` to bound it. [Search implementation][find] · [CLI mapping][mapping] · [Snapshot schema][snapshot]
+- The [CLI guide][intro] describes lower token use as an upstream claim. The [MCP server][transport] answers discovery requests with tool schemas. Neither establishes how much a specific host sends to a model, caches or loads on demand.
 
 ### Inferences
-- [Inference] Versus screenshot-based tools (Claude in Chrome / computer-use style), the saving is larger and less disputed. The CLI's default loop is text: a ~4-line stdout plus an optional scoped YAML read. Screenshots happen only when explicitly requested, are written to disk, and enter context only if the agent reads the PNG. No benchmark of CLI vs screenshot tools was found, though.
-- [Inference] The CLI vs MCP token gap depends mostly on (a) whether the MCP client defers tool schemas (Claude Code now does), (b) whether the MCP snapshot is inlined (MCP default `full`) or file-based, and (c) turn count. The CLI wins per call but can lose per task if the agent issues many extra `snapshot`/read/wait turns, as in Slack's runs.
-- [Inference] Each turn re-sends the whole conversation, so 85 cheap turns can cost more than 40 heavy ones. In the harness, the token benefit is realized only if agents batch work (scoped snapshots, `find`, `run-code` for multi-step sequences) rather than snapshotting after every action.
+
+- **Inference.** Measure setup separately from repeated actions. Include help or skill text, schemas actually loaded, tool arguments, returned text, subsequent file reads and any image processing. Compare identical end states. Report raw response sizes separately from billed tokens.
+- **Inference.** A targeted search can reduce returned text on both interfaces. Reopening every snapshot file can erase the saving. Recheck element references after navigation.
 
 ### Gaps
-- No primary Microsoft source (blog, release note or video) for the 114k/27k figure was found. Treat it as unverified.
-- The Hive and Leapwork numbers were seen only through search snippets, not read in full.
-- No independent benchmark compares playwright-cli with screenshot-based browser tools.
-- No measured per-session token count for the CLI skill was found; the ~2-3k estimate is derived from word count.
 
-## Limitations, reliability, Windows, logged-in sessions, security
+- Source code cannot establish the model's billed input, cache use or task success. No universal savings percentage follows from these defaults.
+
+## 3. What can the tools write, persist or send?
 
 ### Takeaway
-It needs a shell tool and filesystem access. It works on Windows, with known quoting pitfalls and daemon fixes landing through late 2026. Login reuse works through `state-save`/`state-load`, persistent profiles, or attaching to the user's real Chrome through the Playwright Extension or CDP. Reliability on long flows was measurably worse than MCP in Slack's study. Security relies on the agent's shell permissions; the origin allow/block lists are explicitly not a security boundary.
+
+A memory-only browser profile still leaves artifacts and session metadata on disk. CLI workspace setup can also edit Git ignore rules and copy a skill. A shared login or unreviewed script can give either tool more access than a browser-only task needs.
 
 ### Cited Findings
-- [Doc] The CLI depends on the agent knowing its commands (skill or `--help`) and on shell permission for `playwright-cli`. — [gh-aw blog](https://github.github.com/gh-aw/blog/2026-09-01-why-playwright-cli-replaces-playwright-mcp/). Per community sources, the CLI vs MCP choice "often comes down to" whether the agent can touch the filesystem. — [Better Stack](https://betterstack.com/community/guides/ai/playwright-cli-vs-mcp-browser/)
-- [Doc] Windows:
-  - `&` in URLs is a command separator in cmd.exe and PowerShell, so URLs get truncated. Use `^&` in cmd, or `playwright-cli --% goto "https://example.com/?a=1&b=2"` in PowerShell. — [SKILL.md](https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md)
-  - Fixes in release notes: the daemon no longer opens a console window (v0.1.19); ffmpeg windows are hidden (v0.1.23); `kill-all` reports stopped daemons correctly on Windows (v0.1.24); escaping docs added (v0.1.14). — [releases](https://api.github.com/repos/microsoft/playwright-cli/releases?per_page=15)
-- [Doc] Logged-in sessions:
-  - `state-save`/`state-load` (for example `auth.json`), `--persistent` and `--profile=<path>` ("when requested explicitly"), and cookie and storage commands. — [SKILL.md](https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md)
-  - Extension attach reuses the user's existing logins, cookies and extensions, which helps with SSO and 2FA. — [playwright.dev attach](https://playwright.dev/agent-cli/commands/attach)
-- [Doc] Security:
-  - Origin allow and block lists are not a security boundary.
-  - File uploads are restricted to workspace roots by default (`PLAYWRIGHT_MCP_ALLOW_UNRESTRICTED_FILE_ACCESS` relaxes this).
-  - WebMCP results "are untrusted input, not instructions".
 
-  — [README](https://github.com/microsoft/playwright-cli)
-- [Doc] Since v0.1.19, `install --skills` gitignores `.playwright-cli/`, because traces may hold credentials. `redactUrlParams` masks token-like URL params such as `access_token` (v0.1.23). Configured secrets are redacted from console logs (v0.1.15). Since v0.1.22 the bundled skill preapproves only Playwright commands. — [releases](https://api.github.com/repos/microsoft/playwright-cli/releases?per_page=15)
-- [Doc] The skill notes "Package installation and custom `npm` scripts may require separate approval." — [SKILL.md](https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md)
-- [Community] Reliability: in Slack's runs, most CLI failures came from "authentication and navigation issues" (sign-in errors, timeouts, session instability), and MCP was more reliable, with the gap widening on complex flows. — [Slack Engineering](https://slack.engineering/agentic-testing-where-agents-fit-in-the-e2e-testing-stack/)
+- Neither wrapper manifest defines a package install lifecycle hook. The separate CLI `install` command creates `.playwright/` and can append `.playwright-cli/` to the project `.gitignore` when `.git` exists. Without an existing config it checks Chrome and Edge, may install FFmpeg or Chromium and may write a default config. `install --skills` copies to `.claude/skills/playwright-cli` by default. `--skills=agents` targets `.agents/skills/playwright-cli`. Global skill installation uses the home directory and skips project initialization. [CLI manifest][cli] · [MCP manifest][mcp] · [Workspace installer][install] · [Skill copy][copy]
+- The [CLI registry][registry] normally uses `%LOCALAPPDATA%/ms-playwright/daemon` on Windows. It keys sessions by a workspace containing `.playwright`, falling back to the package root. [MCP profile creation][mprofile] uses a directory keyed by browser and workspace under the user cache. This resolves conflicting wording in the [option table][opts] that suggests a temporary directory. `--isolated` requests an in-memory profile.
+- The [artifact writer][artifacts] normally creates `.playwright-cli/` or `.playwright-mcp/` with a nested `.gitignore`. It can fall back to the temporary directory. Explicit output paths differ from automatic output locations. MCP checks agent-supplied paths against the workspace and output roots by default. CLI file paths bypass that check. The [MCP release notes][mrelease] describe separate HTTP client artifact directories and shared traces.
+- The [CLI wrapper][wrapper] may ask the configured npm registry for a version on `open`, `attach`, `list`, `install` or `install-browser`. It caches the check for a day in `cli-update-check.json`. `NO_UPDATE_NOTIFIER` or `CI` skips the check. Sites receive browser requests. Optional remote browser endpoints and HTTP transports change where data travels. The [origin filters][opts] do not cover redirects.
+- The [default MCP list][caps] includes [`browser_run_code_unsafe`][unsafe]. CLI [`run-code`][run] maps to the same tool. It executes JavaScript in the server process. Microsoft [warns against using MCP as a security boundary][security].
 
 ### Inferences
-- [Inference] Prompt injection: snapshot YAML and page text are attacker-controllable content that the agent reads from disk. Writing to files does not sanitize it; it only delays reading. `eval` and `run-code` give the agent arbitrary JS in the page. Extension or CDP attach to the user's real Chrome exposes every logged-in account in the controlled tabs. Prefer isolated in-memory sessions by default and attach only on an explicit User request.
-- [Inference] `.playwright-cli/` (snapshots, traces, videos, state files such as `auth.json`) can contain secrets. Gitignore it, and the same for any `state-save` output, in any repo where it is used.
-- [Inference] Anti-bot: no documented stealth features were found. Headless Chromium launched by Playwright is likely detected like any Playwright browser. Attaching to the user's real Chrome is the documented way around login and 2FA friction, not around bot detection.
+
+- **Inference and proposal.** Shared session names may collide outside initialized workspaces. Use distinct names and disposable workspaces. Prefer a clean test account and an isolated MCP context. Keep output outside tracked work and inspect traces before sharing them.
+- **Inference and proposal.** Keep server access local, restrict the process with OS controls and review code execution separately. Treat page-provided tools and text as untrusted input. For an offline comparison disable the CLI update check and use local fixtures.
+- **Inference.** The reviewed package and setup paths show no changes to `AGENTS.md`, `CLAUDE.md` or session retrieval hooks. Adding a skill or registering a server would still be a separate Harness decision.
 
 ### Gaps
-- No official anti-bot or CAPTCHA guidance was found.
-- No Windows-specific known-issue list beyond release notes. Behavior under Git Bash (as opposed to PowerShell or cmd) is undocumented.
-- MCP-side failure causes in the Slack study were not broken down.
 
-## Using it from Claude Code on Windows, and what the harness must allow
+- No filesystem or traffic capture was performed. Host logging, cloud processing, browser downloads and cleanup need a controlled runtime check. These proposals were not applied.
+
+## 4. How mature and reproducible are these releases?
 
 ### Takeaway
-It is a third-party (Microsoft) global npm install plus a downloaded browser and a skill written into the project or user directory. The harness must grant dependency-install authority and shell permission for `Bash(playwright-cli:*)` (or the PowerShell equivalent). After that, the agent drives it with plain shell commands and reads `.playwright-cli/*.yml` files only when needed.
+
+Microsoft publishes both packages frequently and pins the same prerelease engine. The archives match their release commits. The version pins provide a reproducible starting point, while browser versions, host behavior and dependencies still need separate checks.
 
 ### Cited Findings
-- [Doc] Setup commands: `npm install -g @playwright/cli@latest`; `playwright-cli --help`; `playwright-cli install --skills` (project) or `playwright-cli install --skills -g` (global). Alternatively `npx playwright cli` in a project with Playwright 1.59+. — [README](https://github.com/microsoft/playwright-cli); [releases](https://api.github.com/repos/microsoft/playwright-cli/releases?per_page=15)
-- [Doc] Typical loop (commands as documented):
-  ```
-  playwright-cli open https://example.com            # headless; add --headed to watch
-  playwright-cli snapshot --depth=4                  # shallow tree, refs like e15
-  playwright-cli find "Sign in"                      # targeted search instead of full tree
-  playwright-cli click e15
-  playwright-cli fill e5 "user@example.com" --submit
-  playwright-cli screenshot --filename=page.png      # only when visual check needed
-  playwright-cli console ; playwright-cli requests   # debugging
-  playwright-cli state-save auth.json                # reuse login later via state-load
-  playwright-cli -s=myapp close                      # or close-all / kill-all
-  ```
-  In PowerShell, URLs containing `&` need `playwright-cli --% goto "https://host/?a=1&b=2"`. — [README](https://github.com/microsoft/playwright-cli); [SKILL.md](https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md); [playwright.dev snapshots](https://playwright.dev/agent-cli/snapshots)
-- [Doc] The skill's `allowed-tools` preapproves `Bash(playwright-cli:*)`, `Bash(npx playwright:*)` and `Bash(npx --no-install playwright:*)`. — [SKILL.md](https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md)
-- [Doc] Attach to the user's logged-in Chrome: install the Playwright Extension, then `playwright-cli attach --extension=chrome --session=<name>`; clean up with `detach --close-tabs`. — [SKILL.md](https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md); [playwright.dev attach](https://playwright.dev/agent-cli/commands/attach)
+
+- The [CLI registry history][chistory] starts on 2026-01-26. The [MCP history][mhistory] starts on 2025-03-13. Both published updates on 2026-11-18, 2026-12-10 and 2026-12-17. On the review date npm tagged CLI 0.1.27 and MCP 0.0.88 as latest. Both records list `pavelfeldman`, `yurys`, `dgozman-ms`, `microsoft-oss-releases` and `microsoft1es` as maintainers. [CLI release][crelease] · [MCP release][mrelease]
+- The [CLI archive][ctar] and [MCP archive][mtar] matched their registry SHA-512 integrity values. Every regular file matched the corresponding Git blob from shallow clones at the npm `gitHead` values. CLI `d699ce8a` contained **16** packaged files including the skill and **10** reference guides. MCP `8725bb0a` contained **7**. The registry reports unpacked wrapper sizes of **139,259** and **101,195 bytes** respectively, excluding dependencies and browsers. [CLI metadata][cli] · [MCP metadata][mcp]
+- [CLI CI][cci] and [MCP CI][mci] define Ubuntu, macOS and Windows test jobs. [CLI integration tests][ctest] cover browser startup and update checks. [MCP capability tests][caps] check discovery and optional tools. MCP also defines Docker tests. These are configured checks. Their results were not independently verified.
+- Both wrappers ship identical Apache-2.0 license text. For redistribution, the license calls for a license copy, notices on modified files, relevant source attribution and applicable NOTICE material. [CLI license][cl] · [MCP license][ml] · [Apache terms](https://www.apache.org/licenses/LICENSE-2.0)
+- GitHub rate-limited some anonymous API requests. The public [CLI advisories](https://github.com/microsoft/playwright-cli/security/advisories) and [MCP advisories](https://github.com/microsoft/playwright-mcp/security/advisories) pages showed no published repository advisories on the review date. The separate [Playwright package advisory](https://github.com/advisories/GHSA-7mvr-c777-76hp) covers versions below 1.55.1. The pinned engine is outside that range.
 
 ### Inferences
-- [Inference] Harness requirements, judged against this repo's task-authority policy:
-  - The global npm install, the browser download, and `install --skills` (which writes a skill and a `.gitignore` entry) are dependency installation and global changes that need specific User authority.
-  - Allowlisting `Bash(playwright-cli:*)` is a settings change.
-  - Pinning `@playwright/cli@0.1.x` is advisable, because the package tracks Playwright alpha builds.
-- [Inference] Claude Code's Bash tool on this machine is Git Bash, where `&` inside double quotes is safe. The PowerShell `--%` caveat matters only when the PowerShell tool is used.
-- [Inference] Adoption guidance:
-  - Strongest fit: short or medium agent tasks such as checking a page, reproducing a UI bug, or PR screenshots, where the CLI replaces screenshot-heavy browser tools or an always-loaded MCP server.
-  - Weaker fit: long multi-step flows that need high reliability, where Slack found MCP faster, more reliable and cheaper.
-  - Re-measure in this harness rather than trusting the 4x figure, because Claude Code's deferred MCP tool loading already removes much of MCP's schema overhead.
+
+- **Inference and proposal.** Pin the scoped packages and browser build for repeat runs. Check release notes and rerun the same task after an engine change. Verify license notices before redistributing copied skills or binaries.
+- **Inference and proposal.** An empty repository advisory page cannot establish dependency safety. Check the resolved dependency set against current advisories before deployment.
 
 ### Gaps
-- Exactly how the global skill install (`-g`) places files for Claude Code on Windows (target path) was not documented in the sources read.
-- Browser binary download behavior on first `open` (whether it auto-installs Chromium or uses installed Chrome by default) was not confirmed.
+
+- The archive comparison covered the wrapper files. It did not reproduce the engine build, verify publisher attestations, audit bundled dependencies, check browser licenses, or establish a support commitment.
+
+[cli]: https://registry.npmjs.org/@playwright%2fcli/0.1.27
+[mcp]: https://registry.npmjs.org/@playwright%2fmcp/0.0.88
+[pw]: https://registry.npmjs.org/playwright/1.67.0-alpha-2026-12-17
+[engine]: https://registry.npmjs.org/playwright-core/1.67.0-alpha-2026-12-17
+[chistory]: https://registry.npmjs.org/@playwright%2fcli
+[mhistory]: https://registry.npmjs.org/@playwright%2fmcp
+[ctar]: https://registry.npmjs.org/@playwright/cli/-/cli-0.1.27.tgz
+[mtar]: https://registry.npmjs.org/@playwright/mcp/-/mcp-0.0.88.tgz
+[crelease]: https://github.com/microsoft/playwright-cli/releases/tag/v0.1.27
+[mrelease]: https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.88
+[wrapper]: https://github.com/microsoft/playwright-cli/blob/d699ce8a1bab86b75e25caf3c465b821b1ca24a1/playwright-cli.js#L22-L131
+[intro]: https://github.com/microsoft/playwright-cli/blob/d699ce8a1bab86b75e25caf3c465b821b1ca24a1/README.md#L5-L53
+[skill]: https://github.com/microsoft/playwright-cli/blob/d699ce8a1bab86b75e25caf3c465b821b1ca24a1/skills/playwright-cli/SKILL.md#L1-L7
+[sessions]: https://github.com/microsoft/playwright-cli/blob/d699ce8a1bab86b75e25caf3c465b821b1ca24a1/README.md#L74-L141
+[commands]: https://github.com/microsoft/playwright-cli/blob/d699ce8a1bab86b75e25caf3c465b821b1ca24a1/README.md#L118-L382
+[attach]: https://github.com/microsoft/playwright-cli/blob/d699ce8a1bab86b75e25caf3c465b821b1ca24a1/README.md#L383-L446
+[local]: https://github.com/microsoft/playwright-cli/blob/d699ce8a1bab86b75e25caf3c465b821b1ca24a1/README.md#L567-L581
+[snap]: https://github.com/microsoft/playwright-cli/blob/d699ce8a1bab86b75e25caf3c465b821b1ca24a1/README.md#L447-L529
+[cci]: https://github.com/microsoft/playwright-cli/blob/d699ce8a1bab86b75e25caf3c465b821b1ca24a1/.github/workflows/ci.yml
+[ctest]: https://github.com/microsoft/playwright-cli/blob/d699ce8a1bab86b75e25caf3c465b821b1ca24a1/tests/integration.spec.ts
+[cl]: https://github.com/microsoft/playwright-cli/blob/d699ce8a1bab86b75e25caf3c465b821b1ca24a1/LICENSE#L88-L121
+[mwrap]: https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/cli.js
+[hosts]: https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/README.md#L28-L347
+[opts]: https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/README.md#L401-L470
+[profile]: https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/README.md#L471-L524
+[security]: https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/README.md#L897-L899
+[catalog]: https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/README.md#L959-L1742
+[caps]: https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/tests/capabilities.spec.ts#L19-L68
+[fixture]: https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/tests/fixtures.ts
+[mci]: https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/.github/workflows/ci.yml
+[ml]: https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/LICENSE#L88-L121
+[daemon]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/cli-daemon/daemon.ts#L73-L170
+[mserver]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/mcp/program.ts#L110-L191
+[transport]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/utils/mcp/server.ts#L75-L210
+[filter]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/backend/tools.ts#L81-L94
+[defaults]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/mcp/config.ts#L140-L222
+[response]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/backend/response.ts#L295-L352
+[threshold]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/backend/response.ts#L52
+[snapshot]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/backend/snapshot.ts#L34-L77
+[find]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/backend/find.ts#L20-L116
+[mapping]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/cli-daemon/commands.ts#L383-L416
+[install]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/cli-daemon/program.ts#L90-L166
+[copy]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/utils/installSkills.ts#L30-L41
+[registry]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/cli-client/registry.ts#L145-L198
+[mprofile]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/mcp/browserFactory.ts#L208-L253
+[artifacts]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/backend/context.ts#L623-L689
+[unsafe]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/backend/runCode.ts#L37-L70
+[run]: https://github.com/microsoft/playwright/blob/d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0/packages/playwright-core/src/tools/cli-daemon/commands.ts#L588-L599

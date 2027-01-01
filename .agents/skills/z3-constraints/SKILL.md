@@ -35,6 +35,8 @@ event order, use [TLA+](../tla-workflows/SKILL.md).
 ## Check a permission decision
 
 Read the [model and run guide](references/checking.md) before solving.
+If Z3 is missing, offer the [install guide](../formal-verification/setup/README.md)
+and wait for the User's yes.
 Resolve paths from this skill. Read the applicable source rules, identify
 the same actor, action, target and task, and state any assumptions that
 change the answer.
@@ -43,6 +45,7 @@ change the answer.
   name the missing fact that changes the answer. Ask only if it matters.
 - **Conflict scan.** Run the whole modeled set. Report the coverage and
   any pair that can both grant and deny the same action.
+  Add `--no-gaps` when every case must have a decision. Gaps exit 0 otherwise.
 - **Proposed change.** Run the baseline, isolate the draft, then repeat the
   baseline. Show a new witness or a changed decision. Keep real rules intact.
 - **Agent comparison.** Use supplied observations. If the choice is open,

@@ -1,0 +1,101 @@
+<template>
+    <style>
+      @font-face{font-family:'Newsreader';font-weight:400;font-display:block;src:url('assets/fonts/newsreader-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;}
+      @font-face{font-family:'Newsreader';font-weight:400;font-display:block;src:url('assets/fonts/newsreader-vi.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+      @font-face{font-family:'Hanken Grotesk';font-weight:400 600;font-display:block;src:url('assets/fonts/hanken-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;}
+      @font-face{font-family:'Hanken Grotesk';font-weight:400 600;font-display:block;src:url('assets/fonts/hanken-vi.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+      @font-face{font-family:'DM Mono';font-weight:400;font-display:block;src:url('assets/fonts/dmmono-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;}
+      #root{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+      .abs{position:absolute;box-sizing:border-box}
+      .ink{background:var(--mau_muc,#1F2BE0)}
+      .paper{background-color:var(--mau_giay,#F0EBDE)}
+      .line{border:3px solid var(--mau_muc,#1F2BE0)}
+      .dash{border:3px dashed var(--mau_muc,#1F2BE0)}
+      .inv{background-color:var(--mau_muc,#1F2BE0);background-image:linear-gradient(color-mix(in srgb,var(--mau_giay,#F0EBDE) 16%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--mau_giay,#F0EBDE) 16%,transparent) 1px,transparent 1px);background-size:40px 40px}
+      .grid{background-image:linear-gradient(color-mix(in srgb,var(--mau_muc,#1F2BE0) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--mau_muc,#1F2BE0) 10%,transparent) 1px,transparent 1px);background-size:40px 40px}
+      .faint{background:color-mix(in srgb,var(--mau_muc,#1F2BE0) 18%,transparent)}
+      .d{font-family:'Newsreader',serif;font-weight:400;letter-spacing:-0.005em;line-height:1.18;color:var(--mau_muc,#1F2BE0);font-optical-sizing:auto}
+      .b{font-family:'Hanken Grotesk',sans-serif;font-weight:400;line-height:1.35;color:var(--mau_muc,#1F2BE0)}
+      .b6{font-weight:600}
+      .m{font-family:'DM Mono',monospace;font-weight:400;letter-spacing:0;line-height:1.3;color:var(--mau_muc,#1F2BE0);white-space:nowrap}
+      .cr{color:var(--mau_giay,#F0EBDE)}
+      .crb{background:var(--mau_giay,#F0EBDE)}
+      .nw{white-space:nowrap}
+      .clipbox{overflow:hidden}
+
+    </style>
+    <div id="root" data-composition-id="05-xong" data-width="1920" data-height="1080">
+<div id="s5-c" class="abs d" style="left:160px;top:150px;width:1560px;font-size:148px" data-var-text="c5_loi_bao">“Đã sửa xong, mọi thứ hoạt động tốt.”</div>
+<div id="s5-n" class="abs b b6 nw" style="left:160px;top:590px;font-size:60px" data-var-text="c5_chua_du">Báo cáo chưa đủ</div>
+<div id="s5-h" class="abs d" style="left:80px;top:130px;width:700px;font-size:150px" data-var-text="c5_tieu_de">Báo cáo đủ có ba phần</div>
+<div id="s5-po0" class="abs line" style="left:80px;top:860px;width:180px;height:80px;"></div>
+<div id="s5-po1" class="abs line" style="left:280px;top:860px;width:180px;height:80px;"></div>
+<div id="s5-po2" class="abs line" style="left:480px;top:860px;width:180px;height:80px;"></div>
+<div id="s5-pf0" class="abs ink" style="left:80px;top:860px;width:180px;height:80px;transform-origin:0 50%"></div>
+<div id="s5-pf1" class="abs ink" style="left:280px;top:860px;width:180px;height:80px;transform-origin:0 50%"></div>
+<div id="s5-pf2" class="abs ink" style="left:480px;top:860px;width:180px;height:80px;transform-origin:0 50%"></div>
+<div id="s5-page" class="abs line" style="left:840px;top:90px;width:1000px;height:890px;"><div class="abs ink" style="left:0;top:290px;width:994px;height:3px"></div><div class="abs ink" style="left:0;top:580px;width:994px;height:3px"></div></div>
+<div id="s5-t0" class="abs d nw" style="left:890px;top:116px;font-size:66px" data-var-text="c5_phan1">Đã đổi gì</div>
+<div id="s5-b0" class="abs dash" style="left:160px;top:710px;width:160px;height:160px;"></div>
+<div id="s5-f0" class="abs inv" style="left:890px;top:216px;width:900px;height:130px;transform-origin:0 50%"></div>
+<div id="s5-t1" class="abs d nw" style="left:890px;top:406px;font-size:66px" data-var-text="c5_phan2">Đã kiểm tra gì</div>
+<div id="s5-b1" class="abs dash" style="left:360px;top:710px;width:160px;height:160px;"></div>
+<div id="s5-f1" class="abs inv" style="left:890px;top:506px;width:900px;height:130px;transform-origin:0 50%"></div>
+<div id="s5-t2" class="abs d nw" style="left:890px;top:696px;font-size:66px" data-var-text="c5_phan3">Chưa kiểm tra gì</div>
+<div id="s5-b2" class="abs dash" style="left:560px;top:710px;width:160px;height:160px;"></div>
+<div id="s5-f2" class="abs inv" style="left:890px;top:796px;width:900px;height:130px;transform-origin:0 50%"></div>
+<div id="s5-v0" class="abs" style="left:930px;top:248px;display:flex;align-items:baseline;gap:16px"><div id="s5-v0a" class="b cr nw" style="font-size:48px" data-var-text="c5_vd1">Sửa 1 link trong</div><div id="s5-v0b" class="m cr" style="font-size:46px" data-var-text="tep_readme">README.md</div></div>
+<div id="s5-v1" class="abs b cr nw" style="left:930px;top:538px;font-size:48px" data-var-text="c5_vd2">Mở link: tới đúng file</div>
+<div id="s5-v2" class="abs b cr nw" style="left:930px;top:828px;font-size:48px" data-var-text="c5_vd3">Chưa thử trên GitHub</div>
+<div id="s5-out" class="abs ink" style="left:160px;top:240px;width:80px;height:80px;"></div>
+    </div>
+    <script>
+      (() => {
+        const build = () => {
+        const E = (id) => document.getElementById(id);
+        const tl = gsap.timeline({ paused: true });
+        // go/put take layout coordinates and move with transforms (sub-pixel): left/top become x/y offsets from the authored place
+        const off = (el, v) => { const { left, top, ...o } = v; if (left !== undefined) o.x = left - parseFloat(el.style.left); if (top !== undefined) o.y = top - parseFloat(el.style.top); return o; };
+        const go = (sel, v, t) => gsap.utils.toArray(sel).forEach((el) => tl.to(el, off(el, v), t));
+        const put = (sel, v, t) => gsap.utils.toArray(sel).forEach((el) => tl.set(el, off(el, v), t));
+        // text wipes in from its top edge; the clip leaves room for stacked Vietnamese marks
+        const rise = (id, t, d = 0.4, y = 36) => tl.fromTo(E(id), { clipPath: "inset(-12% -6% 112% -6%)", y }, { clipPath: "inset(-12% -6% -22% -6%)", y: 0, duration: d, ease: "power3.out" }, t);
+        const drop = (id, t, d = 0.25) => tl.fromTo(E(id), { clipPath: "inset(-12% -6% -22% -6%)" }, { clipPath: "inset(112% -6% -22% -6%)", duration: d, ease: "power2.in", immediateRender: false }, t);
+        const xs = (el) => { const n = el.firstChild, r = document.createRange(), b = el.getBoundingClientRect(), k = b.width ? el.offsetWidth / b.width : 1, o = [0]; for (let i = 1; i <= n.length; i++) { r.setStart(n, 0); r.setEnd(n, i); o.push((r.getBoundingClientRect().right - b.left) * k); } return o; };
+        // types a one-line text; the caret rides on the measured edge of each glyph
+        const type = (id, caret, t, d, gap = 10) => { const el = E(id), o = xs(el), w = el.offsetWidth, x0 = el.offsetLeft; gsap.set(el, { clipPath: "inset(-20px " + w + "px -30px 0px)" }); for (let i = 1; i < o.length; i++) { const at = t + (d * i) / (o.length - 1); tl.set(el, { clipPath: "inset(-20px " + (i === o.length - 1 ? -20 : w - o[i]) + "px -30px -20px)" }, at); if (caret) put("#" + caret, { left: x0 + o[i] + gap }, at); } };
+        const pop = (id, t, d = 0.25) => tl.fromTo(E(id), { scale: 0 }, { scale: 1, duration: d, ease: "power3.out" }, t);
+
+          const Y = (k) => 100 + 290 * k;
+          gsap.set("#s5-out", { opacity: 0 });
+          rise("s5-c", 0.0, 0.4, 60);
+          for (let k = 0; k < 3; k++) tl.fromTo("#s5-b" + k, { scale: 0 }, { scale: 1, duration: 0.3, ease: "power3.out" }, 0.9 + k * 0.14);
+          rise("s5-n", 0.8, 0.35);
+          // the claim rings, the three boxes stay empty
+          for (let k = 0; k < 3; k++) tl.fromTo("#s5-b" + k, { rotation: 0 }, { rotation: 6, duration: 0.09, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 2.1 + k * 0.25);
+          drop("s5-c", 4.2, 0.3); drop("s5-n", 4.2);
+          for (let k = 0; k < 3; k++) go("#s5-b" + k, { left: 890, top: Y(k) + 116, width: 900, height: 130, duration: 0.6, ease: "power3.inOut" }, 4.3 + k * 0.07);
+          tl.fromTo("#s5-page", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.6, ease: "power3.inOut" }, 4.4);
+          rise("s5-h", 4.65);
+          for (let k = 0; k < 3; k++) {
+            const t = 5.0 + k * 1.4;
+            tl.fromTo("#s5-po" + k, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.25, ease: "power2.out" }, 4.8 + k * 0.08);
+            rise("s5-t" + k, t, 0.35, 24);
+            tl.fromTo("#s5-f" + k, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, t + 0.45);
+            rise("s5-v" + k, t + 0.75, 0.3, 20);
+            tl.fromTo("#s5-pf" + k, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, t + 0.75);
+          }
+          // the full report folds into the first station of the loop
+          for (let k = 0; k < 3; k++) { drop("s5-t" + k, 11.3, 0.15); drop("s5-v" + k, 11.3, 0.12); tl.to(["#s5-f" + k, "#s5-b" + k], { scaleX: 0, duration: 0.22, ease: "power2.in" }, 11.34); }
+          drop("s5-h", 11.3, 0.2);
+          tl.to("#s5-page", { clipPath: "inset(0 0 100% 0)", duration: 0.25, ease: "power2.in" }, 11.36);
+          tl.to(["#s5-po0", "#s5-po1", "#s5-po2"], { opacity: 0, duration: 0.05 }, 11.34);
+          for (let k = 0; k < 3; k++) go("#s5-pf" + k, { left: 160, top: 240, width: 80, height: 80, duration: 0.3, ease: "power3.inOut" }, 11.36);
+          tl.set("#s5-out", { opacity: 1 }, 11.67);
+          window.__timelines["05-xong"] = tl;
+          if (window.__hfForceTimelineRebind) window.__hfForceTimelineRebind();
+        };
+        Promise.all(["112px Newsreader", "600 40px 'Hanken Grotesk'", "40px 'DM Mono'"].map((f) => document.fonts.load(f, "aếộđ“"))).then(build, build);
+      })();
+    </script>
+</template>

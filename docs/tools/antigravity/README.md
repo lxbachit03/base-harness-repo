@@ -157,11 +157,11 @@ Danh sách đầy đủ và mới nhất nằm trong thư mục `.agents/skills/
 
 | Nhóm | Skill |
 | :--- | :--- |
-| Quy trình Harness | `goal-griller`, `improve-harness`, `prompt-leverage`, `sequence-execution-plan`, `writing-for-agents`, `xia`, `onboarding`, `prd-research`, `rnd`, `lesson-path`, `blast-radius`, `matt-wayfinder`, `matt-retro` |
+| Quy trình Harness | `goal-griller`, `improve-harness`, `prompt-leverage`, `sequence-execution-plan`, `writing-for-agents`, `xia`, `onboarding`, `prd-research`, `rnd`, `lesson-path`, `explain-clearly`, `blast-radius`, `matt-wayfinder`, `matt-retro`, `matt-teach` |
 | Code sản phẩm | `matt-diagnosing-bugs`, `matt-codebase-design`, `matt-improve-codebase-architecture`, `matt-prototype`, `matt-wizard` |
 | Chọn công cụ theo nền tảng | `utilizing-tools-agy`, `utilizing-tools-claude`, `utilizing-tools-codex`, `utilizing-tools-opencode`, `utilizing-tools-orca-ade` |
-| Thiết kế và AI có kiểu | `asset-design-systems`, `asset-design-systems-hallmark`, `asset-design-systems-uiux-promax`, `typesafe-ai` |
-| Ẩn khỏi model (`disable-model-invocation: true`), chỉ chạy khi User gọi tên | `cross-review`, `domain-audit`, `harness-check`, `init-harness-repo`, `ticket-solving` |
+| Thiết kế và AI có kiểu | `anatomy`, `visual-explainer`, `asset-design-systems`, `asset-design-systems-hallmark`, `asset-design-systems-uiux-promax`, `asset-design-3d-object`, `typesafe-ai`, `motion-studio` (chưa thử trên Antigravity, không nằm trong Git) và 21 skill HyperFrames |
+| Ẩn khỏi model (`disable-model-invocation: true`), chỉ chạy khi User gọi tên | `cross-review`, `harness-check`, `init-harness-repo`, `ticket-solving` |
 
 ---
 
@@ -189,7 +189,7 @@ Gõ `/` trong `agy` mở menu **80 mục** (đọc trực tiếp từ một phi�
 
 **c) `/swarm`**: chạy swarm nhiều agent song song trên một việc; menu ghi nhãn *Preview & Quota Heavy*. `/swarm board` mở bảng chung.
 
-**d) Mỗi skill là một slash command** (`/<skill>`), gồm cả skill ẩn khỏi model như `/harness-check`, `/domain-audit`, `/init-harness-repo`, `/ticket-solving` (User gọi được dù model không tự chọn). Skill của plugin hiện **kèm tiền tố**: `/chrome-devtools-plugin:chrome-devtools`, `/modern-web-guidance-plugin:modern-web-guidance`, `/google-antigravity-sdk:google-antigravity-sdk`. Menu đọc được 78 mục (38 + 9 + `/swarm` + 30 skill); hai mục còn lại chưa hiện khi cuộn (có thể là hai skill repo như `/xia`, `/writing-for-agents`).
+**d) Mỗi skill là một slash command** (`/<skill>`), gồm cả skill ẩn khỏi model như `/harness-check`, `/init-harness-repo`, `/ticket-solving` (User gọi được dù model không tự chọn). Skill của plugin hiện **kèm tiền tố**: `/chrome-devtools-plugin:chrome-devtools`, `/modern-web-guidance-plugin:modern-web-guidance`, `/google-antigravity-sdk:google-antigravity-sdk`. Menu đọc được 78 mục (38 + 9 + `/swarm` + 30 skill); hai mục còn lại chưa hiện khi cuộn (có thể là hai skill repo như `/xia`, `/writing-for-agents`).
 
 - Có thể xếp chuỗi nhiều slash command (`/plan /grill-me ...`, từ 1.1.5). Frontmatter `disable-slash-command: true` ẩn skill khỏi menu `/` nhưng model vẫn gọi được; cờ `--disable-slash-commands` dùng với `agy -p`.
 - Phím tắt đáng nhớ trong `/help`: `Shift+Tab` đổi chế độ, `Ctrl+O` xem trajectory, `Alt+J` quản lý subagent, `Ctrl+K` duyệt nhanh subagent, `Ctrl+G` mở prompt trong `$EDITOR`, `Ctrl+R` xem artifact.
@@ -210,7 +210,7 @@ Gõ `/` trong `agy` mở menu **80 mục** (đọc trực tiếp từ một phi�
 
 ### 5.4 Model
 
-Danh sách theo tài khoản và bản phát hành, lấy bằng `agy models`: họ `gemini-4-hydrogen-*`, `gemini-4-neon-*`, `gemini-4-argon-*`, `gemini-pro-orchestrator-*`, `gemini-3.8-flash-*`, ngoài ra `claude-*` và `gpt-oss-120b-medium`. Hydrogen/Carbon từ 1.5.8, Orchestrator từ 1.5.10, Neon từ 1.5.12.
+Danh sách theo tài khoản và bản phát hành, lấy bằng `agy models`. Ngày 2026-12-24 (`agy` 1.6.1) chỉ có hai họ `gemini-4-hydrogen-*` và `gemini-helium-*`, mỗi họ bốn mức `low`, `medium`, `high`, `xhigh`. Hydrogen/Carbon từ 1.5.8, Orchestrator từ 1.5.10, Neon từ 1.5.12.
 
 ---
 

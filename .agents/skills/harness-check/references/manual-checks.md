@@ -11,11 +11,15 @@ any manual gaps. For reporting and requirements comparison, return to
 | `guide-routes` | Enumerate unnumbered shared guides on disk, including disabled hooks. Check links both ways with INDEX or the owning README, and follow owner links to detect missing children. See [scope](../../../../docs-harness/templates/README.md#routing-and-proof). | templates/README.md > Routing and proof |
 | `index-links` | Every local INDEX link and anchor resolves; in a consumer repository (git does not track `docs-harness/`) a missing target under a base-only path (`harness-improvements`, `docs/raw-requirements`, `docs/tools`, `Lessons`, `R&D`) is `info` | INDEX.md > Session retrieval |
 | `folder-tree` | Shared folders on disk and in INDEX's Folder Tree match both ways. Personal Registry data stays outside the tree. | INDEX.md > Session retrieval |
+| `agents-length` | AGENTS.md stays within the line limit its own rule states. Over it, an `info` row asks for the question to the User. No row when AGENTS.md has no such rule. | AGENTS.md > Length of this file |
 | `base-revision` | In a consumer only, an `info` row: the first line of `docs-harness/.base-revision` that the last sync wrote, or "base revision unknown" | harness-retro LOOP.md > 5. Sync to the consumer |
 | `ids` | IDs are unique, sequence numbers unreused, and the name prefix and CREATED match the ID date | templates/README.md > Immutable identity |
 | `metadata` | Required fields, PRIORITY, plan lifecycle, ticket identity, creation date, source and status in active and completed folders. Scoped checks show `ticket-lifecycle`. | templates/README.md > Common metadata and tickets/README.md > Work and lifecycle |
-| `domain-metadata`, `domain-freshness` | Canonical paths, both classifications, identity, evidence fields and recorded validation state | domain/README.md > Check metadata and change impact |
-| `domain-impact`, `domain-review` | Changed paths, dependent domains and manual review gaps. A match selects claims to inspect. | domain/README.md > Freshness after changes |
+| `business-records` | Each area folder has numbered rules, its `Code compared` rows and the rows of `decisions.md` can be read | business-verification/README.md > What the check reads |
+| `business-code` | No commit since the recorded one changed a path that a kept rule lists. Compare with `git log <commit>..HEAD -- <paths>`. | business-verification/README.md > Drift |
+| `business-decisions` | No reviewed ticket decision was reworded, withdrawn or removed, and its rule still exists | business-verification/README.md > Drift |
+| `business-review` | Informational: settled ticket decisions not compared yet, rules without listed code, uncommitted changes in listed code | business-verification/README.md > Drift |
+| `business-log` | Informational: open drift and whether `drift-log.md` was saved | business-verification/README.md > Drift |
 | `ticket-records` | Ticket links, folder README, decision index and dated records, applicable artifact manifests, populated Acceptance Criteria and Validation for resolution and completion | tickets/README.md > Ticket records and decision history |
 | `ticket-dod` | Unique User item IDs, open priorities and defaults, closed outcomes and dates, required blockers and optional closeout | tickets/README.md > Ticket DoD |
 | `ticket-prd`, `prd-review` | Paired report entries, quoted AC text, question links and pending questions against open User items. Scope notes identify any excluded reports or missing ticket. | tickets/README.md > PRD report consistency |
@@ -36,5 +40,5 @@ any manual gaps. For reporting and requirements comparison, return to
 | `record-backup` | With `--record`, each `~/.harness-backup/<stamp>/` the record names has `RESTORE.md` and holds each backup copy's SHA-256 there; `info` when it names none | improve-harness SKILL.md > 2. Change the owning contract |
 | `findings` | With `--findings`, each `- ` line on stdin has the review finding shape, and its quote matches the cited file within 2 lines; a command source is taken as given | improve-harness SKILL.md > 1. Preserve the baseline |
 
-The `--quick` mode runs the first four rows. The `--findings` mode runs only its
+The `--quick` mode runs the rows from `routing` to `base-revision`. The `--findings` mode runs only its
 own row, for `improve-harness` review findings.

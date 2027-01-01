@@ -1,6 +1,6 @@
 # Harness Improvement Resource
 
-ID: #235_IMPROVE_HARNESS_1224
+ID: #263_IMPROVE_HARNESS_1224
 TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Add the mod-login-watch guide to the Claude Code mods

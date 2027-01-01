@@ -1,0 +1,364 @@
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EColor.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EColor.cs
+index 3fab02b4..99b93b80 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EColor.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EColor.cs
+@@ -7,26 +7,26 @@ public class EColor : SmartEnum<EColor>
+     public EColor(string name, int value) : base(name, value) { }
+ 
+     public static readonly EColor UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EColor ULTRAMARINE = new(nameof(ULTRAMARINE), 0);
+-    public static readonly EColor BLUE = new(nameof(BLUE), 0);
+-    public static readonly EColor TEAL = new(nameof(TEAL), 0);
+-    public static readonly EColor PINK = new(nameof(PINK), 0);
+-    public static readonly EColor YELLOW = new(nameof(YELLOW), 0);
+-    public static readonly EColor GREEN = new(nameof(GREEN), 0);
+-    public static readonly EColor WHITE = new(nameof(WHITE), 0);
+-    public static readonly EColor BLACK = new(nameof(BLACK), 0);
+-    public static readonly EColor DESERT_TITANIUM = new(nameof(DESERT_TITANIUM), 0);
+-    public static readonly EColor WHITE_TITANIUM = new(nameof(WHITE_TITANIUM), 0);
+-    public static readonly EColor BLACK_TITANIUM = new(nameof(BLACK_TITANIUM), 0);
+-    public static readonly EColor LAVENDER = new(nameof(LAVENDER), 0);
+-    public static readonly EColor SAGE = new(nameof(SAGE), 0);
+-    public static readonly EColor MIST_BLUE = new(nameof(MIST_BLUE), 0);
+-    public static readonly EColor SILVER = new(nameof(SILVER), 0);
+-    public static readonly EColor COSMIC_ORANGE = new(nameof(COSMIC_ORANGE), 0);
+-    public static readonly EColor DEEP_BLUE = new(nameof(DEEP_BLUE), 0);
+-    public static readonly EColor SKY_BLUE = new(nameof(SKY_BLUE), 0);
+-    public static readonly EColor LIGHT_GOLD = new(nameof(LIGHT_GOLD), 0);
+-    public static readonly EColor CLOUD_WHITE = new(nameof(CLOUD_WHITE), 0);
+-    public static readonly EColor SPACE_BLACK = new(nameof(SPACE_BLACK), 0);
++    public static readonly EColor ULTRAMARINE = new(nameof(ULTRAMARINE), 1);
++    public static readonly EColor BLUE = new(nameof(BLUE), 2);
++    public static readonly EColor TEAL = new(nameof(TEAL), 3);
++    public static readonly EColor PINK = new(nameof(PINK), 4);
++    public static readonly EColor YELLOW = new(nameof(YELLOW), 5);
++    public static readonly EColor GREEN = new(nameof(GREEN), 6);
++    public static readonly EColor WHITE = new(nameof(WHITE), 7);
++    public static readonly EColor BLACK = new(nameof(BLACK), 8);
++    public static readonly EColor DESERT_TITANIUM = new(nameof(DESERT_TITANIUM), 9);
++    public static readonly EColor WHITE_TITANIUM = new(nameof(WHITE_TITANIUM), 10);
++    public static readonly EColor BLACK_TITANIUM = new(nameof(BLACK_TITANIUM), 11);
++    public static readonly EColor LAVENDER = new(nameof(LAVENDER), 12);
++    public static readonly EColor SAGE = new(nameof(SAGE), 13);
++    public static readonly EColor MIST_BLUE = new(nameof(MIST_BLUE), 14);
++    public static readonly EColor SILVER = new(nameof(SILVER), 15);
++    public static readonly EColor COSMIC_ORANGE = new(nameof(COSMIC_ORANGE), 16);
++    public static readonly EColor DEEP_BLUE = new(nameof(DEEP_BLUE), 17);
++    public static readonly EColor SKY_BLUE = new(nameof(SKY_BLUE), 18);
++    public static readonly EColor LIGHT_GOLD = new(nameof(LIGHT_GOLD), 19);
++    public static readonly EColor CLOUD_WHITE = new(nameof(CLOUD_WHITE), 20);
++    public static readonly EColor SPACE_BLACK = new(nameof(SPACE_BLACK), 21);
+ 
+ }
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EDiscountState.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EDiscountState.cs
+index 2ff68fde..caf399ab 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EDiscountState.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EDiscountState.cs
+@@ -7,8 +7,8 @@ public class EDiscountState : SmartEnum<EDiscountState>
+     public EDiscountState(string name, int value) : base(name, value) { }
+ 
+     public static readonly EDiscountState UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EDiscountState ACTIVE = new(nameof(ACTIVE), 0);
+-    public static readonly EDiscountState INACTIVE = new(nameof(INACTIVE), 0);
+-    public static readonly EDiscountState EXPIRED = new(nameof(EXPIRED), 0);
+-    public static readonly EDiscountState INSUFFICIENT_STOCK = new(nameof(INSUFFICIENT_STOCK), 0);
++    public static readonly EDiscountState ACTIVE = new(nameof(ACTIVE), 1);
++    public static readonly EDiscountState INACTIVE = new(nameof(INACTIVE), 2);
++    public static readonly EDiscountState EXPIRED = new(nameof(EXPIRED), 3);
++    public static readonly EDiscountState INSUFFICIENT_STOCK = new(nameof(INSUFFICIENT_STOCK), 4);
+ }
+\ No newline at end of file
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EDiscountType.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EDiscountType.cs
+index fe2a75a6..c4c8810f 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EDiscountType.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EDiscountType.cs
+@@ -7,6 +7,6 @@ public class EDiscountType : SmartEnum<EDiscountType>
+     public EDiscountType(string name, int value) : base(name, value) { }
+ 
+     public static readonly EDiscountType UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EDiscountType PERCENTAGE = new(nameof(PERCENTAGE), 0);
+-    public static readonly EDiscountType FIXED_AMOUNT = new(nameof(FIXED_AMOUNT), 0);
++    public static readonly EDiscountType PERCENTAGE = new(nameof(PERCENTAGE), 1);
++    public static readonly EDiscountType FIXED_AMOUNT = new(nameof(FIXED_AMOUNT), 2);
+ }
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EEventState.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EEventState.cs
+index 7c2a274c..590a4044 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EEventState.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EEventState.cs
+@@ -7,6 +7,6 @@ public class EEventState : SmartEnum<EEventState>
+     public EEventState(string name, int value) : base(name, value) { }
+ 
+     public static readonly EEventState UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EEventState ACTIVE = new(nameof(ACTIVE), 0);
+-    public static readonly EEventState INACTIVE = new(nameof(INACTIVE), 0);
++    public static readonly EEventState ACTIVE = new(nameof(ACTIVE), 1);
++    public static readonly EEventState INACTIVE = new(nameof(INACTIVE), 2);
+ }
+\ No newline at end of file
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EGender.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EGender.cs
+index 8b3d1a6a..5d6078da 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EGender.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EGender.cs
+@@ -7,7 +7,7 @@ public class EGender : SmartEnum<EGender>
+     public EGender(string name, int value) : base(name, value) { }
+ 
+     public static readonly EGender UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EGender MALE = new(nameof(MALE), 0);
+-    public static readonly EGender FEMALE = new(nameof(FEMALE), 0);
+-    public static readonly EGender OTHER = new(nameof(OTHER), 0);
++    public static readonly EGender MALE = new(nameof(MALE), 1);
++    public static readonly EGender FEMALE = new(nameof(FEMALE), 2);
++    public static readonly EGender OTHER = new(nameof(OTHER), 3);
+ }
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EIphoneModel.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EIphoneModel.cs
+index 705906cf..3628c716 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EIphoneModel.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EIphoneModel.cs
+@@ -7,13 +7,13 @@ public class EIphoneModel : SmartEnum<EIphoneModel>
+     public EIphoneModel(string name, int value) : base(name, value) { }
+ 
+     public static readonly EIphoneModel UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EIphoneModel IPHONE_15 = new(nameof(IPHONE_15), 0);
+-    public static readonly EIphoneModel IPHONE_15_PLUS = new(nameof(IPHONE_15_PLUS), 0);
+-    public static readonly EIphoneModel IPHONE_16 = new(nameof(IPHONE_16), 0);
+-    public static readonly EIphoneModel IPHONE_16_PLUS = new(nameof(IPHONE_16_PLUS), 0);
+-    public static readonly EIphoneModel IPHONE_16E = new(nameof(IPHONE_16E), 0);
+-    public static readonly EIphoneModel IPHONE_17 = new(nameof(IPHONE_17), 0);
+-    public static readonly EIphoneModel IPHONE_17_PRO = new(nameof(IPHONE_17_PRO), 0); 
+-    public static readonly EIphoneModel IPHONE_17_PRO_MAX = new(nameof(IPHONE_17_PRO_MAX), 0); 
+-    public static readonly EIphoneModel IPHONE_17_AIR = new(nameof(IPHONE_17_AIR), 0);
++    public static readonly EIphoneModel IPHONE_15 = new(nameof(IPHONE_15), 1);
++    public static readonly EIphoneModel IPHONE_15_PLUS = new(nameof(IPHONE_15_PLUS), 2);
++    public static readonly EIphoneModel IPHONE_16 = new(nameof(IPHONE_16), 3);
++    public static readonly EIphoneModel IPHONE_16_PLUS = new(nameof(IPHONE_16_PLUS), 4);
++    public static readonly EIphoneModel IPHONE_16E = new(nameof(IPHONE_16E), 5);
++    public static readonly EIphoneModel IPHONE_17 = new(nameof(IPHONE_17), 6);
++    public static readonly EIphoneModel IPHONE_17_PRO = new(nameof(IPHONE_17_PRO), 7); 
++    public static readonly EIphoneModel IPHONE_17_PRO_MAX = new(nameof(IPHONE_17_PRO_MAX), 8); 
++    public static readonly EIphoneModel IPHONE_17_AIR = new(nameof(IPHONE_17_AIR), 9);
+ }
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderNotificationStatus.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderNotificationStatus.cs
+index ddf575df..0fec2a98 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderNotificationStatus.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderNotificationStatus.cs
+@@ -7,10 +7,10 @@ public class EOrderNotificationStatus : SmartEnum<EOrderNotificationStatus>
+     public EOrderNotificationStatus(string name, int value) : base(name, value) { }
+ 
+     public static readonly EOrderNotificationStatus UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EOrderNotificationStatus PENDING = new(nameof(PENDING), 0);
+-    public static readonly EOrderNotificationStatus PREPARING = new(nameof(PREPARING), 0);
+-    public static readonly EOrderNotificationStatus DELIVERING = new(nameof(DELIVERING), 0);
+-    public static readonly EOrderNotificationStatus DELIVERED = new(nameof(DELIVERED), 0);
+-    public static readonly EOrderNotificationStatus PAID = new(nameof(PAID), 0);
++    public static readonly EOrderNotificationStatus PENDING = new(nameof(PENDING), 1);
++    public static readonly EOrderNotificationStatus PREPARING = new(nameof(PREPARING), 2);
++    public static readonly EOrderNotificationStatus DELIVERING = new(nameof(DELIVERING), 3);
++    public static readonly EOrderNotificationStatus DELIVERED = new(nameof(DELIVERED), 4);
++    public static readonly EOrderNotificationStatus PAID = new(nameof(PAID), 5);
+ 
+ }
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderNotificationType.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderNotificationType.cs
+index 9c00197d..16a3ea6a 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderNotificationType.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderNotificationType.cs
+@@ -7,6 +7,6 @@ public class EOrderNotificationType : SmartEnum<EOrderNotificationType>
+     public EOrderNotificationType(string name, int value) : base(name, value) { }
+ 
+     public static readonly EOrderNotificationType UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EOrderNotificationType ORDER_STATUS_UPDATED = new(nameof(ORDER_STATUS_UPDATED), 0);
+-    public static readonly EOrderNotificationType ORDER_CREATED = new(nameof(ORDER_CREATED), 0);
++    public static readonly EOrderNotificationType ORDER_STATUS_UPDATED = new(nameof(ORDER_STATUS_UPDATED), 1);
++    public static readonly EOrderNotificationType ORDER_CREATED = new(nameof(ORDER_CREATED), 2);
+ }
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs
+index f39a23ad..9e5cd280 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EOrderStatus.cs
+@@ -7,11 +7,11 @@ public class EOrderStatus : SmartEnum<EOrderStatus>
+     public EOrderStatus(string name, int value) : base(name, value) { }
+ 
+     public static readonly EOrderStatus UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EOrderStatus PENDING = new(nameof(PENDING), 0);
+-    public static readonly EOrderStatus CONFIRMED = new(nameof(CONFIRMED), 0);
+-    public static readonly EOrderStatus PREPARING = new(nameof(PREPARING), 0);
+-    public static readonly EOrderStatus DELIVERING = new(nameof(DELIVERING), 0);
+-    public static readonly EOrderStatus CANCELLED = new(nameof(CANCELLED), 0);
+-    public static readonly EOrderStatus PAID = new(nameof(PAID), 0);
+-    public static readonly EOrderStatus DELIVERED = new(nameof(DELIVERED), 0);
++    public static readonly EOrderStatus PENDING = new(nameof(PENDING), 1);
++    public static readonly EOrderStatus CONFIRMED = new(nameof(CONFIRMED), 2);
++    public static readonly EOrderStatus PREPARING = new(nameof(PREPARING), 3);
++    public static readonly EOrderStatus DELIVERING = new(nameof(DELIVERING), 4);
++    public static readonly EOrderStatus CANCELLED = new(nameof(CANCELLED), 5);
++    public static readonly EOrderStatus PAID = new(nameof(PAID), 6);
++    public static readonly EOrderStatus DELIVERED = new(nameof(DELIVERED), 7);
+ }
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPaymentMethod.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPaymentMethod.cs
+index 1bd049b2..85cc3c4f 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPaymentMethod.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPaymentMethod.cs
+@@ -7,8 +7,8 @@ public class EPaymentMethod : SmartEnum<EPaymentMethod>
+     public EPaymentMethod(string name, int value) : base(name, value) { }
+ 
+     public static readonly EPaymentMethod UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EPaymentMethod COD = new(nameof(COD), 0);
+-    public static readonly EPaymentMethod VNPAY = new(nameof(VNPAY), 0);
+-    public static readonly EPaymentMethod MOMO = new(nameof(MOMO), 0);
+-    public static readonly EPaymentMethod SOLANA = new(nameof(SOLANA), 0);
++    public static readonly EPaymentMethod COD = new(nameof(COD), 1);
++    public static readonly EPaymentMethod VNPAY = new(nameof(VNPAY), 2);
++    public static readonly EPaymentMethod MOMO = new(nameof(MOMO), 3);
++    public static readonly EPaymentMethod SOLANA = new(nameof(SOLANA), 4);
+ }
+\ No newline at end of file
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EProductClassification.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EProductClassification.cs
+index a1cf2142..84f3c1b8 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EProductClassification.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EProductClassification.cs
+@@ -7,10 +7,10 @@ public class EProductClassification : SmartEnum<EProductClassification>
+     public EProductClassification(string name, int value) : base(name, value) { }
+ 
+     public static readonly EProductClassification UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EProductClassification IPHONE = new(nameof(IPHONE), 0);
+-    public static readonly EProductClassification IPAD = new(nameof(IPAD), 0);
+-    public static readonly EProductClassification MACBOOK = new(nameof(MACBOOK), 0);
+-    public static readonly EProductClassification WATCH = new(nameof(WATCH), 0);
+-    public static readonly EProductClassification HEADPHONE = new(nameof(HEADPHONE), 0);
+-    public static readonly EProductClassification ACCESSORY = new(nameof(ACCESSORY), 0);
++    public static readonly EProductClassification IPHONE = new(nameof(IPHONE), 1);
++    public static readonly EProductClassification IPAD = new(nameof(IPAD), 2);
++    public static readonly EProductClassification MACBOOK = new(nameof(MACBOOK), 3);
++    public static readonly EProductClassification WATCH = new(nameof(WATCH), 4);
++    public static readonly EProductClassification HEADPHONE = new(nameof(HEADPHONE), 5);
++    public static readonly EProductClassification ACCESSORY = new(nameof(ACCESSORY), 6);
+ }
+\ No newline at end of file
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EProductState.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EProductState.cs
+index 1d5e0330..670d8a8a 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EProductState.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EProductState.cs
+@@ -7,10 +7,10 @@ public class EProductState : SmartEnum<EProductState>
+     public EProductState(string name, int value) : base(name, value) { }
+ 
+     public static readonly EProductState UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EProductState ACTIVE = new(nameof(ACTIVE), 0);
+-    public static readonly EProductState INACTIVE = new(nameof(INACTIVE), 0);
+-    public static readonly EProductState DRAFT = new(nameof(DRAFT), 0);
+-    public static readonly EProductState DELETED = new(nameof(DELETED), 0);
+-    public static readonly EProductState OUT_OF_STOCK = new(nameof(OUT_OF_STOCK), 0);
+-    public static readonly EProductState IN_STOCK = new(nameof(IN_STOCK), 0);
++    public static readonly EProductState ACTIVE = new(nameof(ACTIVE), 1);
++    public static readonly EProductState INACTIVE = new(nameof(INACTIVE), 2);
++    public static readonly EProductState DRAFT = new(nameof(DRAFT), 3);
++    public static readonly EProductState DELETED = new(nameof(DELETED), 4);
++    public static readonly EProductState OUT_OF_STOCK = new(nameof(OUT_OF_STOCK), 5);
++    public static readonly EProductState IN_STOCK = new(nameof(IN_STOCK), 6);
+ }
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPromotionType.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPromotionType.cs
+index 98229c0a..62338bb8 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPromotionType.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/EPromotionType.cs
+@@ -7,6 +7,6 @@ public class EPromotionType : SmartEnum<EPromotionType>
+     public EPromotionType(string name, int value) : base(name, value) { }
+ 
+     public static readonly EPromotionType UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly EPromotionType COUPON = new(nameof(COUPON), 0);
+-    public static readonly EPromotionType EVENT_ITEM = new(nameof(EVENT_ITEM), 0);
++    public static readonly EPromotionType COUPON = new(nameof(COUPON), 1);
++    public static readonly EPromotionType EVENT_ITEM = new(nameof(EVENT_ITEM), 2);
+ }
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ESkuRequestState.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ESkuRequestState.cs
+index f72655d6..15689f52 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ESkuRequestState.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ESkuRequestState.cs
+@@ -7,6 +7,6 @@ public class ESkuRequestState : SmartEnum<ESkuRequestState>
+     public ESkuRequestState(string name, int value) : base(name, value) { }
+ 
+     public static readonly ESkuRequestState PENDING = new(nameof(PENDING), 0);
+-    public static readonly ESkuRequestState APPROVED = new(nameof(APPROVED), 0);
+-    public static readonly ESkuRequestState REJECTED = new(nameof(REJECTED), 0);
++    public static readonly ESkuRequestState APPROVED = new(nameof(APPROVED), 1);
++    public static readonly ESkuRequestState REJECTED = new(nameof(REJECTED), 2);
+ }
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ESkuState.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ESkuState.cs
+index 21b815d3..9f7891d7 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ESkuState.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ESkuState.cs
+@@ -7,6 +7,6 @@ public class ESkuState : SmartEnum<ESkuState>
+     public ESkuState(string name, int value) : base(name, value) { }
+ 
+     public static readonly ESkuState UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly ESkuState ACTIVE = new(nameof(ACTIVE), 0);
+-    public static readonly ESkuState INACTIVE = new(nameof(INACTIVE), 0);
++    public static readonly ESkuState ACTIVE = new(nameof(ACTIVE), 1);
++    public static readonly ESkuState INACTIVE = new(nameof(INACTIVE), 2);
+ }
+\ No newline at end of file
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ETenantState.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ETenantState.cs
+index 56267da0..856a1e72 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ETenantState.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ETenantState.cs
+@@ -7,7 +7,7 @@ public class ETenantState : SmartEnum<ETenantState>
+     public ETenantState(string name, int value) : base(name, value) { }
+ 
+     public static readonly ETenantState UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly ETenantState ACTIVE = new(nameof(ACTIVE), 0);
+-    public static readonly ETenantState INACTIVE = new(nameof(INACTIVE), 0);
+-    public static readonly ETenantState MAINTENANCE = new(nameof(MAINTENANCE), 0);
++    public static readonly ETenantState ACTIVE = new(nameof(ACTIVE), 1);
++    public static readonly ETenantState INACTIVE = new(nameof(INACTIVE), 2);
++    public static readonly ETenantState MAINTENANCE = new(nameof(MAINTENANCE), 3);
+ }
+diff --git a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ETenantType.cs b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ETenantType.cs
+index e2844362..b6c67b60 100644
+--- a/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ETenantType.cs
++++ b/Services/BuildingBlocks/YGZ.BuildingBlocks.Shared/Enums/ETenantType.cs
+@@ -7,6 +7,6 @@ public class ETenantType : SmartEnum<ETenantType>
+     public ETenantType(string name, int value) : base(name, value) { }
+ 
+     public static readonly ETenantType UNKNOWN = new(nameof(UNKNOWN), 0);
+-    public static readonly ETenantType WAREHOUSE = new(nameof(WAREHOUSE), 0);
+-    public static readonly ETenantType BRANCH = new(nameof(BRANCH), 0);
++    public static readonly ETenantType WAREHOUSE = new(nameof(WAREHOUSE), 1);
++    public static readonly ETenantType BRANCH = new(nameof(BRANCH), 2);
+ }
+diff --git a/Services/Ordering/YGZ.Ordering.Application/Orders/Commands/UpdateOrderStatus/UpdateOrderStatusHandler.cs b/Services/Ordering/YGZ.Ordering.Application/Orders/Commands/UpdateOrderStatus/UpdateOrderStatusHandler.cs
+index 01d1fac3..309679f1 100644
+--- a/Services/Ordering/YGZ.Ordering.Application/Orders/Commands/UpdateOrderStatus/UpdateOrderStatusHandler.cs
++++ b/Services/Ordering/YGZ.Ordering.Application/Orders/Commands/UpdateOrderStatus/UpdateOrderStatusHandler.cs
+@@ -46,6 +46,19 @@ public class UpdateOrderStatusHandler : ICommandHandler<UpdateOrderStatusCommand
+             return Errors.Order.InvalidOrderStatus;
+         }
+ 
++        var canMove = newStatus.Name switch
++        {
++            nameof(EOrderStatus.PREPARING) => order.OrderStatus == EOrderStatus.CONFIRMED || order.OrderStatus == EOrderStatus.PAID,
++            nameof(EOrderStatus.DELIVERING) => order.OrderStatus == EOrderStatus.PREPARING,
++            nameof(EOrderStatus.DELIVERED) => order.OrderStatus == EOrderStatus.DELIVERING,
++            _ => false
++        };
++
++        if (!canMove)
++        {
++            return Errors.Order.InvalidOrderStatus;
++        }
++
+         switch (newStatus.Name)
+         {
+             case nameof(EOrderStatus.PREPARING):
+diff --git a/Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs b/Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs
+index 37dbf11e..6b4f83c9 100644
+--- a/Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs
++++ b/Services/Ordering/YGZ.Ordering.Domain/Orders/Order.cs
+@@ -126,9 +126,9 @@ public class Order : AggregateRoot<OrderId>, IAuditable, ISoftDelete
+ 
+     public void SetPreparing()
+     {
+-        if (OrderStatus != EOrderStatus.CONFIRMED)
++        if (OrderStatus != EOrderStatus.CONFIRMED && OrderStatus != EOrderStatus.PAID)
+         {
+-            throw new InvalidOperationException($"Order is not in status {EOrderStatus.CONFIRMED.Name}");
++            throw new InvalidOperationException($"Order is not in status {EOrderStatus.CONFIRMED.Name} or {EOrderStatus.PAID.Name}");
+         }
+ 
+         OrderStatus = EOrderStatus.PREPARING;

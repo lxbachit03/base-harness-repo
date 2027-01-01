@@ -3,10 +3,10 @@
 Xem [thay đổi và lưu ý nâng cấp 2.2.0](CHANGELOG.md#220--2026-12-22).
 
 `docs-harness/` là context của repo dành cho AI agent: nguồn bằng chứng, quy tắc
-làm việc, kế hoạch, ticket và kiến thức domain. Bắt đầu từ
+làm việc, kế hoạch, ticket và quy tắc nghiệp vụ cần giữ. Bắt đầu từ
 [AGENTS.md](AGENTS.md), rồi [INDEX.md](docs-harness/INDEX.md).
 
-Mở [lịch sử Deep Research và R&D](research-history/README.md) để xem model từng lượt và hướng dẫn review bằng Claude Code.
+Xem [báo cáo và ghi chú nghiên cứu](R&D/) theo từng chủ đề.
 Xem [các phép đo đối chứng](benchmarks/README.md) để kiểm tra dữ liệu và cách đo.
 
 Xem [Triết lý thiết kế Harness](docs/PHILOSOPHY.md) để biết khi nào agent
@@ -21,8 +21,8 @@ nên tra mục lục (Top-Down), tìm trực tiếp từ nguồn (Bottom-Up) ho�
 | Quy tắc của project, đọc ở mỗi phiên | [project-constraints/README.md](docs-harness/project-constraints/README.md) |
 | Thực thi và bằng chứng hoàn tất | [1120-work-shape-proof-completion.md](docs-harness/harness-constraints/1120-work-shape-proof-completion.md) |
 | Kế hoạch qua nhiều phiên | [plans/README.md](docs-harness/plans/README.md) |
-| Ghi nhận và xác nhận kiến thức Domain | [domain/README.md](docs-harness/domain/README.md) |
-| Tìm Domain cần kiểm tra lại khi mã nguồn thay đổi | [Kiểm tra bằng `--domain`](docs-harness/domain/README.md#check-metadata-and-change-impact) |
+| Quy tắc nghiệp vụ của dự án đã được kiểm | [business-verification/README.md](docs-harness/business-verification/README.md) |
+| Dò commit và quyết định trong ticket làm quy tắc bị lệch | [Kiểm tra bằng `--business`](docs-harness/business-verification/README.md#drift) |
 | Ticket và artifact theo nhu cầu | [tickets/README.md](docs-harness/tickets/README.md) |
 | Đối chiếu AC và câu hỏi giữa báo cáo PRD, HTML và DoD | [Kiểm tra bằng `--prd`](docs-harness/tickets/README.md#prd-report-consistency) |
 | Template, ID và metadata | [templates/README.md](docs-harness/templates/README.md) |
@@ -59,8 +59,8 @@ Deploy, thao tác dữ liệu thật, external writes và commit/push có ranh g
 theo `0822-user-authority-operation-gate.md`.
 
 Mỗi ticket có ticket.md và thư mục decision/; inventory và manifest có khi cần. Onboarding
-tạo bằng chứng theo từng flow và có thể tổng hợp domain UNCERTAIN. Việc xác nhận
-thành CONFIRMED vẫn thuộc User.
+tạo bằng chứng theo từng flow. Quy tắc nghiệp vụ chỉ được giữ hoặc cập nhật khi
+User đồng ý.
 
 `docs/` chứa tài liệu team. Agent có thể đọc nguồn liên quan đến task qua
 routing hoặc dependency; không tự bootstrap tài liệu team.
@@ -171,4 +171,4 @@ Thư mục `local/` có quy tắc bỏ qua Git riêng. Trong
 hoặc có thể thêm vào Git. Khi chuyển dữ liệu, bản gốc vẫn còn nguyên.
 Hãy sao lưu riêng `local/` trước khi xóa hoặc thay bản làm việc.
 
-[Tổng kết nghiên cứu và lộ trình tạm dừng](R&D/formal-methods-skills-research/README.md).
+[Tổng kết nghiên cứu và lộ trình đã đóng](R&D/formal-methods-skills-research/README.md).

@@ -1,0 +1,18 @@
+{
+  "note": "Written by motion-studio/scripts/sync-text.mjs: each variable as of the last sync. Not for editing.",
+  "values": {
+    "headline": "Mới dùng Base Harness Repo?",
+    "skill1_name": "prd-research",
+    "skill1_desc": "Đọc PRD, viết báo cáo, nêu câu hỏi cần chốt",
+    "doc_before": "PRD",
+    "doc_after": "Báo cáo",
+    "question": "Câu hỏi cần chốt",
+    "skill2_name": "ticket-solving",
+    "skill2_desc": "Sắp xếp, giải ticket, theo dõi trạng thái",
+    "ticket_label": "Ticket",
+    "status_open": "Đang làm",
+    "status_done": "Xong",
+    "closing": "Chỉ cần dùng 2 skill",
+    "accent": "#E85D4E"
+  }
+}

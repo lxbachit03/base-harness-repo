@@ -34,7 +34,8 @@ digest before extraction within task authority. On Windows x64 the pilot's
 `lean-4.36.0-windows.tar.zst` SHA-256 was
 `8b910f5395fe13b70f2f662831e3fdbd523686e4ec999919927b1c18b505b696`.
 Use an absolute executable path. Keep global configuration unchanged.
-Report any missing toolchain and leave unexecuted claims open.
+Report any missing toolchain with the [install guide](../../formal-verification/setup/README.md)
+and leave unexecuted claims open.
 
 ## Develop or refute
 
@@ -53,6 +54,24 @@ Report any missing toolchain and leave unexecuted claims open.
    copy. Check a witness to the intended violation. Restore the guard,
    rerun the proof and confirm the witness no longer violates it. Check
    the positive case as well.
+
+## Keep the claim fixed during a repair
+
+An edit can finish a proof by weakening its theorem or a definition under
+it. Save the claims **before the first edit**, outside the project folder:
+
+```text
+python -I -X utf8 scripts/audit.py File.lean Namespace.first --save-statements claims.json
+```
+
+This works while proofs are unfinished. After the edit run the usual command
+with `--statements claims.json`. It compares each theorem and every local
+definition it reaches, and exits 1 on a difference. Proof changes pass.
+Bound variable names are ignored. Imported modules are outside the comparison.
+
+A reported difference is a decision for the User, even for a harmless rename:
+show both versions. Save again only after they accept the new claim. A missing
+file or theorem exits 2; it never counts as unchanged.
 
 ## Verify every target
 

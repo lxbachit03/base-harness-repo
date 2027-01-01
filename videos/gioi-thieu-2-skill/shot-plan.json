@@ -1,0 +1,16 @@
+{
+  "category": "kinetic-type",
+  "duration_s": 10, "fps": 30,
+  "canvas": { "w": 1920, "h": 1080, "aspect": "16:9" },
+  "style": "capsule (frame.md)",
+  "palette": ["#E85D4E", "#8BB4F7", "#C4D94E", "#F2D160", "#C5B5E0", "#A8E6CF", "#1A1A1A", "#F5F5F0"],
+  "font": "Playfair Display + Space Grotesk",
+  "export": "mp4",
+  "asset_needs": [],
+  "content": { "scenes": [
+    { "id": "s1", "start": 0, "end": 2.5, "text": "Mới dùng Base Harness Repo?", "motion": "headline pops, candy pills burst outward" },
+    { "id": "s2", "start": 2.5, "end": 5, "text": "prd-research", "motion": "PRD sheet is scanned, turns into a report, question pill pops" },
+    { "id": "s3", "start": 5, "end": 7.5, "text": "ticket-solving", "motion": "scattered tickets snap into a queue, statuses flip to done" },
+    { "id": "s4", "start": 7.5, "end": 10, "text": "Chỉ cần dùng 2 skill", "motion": "two skill pills slide together, hold" }
+  ] }
+}

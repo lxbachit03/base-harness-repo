@@ -5,7 +5,7 @@ TAG: [IMPROVE_HARNESS]
 PRIORITY: [NORMAL]
 TITLE: Give every docs-harness folder a README
 CREATED: 2026-11-15
-STATUS: active
+STATUS: completed
 REFERENCES:
 - docs/raw-requirements/skills/init-harness-repo.json
 - docs/raw-requirements/layers/layers.json
@@ -117,6 +117,19 @@ READMEs.
   measured under Validation.
 
 ## Decision and Result
+
+Decision (2026-12-24): keep; STATUS completed. The User asked to close this record after a reconciliation with existing evidence; no new replay ran.
+
+Evidence: the ticket session of 2026-12-06 (`85eef11d-b295-4247-a32d-ae8d03f80b4a`, Sonnet 5.5,
+source in [#127](1206-ygz-coupon-retro-handoff.md)) worked in the disposable copy
+`mock-sources/YGZ-harness-replay/`. Its ticket folder holds `ticket.md`, `README.md` and
+`decision/README.md`. A full `harness_check.py` run in that copy on 2026-12-24 reports
+`folder-readmes` ok for all 29 folders.
+
+Limits: the copy is ignored by git. The same run exits 1 because its Folder Tree lacks the
+two new ticket folders, which is outside this record's case.
+
+Earlier decision (2026-11-15), superseded:
 
 Decision: keep; pending a fresh rerun of a ticket intake. The five folders now
 meet requirement 1.6, and the first fully clean `harness-check` run confirms

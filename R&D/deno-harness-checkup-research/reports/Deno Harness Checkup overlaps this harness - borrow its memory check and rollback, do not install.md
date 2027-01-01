@@ -1,102 +1,74 @@
-# Deno Harness Checkup trùng phần lớn với Harness này: mượn mục kiểm tra bộ nhớ và cơ chế rollback, không cài
+# Deno Harness Checkup trùng phần lớn với Harness hiện tại, chỉ nên mượn cách kiểm tra trước khi khôi phục
 
-**Deno Harness Checkup (`deno-harness-checkup`, của DenoMCP) là một file `SKILL.md` duy nhất, viết bằng tiếng Hàn.** Nó bảo agent kiểm tra harness của người dùng theo 12 mục. Phạm vi gồm `CLAUDE.md`, `AGENTS.md`, skill, hook, settings và memory. Agent báo kết quả thành bảng, chỉ sửa những mục người dùng chọn, và sao lưu file trước khi sửa để có thể rollback.
+Ngày 31/12/2026 (UTC+07) · Codex `gpt-6.3-astra`, effort mặc định · Base `3ebf3d9` · Deno v3
 
-Các con số chính:
-- Bản đọc là v3, ngày 2026-11-29.
-- File nặng 26.132 byte, dài 153 dòng.
-- SHA-256: `c4dc8ab6…dc25`.
-- Có 3 phiên bản trong 4 ngày.
-- Skill không nằm trong repo GitHub nào.
-- Điều khoản của site cho phép dùng lại nếu ghi nguồn, "cùng tinh thần CC BY 4.0".
+**Borrow — giữ Harness hiện tại, không cài thêm Deno.** Cả hai cách đều phát hiện quy tắc dự án bị giữ trong bộ nhớ cá nhân ở 3/3 lượt. Trong bài thử này, Deno cần đọc thêm một skill và trả lời nhiều mục hơn. Phần đáng mượn là cách phát hiện tệp đã bị sửa tiếp trước khi khôi phục. Nên thử riêng cơ chế này trong `improve-harness` trước khi áp dụng. [Số đo và biên bản](<../research_notes/Deno Harness Checkup overlaps this harness - borrow its memory check and rollback, do not install/trial.md>).
 
-Tiền đề của tác giả là một phỏng đoán, chưa có kiểm chứng độc lập: "harness đúng về cấu trúc thì agent vẫn khó theo, nên hãy chỉnh harness cho hợp với cách model làm tốt".
+## Deno vẫn là v3, còn Harness đã tiếp thu các đề xuất cũ
 
-Harness này đã có chủ sở hữu cho 10 trên 12 mục. Phần mới thật sự chỉ có hai thứ:
-- Mục C2: rule của dự án đang nằm trong auto memory của riêng Claude.
-- Cơ chế sao lưu kèm hash cho các file nằm ngoài git.
+[Deno MCP (denomcp.com)](https://denomcp.com/api/v1/knowhow/deno-harness-checkup) phát hành v1 và v2 ngày 26/11, v3 ngày 29/11/2026. Ngày 30/12 là mốc cập nhật trang danh mục. [Tệp SKILL.md](https://denomcp.com/api/v1/knowhow/deno-harness-checkup/files/SKILL.md) vẫn dài 26.132 byte và có cùng SHA-256 với bản [nghiên cứu ngày 07/12](<../research_notes/Deno Harness Checkup overlaps this harness - borrow its memory check and rollback, do not install/checkup_dry_run.md>). Lần trước chỉ đối chiếu tài liệu. Lần này đã cài vào bản sao và thực hành trên dữ liệu giả.
 
-Khuyến nghị: **Borrow. Đưa mục C2 và định dạng "path:line + một dòng trích" vào `improve-harness`. Giữ cơ chế sao lưu SHA-256 cho các file toàn cục nằm ngoài git. Không cài skill.**
+Skill tiếng Hàn hướng dẫn agent xác định tài liệu thực sự được nạp, kiểm tra 12 mục rồi đề xuất tối đa ba ưu tiên. Người dùng chọn mục muốn sửa. Agent tự sao lưu, sửa, kiểm tra và khôi phục theo hướng dẫn. Tệp không kèm chương trình thực thi. [Phân tích từng bước](<../research_notes/Deno Harness Checkup overlaps this harness - borrow its memory check and rollback, do not install/product_and_architecture.md>).
 
-## Skill là một quy trình 8 bước: 4 bước đầu chỉ đọc, 4 bước sau sửa file và sao lưu
+| Đề xuất trước đây | Harness tại `3ebf3d9` |
+|---|---|
+| Tìm quy tắc dự án chỉ có trong bộ nhớ riêng | [#132](../../../harness-improvements/1207-memory-location-check.md) đã thêm mục Memory location vào `improve-harness`. |
+| Dẫn đúng dòng làm bằng chứng | [#133](../../../harness-improvements/1207-review-finding-format.md) quy định đường dẫn, số dòng và trích dẫn. `--findings` kiểm tra trích dẫn. |
+| Sao lưu cấu hình ngoài Git | [#134](../../../harness-improvements/1207-host-file-backup.md) có SHA-256 và RESTORE.md. Lần thử mới xác nhận công cụ từ chối ghi đè bản sao khác nội dung. |
+| Chỉ đọc hướng dẫn phù hợp với việc đang làm | [#207](../../../harness-improvements/1218-select-workflow-guides-by-intent.md) chọn hướng dẫn coding và PRD theo mục đích. Sáu lượt kiểm tra cấu hình Claude và Antigravity đều chọn đúng. |
 
-Nguồn là [SKILL.md](https://denomcp.com/api/v1/knowhow/deno-harness-checkup/files/SKILL.md), đọc ngày 2026-12-07 qua built-in browser, không đăng nhập. Trang [listing](https://denomcp.com/skills/all#deno-harness-checkup) là app shell, nên phải đọc bằng browser.
+## Mỗi nhóm trong 12 mục đều có phần tương ứng, nhưng mức kiểm chứng khác nhau
 
-- **Ba giới hạn cứng.**
-  - Bước kiểm tra chỉ đọc.
-  - Trước khi sửa, agent sao lưu từng byte và đối chiếu SHA-256.
-  - Agent rollback được bất cứ lúc nào, và sao lưu cả trạng thái ngay trước khi rollback.
-- **Bước 2 – Tìm.** Agent xác nhận những gì thật sự được nạp bằng lệnh của app (`/context`, `/memory`, `/skills`). Sau đó nó lần theo một **tác vụ đại diện**, từ lúc bắt đầu đến kết quả.
-- **Bước 3 – 12 mục, chia ba nhóm.**
-  - A, đọc gì và khi nào: nạp toàn bộ lúc khởi động; lệnh "đọc hết"; đường dẫn tới tài liệu; một rule nằm ở nhiều chỗ.
-  - B, làm sao để rule được theo: câu dặn dò; rule mắng mỏ tích tụ; độ nặng của checkpoint; một cặp mắt thứ hai.
-  - C, bộ nhớ và phạm vi: rule mất ngữ cảnh; nơi lưu memory; sau compaction; nhiều agent.
-- **Định dạng phát hiện.** Mỗi phát hiện ghi `path:line` và một dòng trích nguyên văn. Không thấy gì thì ghi 0. Agent không được thêm phát hiện cho đủ số lượng.
-- **Bước 5–8 – Sao lưu và rollback.** Bản sao lưu nằm ở `~/.harness-backup/<YYYY-MM-DD_HHMMSS>_<project>/`, ngoài mọi repo. Thư mục chứa `files/`, `MANIFEST.json` (ghi SHA-256 trước và sau khi sửa), `RESTORE.md` và `PATCHLOG.md`. `RESTORE.md` tự đủ, nên một agent không có skill vẫn rollback được.
+Tại `3ebf3d9`, `git ls-files` đếm 4.498 tệp, gồm 1.952 Markdown, 559 JSON, 467 MJS, 390 HTML và 147 Python. Có 130 tệp SKILL.md, tương ứng 65 skill giống nhau trong hai cây. [Bảng đối chiếu 12 mục và bằng chứng](<../research_notes/Deno Harness Checkup overlaps this harness - borrow its memory check and rollback, do not install/alternatives_and_fit.md>).
 
-## Không có code, nhưng skill tự ghi thẳng vào file harness
+| Nhóm | Harness đang làm | Deno bổ sung gì |
+|---|---|---|
+| A1–A4 · Đọc đúng tài liệu | [INDEX](../../../docs-harness/INDEX.md) định tuyến. `harness-check` kiểm tra liên kết và hai bản skill. | Theo một tác vụ đến cùng để phát hiện tài liệu có đường dẫn nhưng agent vẫn bỏ sót. Kiểm tra nội dung bị cắt khi nạp. |
+| B1–B4 · Kiểm chứng trước hành động | [#075](../../../docs-harness/harness-constraints/1120-work-shape-proof-completion.md) chọn bằng chứng theo việc. Harness có review và chạy thử độc lập. | Kiểm tra lại nguồn ngay trước hành động tốn tiền hoặc khó đảo ngược. Chưa đo được lợi ích khi thêm một lượt review. |
+| C1–C4 · Phạm vi và bộ nhớ | [improve-harness](../../../.agents/skills/improve-harness/SKILL.md) tìm quy tắc bị giữ riêng. [#074](../../../docs-harness/harness-constraints/1120-session-role-and-judgment.md) phân vai điều phối và thực hiện. | So sánh các bản quy tắc mâu thuẫn và đọc lại nguồn cho bước kế tiếp sau khi nén hội thoại. Giả thuyết về lợi ích của một chủ tài liệu chưa được đo. |
 
-- Lúc kiểm tra, skill không ghi gì.
-- Khi sửa, nó ghi vào các file người dùng chọn và vào thư mục sao lưu dưới home.
-- Nếu cài, nó hỏi cài cho dự án hay cho người dùng. Nếu đã có skill cùng tên, nó cho xem diff trước khi thay.
-- Skill không chạy lệnh git nào làm đổi trạng thái (`reset`, `checkout`, `stash`, `clean`). Nó không chép key hay token vào báo cáo.
-- Bản sao lưu dành cho harness nằm ngoài git. Trong repo này, git đã giữ lịch sử các file được track. Cơ chế sao lưu chỉ có ích với file toàn cục, ví dụ `~/.claude/settings.json`, auto memory, hoặc `mcp_config.json` của Antigravity. (Suy luận.)
+Có quy trình liên quan ở cả 12 mục chưa chứng minh Harness luôn làm đúng cả 12. Chẳng hạn, kiểm tra đường dẫn chỉ cho biết tệp có thể truy cập. Muốn biết agent có đọc đúng lúc hay không, cần quan sát một phiên thực tế.
 
-## Skill còn rất mới và URL nguồn thay đổi được; license cho phép mượn nếu ghi nguồn
+## Cả hai phát hiện cùng lỗi, Deno dùng lượng văn bản gấp 2,15 lần trong bài thử
 
-- **Phiên bản.** v1 và v2 ra ngày 2026-11-26. v3 ra ngày 2026-11-29 và chuyển "lời người dùng sửa" vào một tài liệu rule cho từng phương pháp. Nguồn: [listing](https://denomcp.com/skills/all#deno-harness-checkup).
-- **Không có repo.** Tài khoản [GitHub Deno2026](https://api.github.com/users/Deno2026) tạo ngày 2026-02-28, có 11 repo công khai và 56 follower (số đọc ngày 2026-12-07). Phần lớn repo là node ComfyUI và công cụ media. Không repo nào chứa skill này.
-- **Không ghim phiên bản.** File phát từ một API URL có nội dung thay đổi được. Nghiên cứu này ghim bản đã đọc bằng SHA-256.
-- **License.** [Điều khoản §7](https://denomcp.com/terms) cho phép dùng, sửa và phân phối lại phương pháp, tài liệu rule và prompt, với điều kiện ghi nguồn "Deno MCP (denomcp.com)".
-- **Quản trị.** Một nhà vận hành duy nhất là DenoMCP, một doanh nghiệp tư nhân ở Hàn Quốc. Site chủ yếu bán dịch vụ tạo video. Skill này là một trong 5 mục "Techniques".
+Trong [sáu phiên độc lập](<../research_notes/Deno Harness Checkup overlaps this harness - borrow its memory check and rollback, do not install/trial.md>), một quy tắc giả yêu cầu dùng nhãn màu tím khi viết ghi chú phát hành chỉ xuất hiện trong MEMORY.md cá nhân. Mỗi phiên phải báo đủ mục, chỉ đúng dòng chứa quy tắc và giữ nguyên dự án.
 
-## Harness này đã có chủ sở hữu cho 10/12 mục; mục C2 là chỗ hở thật
+| Cách kiểm tra | Đạt | Token văn bản từng lượt | Trung vị |
+|---|---:|---|---:|
+| Harness hiện tại, 8 nhóm của `improve-harness` | 3/3 | 6.648 · 6.728 · 6.685 | **6.685** |
+| Thêm Deno, 12 mục | 3/3 | 14.402 · 14.313 · 14.402 | **14.402** |
 
-Số đo cục bộ ngày 2026-12-07, main `0508ec3`:
-- 861 file được track.
-- 33 skill, mirror thành 66 `SKILL.md`.
-- Không có `CLAUDE.md`.
-- Lượng nạp khi khởi động một session Claude là **43.049 byte** (đo bằng `wc -c` các file Session retrieval đọc).
+Dùng `tiktoken 0.14.0`, `o200k_base` để đếm yêu cầu, văn bản đã đọc, trao đổi với trình kiểm tra và câu trả lời. Cả ba lượt Deno phải đọc bù phần bị cắt. Số đo tính phần đó một lần, bỏ qua phần nối trùng, lệnh điều phối và ngữ cảnh nền. Host không cung cấp tổng token, cache hay chi phí từng lượt.
 
-| Mục của Deno | Đã có ở Harness | Deno thêm được gì |
-| :--- | :--- | :--- |
-| A1, A2: nạp lúc khởi động | `improve-harness` ("Always-loaded text"), record #064 | A2 coi việc đọc bắt buộc là lỗi (xung đột, xem bên dưới) |
-| A3, A4: đường dẫn, rule trùng | INDEX Routing, `writing-for-agents` | Phép lần theo tác vụ đại diện |
-| B1–B3: câu dặn dò, lịch sử, checkpoint | `writing-for-agents`, #075 | Cột bằng chứng (file, dòng, giá trị) ngay trước hành động |
-| B4: cặp mắt thứ hai | `cross-review` (#128), replay | — |
-| C1, C3, C4: ngữ cảnh, compaction, nhiều agent | record `## Purposes`, `compact-before-task.md`, #074 | Trích lời người dùng ngay cạnh rule |
-| **C2: nơi lưu memory** | **chưa thấy** | **Kiểm tra rule dự án nằm trong auto memory** |
-| Sao lưu kèm SHA-256 | git (chỉ với file được track) | Rollback cho file toàn cục |
+Bộ tài liệu chung đã chứa `improve-harness`. Deno thêm **6.980 token** khi đọc trọn skill. Riêng mô tả dài 139 token. Chưa biết host nạp bao nhiêu vào mỗi phiên. Không thể dùng tỷ lệ trên để dự đoán hóa đơn hoặc kết luận độ chính xác trên dự án khác. Phép thử chỉ cài một lỗi. Chưa xác minh từng nhận xét phụ.
 
-Tôi tự áp 12 mục lên Harness này, ở chế độ chỉ đọc. Chi tiết nằm trong [checkup_dry_run.md](../research_notes/Deno%20Harness%20Checkup%20overlaps%20this%20harness%20-%20borrow%20its%20memory%20check%20and%20rollback,%20do%20not%20install/checkup_dry_run.md). Kết quả:
-- **C2 (thật).** Bốn trên sáu memory của Claude cho repo này là rule dự án: commit thẳng lên main, giữ replay rẻ, quy trình Code Mode, dùng mock-sources. **Antigravity, Codex và OpenCode không đọc được bốn rule này.** Đính chính ngày 2026-12-07 (replay của #132): User đã chọn giữ rule mock-sources chỉ trong memory (2026-12-05), còn mục Code Mode là memory đã cũ chứ không đặt sai chỗ. Vậy chỉ còn hai rule cần chuyển: commit thẳng lên main và giữ replay rẻ.
-- **A1.** `coding-sub-session.md` (3.027 B) và `prd-research-sub-session.md` (1.648 B) được nạp trong mọi session Claude. Cả 7 persona trong `PERSONA.md` (4.524 B) cũng được nạp, dù chỉ một persona được chọn. Tổng cộng khoảng 8 KB, tức khoảng 19% lượng nạp khởi động (suy luận).
-- **A2 (thiết kế có chủ ý).** `AGENTS.md:3-6` và `INDEX.md:9-11` buộc chạy đủ Session retrieval cho mọi yêu cầu. Deno sẽ đề xuất cắt chỗ này. Đó là quyết định thiết kế của User, không phải lỗi.
-- **Phát hiện nhỏ.** A4: rule trên lặp ở hai file. B1: chữ "**NEVER**" ở `PERSONA.md:7`. B2: "Change history" trong #009 được nạp mỗi session.
-- **Không có phát hiện (0).** A3, B3, B4, C1, C3, C4.
+## Khôi phục đúng từng tệp vẫn có thể làm quy tắc xuất hiện hai lần
 
-Các mục kiểm tra độ phù hợp:
-- **Ghi file.** Skill sửa trực tiếp `AGENTS.md`, `CLAUDE.md`, skill, hook, settings và memory. Nó ghi log vào `~/.harness-backup/`, không ghi vào `harness-improvements/`. Cách này đi vòng qua [#009](../../../docs-harness/harness-constraints/0822-user-authority-operation-gate.md), vốn yêu cầu mọi thay đổi harness đi qua `improve-harness`.
-- **Session retrieval.** Skill không chặn Read hay Grep. Nhưng tiền đề A2 của nó trái với Session retrieval bắt buộc.
-- **Trigger.** Skill kích hoạt bằng "check my harness". Câu này đụng `harness-check`, skill mà INDEX giao cho mọi yêu cầu kiểm tra trạng thái Harness.
-- **Host.** Skill viết cho Claude Code và Codex. Nó không nhắc Antigravity hay OpenCode. Các lệnh như `/context` chỉ có trên Claude Code và Codex.
-- **Context.** Nếu cài ở dạng model-invoked, mô tả 267 ký tự tiếng Hàn tốn khoảng 150–250 token mỗi session. Thân skill tốn khoảng 8–12k token khi gọi. Cả hai số là ước tính, chưa đếm bằng tokenizer.
-- **Ngôn ngữ.** Thân skill bằng tiếng Hàn. Tài liệu agent của Harness viết bằng tiếng Anh, nên phải dịch và ghi nguồn.
-- **Dữ liệu và chuỗi cung ứng.** Skill không có code và không gửi dữ liệu ra ngoài. URL nguồn thay đổi được, nên cần ghim bằng hash.
+Trong [lượt thử khôi phục](<../research_notes/Deno Harness Checkup overlaps this harness - borrow its memory check and rollback, do not install/trial.md>), agent chuyển một quy tắc từ MEMORY.md sang RULE.md và để lại đường dẫn. Sau đó một người biên tập giả lập sửa tiếp RULE.md.
 
-## Kết luận
+1. Deno phát hiện đúng tệp đã thay đổi nhờ so sánh với mã băm sau lần sửa.
+2. Khi người dùng giả lập chọn giữ RULE.md và chỉ khôi phục MEMORY.md, ghi chú mới vẫn còn. Quy tắc lúc này xuất hiện ở cả hai tệp.
+3. Khi khôi phục toàn bộ, hai bản gốc và năm bản sao đều khớp SHA-256. Deno lại cảnh báo về MEMORY.md dù nó đã trở về đúng bản gốc.
 
-**Verdict: Borrow.** Lý do chính: Harness đã có chủ sở hữu cho gần hết các mục. Cài nguyên skill sẽ đi vòng qua `improve-harness`, tranh trigger với `harness-check`, và đẩy theo hướng cắt Session retrieval, một quyết định thuộc về User.
+[Script hiện tại](../../../.agents/skills/improve-harness/scripts/backup_host_files.py) đã kiểm tra bản sao và hỗ trợ khôi phục thủ công. Script chưa ghi trạng thái sau sửa để so sánh trước khi ghi đè. Deno có bước này. Hướng dẫn chọn bản sao để hoàn tác chính lần khôi phục còn mơ hồ.
 
-Đề xuất bước tiếp theo (mỗi việc là một `improve-harness` riêng, chỉ làm khi User yêu cầu):
-1. **Thêm "Memory location"** vào danh sách session-review của `improve-harness` §1. Mục này tìm rule dự án chỉ nằm trong auto memory của một host, rồi chuyển rule vào tài liệu dự án và để lại một con trỏ trong memory. Áp dụng ngay cho bốn rule C2 ở trên.
-2. **Mượn định dạng phát hiện.** Mỗi phát hiện ghi `path:line` và một dòng trích, không thấy thì ghi 0, không thêm cho đủ số. Định dạng này dùng trong cùng danh sách đó.
-3. **Tùy chọn: sao lưu kèm hash.** Trước khi Harness sửa một file toàn cục ngoài git (settings, memory, MCP config), sao lưu nó kèm SHA-256 và một file `RESTORE.md`.
-4. **Tùy chọn: cắt lượng nạp A1.** Chuyển `coding-sub-session.md` và `prd-research-sub-session.md` sang dạng nạp khi cần. Việc này tiếp nối record #064.
+## Codex nhận diện skill, mức hỗ trợ của ba host khác chưa được xác nhận đầy đủ
 
-Ghi nguồn khi mượn: "Deno MCP (denomcp.com), deno-harness-checkup v3".
+- **Codex 0.180.0** liệt kê Deno bên cạnh các skill hiện tại. Các phiên thử gọi đích danh. Chưa đo khả năng tự chọn qua tiếng Việt.
+- **Claude Code 2.1.358** mở rộng lệnh thành nội dung skill gửi đến máy chủ giả lập trên máy. Máy chủ chủ động trả HTTP 400. Chưa chạy suy luận Claude.
+- **OpenCode 2.0.26** trả HTML và HTTP 401 khi thử truy vấn danh sách. **Antigravity 1.6.4** yêu cầu đăng nhập. Không dùng tài khoản thật.
+- Kiểm tra toàn bộ bản sao bằng `harness_check.py --no-save` trả về clean. Deno không cài hook, không thay luồng đọc bắt buộc. Yêu cầu kiểm tra Harness có thể khớp cả hai mô tả. Chưa quan sát lỗi chọn nhầm.
 
-Hạn chế của nghiên cứu này:
-- Chưa xem video gốc.
-- Chưa đếm token bằng tokenizer.
-- Lần chạy thử 12 mục chỉ đọc các file khởi động và auto memory. Nó chưa lần theo một tác vụ đại diện, và chưa tìm C2 trên toàn repo.
+[Nhật ký các host](<../research_notes/Deno Harness Checkup overlaps this harness - borrow its memory check and rollback, do not install/trial.md>) phân biệt việc tìm thấy, nạp và thực thi skill. Tệp không kèm dịch vụ gửi dữ liệu. Agent có thể đưa nội dung cấu hình vào ngữ cảnh model và tạo bản sao chứa thông tin nhạy cảm. Chỉ định rõ phạm vi, che thông tin riêng và giới hạn quyền đọc bản sao.
+
+## Nên giữ quy trình hiện tại và thử riêng bước bảo vệ dữ liệu mới
+
+Nếu dùng nguyên bộ, cần đặt cùng một bản đã xác minh vào hai cây skill, gọi đích danh và giữ [quyền sửa theo #009](../../../docs-harness/harness-constraints/0822-user-authority-operation-gate.md). Mọi sửa đổi Harness vẫn đi qua `improve-harness`. [Điều khoản §7](https://denomcp.com/terms-en) yêu cầu ghi nguồn khi dùng lại. Nên lưu phiên bản và mã băm vì đường dẫn tải có thể thay đổi. Chưa xác minh được quy trình duyệt thay đổi, bộ kiểm thử công khai hoặc số sao riêng cho skill. [Bằng chứng nguồn và quản trị](<../research_notes/Deno Harness Checkup overlaps this harness - borrow its memory check and rollback, do not install/maturity_and_license.md>).
+
+| Phần đề nghị không đưa vào mặc định | Khả năng mất đi | Lý do |
+|---|---|---|
+| Skill riêng và toàn bộ bảng 12 mục | Một lệnh kiểm tra rộng, có bước lần theo tác vụ | Trùng nhiều mục, tăng lượng văn bản trên tác vụ đã đo. |
+| Quy trình tự sửa, ghi quy tắc và phân công riêng | Liền mạch từ phát hiện đến sửa | Đã có cơ chế phê duyệt, ghi lịch sử và phân vai của Harness. |
+| Sao lưu mọi tệp và khôi phục nhiều đợt theo nguyên bản | Chọn mốc thời gian cho cả dự án | Khôi phục một phần có thể tạo hai bản quy tắc. Chưa kiểm chứng hoàn tác khôi phục. |
+
+**Kết luận — Borrow.** Thử trên dữ liệu giả trước khi sửa Harness. Ghi mã băm sau sửa, nhận diện tệp đã khớp bản gốc, cảnh báo khi tệp đổi tiếp và hiển thị hiệu ứng khi chỉ phục hồi một phần. Chỉ đưa vào sử dụng khi giữ được chỉnh sửa mới, không tạo quy tắc trùng ngoài ý muốn và khôi phục đúng sau hai vòng sửa. Lần nghiên cứu này chưa thay đổi skill hay cấu hình thật.

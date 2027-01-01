@@ -30,9 +30,9 @@ take no ID. An instruction for one exact model and effort belongs in
 ## Workflow guides
 
 - [prd-research-sub-session.md](prd-research-sub-session.md): run `prd-research` in a
-  new Opus 5.5 high-effort session.
-- [coding-sub-session.md](coding-sub-session.md): run a coding task in a new Sonnet 5.5
-  session, with a checklist for its effort and an optional Opus 5.5 advisor (on/off
+  new Opus 5.6 high-effort session.
+- [coding-sub-session.md](coding-sub-session.md): run a coding task in a new Sonnet 5.6
+  session, with a checklist for its effort and an optional Opus 5.6 advisor (on/off
   checkbox, effort checklist).
 
 ## Common instructions
@@ -40,11 +40,10 @@ take no ID. An instruction for one exact model and effort belongs in
 - [research-subagents.md](research-subagents.md): send every search of code or file
   content to a Haiku 5.5 Code Mode worker the User can watch: a TUI per question in a
   Terminal panel tab (default), `claude -p` with progress lines, or a Herdr app space;
-  ask the User when it cannot run. An on/off checkbox switches back to Haiku Explore
+  use Haiku Explore when the host denies its start, and ask the
+  User on other failures. An on/off checkbox switches back to Haiku Explore
   subagents. Host steps live in [search-worker/](search-worker/README.md).
 - [mods/README.md](mods/README.md): Claude Code mods the User keeps; at session start,
   check which are not installed and ask the User once before installing any.
-- [compact-before-task.md](compact-before-task.md): above 50% context, ask the User about
-  `/compact` before a task and write the prompt for it.
 
 [Harness Index](../INDEX.md)

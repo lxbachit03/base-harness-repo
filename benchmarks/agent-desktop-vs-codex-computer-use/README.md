@@ -75,3 +75,60 @@ Mẫu nhỏ, lịch sử phép tính tăng dần
 và cách quan sát khác nhau. Không suy rộng sang ứng dụng khác. Ước lượng
 13 và 32 token trước đây chỉ áp dụng cho dòng tóm tắt văn bản, chưa gồm
 ảnh, lệnh hay chi phí phiên. Tổng token thực tế chưa xác định.
+
+## Agent Desktop 1.3.1 giảm 95,1% token JSON trên Calculator
+
+[CSV ngày 30–31/12/2026, UTC+7](calculator-1.3.1.csv) ghi 62 lần thử.
+Có 30 cặp hoàn tất với 60 kết quả đúng và 2 lượt lỗi ngoài cặp.
+Bảng dùng trung vị của các lượt hoàn tất. Cả 30 cặp đều có JSON nhỏ hơn
+khi dùng `find`.
+
+| Phép tính | Token JSON snapshot | Token JSON find |
+| --- | ---: | ---: |
+| 7 + 5 | 22.207,5 | 1.089 |
+| 9 × 4 | 21.993,5 | 1.088,5 |
+| 8 − 3 | 22.647 | 1.092,5 |
+| Chung | 22.220 | 1.090,5 |
+
+Mức giảm tính theo `1 − 1090,5 / 22220`. Khi lọc tại máy, trung vị
+còn 132 token với snapshot và 132,5 với find. Hai cách trả về gần như
+cùng lượng thông tin sau lọc. Thời gian trung vị tương ứng là
+13.923,5 và 14.000,5 ms. Chưa có bằng chứng tăng tốc.
+
+Mỗi bài có 10 cặp. Lượt lẻ chạy `snapshot` trước, lượt chẵn chạy
+`find` trước. Loại hai lượt làm nóng 7 + 5. Dùng PowerShell và CLI
+1.3.1 trên Windows, Calculator tiếng Anh, cửa sổ 656 × 649. Xác định
+cửa sổ bằng `list-windows --app CalculatorApp.exe`. Đọc `is_focused`
+thụ động. Không gọi `focus-window` hay dùng `--headed`.
+
+Trong mỗi lượt, bấm Clear, số, phép toán, số, Equals. Đọc lại trước
+từng lần bấm rồi đọc kết quả độc lập. Mỗi lượt có 6 lần đọc và 5 lần
+bấm bằng ref mới. Kiểm tra đúng một nút khớp tên và vai trò.
+
+- Nhóm `snapshot` dùng `snapshot --window-id <id> -i --compact`.
+- Nhóm `find` dùng `find --window-id <id> --role button --name '<tên>' --exact`.
+  Khi xác minh, dùng `--role statictext --name 'Display is'` và so toàn bộ
+  giá trị với 12, 36 hoặc 5. Dừng nếu kết quả bị cắt hoặc không duy nhất.
+
+Đo từ lần đọc đầu tới khi đọc kết quả, trước khi đếm token. Đếm từng dòng
+JSON stdout bỏ ký tự kết thúc dòng bằng `tiktoken 0.14.0`, `o200k_base`,
+`encode_ordinary`. Cột `raw_tokens` bằng `read_tokens + click_tokens`.
+Cột `audit_tokens` đo riêng chuỗi đã lọc gồm tên nút, ref, cờ cắt ngắn,
+delivery và retry cho từng lần bấm, rồi ID cửa sổ, giá trị và cờ cắt ngắn.
+Các trường cách nhau bằng `|`, các dòng cách nhau bằng LF. Để trống
+`text_tokens` và `image_tokens` vì không đo bộ đếm của host. Không cộng
+các dạng biểu diễn hay suy ra chi phí hóa đơn.
+
+Sau cặp cuối của vòng 4, hai lần chạy 7 + 5 bằng snapshot bị gián đoạn
+khi bấm nút. CSV ghi riêng với trial 11 và 12 theo thứ tự phát sinh.
+Lần đầu gặp `ACTION_FAILED` khi duyệt cây, `not_delivered/safe`. Cửa sổ
+không còn trong danh sách. Lần sau gặp `TIMEOUT` do khóa thao tác khi
+mở cửa sổ mới, `unknown/unknown`. Dừng lượt, đọc lại màn hình thấy 0.
+Không có số đo đầy đủ cho hai lần này. Vòng 5–10 bắt đầu từ phép nhân,
+tiếp đến phép trừ rồi phép cộng. Lịch sử tích lũy trong từng cửa sổ.
+Trạng thái tiêu điểm thay đổi trong lúc đo. Không suy rộng thời gian
+hoặc mức giảm sang ứng dụng hay phiên bản khác.
+
+Để kiểm tra số lượt và thời gian, chạy `python -I summarize.py calculator-1.3.1.csv`.
+Hai cách đọc dùng cùng CLI nên tên bài có hậu tố riêng. Ghép theo phép tính
+và trial từ 1 đến 10 để đối chiếu cột `raw_tokens`.

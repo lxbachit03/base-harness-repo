@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "${USERPROFILE}/.blender-mcp/v1.0.3/venv/Scripts/blender-mcp.exe"
+    }
+  }
+}

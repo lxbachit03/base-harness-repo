@@ -1,0 +1,100 @@
+<template>
+    <style>
+      @font-face{font-family:'Newsreader';font-weight:400;font-display:block;src:url('assets/fonts/newsreader-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;}
+      @font-face{font-family:'Newsreader';font-weight:400;font-display:block;src:url('assets/fonts/newsreader-vi.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+      @font-face{font-family:'Hanken Grotesk';font-weight:400 600;font-display:block;src:url('assets/fonts/hanken-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;}
+      @font-face{font-family:'Hanken Grotesk';font-weight:400 600;font-display:block;src:url('assets/fonts/hanken-vi.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+      @font-face{font-family:'DM Mono';font-weight:400;font-display:block;src:url('assets/fonts/dmmono-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;}
+      #root{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+      .abs{position:absolute;box-sizing:border-box}
+      .ink{background:var(--mau_muc,#1F2BE0)}
+      .paper{background-color:var(--mau_giay,#F0EBDE)}
+      .line{border:3px solid var(--mau_muc,#1F2BE0)}
+      .dash{border:3px dashed var(--mau_muc,#1F2BE0)}
+      .inv{background-color:var(--mau_muc,#1F2BE0);background-image:linear-gradient(color-mix(in srgb,var(--mau_giay,#F0EBDE) 16%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--mau_giay,#F0EBDE) 16%,transparent) 1px,transparent 1px);background-size:40px 40px}
+      .grid{background-image:linear-gradient(color-mix(in srgb,var(--mau_muc,#1F2BE0) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--mau_muc,#1F2BE0) 10%,transparent) 1px,transparent 1px);background-size:40px 40px}
+      .faint{background:color-mix(in srgb,var(--mau_muc,#1F2BE0) 18%,transparent)}
+      .d{font-family:'Newsreader',serif;font-weight:400;letter-spacing:-0.005em;line-height:1.18;color:var(--mau_muc,#1F2BE0);font-optical-sizing:auto}
+      .b{font-family:'Hanken Grotesk',sans-serif;font-weight:400;line-height:1.35;color:var(--mau_muc,#1F2BE0)}
+      .b6{font-weight:600}
+      .m{font-family:'DM Mono',monospace;font-weight:400;letter-spacing:0;line-height:1.3;color:var(--mau_muc,#1F2BE0);white-space:nowrap}
+      .cr{color:var(--mau_giay,#F0EBDE)}
+      .crb{background:var(--mau_giay,#F0EBDE)}
+      .nw{white-space:nowrap}
+      .clipbox{overflow:hidden}
+
+    </style>
+    <div id="root" data-composition-id="01-vi-sao" data-width="1920" data-height="1080">
+<div id="s1-win" class="abs line" style="left:160px;top:180px;width:1600px;height:720px;"><div class="abs ink" style="left:0;top:40px;width:1594px;height:3px"></div><div class="abs line" style="left:16px;top:11px;width:18px;height:18px"></div><div class="abs line" style="left:46px;top:11px;width:18px;height:18px"></div><div class="abs line" style="left:76px;top:11px;width:18px;height:18px"></div></div>
+<div id="s1-l1" class="abs d nw" style="left:240px;top:296px;font-size:104px" data-var-text="c1_dong1">Một phiên AI agent mới mở ra.</div>
+<div id="s1-l2" class="abs d nw" style="left:240px;top:460px;font-size:92px" data-var-text="c1_dong2">Nó chưa biết quy tắc của repo này.</div>
+<div id="s1-page" class="abs paper grid line" style="left:960px;top:180px;width:800px;height:720px;"><div class="abs faint" style="left:0;top:141px;width:794px;height:3px"></div><div class="abs faint" style="left:0;top:285px;width:794px;height:3px"></div><div class="abs faint" style="left:0;top:429px;width:794px;height:3px"></div><div class="abs faint" style="left:0;top:573px;width:794px;height:3px"></div></div>
+<div id="s1-n0" class="abs d nw" style="left:1140px;top:214px;font-size:62px" data-var-text="c1_nhan1">quy tắc</div>
+<div id="s1-n1" class="abs d nw" style="left:1140px;top:358px;font-size:62px" data-var-text="c1_nhan2">kế hoạch</div>
+<div id="s1-n2" class="abs d nw" style="left:1140px;top:502px;font-size:62px" data-var-text="c1_nhan3">ticket</div>
+<div id="s1-n3" class="abs d nw" style="left:1140px;top:646px;font-size:62px" data-var-text="c1_nhan4">kiến thức domain</div>
+<div id="s1-n4" class="abs d nw" style="left:1140px;top:790px;font-size:62px" data-var-text="c1_nhan5">bằng chứng</div>
+<div id="s1-cover" class="abs inv" style="left:960px;top:180px;width:800px;height:720px;transform-origin:0 50%"></div>
+<div id="s1-left" class="abs inv" style="left:160px;top:180px;width:800px;height:720px;"></div>
+<div id="s1-h" class="abs d cr" style="left:240px;top:320px;width:660px;font-size:118px" data-var-text="c1_tieu_de">Harness là sổ giao ca của agent</div>
+<div id="s1-s0" class="abs dash" style="left:240px;top:690px;width:120px;height:120px;"><div id="s1-f0" class="abs ink" style="left:-3px;top:-3px;width:120px;height:120px"></div></div>
+<div id="s1-s1" class="abs dash" style="left:400px;top:690px;width:120px;height:120px;"><div id="s1-f1" class="abs ink" style="left:-3px;top:-3px;width:120px;height:120px"></div></div>
+<div id="s1-s2" class="abs dash" style="left:560px;top:690px;width:120px;height:120px;"><div id="s1-f2" class="abs ink" style="left:-3px;top:-3px;width:120px;height:120px"></div></div>
+<div id="s1-s3" class="abs dash" style="left:720px;top:690px;width:120px;height:120px;"><div id="s1-f3" class="abs ink" style="left:-3px;top:-3px;width:120px;height:120px"></div></div>
+<div id="s1-s4" class="abs dash" style="left:880px;top:690px;width:120px;height:120px;"><div id="s1-f4" class="abs ink" style="left:-3px;top:-3px;width:120px;height:120px"></div></div>
+<div id="s1-caret" class="abs ink" style="left:240px;top:300px;width:56px;height:120px;"></div>
+    </div>
+    <script>
+      (() => {
+        const build = () => {
+        const E = (id) => document.getElementById(id);
+        const tl = gsap.timeline({ paused: true });
+        // go/put take layout coordinates and move with transforms (sub-pixel): left/top become x/y offsets from the authored place
+        const off = (el, v) => { const { left, top, ...o } = v; if (left !== undefined) o.x = left - parseFloat(el.style.left); if (top !== undefined) o.y = top - parseFloat(el.style.top); return o; };
+        const go = (sel, v, t) => gsap.utils.toArray(sel).forEach((el) => tl.to(el, off(el, v), t));
+        const put = (sel, v, t) => gsap.utils.toArray(sel).forEach((el) => tl.set(el, off(el, v), t));
+        // text wipes in from its top edge; the clip leaves room for stacked Vietnamese marks
+        const rise = (id, t, d = 0.4, y = 36) => tl.fromTo(E(id), { clipPath: "inset(-12% -6% 112% -6%)", y }, { clipPath: "inset(-12% -6% -22% -6%)", y: 0, duration: d, ease: "power3.out" }, t);
+        const drop = (id, t, d = 0.25) => tl.fromTo(E(id), { clipPath: "inset(-12% -6% -22% -6%)" }, { clipPath: "inset(112% -6% -22% -6%)", duration: d, ease: "power2.in", immediateRender: false }, t);
+        const xs = (el) => { const n = el.firstChild, r = document.createRange(), b = el.getBoundingClientRect(), k = b.width ? el.offsetWidth / b.width : 1, o = [0]; for (let i = 1; i <= n.length; i++) { r.setStart(n, 0); r.setEnd(n, i); o.push((r.getBoundingClientRect().right - b.left) * k); } return o; };
+        // types a one-line text; the caret rides on the measured edge of each glyph
+        const type = (id, caret, t, d, gap = 10) => { const el = E(id), o = xs(el), w = el.offsetWidth, x0 = el.offsetLeft; gsap.set(el, { clipPath: "inset(-20px " + w + "px -30px 0px)" }); for (let i = 1; i < o.length; i++) { const at = t + (d * i) / (o.length - 1); tl.set(el, { clipPath: "inset(-20px " + (i === o.length - 1 ? -20 : w - o[i]) + "px -30px -20px)" }, at); if (caret) put("#" + caret, { left: x0 + o[i] + gap }, at); } };
+        const pop = (id, t, d = 0.25) => tl.fromTo(E(id), { scale: 0 }, { scale: 1, duration: d, ease: "power3.out" }, t);
+
+          const c = E("s1-caret");
+          gsap.set(["#s1-page", "#s1-cover", "#s1-left"], { opacity: 0 });
+          gsap.set(["#s1-f0","#s1-f1","#s1-f2","#s1-f3","#s1-f4"], { opacity: 0 });
+          tl.fromTo("#s1-win", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power3.out" }, 0);
+          type("s1-l1", "s1-caret", 0.25, 0.8, 16);
+          put(c, { left: 240, top: 466, height: 100, width: 46 }, 1.07);
+          type("s1-l2", "s1-caret", 1.1, 0.75, 16);
+          for (let k = 0; k < 5; k++) tl.fromTo("#s1-s" + k, { scale: 0 }, { scale: 1, duration: 0.3, ease: "power3.out" }, 2.0 + k * 0.1);
+          for (const [a, b] of [[2.5, 2.85], [3.2, 3.55], [3.9, 4.25], [4.6, 4.95]]) { tl.set(c, { opacity: 0 }, a); tl.set(c, { opacity: 1 }, b); }
+          // five unknown slots try to fill, and cannot
+          for (let k = 0; k < 5; k++) tl.fromTo("#s1-s" + k, { y: 0 }, { y: -14, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, 3.2 + k * 0.12);
+          drop("s1-l1", 5.65); drop("s1-l2", 5.65);
+          go(c, { left: 960, top: 180, width: 800, height: 720, duration: 0.45, ease: "power3.inOut" }, 5.7);
+          tl.set("#s1-cover", { opacity: 1 }, 6.15); tl.set(c, { opacity: 0 }, 6.15); tl.set("#s1-page", { opacity: 1 }, 6.15);
+          tl.fromTo("#s1-cover", { rotationY: 0, transformPerspective: 2600 }, { rotationY: -180, duration: 0.65, ease: "power2.inOut" }, 6.15);
+          tl.set("#s1-left", { opacity: 1 }, 6.8); tl.set("#s1-cover", { opacity: 0 }, 6.82);
+          for (let k = 0; k < 5; k++) {
+            const t = 6.2 + k * 0.1;
+            go("#s1-s" + k, { left: 1010, top: 180 + 144 * k + 32, width: 80, height: 80, duration: 0.6, ease: "power3.inOut" }, t);
+            tl.set("#s1-f" + k, { opacity: 1, width: 80, height: 80 }, t + 0.6);
+            tl.fromTo("#s1-f" + k, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.25, ease: "power3.out" }, t + 0.6);
+            rise("s1-n" + k, t + 0.65, 0.35, 20);
+          }
+          rise("s1-h", 6.72, 0.33);
+          // the book folds back into the single block that scene 2 opens on
+          drop("s1-h", 10.42, 0.16);
+          for (let k = 0; k < 5; k++) { drop("s1-n" + k, 10.35 + k * 0.02, 0.18); go("#s1-s" + k, { left: 960, scaleX: 0, transformOrigin: "0% 50%", duration: 0.22, ease: "power2.in" }, 10.35 + k * 0.02); }
+          tl.fromTo("#s1-page", { clipPath: "inset(0 0% 0 0)" }, { clipPath: "inset(0 100% 0 0)", duration: 0.25, ease: "power2.in", immediateRender: false }, 10.38);
+          tl.to("#s1-win", { opacity: 0, duration: 0.01 }, 6.85);
+          go("#s1-left", { left: 120, top: 300, width: 80, height: 80, duration: 0.36, ease: "power3.inOut" }, 10.52);
+          window.__timelines["01-vi-sao"] = tl;
+          if (window.__hfForceTimelineRebind) window.__hfForceTimelineRebind();
+        };
+        Promise.all(["112px Newsreader", "600 40px 'Hanken Grotesk'", "40px 'DM Mono'"].map((f) => document.fonts.load(f, "aếộđ“"))).then(build, build);
+      })();
+    </script>
+</template>
